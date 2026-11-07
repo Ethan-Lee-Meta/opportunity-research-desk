@@ -16,5 +16,26 @@
 
 - SQLite 默认存放于 `data/research.sqlite`，可用 `DESK_DB` 指定服务器持久路径。迁移随服务启动执行。
 - 导入从源站导出的快照使用 `npm run import-research -- /path/to/research-snapshot.json`。重复导入按来源和观察日期去重。
-- `/api/research` 提供读取。授权的 `/mcp` 提供研究读写和游戏资料查询。原 Sites 定时任务绑定原站。自托管站的更新任务可通过 `/mcp` 单独配置。
+- `/api/research` 提供研究记录读取，授权的 `/mcp` 提供研究读写和游戏资料查询。
 - 浏览器收藏和笔记按站点地址存放。原地址上的本地记录可通过原站导出留档。
+
+## 游戏与开发者监测
+
+- `npm run monitor` 从已配置的公开榜单和开发者来源生成监测快照。采集器和 Web 服务使用 `DESK_MONITOR_CACHE` 指定同一个文件，默认 `data/monitor.json`。采集过程使用独立快照，无需网站管理凭证。
+- `GET /api/monitor` 读取最近快照，支持 `HEAD`。启用 `DESK_PUBLIC_READ=1` 后可匿名读取。首次生成前返回空列表，读到不可用的快照时返回 `503`。来源状态 `ok` 表示抓取成功，`stale` 表示保留上次成功结果，`error` 表示抓取失败且没有可用缓存，`manual` 表示需手动查看。
+- 榜单观察、作者原文与探索台的玩法推断分开记录。名次按来源和口径解读，图片来自公开来源，缺图时保留文字摘要。登录、授权或接口受限的平台需要另外接入。
+
+### Ubuntu 定时运行
+
+已用 systemd 部署的服务器可把 `DESK_MONITOR_CACHE=/var/lib/opportunity-desk/monitor.json` 加入 Web 服务的环境文件（当前为 `/etc/opportunity-desk.env`），并重启 Web 服务。下面的安装命令使用当前发布目录与已有的 Node 可执行文件，先校验并写入两个 systemd 单元。第一个任务手动触发，后续每六小时运行，停机错过的任务将在恢复后补跑一次。
+
+```sh
+sudo bash deploy/install-monitor-service.sh /opt/opportunity-desk/releases/RELEASE_COMMIT /opt/opportunity-desk/runtime/v24.22.2/bin/node
+sudo systemctl daemon-reload
+sudo systemctl start opportunity-desk-monitor.service
+sudo systemctl enable --now opportunity-desk-monitor.timer
+systemctl list-timers opportunity-desk-monitor.timer
+sudo journalctl -u opportunity-desk-monitor.service -n 30 --no-pager
+```
+
+部署新版本时，用新发布路径重新安装单元，再执行 `daemon-reload`。监测文件保存在同一个持久目录，换版时可继续使用。

@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { createServer as createHttpServer } from 'node:http';
 import { createServer as createHttpsServer } from 'node:https';
 import worker from '../dist/server/index.js';
@@ -12,6 +13,7 @@ const user = process.env.DESK_USER || 'desk';
 const cert = process.env.DESK_TLS_CERT;
 const key = process.env.DESK_TLS_KEY;
 const publicRead = process.env.DESK_PUBLIC_READ === '1';
+const monitorCache = process.env.DESK_MONITOR_CACHE ?? 'data/monitor.json';
 if (!password || password.length < 16 || user.includes(':')) {
   throw new Error('Set DESK_PASSWORD to a unique password of at least 16 characters.');
 }
@@ -24,6 +26,37 @@ const basic = digest('Basic ' + Buffer.from(user + ':' + password).toString('bas
 const db = openResearchDatabase();
 const identity = 'self-host-owner';
 const env = { DB: workerDatabase(db), RESEARCH_OWNER_USER_ID: identity };
+
+async function serveMonitor(req, res) {
+  if (!['GET', 'HEAD'].includes(req.method)) {
+    res.writeHead(405, { allow: 'GET, HEAD' }).end();
+    return;
+  }
+
+  let status = 200;
+  let body;
+  try {
+    body = await readFile(monitorCache, 'utf8');
+    const snapshot = JSON.parse(body);
+    if (snapshot?.version !== 1 || typeof snapshot.checkedAt !== 'string' ||
+        !Number.isFinite(Date.parse(snapshot.checkedAt)) || !Array.isArray(snapshot.sources) ||
+        !Array.isArray(snapshot.entries)) {
+      throw new Error('Invalid monitoring snapshot');
+    }
+  } catch (error) {
+    if (error.code !== 'ENOENT') {
+      console.error('Could not read monitoring snapshot:', error.message);
+      status = 503;
+    }
+    body = JSON.stringify({ version: 1, checkedAt: null, sources: [], entries: [] });
+  }
+
+  res.writeHead(status, {
+    'cache-control': 'no-store',
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': Buffer.byteLength(body),
+  }).end(req.method === 'HEAD' ? undefined : body);
+}
 
 async function handle(req, res) {
   if (!req.url?.startsWith('/') || req.url.startsWith('//')) {
@@ -38,6 +71,10 @@ async function handle(req, res) {
       'www-authenticate': 'Basic realm="Opportunity Desk", charset="UTF-8"',
       'cache-control': 'no-store',
     }).end();
+    return;
+  }
+  if (url.pathname === '/api/monitor') {
+    await serveMonitor(req, res);
     return;
   }
   if (!['GET', 'HEAD', 'POST'].includes(req.method)) {

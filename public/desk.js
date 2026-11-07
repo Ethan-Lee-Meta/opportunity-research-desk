@@ -63,7 +63,10 @@ const card = ({type,id,title,desc,label,badge,tags=[],image,alt='',mark='game',t
     <div class="card-meta">${tags.map(tag=>pill(tag,tone)).join('')}${open(type,id,cta)}</div></div></article>`;
 };
 const fresh = {entries:[],lastRun:null};
+const monitor = {entries:[],history:[],sources:[],checkedAt:null};
+const monitorDetails = [];
 let feedState = 'loading';
+let monitorState = 'loading';
 const filters = {radar:'全部',signals:'全部',platforms:'全部',library:'全部'};
 const mvp = [
   {id:'forest',title:'松鼠搬运站',tag:'推箱子 · 路径规划',image:'forest.svg',alt:'松鼠在林间方格上搬运木箱，沿途有箭头和仓库',
@@ -111,34 +114,84 @@ const draftCard = (item) => card({type:'draft',id:item.id,title:item.title,desc:
 const incomeCard = (item) => card({type:'income',id:item.id,title:item.title,desc:item.summary,badge:item.status,tags:[item.audience],
   image:file('visuals/income.svg'),alt:'AI 辅助表格与桌面交付示意图',tone:'violet',cta:'看验证方法'});
 const filterButtons = (view,items) => `<div class="filters" role="group" aria-label="筛选">${['全部',...new Set(items)].map(item=>`<button class="filter" type="button" data-filter="${view}" data-value="${esc(item)}" aria-pressed="${item===filters[view]}">${esc(item)}</button>`).join('')}</div>`;
+const platformTone = {'App Store':'blue','TapTap':'','CrazyGames':'violet','indienova':'','GitHub':'violet','Hacker News':'warm','Godot Forum':'blue','itch.io':'rose','Steam':'blue'};
+const platformMark = {'App Store':'APP','TapTap':'TAP','CrazyGames':'CG','indienova':'IN','GitHub':'GH','Hacker News':'HN','Godot Forum':'GD','itch.io':'ITCH','Steam':'PC'};
+const platformKey = (name) => name?.startsWith('App Store')?'App Store':name;
+const monitorKind = (item) => item.category==='game'?'game':'developer';
+const coverVisual = (item) => {
+  const mark = monitorKind(item)==='game'?'game':'bulb';
+  const image = urls(item.image);
+  const tag = item.tags?.[0] ?? (mark==='game'?'游戏观察':'开发动态');
+  return `<div class="watch-cover ${image?'has-art':''} ${platformKey(item.platform)==='App Store'?'app-icon':''} ${platformTone[platformKey(item.platform)]??''}">
+    <div class="watch-cover-fallback" aria-hidden="true">${icon(mark)}<span>${esc(tag)}</span></div>
+    ${image?`<img src="${image}" alt="${esc(item.imageAlt??item.title+' 的来源配图')}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}
+    ${Number.isInteger(item.rank)?`<span class="watch-rank">#${item.rank}</span>`:''}</div>`;
+};
+const monitorCard = (item) => `<article class="watch-card">${coverVisual(item)}<div class="watch-card-body">
+  <div class="watch-kicker">${esc(item.platform)}${item.observedOn?`<span>·</span>${esc(item.observedOn)}`:''}${item.isNew?'<strong>新发现</strong>':''}</div>
+  <h3>${esc(item.title)}</h3>${paragraph(item.summary)}
+  <div class="watch-card-foot">${item.metric?pill(item.metric,'gray'):item.tags?.[0]?pill(item.tags[0],'gray'):''}${open('monitor',item.id,monitorKind(item)==='game'?'看玩法与建议':'看原帖与建议')}</div></div></article>`;
+const newMonitorEntries = (kind) => monitor.entries.filter(item=>monitorKind(item)===kind);
+const dateStamp = (value) => value ? dateText(value) : '等待首次采集';
+const discoveryCards = (items) => `<div class="watch-grid">${items.map(monitorCard).join('')}</div>`;
+const recentHistory = (view,kind) => {
+  const entries = monitor.history.filter(item=>monitorKind(item)===kind&&(filters[view]==='全部'||platformKey(item.platform)===filters[view]));
+  return entries.length?`<details class="watch-more watch-history"><summary>最近 14 天的往期发现 · ${entries.length} 条</summary>${discoveryCards(entries)}</details>`:'';
+};
+const monitorIntro = (kind) => {
+  const game = kind==='game';
+  return `<div class="watch-intro ${game?'':'developer'}"><div><div class="eyebrow">${game?'GAME DISCOVERY':'DEVELOPER FEED'}</div><h1>${game?'游戏雷达':'开发者灵感'}</h1><p>${game?'按平台查近期榜单和玩法样本。每条记录标明榜单口径、观察日期和建议。':'按平台查开发日志、开源项目和社区讨论。打开卡片看原文、可借鉴的方法和验证建议。'}</p></div><a class="watch-clock" href="#sources">${icon('radar')}<span><small>最近采集 · 北京时间</small><strong>${esc(dateStamp(monitor.checkedAt))}</strong></span>${icon('arrow')}</a></div>`;
+};
+const platformBrowser = (view,kind,manual,renderManual) => {
+  const automatic = newMonitorEntries(kind);
+  const byPlatform = new Map();
+  for (const item of automatic) {
+    const platform = platformKey(item.platform);
+    if (!byPlatform.has(platform)) byPlatform.set(platform,{auto:[],manual:[]});
+    byPlatform.get(platform).auto.push(item);
+  }
+  for (const item of manual) {
+    const platform = platformKey(item.platform);
+    if (!byPlatform.has(platform)) byPlatform.set(platform,{auto:[],manual:[]});
+    byPlatform.get(platform).manual.push(item);
+  }
+  const visible = [...byPlatform].filter(([platform])=>filters[view]==='全部'||platform===filters[view]);
+  return `<div class="watch-filters"><div class="eyebrow">按平台浏览</div>${filterButtons(view,byPlatform.keys())}</div>`+
+    visible.map(([platform,bucket])=>{
+      const {auto,manual:curated} = bucket;
+      const automaticGrid = auto.length?discoveryCards(auto.slice(0,6)):'';
+      const more = auto.length>6?`<details class="watch-more"><summary>展开其余 ${auto.length-6} 条</summary>${discoveryCards(auto.slice(6))}</details>`:'';
+      const curatedGrid = curated.length?`${auto.length?'<h3 class="watch-subheading">人工整理的案例</h3>':''}${cards(curated.map(renderManual))}`:'';
+      return `<section class="watch-platform"><div class="watch-platform-heading"><span class="watch-platform-mark ${platformTone[platform]??''}" aria-hidden="true">${esc(platformMark[platform]??'↗')}</span><div><h2>${esc(platform)}</h2><p>${auto.length?`自动跟踪 ${auto.length} 条`:'人工观察'}${curated.length?` · 整理案例 ${curated.length} 条`:''}</p></div></div>${automaticGrid}${more}${curatedGrid}</section>`;
+    }).join('')+recentHistory(view,kind);
+};
 const overview = () => {
-  const quick = [['radar','最新样本','榜单观察与玩法拆解',''],['content','小红书 AI 内容','图文与短视频分镜','rose'],['income','AI 收入实验','客户、交付与验证','purple']];
-  return heading('OPPORTUNITY STUDIO','游戏与 AI 机会台','浏览游戏样本，比较可验证的创意，也把内容制作与收入实验放在同一个工作台。')+`
-  <section class="hero"><img class="hero-art" src="/desk-hero.svg" alt="" fetchpriority="high"><div class="hero-content"><div class="eyebrow">当前重点 / 01 小游戏</div>
-  <h2>从一个能验证的<br>小游戏开始。</h2><p>先观察同类玩法和开发经验，再挑一版能小范围测试的 MVP。</p>
-  <div class="hero-actions">${jump('ideas','比较 3 个 MVP','button lime')}${jump('radar','浏览游戏雷达','button quiet')}</div></div><span class="hero-index">01 / GAME DISCOVERY</span></section>
-  <div class="quick-grid">${quick.map(([view,title,sub,tone])=>`<a class="quick" href="#${view}"><span class="quick-icon ${tone}">${icon(links[view][1])}</span><span><strong>${title}</strong><small>${sub}</small></span>${icon('arrow')}</a>`).join('')}</div>`+
-  section('小游戏候选方案','先看玩法图，再打开范围与测试指标。',cards(mvp.map(item=>ideaCard(item,true))),jump('ideas','查看方案与确认流程'))+
-  section('近期玩法观察','以下为有来源的研究记录。榜单数字保留观察日期和平台口径。',cards(examples.slice(0,3).map(gameCard)),jump('radar','所有游戏样本'))+
+  const gameItems = newMonitorEntries('game');
+  const devItems = newMonitorEntries('developer');
+  const highlights = (entries) => [...new Map([...entries].reverse().map(item=>[item.sourceId,item])).values()].reverse().slice(0,3);
+  const quick = [['radar',gameItems.length||examples.length,gameItems.length?'跟踪中的游戏':'已整理的游戏',''],['signals',devItems.length||signals.length,devItems.length?'跟踪中的开发动态':'已整理的开发动态','warm'],['sources',monitor.sources.filter(source=>source.lastSuccessAt).length,'已有采集结果的来源','violet']];
+  return `<section class="watch-hero"><img src="/desk-hero.svg" alt="" fetchpriority="high"><div class="watch-hero-content"><div class="eyebrow">OPPORTUNITY DESK / 发现首页</div>
+  <h1>游戏与 AI 机会台</h1><p>看各平台在流行什么，开发者在做什么，以及下一步值得试什么。</p>
+  <div class="hero-actions">${jump('radar','逛游戏雷达','button lime')}${jump('signals','看开发者动态','button quiet')}</div></div>
+  <a class="watch-hero-date" href="#sources">${icon('radar')}<span><small>最近采集 · 北京时间</small><strong>${esc(dateStamp(monitor.checkedAt))}</strong></span></a></section>
+  <div class="watch-stats">${quick.map(([view,count,label,tone])=>`<a href="#${view}"><span class="quick-icon ${tone}">${icon(links[view][1])}</span><span><strong>${count}</strong><small>${label}</small></span>${icon('arrow')}</a>`).join('')}</div>`+
+  section('近期游戏发现','先看不同来源的代表样本，再打开玩法与开发建议。',gameItems.length?discoveryCards(highlights(gameItems)):cards(examples.slice(0,3).map(gameCard)),jump('radar','按平台浏览'))+
+  section('开发者在聊什么','从国内独立游戏、开源项目和开发社区找可复用的方法。',devItems.length?discoveryCards(highlights(devItems)):cards(signals.slice(0,3).map(signalCard)),jump('signals','全部动态'))+
+  section('小游戏候选方案','先看玩法图，再打开范围与测试指标。',cards(mvp.map(item=>ideaCard(item))),jump('ideas','查看方案与确认流程'))+
   section('游戏开发资料库','按素材、源码、Skill 和 Prompt 找资源。使用前可查看原始许可。',rows(resourceGroups.map(({data,mark,label})=>({title:data.overview.title,desc:data.overview.summary,mark,badge:label,action:jump('library','进入资料库')}))),jump('library','全部资料'))+
   section('内容与收入','图文、脚本和第一轮验证计划。',cards([draftCard(creator.notes[0]),incomeCard(creator.experiments[0])],'two'));
 };
 const radar = () => {
-  const list = examples.filter(x=>filters.radar==='全部'||x.platform===filters.radar);
   const current = fresh.entries.filter(x=>x.category==='game');
-  return heading('01 / MARKET RADAR','游戏雷达','按平台查看榜单快照、玩法循环和可验证的设计启发。')+
-  banner('radar','<strong>先看日期和口径。</strong> 排名与热度各有统计范围。玩法来源于公开描述，实际操作和留存仍待试玩验证。')+
-  filterButtons('radar',examples.map(x=>x.platform))+cards(list.map(gameCard))+
-  section('持续研究记录','追加公开来源和观察日期，旧记录可回溯。',current.length?feedRows(current):empty('暂时没有新增的自动写入记录。上方可查看已整理的首批样本。'),jump('sources','查看来源状态'));
+  return monitorIntro('game')+platformBrowser('radar','game',examples,gameCard)+
+  (current.length?section('补充研究记录','来自已有研究库的游戏观察。',feedRows(current),jump('sources','查看来源状态')):'');
 };
 const signalCard = (item) => card({type:'signal',id:item.id,title:item.title,desc:item.description,badge:item.platform,label:item.date,tags:[item.status],mark:item.platform==='GitHub'?'layers':'bulb',tone:item.platform==='GitHub'?'violet':'warm',cta:'看原文与启发'});
 const inspiration = () => {
-  const selected = signals.filter(x=>filters.signals==='全部'||x.platform===filters.signals);
   const current = fresh.entries.filter(x=>x.category==='social');
-  return heading('01 / DEV INTELLIGENCE','开发者灵感','看创作者怎么缩小范围、收集反馈和验证收入，再提炼可以复用的方法。')+
-    filterButtons('signals',signals.map(x=>x.platform))+cards(selected.map(signalCard))+
+  return monitorIntro('developer')+platformBrowser('signals','developer',signals,signalCard)+
     section('经典机制的原创变化','每次改变一个约束，观察它是否带来新决策。',rows((legacy.classics ?? []).map(x=>({title:x.name+' · '+x.idea,desc:x.variation,mark:'spark',badge:x.scope}))))+
-    section('持续研究记录','公开开发日志、GitHub 与社区讨论。',current.length?feedRows(current):empty('后续的新增开发者线索会汇集在这里。'));
+    (current.length?section('补充研究记录','来自已有研究库的开发者线索。',feedRows(current)):'');
 };
 const platforms = () => {
   const list = games.platforms.filter(x=>filters.platforms==='全部'||x.category===filters.platforms);
@@ -185,7 +238,17 @@ const dateText = (value) => {
   return Number.isNaN(+date) ? String(value??'') : new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',dateStyle:'medium',timeStyle:'short'}).format(date);
 };
 const feedRows = (items) => rows(items.map(item=>({title:item.title,desc:`${item.platform} · ${item.observedOn} · ${item.summary}`,mark:item.category==='game'?'game':'bulb',action:open('feed',item.id,'查看记录')})));
+const monitorRows = () => {
+  if (!monitor.sources.length) return empty(monitorState==='loading'?'正在读取采集状态…':monitorState==='unavailable'?'采集状态暂不可读取。':'等待首次采集。');
+  const states = {ok:'采集成功',stale:'沿用上次结果',error:'暂未取得结果',manual:'人工观察'};
+  return rows(monitor.sources.map(source=>({
+    title:`${source.platform} · ${source.title}`,mark:source.category==='game'?'game':'bulb',
+    desc:[source.scope,source.lastSuccessAt?`最近成功 ${dateStamp(source.lastSuccessAt)} · ${source.count} 条`:'',source.message].filter(Boolean).join('。'),
+    badge:states[source.status]??'待接入',action:ext(source.url,'打开来源'),
+  })));
+};
 const sources = () => heading('04 / EVIDENCE LOG','来源与更新','查每个渠道能看到的数据、是否需要授权，以及最近的研究写入状态。')+
+  section('自动监测状态','每 6 小时检查一次。失败时会标明状态并保留上次成功结果。',monitorRows())+
   banner('radar',fresh.lastRun?`<strong>最近研究 ${esc(dateText(fresh.lastRun.finishedAt))}</strong>　${esc(fresh.lastRun.note)}`:
     feedState==='loading'?'<strong>正在读取持续研究记录…</strong>':feedState==='ready'?'<strong>研究记录可接收更新。</strong> 等待首条持续研究记录。': '<strong>持续研究记录暂不可读取。</strong> 当前可浏览已核验的研究快照。')+
   (fresh.entries.length?feedRows(fresh.entries):'')+
@@ -208,7 +271,7 @@ function render(reset=false) {
   active = views[target] ? target : 'overview';
   $('#nav').innerHTML = groups.map(([caption,keys])=>`<div class="nav-group"><div class="nav-caption">${caption}</div>${keys.map(name=>`<a class="nav-link" href="#${name}" ${name===active?'aria-current="page"':''}>${icon(links[name][1])}${links[name][0]}</a>`).join('')}</div>`).join('');
   $('#breadcrumb').textContent = links[active][0];
-  $('#date-status').textContent = fresh.lastRun ? '研究已写入 · '+dateText(fresh.lastRun.finishedAt).split(' ')[0] : '研究快照 · '+games.reviewedAt.slice(5).replace('-','/');
+  $('#date-status').textContent = monitor.checkedAt ? '最近采集 · '+dateStamp(monitor.checkedAt) : '研究快照 · '+games.reviewedAt.slice(5).replace('-','/');
   document.title = links[active][0]+' · 探索台';
   $('#main').innerHTML = views[active]();
   if (reset) {
@@ -256,6 +319,20 @@ const detailViews = {
   feed:[fresh.entries,'持续研究记录',item=>
     panel(esc(item.platform)+' · '+esc(item.observedOn),paragraph(item.summary))+
     (item.detail?panel('分析与下一步',paragraph(item.detail)):'')+ext(item.sourceUrl,'查看原始来源','button quiet')],
+  monitor:[monitorDetails,'持续监测',item=>{
+    const source = monitor.sources.find(source=>source.id===item.sourceId);
+    const game = monitorKind(item)==='game';
+    return (urls(item.image)?`<figure class="watch-detail-art">${coverVisual(item)}<figcaption>来源配图 ${ext(item.sourceUrl,'查看原出处')}</figcaption></figure>`:'')+
+      panel(game?'榜单与作品线索':'原文线索',paragraph(item.summary)+
+        paragraph([item.platform,item.metric,item.observedOn].filter(Boolean).join(' · '))+
+        (item.firstSeenAt?paragraph(`首次发现 ${dateStamp(item.firstSeenAt)}`):'')+
+        (item.sourceUpdatedAt?paragraph(`来源日期 ${dateStamp(item.sourceUpdatedAt)}`):'')+
+        (item.archived?paragraph('往期发现。榜单指标为最后一次采集值。'):'')+
+        (source?.status==='stale'?paragraph('本轮读取失败，显示上次成功结果。'):'')+
+        `<div class="dialog-links">${ext(item.sourceUrl,game?'查看作品':'阅读原帖','button quiet')}${ext(source?.url,'查看监测来源','button quiet')}</div>`)+
+      panel(game?'玩法分析 · 待试玩验证':'可借鉴点 · 待核对',paragraph(item.analysis??'现有资料不足以判断，先读原文。'))+
+      panel('开发建议',paragraph(item.advice??'先用小范围试玩核对是否适用于自己的项目。'));
+  }],
   task:[legacy.tasks??[],'工作任务',item=>
     panel('下一步',paragraph(item.next))+panel('所需信息',paragraph(item.needs))+panel('完成时交付',paragraph(item.output))+
     panel('执行条件',paragraph(item.gate))+(item.locked?'':`<label for="task-state">本地进度<select id="task-state" data-task="${esc(item.id)}">${Object.entries({todo:'待开始',inprogress:'研究中',waiting:'待确认',paused:'已暂停',done:'本地完成'}).map(([id,label])=>`<option value="${id}" ${id===(local.states?.[item.id]??item.status)?'selected':''}>${label}</option>`).join('')}</select></label>`)],
@@ -310,7 +387,7 @@ async function copyText(text) {
   }
 }
 function exportResearch() {
-  const blob = new Blob([JSON.stringify({legacy,games,creator,mvp,meow,resources,research:fresh,local},null,2)],{type:'application/json'});
+  const blob = new Blob([JSON.stringify({legacy,games,creator,mvp,meow,resources,research:fresh,monitor,local},null,2)],{type:'application/json'});
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
@@ -365,6 +442,12 @@ $('#search-open').addEventListener('click',()=>{showSearchResults();search.showM
 searchInput.addEventListener('input',showSearchResults);
 document.addEventListener('error',event=>{
   if (!(event.target instanceof HTMLImageElement)) return;
+  const watchCover = event.target.closest('.watch-cover');
+  if (watchCover) {
+    event.target.remove();
+    watchCover.classList.remove('has-art');
+    return;
+  }
   const cover = event.target.closest('.card-cover');
   if (!cover) return;
   cover.classList.add('card-visual');
@@ -394,13 +477,27 @@ detail.addEventListener('close',()=>{if(active==='tasks')$('#main').innerHTML=ta
 window.addEventListener('hashchange',()=>render(true));
 render();
 
-try {
-  const response = await fetch('/api/research',{signal:AbortSignal.timeout(5000)});
-  if(!response.ok) throw new Error('Research feed unavailable');
+async function loadFeed(path) {
+  const response = await fetch(path,{signal:AbortSignal.timeout(5000)});
+  if(!response.ok) throw new Error('Feed unavailable');
   const data = await response.json();
-  if(!Array.isArray(data.entries)) throw new Error('Invalid research feed');
-  fresh.entries.splice(0,fresh.entries.length,...data.entries);
+  if(!Array.isArray(data.entries)) throw new Error('Invalid feed');
+  return data;
+}
+const refreshFeedView = () => {
+  if(['overview','radar','signals','sources'].includes(active) && !detail.open && !search.open && !$('#main').contains(document.activeElement)) render();
+};
+void loadFeed('/api/research').then(data=>{
+  fresh.entries.push(...data.entries);
   fresh.lastRun = data.lastRun;
   feedState = 'ready';
-} catch { feedState = 'unavailable'; }
-if(['overview','radar','signals','sources'].includes(active) && !detail.open && !search.open && !$('#main').contains(document.activeElement)) render();
+}).catch(()=>{feedState='unavailable';}).finally(refreshFeedView);
+void loadFeed('/api/monitor').then(data=>{
+  if(!Array.isArray(data.sources)) throw new Error('Invalid monitor sources');
+  monitor.entries.push(...data.entries);
+  if(Array.isArray(data.history)) monitor.history.push(...data.history.map(item=>({...item,archived:true})));
+  monitorDetails.push(...monitor.entries,...monitor.history);
+  monitor.sources = data.sources;
+  monitor.checkedAt = data.checkedAt;
+  monitorState = 'ready';
+}).catch(()=>{monitorState='unavailable';}).finally(refreshFeedView);
