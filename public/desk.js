@@ -42,6 +42,7 @@ const key = 'opportunity-desk-v1';
 let local = {notes:'',states:{},settings:{},shortlist:{},resourceBookmarks:{}};
 try { const saved = JSON.parse(localStorage.getItem(key) ?? '{}'); if (saved && typeof saved === 'object') local = {...local,...saved,shortlist:saved.shortlist ?? {},resourceBookmarks:saved.resourceBookmarks ?? {}}; } catch {}
 const file = (path) => '/' + esc(String(path).replace(/^\/+/, ''));
+const imageUrl = (value) => typeof value==='string' && /^\/visuals\/[a-z0-9][a-z0-9_./-]+$/i.test(value) && !value.includes('..') ? esc(value) : urls(value);
 const pill = (label, tone='') => `<span class="pill ${tone}">${esc(label)}</span>`;
 const ext = (url,label,classes='text-link') => urls(url) ? `<a class="${classes}" href="${urls(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${icon('external')}</a>` : '';
 const jump = (view,label,classes='text-link') => `<a class="${classes}" href="#${view}">${esc(label)} ${icon('arrow')}</a>`;
@@ -56,9 +57,16 @@ const empty = (s) => `<div class="empty">${s}</div>`;
 const row = ({title,desc,mark='link',badge,action=''}) => `<article class="row"><span class="quick-icon">${icon(mark)}</span><div class="row-main"><strong>${esc(title)}</strong>${desc?paragraph(desc):''}</div><div class="row-actions">${badge?pill(badge,'gray'):''}${action}</div></article>`;
 const rows = (entries) => `<div class="panel rows">${entries.map(row).join('')}</div>`;
 const cards = (content,classes='') => `<div class="cards ${classes}">${content.join('')}</div>`;
+const referenceFigure = (item) => {
+  const image = imageUrl(item.image);
+  if (!image) return '';
+  const creditLabel = item.imageCredit?.includes('示意图')?'玩法来源':'图源';
+  return `<figure class="reference-figure"><img class="dialog-art" src="${image}" alt="${esc(item.imageAlt??item.title+' 的作品配图')}" loading="lazy" referrerpolicy="no-referrer">${item.imageCredit?`<figcaption>${esc(item.imageCredit)} ${ext(item.imageCreditUrl,creditLabel)}</figcaption>`:''}</figure>`;
+};
 const card = ({type,id,title,desc,label,badge,tags=[],image,alt='',mark='game',tone='',cta='查看详情',hero=false}) => {
-  const graphic = image ? `<img src="${image}" alt="${esc(alt)}" ${hero?'fetchpriority="high"':'loading="lazy"'}>` : icon(mark);
-  return `<article class="card"><div class="card-cover ${image?'':`card-visual ${tone}`}">${graphic}${badge?pill(badge):''}</div><div class="card-inner">
+  const cover = image ? `<div class="card-cover"><img src="${image}" alt="${esc(alt)}" ${hero?'fetchpriority="high"':'loading="lazy"'} decoding="async" referrerpolicy="no-referrer">${badge?pill(badge):''}</div>` : '';
+  return `<article class="card">${cover}<div class="card-inner">
+    <div class="card-identity ${tone}" ${image?'hidden':''}>${icon(mark)}${badge?`<span>${esc(badge)}</span>`:''}</div>
     ${label?`<div class="card-type">${esc(label)}</div>`:''}<h3>${esc(title)}</h3>${paragraph(desc)}
     <div class="card-meta">${tags.map(tag=>pill(tag,tone)).join('')}${open(type,id,cta)}</div></div></article>`;
 };
@@ -92,6 +100,7 @@ const historical = (legacy.gameSamples ?? []).filter(item=>item.id!=='apple-meow
   id:item.id,title:item.title,platform:item.source.startsWith('Apple')?'App Store':'TapTap',tag:'历史样本',status:'历史快照',
   description:item.gameplay,descriptionDetail: item.attribution,takeaway:item.limitation,
   snapshot:{date:item.observedAt,metric:'原站记录',value:item.signals},source:{url:item.url,label:item.source},chartUrl:item.chartUrl,
+  image:item.image,imageAlt:item.imageAlt,imageCredit:item.imageCredit,imageCreditUrl:item.imageCreditUrl,
 }));
 const meowCase = {...meow,id:'meowdoku',platform:'App Store',tag:'格子推理',status:'商店页与榜单',
   snapshot:{date:meow.observedAt,metric:'美国区 iPhone 免费益智榜',value:'第 1 名'}};
@@ -106,7 +115,7 @@ const signals = [...games.signals,...(legacy.creatorRetrospectives ?? []).map(it
 }))];
 const gameCard = (item) => card({type:'game',id:item.id,title:item.title,desc:item.description,
   badge:item.platform,label:item.snapshot && item.status!=='历史快照'?`${item.snapshot.value} · ${item.snapshot.date}`:item.status,
-  tags:[item.tag],image:urls(item.image),alt:`${item.title} 的作品封面`,tone:item.platform==='Steam'?'blue':'',cta:'玩法拆解'});
+  tags:[item.tag],image:imageUrl(item.image),alt:item.imageAlt??`${item.title} 的作品封面`,tone:item.platform==='Steam'?'blue':'',cta:'玩法拆解'});
 const ideaCard = (item,hero=false) => card({type:'idea',id:item.id,title:item.title,desc:item.pitch,badge:local.shortlist[item.id]?'已加入候选':'待手动确认',
   label:item.tag,tags:[item.effort.split(' · ')[0]+'工作量'],image:file('visuals/'+item.image),alt:item.alt,hero,cta:'查看 MVP'});
 const draftCard = (item) => card({type:'draft',id:item.id,title:item.title,desc:item.summary,badge:item.type,label:'原创样稿',tags:['待发布前核对'],
@@ -119,18 +128,22 @@ const platformMark = {'App Store':'APP','TapTap':'TAP','CrazyGames':'CG','indien
 const platformKey = (name) => name?.startsWith('App Store')?'App Store':name;
 const monitorKind = (item) => item.category==='game'?'game':'developer';
 const coverVisual = (item) => {
-  const mark = monitorKind(item)==='game'?'game':'bulb';
-  const image = urls(item.image);
-  const tag = item.tags?.[0] ?? (mark==='game'?'游戏观察':'开发动态');
-  return `<div class="watch-cover ${image?'has-art':''} ${platformKey(item.platform)==='App Store'?'app-icon':''} ${platformTone[platformKey(item.platform)]??''}">
-    <div class="watch-cover-fallback" aria-hidden="true">${icon(mark)}<span>${esc(tag)}</span></div>
-    ${image?`<img src="${image}" alt="${esc(item.imageAlt??item.title+' 的来源配图')}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}
+  const image = imageUrl(item.image);
+  if (!image || item.platform==='GitHub') return '';
+  return `<div class="watch-cover ${platformKey(item.platform)==='App Store'?'app-icon':''} ${platformTone[platformKey(item.platform)]??''}">
+    <img src="${image}" alt="${esc(item.imageAlt??item.title+' 的来源配图')}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
     ${Number.isInteger(item.rank)?`<span class="watch-rank">#${item.rank}</span>`:''}</div>`;
 };
-const monitorCard = (item) => `<article class="watch-card">${coverVisual(item)}<div class="watch-card-body">
+const monitorCard = (item) => {
+  const cover = coverVisual(item);
+  const mark = monitorKind(item)==='game'?'game':item.platform==='GitHub'?'layers':'bulb';
+  const avatar = item.platform==='GitHub' && imageUrl(item.image);
+  return `<article class="watch-card">${cover}<div class="watch-card-body">
+  <div class="card-identity ${platformTone[platformKey(item.platform)]??''}" ${cover?'hidden':''}>${icon(mark)}${avatar?`<img class="watch-avatar" src="${avatar}" alt="${esc(item.imageAlt??'仓库所有者头像')}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}<span>${esc(item.tags?.[0]??(mark==='game'?'游戏观察':'开发动态'))}</span></div>
   <div class="watch-kicker">${esc(item.platform)}${item.observedOn?`<span>·</span>${esc(item.observedOn)}`:''}${item.isNew?'<strong>新发现</strong>':''}</div>
   <h3>${esc(item.title)}</h3>${paragraph(item.summary)}
   <div class="watch-card-foot">${item.metric?pill(item.metric,'gray'):item.tags?.[0]?pill(item.tags[0],'gray'):''}${open('monitor',item.id,monitorKind(item)==='game'?'看玩法与建议':'看原帖与建议')}</div></div></article>`;
+};
 const newMonitorEntries = (kind) => monitor.entries.filter(item=>monitorKind(item)===kind);
 const dateStamp = (value) => value ? dateText(value) : '等待首次采集';
 const discoveryCards = (items) => `<div class="watch-grid">${items.map(monitorCard).join('')}</div>`;
@@ -186,7 +199,7 @@ const radar = () => {
   return monitorIntro('game')+platformBrowser('radar','game',examples,gameCard)+
   (current.length?section('补充研究记录','来自已有研究库的游戏观察。',feedRows(current),jump('sources','查看来源状态')):'');
 };
-const signalCard = (item) => card({type:'signal',id:item.id,title:item.title,desc:item.description,badge:item.platform,label:item.date,tags:[item.status],mark:item.platform==='GitHub'?'layers':'bulb',tone:item.platform==='GitHub'?'violet':'warm',cta:'看原文与启发'});
+const signalCard = (item) => card({type:'signal',id:item.id,title:item.title,desc:item.description,badge:item.platform,label:item.date,tags:[item.status],image:imageUrl(item.image),alt:item.imageAlt??'',mark:item.platform==='GitHub'?'layers':'bulb',tone:item.platform==='GitHub'?'violet':'warm',cta:'看原文与启发'});
 const inspiration = () => {
   const current = fresh.entries.filter(x=>x.category==='social');
   return monitorIntro('developer')+platformBrowser('signals','developer',signals,signalCard)+
@@ -198,7 +211,7 @@ const platforms = () => {
   return heading('01 / DISTRIBUTION','发行平台','按国内即玩、厂商、内容与 PC 渠道比较，查看各自入口和待核对条件。')+
     banner('flag','<strong>建议的验证路径</strong>　先做一个网页试玩，再根据试玩结果、账号资格和目标人群选择首发渠道。')+
     filterButtons('platforms',games.platforms.map(x=>x.category))+
-    cards(list.map(x=>card({type:'platform',id:x.id,title:x.name,desc:x.description,badge:x.category,tags:[x.status],mark:'flag',tone:x.category==='PC 独立游戏'?'blue':'',cta:'接入条件'})))+
+    cards(list.map(x=>card({type:'platform',id:x.id,title:x.name,desc:x.description,badge:x.category,tags:[x.status],image:file('visuals/platform-'+x.id+'.svg'),alt:`${x.name}渠道示意图`,mark:'flag',tone:x.category==='PC 独立游戏'?'blue':'',cta:'接入条件'})))+
     section('平台历史补充','包含 TapTap Maker、微信及厂商发行的历史核对项。',rows((legacy.publications??[]).map(x=>({title:x.name,desc:x.needs,badge:x.level,mark:'flag',action:ext(x.url,'打开入口')}))));
 };
 const ideas = () => heading('01 / MVP STUDIO','方向与 MVP','用同一套口径比较核心动作、开发量和试玩指标。所有方案都可以调整。')+
@@ -210,15 +223,19 @@ const resourceCard = (item) => {
   const styles = {'素材':['spark','warm'],'源码':['layers','blue'],'Skill':['book','violet'],'Prompt':['bulb',''],'工具':['flag','gray']};
   const [mark,tone] = styles[item.category];
   return card({type:'resource',id:item.id,title:item.title,desc:item.summary,badge:item.category,
-    label:local.resourceBookmarks[item.id]?'已收藏':item.license,tags:[],mark,tone,cta:item.prompt?'打开与复制':'使用方法'});
+    label:local.resourceBookmarks[item.id]?'已收藏':item.license,tags:[],image:imageUrl(item.image),alt:item.imageAlt??'',mark,tone,cta:item.prompt?'打开与复制':'使用方法'});
 };
 const library = () => {
   const selected = filters.library;
   const items = resources.filter(item=>selected==='全部'||selected===item.category||(selected==='已收藏'&&local.resourceBookmarks[item.id]));
+  const previews = items.filter(item=>imageUrl(item.image));
+  const textItems = items.filter(item=>!imageUrl(item.image));
+  const resourcesView = (previews.length?cards(previews.map(resourceCard)):'')+
+    (textItems.length?`${previews.length?'<h3 class="watch-subheading">文档、工具与其他资料</h3>':''}${cards(textItems.map(resourceCard))}`:'');
   return heading('01 / GAME DEVELOPMENT LIBRARY','游戏开发资料库','找能直接使用的素材和提示词，也能按用途查源码、工具与 Skill。')+
     `<div class="cards two library-feature">${resourceGroups.map(({data,mark,tone,label})=>`<article class="panel library-lead"><span class="quick-icon ${tone}">${icon(mark)}</span><div>${pill(label)}<h3>${esc(data.overview.title)}</h3>${paragraph(data.overview.summary)}${paragraph(data.overview.usage)}<p class="license-note">${esc(data.overview.licenseNote)}</p>${ext(data.overview.url,'打开原站')}</div></article>`).join('')}</div>`+
     section('可调用资料',`核对于 ${esc(kit.reviewedAt)}。收藏保存在本机浏览器。`,
-      filterButtons('library',['素材','源码','Skill','Prompt','工具','已收藏'])+(items.length?cards(items.map(resourceCard)):empty('还没有收藏的资料。打开资料详情即可收藏。')));
+      filterButtons('library',['素材','源码','Skill','Prompt','工具','已收藏'])+(resourcesView||empty('还没有收藏的资料。打开资料详情即可收藏。')));
 };
 const content = () => heading('02 / CREATOR STUDIO','小红书 AI 内容','两套可以直接审阅的稿件。用可复现操作、原创素材和清楚的 AI 声明说明做法。')+
   cards(creator.notes.map(draftCard),'two')+
@@ -282,7 +299,7 @@ function render(reset=false) {
 }
 const detailViews = {
   game:[examples,'玩法样本',item=>
-    (item.image?`<figure class="reference-figure"><img class="dialog-art" src="${urls(item.image)}" alt="${esc(item.title)} 的作品封面">${item.imageCredit?`<figcaption>${esc(item.imageCredit)} ${ext(item.imageCreditUrl,'图源')}</figcaption>`:''}</figure>`:'')+
+    referenceFigure(item)+
     panel('玩法观察',paragraph(item.description))+
     (item.loop?panel('核心循环',flow(item.loop)):'')+
     (item.snapshot?panel('日期与指标',paragraph(item.snapshot.date+' · '+item.snapshot.metric+' · '+item.snapshot.value)):'')+
@@ -293,7 +310,7 @@ const detailViews = {
     (item.limitations?panel('观察范围',paragraph(item.limitations)):'')+
     `<div class="dialog-links">${ext(item.source.url,item.source.label,'button quiet')}${ext(item.chartUrl,'榜单口径','button quiet')}</div>`],
   signal:[signals,'开发者灵感',item=>
-    panel(item.status,paragraph(item.description))+panel('可以怎么用',paragraph(item.action))+
+    referenceFigure(item)+panel(item.status,paragraph(item.description))+panel('可以怎么用',paragraph(item.action))+
     (item.limit?panel('证据边界',paragraph(item.limit)):'')+
     `<div class="dialog-links">${ext(item.source.url,item.source.label,'button quiet')}${item.secondary?ext(item.secondary.url,item.secondary.label,'button quiet'):''}</div>`],
   platform:[games.platforms,'发行平台',item=>
@@ -302,7 +319,7 @@ const detailViews = {
   idea:[mvp,'MVP 设计',item=>ideaDetail(item,true)],
   concept:[games.concepts,'备选灵感',item=>ideaDetail(item,false)],
   resource:[resources,'游戏开发资料',item=>
-    panel('适用场景',paragraph(item.summary))+panel('怎么用',paragraph(item.usage))+
+    referenceFigure(item)+panel('适用场景',paragraph(item.summary))+panel('怎么用',paragraph(item.usage))+
     panel('来源与许可',paragraph(item.license)+`<div class="dialog-links">${ext(item.url,'打开原始资源','button quiet')}${ext(item.licenseUrl,'核对许可','button quiet')}${ext(item.downloadUrl,'下载官方 ZIP','button quiet')}</div>`)+
     (item.prompt?panel('可复制的调用文本',`<pre class="prompt-copy">${esc(item.prompt)}</pre>`):'')+
     `<div class="dialog-links">${item.prompt?`<button type="button" class="button primary" data-action="copy-resource" data-id="${esc(item.id)}">复制调用文本</button>`:''}<button type="button" class="button quiet" data-action="bookmark-resource" data-id="${esc(item.id)}">${local.resourceBookmarks[item.id]?'取消收藏':'收藏到本机'}</button></div>`],
@@ -322,7 +339,8 @@ const detailViews = {
   monitor:[monitorDetails,'持续监测',item=>{
     const source = monitor.sources.find(source=>source.id===item.sourceId);
     const game = monitorKind(item)==='game';
-    return (urls(item.image)?`<figure class="watch-detail-art">${coverVisual(item)}<figcaption>来源配图 ${ext(item.sourceUrl,'查看原出处')}</figcaption></figure>`:'')+
+    const cover = coverVisual(item);
+    return (cover?`<figure class="watch-detail-art">${cover}<figcaption>来源配图 ${ext(item.sourceUrl,'查看原出处')}</figcaption></figure>`:'')+
       panel(game?'榜单与作品线索':'原文线索',paragraph(item.summary)+
         paragraph([item.platform,item.metric,item.observedOn].filter(Boolean).join(' · '))+
         (item.firstSeenAt?paragraph(`首次发现 ${dateStamp(item.firstSeenAt)}`):'')+
@@ -442,16 +460,14 @@ $('#search-open').addEventListener('click',()=>{showSearchResults();search.showM
 searchInput.addEventListener('input',showSearchResults);
 document.addEventListener('error',event=>{
   if (!(event.target instanceof HTMLImageElement)) return;
-  const watchCover = event.target.closest('.watch-cover');
-  if (watchCover) {
-    event.target.remove();
-    watchCover.classList.remove('has-art');
-    return;
-  }
-  const cover = event.target.closest('.card-cover');
+  const figure = event.target.closest('.reference-figure,.watch-detail-art');
+  if (figure) { figure.remove(); return; }
+  if (event.target.classList.contains('watch-avatar')) { event.target.remove(); return; }
+  const cover = event.target.closest('.card-cover,.watch-cover');
   if (!cover) return;
-  cover.classList.add('card-visual');
-  event.target.outerHTML = icon('game');
+  const identity = cover.parentElement.querySelector('.card-identity');
+  if (identity) identity.hidden = false;
+  cover.remove();
 },true);
 document.addEventListener('click',event=>{
   const close = event.target.closest('[data-close]');

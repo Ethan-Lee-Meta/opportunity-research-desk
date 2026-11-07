@@ -115,6 +115,10 @@ window.RESEARCH_DATA.gameSamples = [
   {
     id: 'taptap-965376-20261106',
     title: '今天也在捡垃圾',
+    image: '/visuals/case-trash.svg',
+    imageAlt: '玩法示意图：搜集物品，在背包中取舍，估价出售。',
+    imageCredit: '玩法示意图 · 原创绘制',
+    imageCreditUrl: 'https://www.taptap.cn/app/965376?os=android',
     observedAt: '2026-11-06',
     source: 'TapTap 作品页',
     url: 'https://www.taptap.cn/app/965376?os=android',
@@ -126,6 +130,10 @@ window.RESEARCH_DATA.gameSamples = [
   {
     id: 'taptap-956393-20261106',
     title: '多米诺的子弹工厂',
+    image: '/visuals/case-domino.svg',
+    imageAlt: '玩法示意图：搭建轨道，布置加工设施，向防线输送弹药。',
+    imageCredit: '玩法示意图 · 原创绘制',
+    imageCreditUrl: 'https://www.taptap.cn/app/956393/topic?type=official',
     observedAt: '2026-11-06',
     source: 'TapTap 作品页',
     url: 'https://www.taptap.cn/app/956393?os=android',

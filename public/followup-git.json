@@ -15,6 +15,10 @@
       "usage": "给《雨巷便利店》做等距货架时，先验证三类场景对象的遮挡顺序与触屏点选。复用受 MIT 许可的代码时保留版权与许可声明，另查具体素材来源。",
       "license": "MIT（仓库代码）",
       "url": "https://github.com/amilich/isometric-city",
+      "image": "https://raw.githubusercontent.com/amilich/isometric-city/main/public/readme-image.png",
+      "imageAlt": "IsoCity 的等距城市、道路和住宅建造界面",
+      "imageCreditUrl": "https://github.com/amilich/isometric-city#isocity--isocoaster",
+      "imageCredit": "amilich · 官方 README 截图",
       "licenseUrl": "https://github.com/amilich/isometric-city/blob/main/LICENSE"
     },
     {
@@ -25,6 +29,10 @@
       "usage": "参考选块、匹配与结算的规则组织，替自己的棋盘加上可复现的输入与测试。复用受 MIT 许可的代码时保留版权与许可声明，音效等素材逐项核对。",
       "license": "MIT（仓库代码）",
       "url": "https://github.com/masylum/whatajong",
+      "image": "https://raw.githubusercontent.com/masylum/whatajong/main/img.png",
+      "imageAlt": "Whatajong 的麻将消除棋盘与回合界面",
+      "imageCreditUrl": "https://github.com/masylum/whatajong#whatajong",
+      "imageCredit": "masylum · 官方 README 截图",
       "licenseUrl": "https://github.com/masylum/whatajong/blob/main/LICENSE"
     },
     {
@@ -35,6 +43,10 @@
       "usage": "《一分钟列车》可把通行条件简化成占用与让行两种反馈。代码主要为 GPL-2.0，仓库注明第三方例外，图像与声音有独立资源包和授权。",
       "license": "GPL-2.0（项目主体）",
       "url": "https://github.com/OpenTTD/OpenTTD",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/OpenTTD-15.3-en.png/960px-OpenTTD-15.3-en.png",
+      "imageAlt": "OpenTTD 15.3 使用 OpenGFX 的等距运输场景",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:OpenTTD-15.3-en.png",
+      "imageCredit": "theki · OpenGFX 游戏截图 · GPL-2.0",
       "licenseUrl": "https://github.com/OpenTTD/OpenTTD/blob/master/COPYING.md"
     },
     {
@@ -45,6 +57,10 @@
       "usage": "给《松鼠搬运站》提炼一条规则，例如交叉格只能通过一个箱子。若将 GPL 代码并入发行版本，先核对分发与提供源码的条款。",
       "license": "GPL-3.0（仓库代码）",
       "url": "https://github.com/Anuken/Mindustry",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Mindustry_multiplayer.jpg/960px-Mindustry_multiplayer.jpg",
+      "imageAlt": "Mindustry 多人进攻模式中的俯视工厂与防御设施",
+      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Mindustry_multiplayer.jpg",
+      "imageCredit": "TheVanillChaos · 游戏截图 · GPL-3.0",
       "licenseUrl": "https://github.com/Anuken/Mindustry/blob/master/LICENSE"
     },
     {
@@ -55,6 +71,10 @@
       "usage": "快速拼出 5×5 推箱子棋盘。可用作可替换原型素材，保留素材包来源以便追溯。",
       "license": "CC0 1.0（此素材包）",
       "url": "https://kenney.nl/assets/sokoban",
+      "image": "/visuals/library/kenney-sokoban.png",
+      "imageAlt": "Kenney Sokoban 素材包里的箱子、地块、角色和金币图集",
+      "imageCreditUrl": "https://opengameart.org/node/70239",
+      "imageCredit": "Kenney · 包内原始地块图集 · CC0 1.0",
       "downloadUrl": "https://kenney.nl/media/pages/assets/sokoban/470af8da72-1677579120/kenney_sokoban-pack.zip",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },

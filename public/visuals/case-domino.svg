@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 35 588 254" role="img" aria-labelledby="title desc">
+  <title id="title">多米诺的子弹工厂 · 玩法示意图</title>
+  <desc id="desc">搭建轨道、通过设施加工子弹，再将子弹送到防线。原创绘制。</desc>
+  <defs>
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0v25" fill="none" stroke="#8c9fc5" opacity=".25"/></pattern>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto"><path d="M1 1l5 3-5 3" fill="none" stroke="#8eabc8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="768" height="334" fill="#30445f"/>
+  <rect width="768" height="334" fill="url(#grid)"/>
+  <circle cx="713" cy="24" r="119" fill="#536d91" opacity=".51"/>
+  <circle cx="50" cy="326" r="98" fill="#597198" opacity=".30"/>
+  <g stroke="#7593b5" stroke-width="1.5" fill="#405674">
+    <rect x="127" y="52" width="143" height="167" rx="20"/>
+    <rect x="312" y="52" width="143" height="167" rx="20"/>
+    <rect x="497" y="52" width="143" height="167" rx="20"/>
+  </g>
+  <g fill="none" stroke="#8eabc8" stroke-width="2" marker-end="url(#arrow)"><path d="M279 129h24"/><path d="M464 129h24"/></g>
+  <g stroke="#dbe9f5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M166 153h35v-36h28m-63 26h25v-36h38" fill="none"/>
+    <path d="M176 140v15m10-15v15m3-27h15m-15-10h15m4-14v15m10-15v15" stroke="#8fabc7" stroke-width="2.3"/>
+    <path d="M181 148h-16m64-36h-16" stroke="#f8d47d" stroke-width="4.5"/>
+    <rect x="357" y="102" width="55" height="52" rx="9" fill="#5f7c9c"/>
+    <path d="M347 128h10m55 0h10m-38-35v9m0 52v9" fill="none"/>
+    <path d="m387 112-13 18h11l-4 13 14-18h-11z" fill="#f8d47d" stroke="none"/>
+    <path d="M550 111h38v25c0 11-9 17-19 23-10-6-19-12-19-23z" fill="#6489a5"/>
+    <path d="m561 134 6 6 11-13" fill="none" stroke="#f8d47d"/>
+    <path d="m544 107-6-6m57 6 6-6m-33 3v-8" stroke="#a5bfd8" stroke-width="2.3"/>
+  </g>
+  <g fill="#edf4ff" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" font-size="21" text-anchor="middle">
+    <text x="199" y="196">搭轨道</text><text x="384" y="196">放加工设施</text><text x="569" y="196">防线迎战</text>
+    <rect x="321" y="242" width="126" height="33" rx="16.5" fill="#dceafa"/>
+    <text x="384" y="265" fill="#30445f" font-size="17">玩法示意图</text>
+  </g>
+</svg>

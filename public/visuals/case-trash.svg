@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 35 588 254" role="img" aria-labelledby="title desc">
+  <title id="title">今天也在捡垃圾 · 玩法示意图</title>
+  <desc id="desc">搜索物品、选择装入背包、估价出售的三步循环。原创绘制。</desc>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#47795f" opacity=".22"/></pattern>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto"><path d="M1 1l5 3-5 3" fill="none" stroke="#638a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="768" height="334" fill="#dfead8"/>
+  <rect width="768" height="334" fill="url(#dots)"/>
+  <circle cx="715" cy="21" r="118" fill="#c5dbc3" opacity=".64"/>
+  <circle cx="47" cy="326" r="98" fill="#bcd4bc" opacity=".42"/>
+  <g stroke="#aac5ac" stroke-width="1.5" fill="#f4f7eb">
+    <rect x="127" y="52" width="143" height="167" rx="20"/>
+    <rect x="312" y="52" width="143" height="167" rx="20"/>
+    <rect x="497" y="52" width="143" height="167" rx="20"/>
+  </g>
+  <g fill="none" stroke="#638a70" stroke-width="2" marker-end="url(#arrow)"><path d="M279 129h24"/><path d="M464 129h24"/></g>
+  <g stroke="#2f5948" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M172 118h55l-6 47h-43z" fill="#7eaa80"/>
+    <path d="M168 117h63M180 108h39M192 108v-8h14v8m-16 22v20m18-20v20" fill="none"/>
+    <circle cx="224" cy="107" r="13" fill="#f1d074"/><path d="m233 116 11 11"/>
+    <path d="M369 107V96q0-10 15-10t15 10v11" fill="none"/>
+    <rect x="356" y="103" width="56" height="62" rx="15" fill="#88b19a"/>
+    <path d="M368 141h32v12h-32zm-3-20h38" fill="#dce9cd"/>
+    <path d="M548 156h42v8h-42zm21 0v-39m-22 0h44m-36 0-11 19h22zm29 0-11 19h22z" fill="#c6dabb"/>
+    <circle cx="591" cy="101" r="10" fill="#f1d074"/><path d="M588 101h6m-3-3v6" stroke-width="2"/>
+  </g>
+  <g fill="#244738" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" font-size="21" text-anchor="middle">
+    <text x="199" y="196">搜集</text><text x="384" y="196">背包取舍</text><text x="569" y="196">估价出售</text>
+    <rect x="321" y="242" width="126" height="33" rx="16.5" fill="#315647"/>
+    <text x="384" y="265" fill="#fff" font-size="17">玩法示意图</text>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 35 588 254" role="img" aria-labelledby="title desc">
+  <title id="title">伯吉的温馨厨房 · 玩法示意图</title>
+  <desc id="desc">先备料，再煎制，最后将汉堡组装交付。原创绘制。</desc>
+  <defs>
+    <pattern id="tiles" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0v30" fill="none" stroke="#cc8c68" opacity=".15"/></pattern>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto"><path d="M1 1l5 3-5 3" fill="none" stroke="#a56e53" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="768" height="334" fill="#f6e2cb"/>
+  <rect width="768" height="334" fill="url(#tiles)"/>
+  <circle cx="718" cy="24" r="118" fill="#eec8ad" opacity=".66"/>
+  <circle cx="52" cy="326" r="100" fill="#edc6a5" opacity=".5"/>
+  <g stroke="#dfb692" stroke-width="1.5" fill="#fff7e8">
+    <rect x="127" y="52" width="143" height="167" rx="20"/>
+    <rect x="312" y="52" width="143" height="167" rx="20"/>
+    <rect x="497" y="52" width="143" height="167" rx="20"/>
+  </g>
+  <g fill="none" stroke="#a56e53" stroke-width="2" marker-end="url(#arrow)"><path d="M279 129h24"/><path d="M464 129h24"/></g>
+  <g stroke="#7f4f39" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="165" y="106" width="70" height="53" rx="10" fill="#efc27d"/>
+    <path d="M200 123c-9-13-19-5-20 3-1 7 6 16 14 17 12 1 21-11 14-18-2-3-5-3-8-2Z" fill="#eb8261"/>
+    <path d="M198 123l-3-6m3 5 6-4m18 10-7 12m12-9-7 11" stroke="#5c7851"/>
+    <path d="M352 128h53c-2 17-13 26-28 26s-24-8-25-26Zm53 0 16-10 4 6-20 11" fill="#a4b6a4"/>
+    <path d="M364 126c4-13 27-13 31 0" fill="#b8744c"/>
+    <path d="M373 112q-5-5 0-10m11 9q-5-5 0-10m10 10q-5-5 0-10" fill="none" stroke="#ba805d" stroke-width="2.6"/>
+    <path d="M540 120c0-12 12-21 29-21 16 0 27 9 28 21z" fill="#f0b968"/>
+    <path d="M540 127q6 6 12 0 5 6 10 0 6 6 11 0 5 6 11 0 7 6 13 0" fill="none" stroke="#65936a" stroke-width="5"/>
+    <path d="M540 136h57m-57 7h57c-2 9-9 13-18 13h-22c-9 0-16-4-17-13z" fill="#f0b968"/>
+    <path d="M561 110h1m8-3h1m8 3h1" stroke-width="2.4"/>
+  </g>
+  <g fill="#664334" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="700" font-size="21" text-anchor="middle">
+    <text x="199" y="196">清洗切配</text><text x="384" y="196">煎制肉饼</text><text x="569" y="196">组装交付</text>
+    <rect x="321" y="242" width="126" height="33" rx="16.5" fill="#764935"/>
+    <text x="384" y="265" fill="#fff" font-size="17">玩法示意图</text>
+  </g>
+</svg>
