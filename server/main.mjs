@@ -11,6 +11,7 @@ const password = process.env.DESK_PASSWORD;
 const user = process.env.DESK_USER || 'desk';
 const cert = process.env.DESK_TLS_CERT;
 const key = process.env.DESK_TLS_KEY;
+const publicRead = process.env.DESK_PUBLIC_READ === '1';
 if (!password || password.length < 16 || user.includes(':')) {
   throw new Error('Set DESK_PASSWORD to a unique password of at least 16 characters.');
 }
@@ -25,7 +26,14 @@ const identity = 'self-host-owner';
 const env = { DB: workerDatabase(db), RESEARCH_OWNER_USER_ID: identity };
 
 async function handle(req, res) {
-  if (!timingSafeEqual(digest(req.headers.authorization ?? ''), basic)) {
+  if (!req.url?.startsWith('/') || req.url.startsWith('//')) {
+    res.writeHead(400).end();
+    return;
+  }
+  const url = new URL('http://localhost' + req.url);
+  const authorized = timingSafeEqual(digest(req.headers.authorization ?? ''), basic);
+  const anonymousRead = publicRead && ['GET', 'HEAD'].includes(req.method) && url.pathname !== '/mcp';
+  if (!authorized && !anonymousRead) {
     res.writeHead(401, {
       'www-authenticate': 'Basic realm="Opportunity Desk", charset="UTF-8"',
       'cache-control': 'no-store',
@@ -36,17 +44,12 @@ async function handle(req, res) {
     res.writeHead(405, { allow: 'GET, HEAD, POST' }).end();
     return;
   }
-  if (!req.url?.startsWith('/') || req.url.startsWith('//')) {
-    res.writeHead(400).end();
-    return;
-  }
   try {
-    const url = new URL('http://localhost' + req.url);
     const headers = new Headers();
     for (const name of ['accept', 'content-type']) {
       if (typeof req.headers[name] === 'string') headers.set(name, req.headers[name]);
     }
-    headers.set('oai-authenticated-user-id', identity);
+    if (authorized) headers.set('oai-authenticated-user-id', identity);
     const options = { method: req.method, headers };
     if (req.method === 'POST') {
       // Machine clients write via JSON RPC. A browser cannot submit cross-site writes.
