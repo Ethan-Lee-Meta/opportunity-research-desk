@@ -1,12 +1,15 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { execFile } from 'node:child_process';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 
 const limit = 8;
 const historyLimit = 48;
 const timeout = 15_000;
 const dayMs = 86_400_000;
+const runFile = promisify(execFile);
 
 function text(value, length = 180) {
   if (typeof value !== 'string') return '';
@@ -160,7 +163,18 @@ const crazyGames = {
   url: 'https://www.crazygames.com/c/puzzle',
   scope: '平台益智页的 Top games 公开展示顺序，面向网页即玩游戏。展示位不是活跃用户量或收入。',
   async collect({ fetchImpl, url }) {
-    const html = await request(url, fetchImpl, 'text/html');
+    let html;
+    try {
+      html = await request(url, fetchImpl, 'text/html');
+    } catch (error) {
+      if (fetchImpl !== fetch || !(error instanceof TypeError || error.name === 'TimeoutError')) throw error;
+      // On some hosts Node's connection to this CDN times out while system curl succeeds.
+      const result = await runFile('curl', [
+        '--fail', '--silent', '--show-error', '--proto', '=https',
+        '--connect-timeout', '5', '--max-time', '12', '--header', 'Accept: text/html', url,
+      ], { maxBuffer: 2_500_000, timeout: 13_000 });
+      html = result.stdout;
+    }
     const data = html.match(/<script\b[^>]*\bid=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i)?.[1];
     if (!data) throw new Error('热门页面格式变更');
     const list = JSON.parse(data).props?.pageProps?.topGames;
