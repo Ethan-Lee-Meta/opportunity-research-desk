@@ -1,0 +1,31 @@
+import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
+import { extname, join } from 'node:path';
+import { createHash } from 'node:crypto';
+
+const mime = {
+  '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
+  '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8',
+  '.svg':'image/svg+xml', '.png':'image/png',
+};
+
+function assetsFrom(directory, prefix = '') {
+  return readdirSync(directory, {withFileTypes:true}).flatMap(entry => {
+    const pathname = prefix + '/' + entry.name;
+    const localPath = join(directory, entry.name);
+    if (entry.isDirectory()) return assetsFrom(localPath, pathname);
+    const extension = extname(entry.name);
+    if (!mime[extension]) throw new Error('Unsupported Site asset: ' + localPath);
+    const binary = extension === '.png';
+    return [[pathname, {type:mime[extension], binary, data:readFileSync(localPath, binary?'base64':'utf8')}]];
+  });
+}
+
+const assets = Object.fromEntries(assetsFrom('public'));
+const fingerprint = createHash('sha256');
+for (const asset of Object.values(assets)) fingerprint.update(asset.data);
+const revision = fingerprint.digest('hex').slice(0,12);
+assets['/index.html'].data = assets['/index.html'].data.replace(/\/(desk\.css|desk\.js)(?=")/g, `/$1?v=${revision}`);
+const research = readFileSync('worker/research.mjs','utf8');
+const router = readFileSync('worker/index.mjs','utf8');
+mkdirSync('dist/server',{recursive:true});
+writeFileSync('dist/server/index.js', `${research}\nconst assets = ${JSON.stringify(assets)};\n${router}`);

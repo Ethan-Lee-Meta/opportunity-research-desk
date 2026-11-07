@@ -1,0 +1,23 @@
+{
+  "title": "Meowdoku!",
+  "description": "Oakever Games 的短局逻辑谜题。每个色区放一只猫，猫不能同行、同列，也不能相邻，包括对角线。双击放置，放错扣一颗心，一局有三颗心。",
+  "loop": "观察色区和已放置的猫 → 排除冲突格 → 双击确认位置 → 连锁缩小候选格",
+  "takeaway": "用颜色与位置讲清一套规则，在小棋盘里创造连续推理。值得借鉴的是规则可视化和短局反馈。下一版可以围绕可解释提示、撤销和关卡验证做差异化。",
+  "source": {"label": "Apple App Store 美国区作品页", "url": "https://apps.apple.com/us/app/meowdoku/id6761760135"},
+  "image": "https://cdn.oakevergames.com/prod/38/_app/immutable/assets/Meowdoku.PPx8wPua.jpg",
+  "imageCredit": "Oakever Games 官方游戏展示图，供竞品研究参考。",
+  "imageCreditUrl": "https://oakevergames.com/",
+  "observedAt": "2026-11-07",
+  "facts": [
+    {"title": "美国区 iPhone 免费益智榜第 1", "detail": "2026-11-07 页面快照，口径为 Apple App Store 美国区、iPhone、Puzzle、Free。", "url": "https://apps.apple.com/us/iphone/charts/7012?chart=top-free"},
+    {"title": "美国区 App Store 4.8 分 · 约 41.3 万份评分", "detail": "2026-11-07 作品页口径。免费下载，含广告及内购。开发者介绍另有离线游玩和每日谜题。", "url": "https://apps.apple.com/us/app/meowdoku/id6761760135"},
+    {"title": "Google Play 下载量 1,000 万+", "detail": "2026-11-07 美国区链接所示下载量档位。它是商店展示档位，无法据此推算地区下载量或付费人数。", "url": "https://play.google.com/store/apps/details?gl=us&id=com.oakever.meowdoku"},
+    {"title": "评论线索：广告频率、撤销和关卡重复", "detail": "部分 App Store 评论称广告难关闭，也有人提到撤销或草稿功能变化、关卡重复。开发者回应过广告频率和关卡问题。评论用于形成试玩问题，当前功能与出现频率仍待实测。", "url": "https://apps.apple.com/us/app/meowdoku/id6761760135"}
+  ],
+  "inspiration": [
+    {"title": "可解释提示", "detail": "高亮发生冲突的行、列和邻格，显示为什么某一格可以排除。让新手先在 4×4 教学关找出第一个确定位置。"},
+    {"title": "原创变体：灯塔排班", "detail": "在分区棋盘上安排不同班次的灯塔，约束改为同频灯塔不得在同一条可视航道。用自制图标、纹理和关卡测试规则是否一眼看懂。"},
+    {"title": "验收关卡，而不只验收答案", "detail": "用穷举求解器确认每关唯一解，再用逐步规则求解器检验入门关是否可连续推理。记录首关无提示完成率、误触率和是否愿意再开一局。"}
+  ],
+  "limitations": "基于商店页、公开评论和开发者介绍，尚未实际试玩。榜位与评分会变化。下载量档位、评分和评论无法推算留存、收入或利润。"
+}

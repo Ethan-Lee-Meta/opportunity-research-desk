@@ -1,0 +1,73 @@
+{
+  "overview": {
+    "title": "bobeff/open-source-games",
+    "summary": "按类型索引开源游戏、引擎和商业作品的重制项目，可跳转到作品主页与源码。适合先发现实现案例，再用原仓库文档做技术判断。",
+    "usage": "本批优先参考 IsoCity 的等距场景和 Whatajong 的规则组织。OpenTTD 和 Mindustry 适合拆铁路信号与传送带机制，原型素材可从另列的 Kenney 包获取。",
+    "url": "https://github.com/bobeff/open-source-games",
+    "licenseNote": "目录自身为 CC0 1.0。收录项目的代码、美术、音效与商标按各自条款核对，商业重制项目尤其要确认原版资源的使用条件。"
+  },
+  "items": [
+    {
+      "id": "isocity",
+      "title": "IsoCity",
+      "category": "源码",
+      "summary": "Next.js、TypeScript 与 Canvas 实现的等距建造游戏。可查瓦片放置、遮挡排序、交通移动和触屏工具栏。",
+      "usage": "给《雨巷便利店》做等距货架时，先验证三类场景对象的遮挡顺序与触屏点选。复用受 MIT 许可的代码时保留版权与许可声明，另查具体素材来源。",
+      "license": "MIT（仓库代码）",
+      "url": "https://github.com/amilich/isometric-city",
+      "licenseUrl": "https://github.com/amilich/isometric-city/blob/main/LICENSE"
+    },
+    {
+      "id": "whatajong",
+      "title": "Whatajong",
+      "category": "源码",
+      "summary": "麻将消除与 Roguelike 结合的 TypeScript 游戏。README 指向 src/renderer 并给出测试入口。",
+      "usage": "参考选块、匹配与结算的规则组织，替自己的棋盘加上可复现的输入与测试。复用受 MIT 许可的代码时保留版权与许可声明，音效等素材逐项核对。",
+      "license": "MIT（仓库代码）",
+      "url": "https://github.com/masylum/whatajong",
+      "licenseUrl": "https://github.com/masylum/whatajong/blob/main/LICENSE"
+    },
+    {
+      "id": "openttd",
+      "title": "OpenTTD",
+      "category": "源码",
+      "summary": "运输经营游戏。官方手册记录轨道、车站、道岔和信号，能看到列车通行条件怎样影响路线。",
+      "usage": "《一分钟列车》可把通行条件简化成占用与让行两种反馈。代码主要为 GPL-2.0，仓库注明第三方例外，图像与声音有独立资源包和授权。",
+      "license": "GPL-2.0（项目主体）",
+      "url": "https://github.com/OpenTTD/OpenTTD",
+      "licenseUrl": "https://github.com/OpenTTD/OpenTTD/blob/master/COPYING.md"
+    },
+    {
+      "id": "mindustry",
+      "title": "Mindustry",
+      "category": "源码",
+      "summary": "Java 自动化塔防游戏，可观察采集、传送和防守的机制怎样相互制约。",
+      "usage": "给《松鼠搬运站》提炼一条规则，例如交叉格只能通过一个箱子。若将 GPL 代码并入发行版本，先核对分发与提供源码的条款。",
+      "license": "GPL-3.0（仓库代码）",
+      "url": "https://github.com/Anuken/Mindustry",
+      "licenseUrl": "https://github.com/Anuken/Mindustry/blob/master/LICENSE"
+    },
+    {
+      "id": "kenney-sokoban",
+      "title": "Kenney · Sokoban",
+      "category": "素材",
+      "summary": "100 项俯视 2D 地块、箱子与角色素材，官方包页标注 CC0 1.0。",
+      "usage": "快速拼出 5×5 推箱子棋盘。可用作可替换原型素材，保留素材包来源以便追溯。",
+      "license": "CC0 1.0（此素材包）",
+      "url": "https://kenney.nl/assets/sokoban",
+      "downloadUrl": "https://kenney.nl/media/pages/assets/sokoban/470af8da72-1677579120/kenney_sokoban-pack.zip",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "kenney-interface-sounds",
+      "title": "Kenney · Interface Sounds",
+      "category": "素材",
+      "summary": "100 项界面音效，含按钮和点击类声音，官方包页标注 CC0 1.0。",
+      "usage": "从包内挑出放置、撤销和结算音效，先做音量一致的反馈，再验证关掉声音也能理解操作。",
+      "license": "CC0 1.0（此素材包）",
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "downloadUrl": "https://kenney.nl/media/pages/assets/interface-sounds/fa43c1dd4d-1677589452/kenney_interface-sounds.zip",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ]
+}

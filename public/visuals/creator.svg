@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="400" viewBox="0 0 800 400">
+  <defs>
+    <linearGradient id="background" x2="0" y2="100%"><stop stop-color="#e8dff0"/><stop offset="1" stop-color="#f3e0e8"/></linearGradient>
+    <pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M0 29V0h29" fill="none" stroke="#7b6684" stroke-opacity=".18"/></pattern>
+    <g id="spark" fill="#fff7e9" stroke="#b47d9c" stroke-width="1.5"><path d="M0-14 3-3 14 0 3 3 0 14-3 3-14 0-3-3Z"/></g>
+    <g id="dot"><circle r="2.5" fill="#b995af"/></g>
+  </defs>
+  <path d="M0 0H800V400H0Z" fill="url(#background)"/>
+  <path d="M0 0H800V400H0Z" fill="url(#grid)"/>
+  <circle cx="404" cy="187" r="152" fill="#f4edf4"/>
+  <circle cx="404" cy="187" r="169" fill="none" stroke="#f9edf0" stroke-width="2"/>
+  <circle cx="404" cy="187" r="188" fill="none" stroke="#a984ab" stroke-opacity=".28" stroke-dasharray="3 8"/>
+  <path d="M55 302q105-140 305-114T744 88M42 327q129-140 318-113T764 113" fill="none" stroke="#b68eab" stroke-opacity=".25" stroke-width="2"/>
+  <g transform="translate(177 166) rotate(-9)">
+    <rect x="4" y="7" width="190" height="121" rx="14" fill="#9f799a" opacity=".24"/>
+    <rect width="190" height="121" rx="14" fill="#f8edf1" stroke="#b785a3" stroke-width="2"/>
+    <path d="M14 39h162" stroke="#d4adbf" stroke-width="1.5"/>
+    <rect x="16" y="15" width="19" height="13" rx="4" fill="#d3a9bf"/>
+    <path d="M45 21h50" stroke="#ae83a1" stroke-width="4" stroke-linecap="round"/>
+    <rect x="16" y="52" width="157" height="20" rx="7" fill="#ebd4e2"/>
+    <path d="M26 62h84m7 0h23" stroke="#b98ea9" stroke-width="3" stroke-linecap="round"/>
+    <rect x="16" y="83" width="121" height="20" rx="7" fill="#e3d9ed"/>
+    <path d="M26 93h70m7 0h20" stroke="#aa93bf" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(492 109) rotate(10)">
+    <rect x="6" y="8" width="154" height="187" rx="15" fill="#9f799a" opacity=".26"/>
+    <rect width="154" height="187" rx="15" fill="#f9edf0" stroke="#bb91ae" stroke-width="2"/>
+    <rect x="12" y="14" width="130" height="98" rx="9" fill="#dbbfd5"/>
+    <path d="M13 96 45 63l16 15 28-31 40 41 12-4v19q0 8-9 8H22q-9 0-9-8z" fill="#b98db6"/>
+    <circle cx="109" cy="41" r="13" fill="#f3d4cd"/>
+    <path d="M23 132h91m-91 16h107m-107 16h65" stroke="#c4a2b8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(331 41) rotate(-4 78 152)">
+    <rect x="8" y="11" width="156" height="311" rx="26" fill="#8a698b" opacity=".28"/>
+    <rect width="156" height="311" rx="26" fill="#55405e" stroke="#a0779a" stroke-width="3"/>
+    <rect x="7" y="7" width="142" height="297" rx="20" fill="#faf3f6"/>
+    <path d="M57 11h42" stroke="#665370" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="25" cy="38" r="7" fill="#d18dab"/>
+    <path d="M39 38h52" stroke="#ae8aa5" stroke-width="4" stroke-linecap="round"/>
+    <rect x="16" y="55" width="124" height="112" rx="12" fill="#dfc6e3"/>
+    <rect x="24" y="63" width="108" height="96" rx="8" fill="none" stroke="#f5e7ef" stroke-dasharray="3 4"/>
+    <circle cx="78" cy="110" r="29" fill="#f6edf3"/>
+    <path d="m71 95 20 15-20 15z" fill="#b777a1"/>
+    <circle cx="32" cy="179" r="3" fill="#c882a5"/><circle cx="43" cy="179" r="3" fill="#d8bfd3"/><circle cx="54" cy="179" r="3" fill="#d8bfd3"/>
+    <path d="M22 197h98m-98 13h113m-113 13h82" stroke="#d7becf" stroke-width="5" stroke-linecap="round"/>
+    <rect x="19" y="242" width="118" height="29" rx="8" fill="#efd8e1"/>
+    <path d="M35 256h66" stroke="#c98da8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M61 291h34" stroke="#b49aaf" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <use xlink:href="#spark" transform="translate(300 98) scale(1.25)"/>
+  <use xlink:href="#spark" transform="translate(660 248) scale(1.6)"/>
+  <use xlink:href="#spark" transform="translate(147 152) scale(.75)"/>
+  <use xlink:href="#spark" transform="translate(539 322) scale(.7)"/>
+  <use xlink:href="#spark" transform="translate(622 72) scale(.8)"/>
+  <use xlink:href="#dot" x="133" y="124"/><use xlink:href="#dot" x="693" y="273"/><use xlink:href="#dot" x="688" y="246"/>
+  <use xlink:href="#dot" x="271" y="111"/><use xlink:href="#dot" x="287" y="124"/><use xlink:href="#dot" x="572" y="331"/>
+</svg>

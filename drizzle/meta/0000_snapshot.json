@@ -1,0 +1,49 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "72901394-1135-40f8-a788-a5893833c989",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "research_entries": {
+      "name": "research_entries",
+      "columns": {
+        "id": { "name": "id", "type": "integer", "primaryKey": true, "notNull": true, "autoincrement": false },
+        "category": { "name": "category", "type": "text", "primaryKey": false, "notNull": true, "autoincrement": false },
+        "platform": { "name": "platform", "type": "text", "primaryKey": false, "notNull": true, "autoincrement": false },
+        "title": { "name": "title", "type": "text", "primaryKey": false, "notNull": true, "autoincrement": false },
+        "summary": { "name": "summary", "type": "text", "primaryKey": false, "notNull": true, "autoincrement": false },
+        "source_url": { "name": "source_url", "type": "text", "primaryKey": false, "notNull": true, "autoincrement": false },
+        "observed_on": { "name": "observed_on", "type": "text", "primaryKey": false, "notNull": true, "autoincrement": false },
+        "detail": { "name": "detail", "type": "text", "primaryKey": false, "notNull": true, "autoincrement": false, "default": "''" },
+        "updated_at": { "name": "updated_at", "type": "text", "primaryKey": false, "notNull": true, "autoincrement": false }
+      },
+      "indexes": {
+        "research_entries_source_day": { "name": "research_entries_source_day", "columns": ["source_url", "observed_on"], "isUnique": true },
+        "research_entries_recent": { "name": "research_entries_recent", "columns": ["observed_on", "updated_at", "id"], "isUnique": false }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "research_last_run": {
+      "name": "research_last_run",
+      "columns": {
+        "id": { "name": "id", "type": "integer", "primaryKey": true, "notNull": true, "autoincrement": false },
+        "status": { "name": "status", "type": "text", "primaryKey": false, "notNull": true, "autoincrement": false },
+        "note": { "name": "note", "type": "text", "primaryKey": false, "notNull": true, "autoincrement": false },
+        "finished_at": { "name": "finished_at", "type": "text", "primaryKey": false, "notNull": true, "autoincrement": false },
+        "entry_count": { "name": "entry_count", "type": "integer", "primaryKey": false, "notNull": true, "autoincrement": false }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": { "tables": {}, "columns": {} },
+  "internal": { "indexes": {} }
+}

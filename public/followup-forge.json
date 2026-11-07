@@ -1,0 +1,53 @@
+{
+  "overview": {
+    "title": "ForgeGUI · 游戏素材生成与参考",
+    "summary": "可以积累原创界面套件提示词、图标规格和导出流程，也可把社区图像、3D、音乐与音效先收为候选链接。第一批优先做透明 2D 界面组件。",
+    "usage": "先生成一张基准面板，复用配色、描边与圆角做按钮、HUD、设置及结算界面。每次归档成品、提示词、参考图来源、尺寸、导出格式和授权记录。",
+    "url": "https://forgegui.com/",
+    "licenseNote": "官方 FAQ 说明自生成素材可商用。社区条目的「Download Free」不足以确认转授权或再分发范围，入项目时逐条核对授权。接受目录提示后，符合条件的免费或试用产物可能公开。平台条款要求自动抓取先获书面同意。"
+  },
+  "items": [
+    {
+      "id": "forge-gui-kit",
+      "title": "ForgeGUI · 同风格 GUI 套件",
+      "category": "素材",
+      "summary": "生成基准面板，再做同一风格的主菜单、关卡页、暂停页和结算页。官方列出单件 PNG 与 ZIP 批量导出。",
+      "usage": "适合先给《松鼠搬运站》做竖屏占位 UI。保留面板、按钮、徽章和文字的独立层，记录导出尺寸，文字由游戏渲染。",
+      "license": "自生成可商用（官方 FAQ）",
+      "url": "https://forgegui.com/docs/building-a-gui-kit",
+      "licenseUrl": "https://forgegui.com/",
+      "prompt": "给原创森林搬运益智小游戏生成同风格 2D UI。使用森林绿、橡果橙和暖米白，统一 12px 圆角与细描边。先做 9:16 主面板，再拆成暂停面板、关卡完成面板、普通／按下／禁用按钮与步数徽章。各组件透明背景、无文字、无商标，保留清晰留白，输出逐件 PNG。"
+    },
+    {
+      "id": "forge-prompts",
+      "title": "ForgeGUI · 玩法图标提示词",
+      "category": "Prompt",
+      "summary": "官网提供针对 GUI、图标和封面的提示词入口。把主题、视角、像素尺寸、边缘留白和透明背景变成可替换字段。",
+      "usage": "先生成少量资源在手机真实尺寸下检查辨识度，再扩充图标组。资源清单用统一命名和固定尺寸。",
+      "license": "自编提示词，生成结果按平台条款",
+      "url": "https://forgegui.com/prompt-guide",
+      "licenseUrl": "https://forgegui.com/terms",
+      "prompt": "生成六个原创棋盘道具图标：松果、木箱、弯轨、直轨、仓库、重置。2D 斜俯视，外轮廓统一粗细，暖橙与苔绿配色，高对比，图形居中，四边等量留白。每个图标 128×128，透明 PNG，无文字与品牌，缩到 24×24 时仍能凭剪影辨认。"
+    },
+    {
+      "id": "forge-community",
+      "title": "ForgeGUI · 社区素材候选",
+      "category": "素材",
+      "summary": "社区目录展示图像、3D、音乐与音效，可作为找参考和记录候选素材的入口。",
+      "usage": "保存条目链接、作者、素材类型和具体授权。先只收链接，获得可核验的游戏内使用授权后再导入资产库。",
+      "license": "社区条目需逐件确认",
+      "url": "https://forgegui.com/community-assets",
+      "licenseUrl": "https://forgegui.com/terms"
+    },
+    {
+      "id": "forge-asset-intake",
+      "title": "ForgeGUI · 导出与入库检查",
+      "category": "工具",
+      "summary": "官方列有 PNG、ZIP、GLB 导出。对当前竖屏小游戏，先把透明 PNG 的边缘、分辨率和包体大小核对好。",
+      "usage": "导出一个最小样例后，在目标引擎核对透明通道、像素密度和按钮九宫拉伸；GLB 仅在玩法确需 3D 时再检验材质和面数。",
+      "license": "官方工作流参考，产物按实际授权",
+      "url": "https://forgegui.com/docs",
+      "licenseUrl": "https://forgegui.com/terms"
+    }
+  ]
+}

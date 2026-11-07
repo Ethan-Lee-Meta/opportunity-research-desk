@@ -1,0 +1,11 @@
+{
+  "name": "opportunity-research-desk",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node --env-file-if-exists=.env server/main.mjs",
+    "import-research": "node --env-file-if-exists=.env server/import-research.mjs"
+  }
+}
