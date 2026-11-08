@@ -27,7 +27,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     env:
-      DESK_RELAY_DIR: ${{ runner.temp }}/desk-sync
       GIT_TERMINAL_PROMPT: '0'
     steps:
       - name: Fetch source and relay branch
@@ -35,6 +34,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          DESK_RELAY_DIR="$RUNNER_TEMP/desk-sync"
+          printf 'DESK_RELAY_DIR=%s\n' "$DESK_RELAY_DIR" >> "$GITHUB_ENV"
           origin="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
           export GIT_CONFIG_COUNT=1
           export GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader"
