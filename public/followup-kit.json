@@ -2,13 +2,38 @@
   "reviewedAt": "2026-11-07",
   "items": [
     {
+      "id": "topdown-pixel-architecture",
+      "title": "参数化 Topdown 像素建筑工坊",
+      "category": "工具",
+      "summary": "本地网页调建筑尺寸、屋顶、楼层和视角，输出多方向 PNG、精灵表和可回读配方，亦有 CLI 和 Godot 场景导出。",
+      "usage": "先做一个旅店，保存独立 recipe.json、裁剪图和场景。换一个屋顶样式对照同一地基。在其他引擎使用 PNG，按相同锚点接自己的碰撞和排序。",
+      "verify": "Godot 先导入一套配对的 .tscn 与裁剪图，验证从建筑前后经过、贴边、进门和相邻遮挡。需要 Cocos 时单独检查 SpriteFrame 原点、碰撞形状和资源体积。",
+      "license": "代码 MIT · 上游插件和图集许可单独核对",
+      "limit": "导出器计算形状，不含项目运行时遮挡脚本。代码许可不自动覆盖所有纹理；商用请核对素材清单。",
+      "sourceNote": "2026-11-09 已核对 README、Godot 预制体导出和 LICENSE。网页、CLI 与目标引擎未实跑。",
+      "url": "https://github.com/Zengkailin/parametric-topdown-pixel-architecture",
+      "sourceLabel": "建筑工坊原始仓库",
+      "sources": [
+        {
+          "label": "Godot 碰撞多边形",
+          "url": "https://docs.godotengine.org/en/stable/classes/class_collisionpolygon2d.html"
+        },
+        {
+          "label": "Cocos 3.8 Sprite 组件",
+          "url": "https://docs.cocos.com/creator/3.8/manual/zh/ui-system/components/editor/sprite.html"
+        }
+      ]
+    },
+    {
       "id": "web-game-skill",
       "title": "develop-web-game",
       "category": "Skill",
       "summary": "用于浏览器 2D 游戏的开发和试玩验证，包含 Playwright 操作、截图与可读游戏状态。",
       "usage": "适合先验证一个核心动作。复制调用文本，替换方括号中的项目名与范围，交给 Codex。",
-      "license": "本环境已有 Skill",
-      "prompt": "使用 $develop-web-game。已确认的游戏方向是【名称】，首版范围是【目标平台、核心动作、关卡数、验收指标】。先阅读现有项目，保留可用代码。每次只实现一条可玩的行为，提供 render_game_to_text 和可确定推进的时间钩子。用 Playwright 走通开局、关键操作、失败、胜利和重开，检查触屏、截图与控制台，再汇报还未验证的部分。"
+      "license": "探索台保存的历史调用模板",
+      "sourceNote": "2026-11-07 收录 develop-web-game 调用文本。是否可调用按当前环境核对。下方链接是 OpenAI 现行公开的试玩工作流参考。",
+      "sources": [{"label":"OpenAI · Game Playtest 参考","url":"https://github.com/openai/plugins/blob/main/plugins/game-studio/skills/game-playtest/SKILL.md"}],
+      "prompt": "如当前环境有 develop-web-game，可按该流程工作。已确认的游戏方向是【名称】，首版范围是【目标平台、核心动作、关卡数、验收指标】。先读现有项目，每次只实现一条可玩行为。用已有运行和测试工具走通开局、关键操作、失败、胜利和重开，检查触屏、截图与控制台。按需使用现有的可读状态和可确定推进的时间钩子，再汇报还未验证的部分。"
     },
     {
       "id": "imagegen-skill",
@@ -16,7 +41,9 @@
       "category": "Skill",
       "summary": "生成原创概念图、角色或透明背景的占位道具。",
       "usage": "先做一张原画或一个资产，再扩到同系列。提交到项目之前记录生成来源、允许用途和尺寸。",
-      "license": "本环境已有 Skill",
+      "license": "OpenAI 工作流 · 探索台调用模板",
+      "sourceNote": "工作流参考 OpenAI Image Generation Skill，中文提示词为探索台整理。",
+      "url": "https://github.com/openai/skills/blob/main/skills/.system/imagegen/SKILL.md",
       "prompt": "使用 $imagegen。为原创 2D 游戏【名称】制作一张【概念图 / 道具】。视角【俯视或等距】，画风【色板和线条】，用途【商店展示 / 游戏内】。游戏内道具使用透明背景、完整轮廓和统一光向。参考图限自有或获授权素材。保留原图，输出建议裁切范围及素材登记信息。"
     },
     {
@@ -26,6 +53,7 @@
       "summary": "把游戏点子变成可确认的 MVP 设计，含规则、三屏流程和测试指标。",
       "usage": "立项前用。把原始点子和目标设备填进去，先得到可讨论的范围。",
       "license": "探索台原创模板",
+      "sourceNote": "来源为探索台 2026-11-07 收录的立项练习。",
       "prompt": "把【游戏点子】收敛成【目标平台】上一局 60–90 秒的 2D 原型。输出一个核心动作、胜负条件、输入手势、三屏流程、1 个完整示例关卡与 3 个边界情况。把功能分为首版必做和后续考虑。给 5 人试玩的任务与通过条件，至少记录独立完成和主动重玩。按已核验事实、设计推断、待验证假设分栏。交付设计稿后等我确认范围。"
     },
     {
@@ -35,6 +63,7 @@
       "summary": "适合原创逻辑棋盘。先验证解的数量，再验证新手能否推出来。",
       "usage": "把规则和棋盘输入格式粘进去。可以先生成设计方案，确认后再实现求解器。",
       "license": "探索台原创模板",
+      "sourceNote": "来源为探索台 2026-11-07 收录的格子关卡验收练习。",
       "prompt": "给原创格子谜题【规则】设计验收。定义坐标、输入格式、合法动作与冲突说明。列出无解、多解、唯一解样例。设计枚举求解器与逐步解释规则，每条提示都能追溯到约束。用 4×4 教学关检查第一个推理步骤，再比较误触、撤销和重试。素材、布局与关卡从零设计。交付规则与测试用例；如我已确认开发，再实现验证器。"
     },
     {
@@ -44,7 +73,38 @@
       "summary": "从一张参考风格拆成 HUD、图标、按钮和状态。也可给 ForgeGUI 使用。",
       "usage": "先在 390 px 宽的画板测试普通、按下、禁用三种状态的辨识度，再决定是否导入。",
       "license": "探索台原创模板",
+      "sourceNote": "来源为探索台 2026-11-07 收录的素材与 UI 验收练习。",
       "prompt": "为【原创游戏】设计一套 2D 游戏 UI。使用【色板】和【风格】，面向竖屏 390 px，输出一个库存面板、一个计时器、两种状态图标、三个按钮的普通/按下/禁用状态。只使用我提供且有权使用的参考。单件导出透明 PNG，图标 128×128 px，面板另给九宫格切线，界面文字由引擎排版。附文件名、尺寸、来源、许可和验收清单。"
+    },
+    {
+      "id": "polyspoon",
+      "title": "Polyspoon · 可编辑的程序化 3D",
+      "category": "工具",
+      "summary": "用 TypeScript 配方保存模型的结构、材质和参数，可重复生成并导出 GLB。适合研究可调资产、协作审核和工具链。",
+      "usage": "先读作者指南，用已有的箱子、灯笼或树理解配方、控件清单和设计 JSON 的关系。比较同一模型的两组参数和导出的 GLB。",
+      "verify": "在目标查看器或引擎导入一件样品，记录尺寸、朝向、材质、三角面数、文件大小和导出结果。若用于网页，额外核对首次加载和触屏性能。",
+      "license": "项目自有软件 Apache-2.0 · 指定原创预设及对应产物 CC0-1.0",
+      "limit": "贡献模型、外部素材和第三方依赖按各自来源核对。商用前查看所用配方或下载包的许可清单。",
+      "sourceNote": "2026-11-09 核对仓库 README、作者指南和许可范围。未在本次运行工具或导入样品。",
+      "url": "https://github.com/DITlieD/polyspoon",
+      "sourceLabel": "Polyspoon 官方仓库",
+      "licenseUrl": "https://github.com/DITlieD/polyspoon/blob/main/docs/licensing.md",
+      "sources": [{"label":"配方作者指南","url":"https://github.com/DITlieD/polyspoon/blob/main/docs/authoring/guide.md"},{"label":"导出格式","url":"https://github.com/DITlieD/polyspoon/blob/main/docs/specs/export-formats.md"}]
+    },
+    {
+      "id": "polyfork",
+      "title": "Polyfork · 可调 3D 素材目录",
+      "category": "素材",
+      "summary": "提供可调节颜色、形状和比例的模型与同色板主题套件。官网可预览，提供 GLB、三维程序模块和目录 API。",
+      "usage": "优先比较一个低模套件里的尺寸和风格一致性。选一个公开资产，做两种配色后比较 GLB 和 Three.js 模块的体积与适配。",
+      "verify": "在一个小场景检查比例、阴影、材质和加载时间；保存资产页、文件类型、许可、作者署名和核对日期。",
+      "license": "免费网格可按 CC BY 4.0 署名共享，或按 Polyfork 许可用于成品",
+      "limit": "程序模块和高清版适用 Polyfork 条款。再分发、向产品用户托管素材或用作生成器训练前，按具体文件和用途核对单独许可。",
+      "sourceNote": "2026-11-09 核对官网目录、公开许可、样本资产及平台授权说明。导入和性能待实际验证。",
+      "url": "https://polyfork.dev/",
+      "sourceLabel": "Polyfork 官方目录",
+      "licenseUrl": "https://polyfork.dev/licensing",
+      "sources": [{"label":"免费样品 Tool Case","url":"https://polyfork.dev/asset/tool-case-d92909"},{"label":"平台授权说明","url":"https://polyfork.dev/platform"}]
     }
   ],
   "creator": {

@@ -6,6 +6,24 @@
     {"id":"taptap","name":"TapTap","category":"国内即玩","status":"公开榜单入口","description":"支持普通小游戏与 H5 小游戏两种包体。先看同品类测试作品及玩家反馈，再核对各形态上架要求。","monitor":"公开榜单／详情／论坛，分别记下榜单口径","source":{"label":"TapTap 模拟经营专题","url":"https://www.taptap.cn/collection?key=hits_type_name&val=management"},"secondary":{"label":"TapTap 小游戏官方说明","url":"https://developer.taptap.cn/minigameapidoc/quick-start/guide/minigames-intro/"}},
     {"id":"xiaohongshu","name":"小红书","category":"内容渠道","status":"游戏发行需开白","description":"先通过试玩笔记或研发记录观察需求。官方快速开始文档要求小游戏开发联系官方开白。","monitor":"人工核对公开笔记与评论","source":{"label":"小红书小程序快速开始","url":"https://miniapp.xiaohongshu.com/doc/DC611695"}},
     {"id":"vivo","name":"vivo 小游戏","category":"厂商渠道","status":"真机验证","description":"准备 RPK 包并在 Android 真机调试。待核心玩法验证后再评估 SDK、包体与平台资质。","monitor":"应用内人工观察｜公开榜单接口待核实","source":{"label":"Cocos vivo 发布指南","url":"https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-vivo-mini-game.html"}},
+    {
+      "id":"bilibili-toy",
+      "name":"哔哩哔哩 Toy",
+      "category":"网页试玩",
+      "status":"网页小游戏可提审",
+      "description":"B 站 Toy 官方支持网页小游戏、测试和工具。账号具备发布权限后，可上传 Web 产物并提交内容审核，审核通过后在 B 站内试玩。",
+      "monitor":"2026-11-09 核对公开官方介绍和开发者 FAQ。发布页可确认个人账号资格；实际包体上传、审核和真机结果待核对。",
+      "requirements":"ZIP 根目录要有 index.html，静态资源使用相对路径。Cocos Creator 3.8 可先导出 Web Mobile，逐项检查文件后缀白名单。官方 FAQ 提到 .cconb.bin 等文件可能被过滤，需核对预览资源请求、白屏和音频。依赖其他平台 SDK 的功能需先完成网页兼容性检查。",
+      "test":"先验证一个可反复玩的短局。用链接或密码可见的方式，在 iPhone 和 Android 的 B 站 App 内测首屏可点、触控、音频、完成一局和重开。记录首局完成率与主动再玩的人数。",
+      "commercial":"可用于站内试玩、作品展示和关联视频引流。官方 FAQ 说明，Toy 暂未开放第三方广告 SDK、支付和 Toy 内带货，站外跳转受限。视频或其他渠道的商业化需要单独核对对应规则。",
+      "source":{"label":"B 站 Toy 官方介绍","url":"https://www.bilibili.com/toy/intro"},
+      "secondary":{"label":"B 站 Toy 开发者 FAQ","url":"https://www.bilibili.com/opus/1241171666570051585"},
+      "sources":[
+        {"label":"账号发布入口","url":"https://www.bilibili.com/toy/publish"},
+        {"label":"官方包体检查清单","url":"https://github.com/bilibili/toy/blob/main/skills/toy/references/content-checklist.md"},
+        {"label":"Cocos 3.8 Web 构建文档","url":"https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-web.html"}
+      ]
+    },
     {"id":"steam","name":"Steam","category":"PC 独立游戏","status":"公开榜单入口","description":"看畅销与在线人数的不同口径，优先对照同类标签和 Demo。正式上架另有 Steam Direct 流程。","monitor":"公开 Steam Charts 与产品页","source":{"label":"Steam 在线人数榜","url":"https://store.steampowered.com/charts/mostplayed"},"secondary":{"label":"Steam Direct","url":"https://partner.steamgames.com/steamdirect"}},
     {"id":"itch","name":"itch.io","category":"网页试玩","status":"可分享原型","description":"通过 HTML5 分享小型原型，按标签发现浏览器小游戏，用 Game Jam 观察单一机制如何呈现。","monitor":"HTML5 作品页／Game Jams／开发日志","source":{"label":"itch.io HTML5 作品","url":"https://itch.io/games/html5"},"secondary":{"label":"上传 HTML5 指南","url":"https://itch.io/docs/creators/html5"}},
     {"id":"oem","name":"华为／OPPO／荣耀","category":"厂商渠道","status":"二阶段评估","description":"Cocos 提供对应发布目标。先验证一个渠道，后续逐一评估 SDK、性能、资质和变现规则。","monitor":"各厂商后台与真机入口","source":{"label":"Cocos 小游戏平台发布清单","url":"https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/publish-mini-game.html"}}

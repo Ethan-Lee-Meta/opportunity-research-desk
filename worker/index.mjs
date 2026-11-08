@@ -1,9 +1,31 @@
+function monitorSnapshot() {
+  const mode = 'release-snapshot';
+  const asset = assets['/monitor-snapshot.json'];
+  if (asset) {
+    try {
+      const snapshot = JSON.parse(asset.data);
+      if (snapshot?.version === 1 && typeof snapshot.checkedAt === 'string' &&
+        Number.isFinite(Date.parse(snapshot.checkedAt)) && Array.isArray(snapshot.sources) &&
+        Array.isArray(snapshot.entries) && (snapshot.history === undefined || Array.isArray(snapshot.history))) {
+        return { ...snapshot, mode };
+      }
+    } catch {
+      // An invalid release asset is not a valid monitoring result.
+    }
+  }
+  return { version: 1, mode, checkedAt: null, sources: [], entries: [], history: [] };
+}
+
 export default {
   async fetch(request, env) {
     const research = await handleResearch(request, env);
     if (research) return research;
     if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{allow:'GET, HEAD'}});
     const pathname = new URL(request.url).pathname;
+    if (pathname === '/api/monitor') {
+      const body = request.method === 'HEAD' ? null : JSON.stringify(monitorSnapshot());
+      return new Response(body,{headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
+    }
     const name = pathname === '/' ? '/index.html' : pathname;
     const asset = Object.hasOwn(assets,name) ? assets[name] : null;
     if (!asset) return new Response('未找到页面',{status:404,headers:{'content-type':'text/plain; charset=utf-8'}});

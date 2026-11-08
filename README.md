@@ -15,7 +15,7 @@
 ## 数据与更新
 
 - SQLite 默认存放于 `data/research.sqlite`，可用 `DESK_DB` 指定服务器持久路径。迁移随服务启动执行。
-- 导入从源站导出的快照使用 `npm run import-research -- /path/to/research-snapshot.json`。重复导入按来源和观察日期去重。
+- 导入从源站导出的公开研究快照使用 `npm run import-research -- /path/to/research-snapshot.json`。以来源和观察日期去重，有更新版本时保留较新的记录。
 - `/api/research` 提供研究记录读取，授权的 `/mcp` 提供研究读写和游戏资料查询。
 - 浏览器收藏和笔记按站点地址存放。原地址上的本地记录可通过原站导出留档。
 
@@ -40,3 +40,9 @@ sudo journalctl -u opportunity-desk-monitor.service -n 30 --no-pager
 ```
 
 部署新版本时，用新发布路径重新安装单元，再执行 `daemon-reload`。监测文件保存在同一个持久目录，换版时可继续使用。
+
+### 两个站点入口
+
+本 GitHub 仓库是前端与随版本发布资料的唯一维护位置。ECS 和 ChatGPT Site 用同一版 `public/`、`worker/` 与 `scripts/build.mjs` 构建。Sites 的 `.openai/hosting.json`、D1、登录设置和现有研究任务保留在原项目。发布前核对两个产物的前端资源版本。
+
+原 Sites 的每日研究写入 D1。同步至免登录的 ECS 时，先从原库筛出公开资料，再导入 ECS。个人笔记、登录信息与后台统计不属于公开快照。ECS 的自动采集快照可随前端版本发布到 Sites，页面标明采集时间及快照性质。未配置可从两端访问的授权传输前，动态数据按此流程同步，不随代码推送自动互传。

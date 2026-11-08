@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="400" viewBox="0 0 920 400" role="img" aria-labelledby="title desc">
+  <title id="title">哔哩哔哩 Toy 渠道示意图</title>
+  <desc id="desc">视频播放器旁的浏览器小游戏窗口，展示从内容发现到网页试玩。</desc>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#3c83a2" opacity=".27"/>
+    </pattern>
+  </defs>
+  <path d="M0 0h920v400H0z" fill="#d5eaf3"/>
+  <path d="M0 0h920v400H0z" fill="url(#dots)"/>
+  <circle cx="785" cy="22" r="167" fill="#efd7e4"/>
+  <circle cx="115" cy="397" r="146" fill="#b1d9e6"/>
+  <path d="M61 154h84m-42-42v84M765 286h60m-30-30v60" stroke="#579ab3" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  <g stroke="#28526b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-7 322 176)">
+      <rect x="164" y="65" width="313" height="221" rx="23" fill="#5599b7" transform="translate(12 12)"/>
+      <rect x="164" y="65" width="313" height="221" rx="23" fill="#f6fbfd"/>
+      <rect x="180" y="81" width="281" height="160" rx="12" fill="#78b9d1"/>
+      <path d="M180 212c60-46 109-53 154-27 34 20 70 24 127-4v48a12 12 0 0 1-12 12H192a12 12 0 0 1-12-12Z" fill="#4f90b4" stroke="none"/>
+      <circle cx="320" cy="161" r="43" fill="#f7e7ed"/>
+      <path d="m307 139 34 22-34 22Z" fill="#f29cbd"/>
+      <path d="M196 261h244" stroke="#9dc5d8"/>
+      <path d="M196 261h91" stroke="#dc779d"/>
+      <circle cx="287" cy="261" r="7" fill="#f29cbd" stroke-width="3"/>
+    </g>
+    <g transform="rotate(7 596 218)">
+      <rect x="459" y="100" width="267" height="238" rx="22" fill="#ca7f9f" transform="translate(12 10)"/>
+      <rect x="459" y="100" width="267" height="238" rx="22" fill="#fff8fc"/>
+      <path d="M461 141h263"/>
+      <circle cx="484" cy="121" r="4" fill="#dc779d" stroke="none"/>
+      <circle cx="497" cy="121" r="4" fill="#dc779d" stroke="none"/>
+      <circle cx="510" cy="121" r="4" fill="#dc779d" stroke="none"/>
+      <rect x="482" y="157" width="221" height="157" rx="13" fill="#e9d8ee" stroke-width="4"/>
+      <path d="M495 279h195m-161-108v130m42-130v130m42-130v130m42-130v130m-160-87h195m-195 32h195" fill="none" stroke="#c6add5" stroke-width="2"/>
+      <path d="M513 263h50v-36h61v-27h45" fill="none" stroke="#789dbd" stroke-width="8"/>
+      <rect x="498" y="249" width="30" height="28" rx="5" fill="#84c4d4" stroke-width="3"/>
+      <path d="m670 183 6 11 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2Z" fill="#f5c76e" stroke-width="3"/>
+    </g>
+  </g>
+  <path d="M404 303q32 22 67 9m-13-11 15 11-13 10" fill="none" stroke="#5a7992" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -10,7 +10,10 @@ try {
   const added = transaction(db, () => {
     const add = db.prepare(`
       INSERT INTO research_entries (category, platform, title, summary, source_url, observed_on, detail, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (source_url, observed_on) DO NOTHING
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (source_url, observed_on) DO UPDATE SET
+        category = excluded.category, platform = excluded.platform, title = excluded.title,
+        summary = excluded.summary, detail = excluded.detail, updated_at = excluded.updated_at
+      WHERE excluded.updated_at > research_entries.updated_at
     `);
     let count = 0;
     for (const row of entries) {

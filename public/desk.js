@@ -5,6 +5,8 @@ import meow from '/followup-meow.json' with {type:'json'};
 import gitLibrary from '/followup-git.json' with {type:'json'};
 import forgeLibrary from '/followup-forge.json' with {type:'json'};
 import kit from '/followup-kit.json' with {type:'json'};
+import learning from '/game-learning.json' with {type:'json'};
+import methodStudy from '/transfer-methods.json' with {type:'json'};
 
 const legacy = window.RESEARCH_DATA;
 const $ = (selector) => document.querySelector(selector);
@@ -34,9 +36,10 @@ const icon = (key) => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" 
 const links = {
   overview:['概览','grid'], radar:['游戏雷达','radar'], signals:['开发者灵感','bulb'],
   platforms:['发行平台','flag'], ideas:['方向与 MVP','layers'], library:['游戏开发资料库','book'],
-  content:['小红书内容','film'], income:['AI 收入实验','coin'], sources:['来源与更新','link'], tasks:['工作笔记','book'],
+  learn:['新手做游戏','book'],
+  content:['小红书内容','film'], income:['收入机会库','coin'], methods:['方法实验室','bulb'], sources:['来源与更新','link'], tasks:['工作笔记','book'],
 };
-const groups = [['工作台',['overview']],['01 · 小游戏研究',['radar','signals','platforms','ideas','library']],['02 · 内容与收入',['content','income']],['研究管理',['sources','tasks']]];
+const groups = [['工作台',['overview','methods','income']],['游戏专题',['radar','signals','platforms','ideas','learn','library']],['内容创作',['content']],['研究管理',['sources','tasks']]];
 const aliases = {inspiration:'signals'};
 const key = 'opportunity-desk-v1';
 let local = {notes:'',states:{},settings:{},shortlist:{},resourceBookmarks:{}};
@@ -70,12 +73,35 @@ const card = ({type,id,title,desc,label,badge,tags=[],image,alt='',mark='game',t
     ${label?`<div class="card-type">${esc(label)}</div>`:''}<h3>${esc(title)}</h3>${paragraph(desc)}
     <div class="card-meta">${tags.map(tag=>pill(tag,tone)).join('')}${open(type,id,cta)}</div></div></article>`;
 };
-const fresh = {entries:[],lastRun:null};
-const monitor = {entries:[],history:[],sources:[],checkedAt:null};
+const fresh = {entries:[],incomeEntries:[],lastRun:null};
+const monitor = {entries:[],history:[],sources:[],checkedAt:null,mode:null};
 const monitorDetails = [];
 let feedState = 'loading';
 let monitorState = 'loading';
-const filters = {radar:'全部',signals:'全部',platforms:'全部',library:'全部'};
+const filters = {radar:'全部',signals:'全部',platforms:'全部',library:'全部',incomeMode:'全部',incomeMarket:'全部',methodSource:'原始输入',learn:learning.stages[0].id};
+const methodSourceGroups = ['原始输入','作者追读','独立对照'];
+const methodSourceById = Object.fromEntries(methodStudy.sources.map(item=>[item.id,item]));
+const methodSourceLinks = (ids) => ids.map(id=>methodSourceById[id]).map(item=>ext(item.url,item.title)).join('');
+const incomeModes = [
+  ['数字产品与素材','模板、课程、电子书、设计素材、可下载资源','layers'],
+  ['软件与 API','小型 SaaS、垂直网站、插件、自动化与数据服务','bulb'],
+  ['内容与会员','视频、通讯、社区、广告、赞助与订阅','film'],
+  ['服务与接单','咨询、自由职业、标准化交付与按次收费','flag'],
+  ['电商与交易','实物电商、垂直市场、交易撮合与商家服务','coin'],
+  ['联盟与推广','成交返佣、获客奖励、推荐与渠道分成','link'],
+  ['游戏与互动','跨类型作品、商店发行、授权、广告与内购','game'],
+  ['开源商业化','托管、商用授权、付费支持、捐助与生态服务','book'],
+  ['其他新模式','从新市场、新平台和交叉领域发现样本','radar'],
+];
+const incomeMarkets = ['海外','国内','跨境','待分类'];
+const incomeTags = (item) => {
+  const market = item.detail?.match(/^市场 (.+)$/m)?.[1];
+  const mode = item.detail?.match(/^模式 (.+)$/m)?.[1];
+  return {
+    market: incomeMarkets.includes(market) ? market : '待分类',
+    mode: incomeModes.some(([name])=>name===mode) ? mode : '其他新模式',
+  };
+};
 const mvp = [
   {id:'forest',title:'松鼠搬运站',tag:'推箱子 · 路径规划',image:'forest.svg',alt:'松鼠在林间方格上搬运木箱，沿途有箭头和仓库',
    pitch:'拖动传送带，把橡果箱在有限步数内送回仓库。',
@@ -109,7 +135,8 @@ const resourceGroups = [
   {data:gitLibrary,mark:'layers',tone:'',label:'开源案例目录'},
   {data:forgeLibrary,mark:'spark',tone:'violet',label:'生成工具与工作流'},
 ];
-const resources = [...gitLibrary.items,...forgeLibrary.items,...kit.items];
+const resources = [...gitLibrary.items,...forgeLibrary.items,...kit.items,...learning.items];
+const stageTitles = Object.fromEntries(learning.stages.map(stage=>[stage.id,stage.title]));
 const signals = [...games.signals,...(legacy.creatorRetrospectives ?? []).map(item=>({
   id:item.id,title:item.title,platform:'itch.io',tag:'收益复盘',date:item.observedAt,status:'作者自述',description:item.reported,action:item.takeaway,limit:item.limitation,source:{label:item.source,url:item.url},
 }))];
@@ -122,7 +149,7 @@ const draftCard = (item) => card({type:'draft',id:item.id,title:item.title,desc:
   image:file('visuals/creator.svg'),alt:'小红书内容工作区示意图',tone:'rose',cta:item.slides?'看图文与下载':'看分镜'});
 const incomeCard = (item) => card({type:'income',id:item.id,title:item.title,desc:item.summary,badge:item.status,tags:[item.audience],
   image:file('visuals/income.svg'),alt:'AI 辅助表格与桌面交付示意图',tone:'violet',cta:'看验证方法'});
-const filterButtons = (view,items) => `<div class="filters" role="group" aria-label="筛选">${['全部',...new Set(items)].map(item=>`<button class="filter" type="button" data-filter="${view}" data-value="${esc(item)}" aria-pressed="${item===filters[view]}">${esc(item)}</button>`).join('')}</div>`;
+const filterButtons = (view,items,label='筛选') => `<div class="filters" role="group" aria-label="${label}">${['全部',...new Set(items)].map(item=>`<button class="filter" type="button" data-filter="${view}" data-value="${esc(item)}" aria-pressed="${item===filters[view]}">${esc(item)}</button>`).join('')}</div>`;
 const platformTone = {'App Store':'blue','TapTap':'','CrazyGames':'violet','indienova':'','GitHub':'violet','Hacker News':'warm','Godot Forum':'blue','itch.io':'rose','Steam':'blue'};
 const platformMark = {'App Store':'APP','TapTap':'TAP','CrazyGames':'CG','indienova':'IN','GitHub':'GH','Hacker News':'HN','Godot Forum':'GD','itch.io':'ITCH','Steam':'PC'};
 const platformKey = (name) => name?.startsWith('App Store')?'App Store':name;
@@ -140,20 +167,21 @@ const monitorCard = (item) => {
   const avatar = item.platform==='GitHub' && imageUrl(item.image);
   return `<article class="watch-card">${cover}<div class="watch-card-body">
   <div class="card-identity ${platformTone[platformKey(item.platform)]??''}" ${cover?'hidden':''}>${icon(mark)}${avatar?`<img class="watch-avatar" src="${avatar}" alt="${esc(item.imageAlt??'仓库所有者头像')}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}<span>${esc(item.tags?.[0]??(mark==='game'?'游戏观察':'开发动态'))}</span></div>
-  <div class="watch-kicker">${esc(item.platform)}${item.observedOn?`<span>·</span>${esc(item.observedOn)}`:''}${item.isNew?'<strong>新发现</strong>':''}</div>
+  <div class="watch-kicker">${esc(item.platform)}${item.observedOn?`<span>·</span>${esc(item.observedOn)}`:''}${item.isNew?`<strong>${isMonitorSnapshot()?'采集时新增':'新发现'}</strong>`:''}</div>
   <h3>${esc(item.title)}</h3>${paragraph(item.summary)}
   <div class="watch-card-foot">${item.metric?pill(item.metric,'gray'):item.tags?.[0]?pill(item.tags[0],'gray'):''}${open('monitor',item.id,monitorKind(item)==='game'?'看玩法与建议':'看原帖与建议')}</div></div></article>`;
 };
 const newMonitorEntries = (kind) => monitor.entries.filter(item=>monitorKind(item)===kind);
 const dateStamp = (value) => value ? dateText(value) : '等待首次采集';
+const isMonitorSnapshot = () => monitor.mode==='release-snapshot';
 const discoveryCards = (items) => `<div class="watch-grid">${items.map(monitorCard).join('')}</div>`;
 const recentHistory = (view,kind) => {
   const entries = monitor.history.filter(item=>monitorKind(item)===kind&&(filters[view]==='全部'||platformKey(item.platform)===filters[view]));
-  return entries.length?`<details class="watch-more watch-history"><summary>最近 14 天的往期发现 · ${entries.length} 条</summary>${discoveryCards(entries)}</details>`:'';
+  return entries.length?`<details class="watch-more watch-history"><summary>${isMonitorSnapshot()?'快照所含往期发现':'最近 14 天的往期发现'} · ${entries.length} 条</summary>${discoveryCards(entries)}</details>`:'';
 };
 const monitorIntro = (kind) => {
   const game = kind==='game';
-  return `<div class="watch-intro ${game?'':'developer'}"><div><div class="eyebrow">${game?'GAME DISCOVERY':'DEVELOPER FEED'}</div><h1>${game?'游戏雷达':'开发者灵感'}</h1><p>${game?'按平台查近期榜单和玩法样本。每条记录标明榜单口径、观察日期和建议。':'按平台查开发日志、开源项目和社区讨论。打开卡片看原文、可借鉴的方法和验证建议。'}</p></div><a class="watch-clock" href="#sources">${icon('radar')}<span><small>最近采集 · 北京时间</small><strong>${esc(dateStamp(monitor.checkedAt))}</strong></span>${icon('arrow')}</a></div>`;
+  return `<div class="watch-intro ${game?'':'developer'}"><div><div class="eyebrow">${game?'GAME DISCOVERY':'DEVELOPER FEED'}</div><h1>${game?'游戏雷达':'开发者灵感'}</h1><p>${game?'按平台查近期榜单和玩法样本。每条记录标明榜单口径、观察日期和建议。':'按平台查开发日志、开源项目和社区讨论。打开卡片看原文、可借鉴的方法和验证建议。'}</p></div><a class="watch-clock" href="#sources">${icon('radar')}<span><small>${isMonitorSnapshot()?'发布快照':'最近采集'} · 北京时间</small><strong>${esc(dateStamp(monitor.checkedAt))}</strong></span>${icon('arrow')}</a></div>`;
 };
 const platformBrowser = (view,kind,manual,renderManual) => {
   const automatic = newMonitorEntries(kind);
@@ -175,24 +203,37 @@ const platformBrowser = (view,kind,manual,renderManual) => {
       const automaticGrid = auto.length?discoveryCards(auto.slice(0,6)):'';
       const more = auto.length>6?`<details class="watch-more"><summary>展开其余 ${auto.length-6} 条</summary>${discoveryCards(auto.slice(6))}</details>`:'';
       const curatedGrid = curated.length?`${auto.length?'<h3 class="watch-subheading">人工整理的案例</h3>':''}${cards(curated.map(renderManual))}`:'';
-      return `<section class="watch-platform"><div class="watch-platform-heading"><span class="watch-platform-mark ${platformTone[platform]??''}" aria-hidden="true">${esc(platformMark[platform]??'↗')}</span><div><h2>${esc(platform)}</h2><p>${auto.length?`自动跟踪 ${auto.length} 条`:'人工观察'}${curated.length?` · 整理案例 ${curated.length} 条`:''}</p></div></div>${automaticGrid}${more}${curatedGrid}</section>`;
+      return `<section class="watch-platform"><div class="watch-platform-heading"><span class="watch-platform-mark ${platformTone[platform]??''}" aria-hidden="true">${esc(platformMark[platform]??'↗')}</span><div><h2>${esc(platform)}</h2><p>${auto.length?`${isMonitorSnapshot()?'发布快照':'自动跟踪'} ${auto.length} 条`:'人工观察'}${curated.length?` · 整理案例 ${curated.length} 条`:''}</p></div></div>${automaticGrid}${more}${curatedGrid}</section>`;
     }).join('')+recentHistory(view,kind);
 };
 const overview = () => {
   const gameItems = newMonitorEntries('game');
   const devItems = newMonitorEntries('developer');
   const highlights = (entries) => [...new Map([...entries].reverse().map(item=>[item.sourceId,item])).values()].reverse().slice(0,3);
-  const quick = [['radar',gameItems.length||examples.length,gameItems.length?'跟踪中的游戏':'已整理的游戏',''],['signals',devItems.length||signals.length,devItems.length?'跟踪中的开发动态':'已整理的开发动态','warm'],['sources',monitor.sources.filter(source=>source.lastSuccessAt).length,'已有采集结果的来源','violet']];
-  return `<section class="watch-hero"><img src="/desk-hero.svg" alt="" fetchpriority="high"><div class="watch-hero-content"><div class="eyebrow">OPPORTUNITY DESK / 发现首页</div>
-  <h1>游戏与 AI 机会台</h1><p>看各平台在流行什么，开发者在做什么，以及下一步值得试什么。</p>
-  <div class="hero-actions">${jump('radar','逛游戏雷达','button lime')}${jump('signals','看开发者动态','button quiet')}</div></div>
-  <a class="watch-hero-date" href="#sources">${icon('radar')}<span><small>最近采集 · 北京时间</small><strong>${esc(dateStamp(monitor.checkedAt))}</strong></span></a></section>
-  <div class="watch-stats">${quick.map(([view,count,label,tone])=>`<a href="#${view}"><span class="quick-icon ${tone}">${icon(links[view][1])}</span><span><strong>${count}</strong><small>${label}</small></span>${icon('arrow')}</a>`).join('')}</div>`+
-  section('近期游戏发现','先看不同来源的代表样本，再打开玩法与开发建议。',gameItems.length?discoveryCards(highlights(gameItems)):cards(examples.slice(0,3).map(gameCard)),jump('radar','按平台浏览'))+
-  section('开发者在聊什么','从国内独立游戏、开源项目和开发社区找可复用的方法。',devItems.length?discoveryCards(highlights(devItems)):cards(signals.slice(0,3).map(signalCard)),jump('signals','全部动态'))+
-  section('小游戏候选方案','先看玩法图，再打开范围与测试指标。',cards(mvp.map(item=>ideaCard(item))),jump('ideas','查看方案与确认流程'))+
-  section('游戏开发资料库','按素材、源码、Skill 和 Prompt 找资源。使用前可查看原始许可。',rows(resourceGroups.map(({data,mark,label})=>({title:data.overview.title,desc:data.overview.summary,mark,badge:label,action:jump('library','进入资料库')}))),jump('library','全部资料'))+
-  section('内容与收入','图文、脚本和第一轮验证计划。',cards([draftCard(creator.notes[0]),incomeCard(creator.experiments[0])],'two'));
+  const quick = [['methods','方法实验室','从原文延伸到新做法','rose'],['income','收入机会库','按地区和收入模式浏览','purple'],['radar','游戏专题','跨平台、跨玩法的案例','']];
+  return heading('OPPORTUNITY DESK','网络收入探索台','从国内外的真实案例出发，拆解谁付钱、为什么付钱，以及怎样用小实验验证。')+`
+  <section class="hero opportunity-hero"><div class="hero-content"><div class="eyebrow">GLOBAL OPPORTUNITY RESEARCH</div>
+  <h2>去不同的市场，<br>找不同的赚钱方法。</h2><p>优先看海外的作者复盘、产品与平台规则，再对照国内能用的渠道、资格和成本。</p>
+  <div class="hero-actions">${jump('income','浏览收入机会','button lime')}${jump('methods','看新做法与实验','button quiet')}</div></div>
+  <div class="opportunity-map" aria-label="机会研究步骤">
+    <div><span>01</span><strong>看原始证据</strong><small>作者复盘 · 产品定价 · 平台规则</small></div>
+    <div><span>02</span><strong>拆收入结构</strong><small>客户 · 流量入口 · 付费与成本</small></div>
+    <div><span>03</span><strong>比较并验证</strong><small>海外案例 · 国内对照 · 最小实验</small></div>
+  </div></section>
+  <div class="quick-grid">${quick.map(([view,title,sub,tone])=>`<a class="quick" href="#${view}"><span class="quick-icon ${tone}">${icon(links[view][1])}</span><span><strong>${title}</strong><small>${sub}</small></span>${icon('arrow')}</a>`).join('')}</div>`+
+  section('机会地图','研究方向随公开案例扩展，地区和模式都可以筛选。',
+    `<div class="opportunity-tracks">${incomeModes.map(([name,desc,mark])=>`<a class="panel opportunity-track" href="#income/${encodeURIComponent(name)}"><span class="quick-icon">${icon(mark)}</span><span><strong>${esc(name)}</strong><small>${esc(desc)}</small></span>${icon('arrow')}</a>`).join('')}</div>`,
+    jump('income','查看案例'))+
+  section('近期收入线索','原文、观察日期、收费方式和验证思路都可回查。',
+    fresh.incomeEntries.length?feedRows(fresh.incomeEntries.slice(0,4),'incomeRecord'):incomeEmpty(),jump('income','全部机会'))+
+  section('近期游戏发现','按平台查看来源图片、玩法线索和验证建议。',gameItems.length?discoveryCards(highlights(gameItems)):cards(examples.slice(0,3).map(gameCard)),jump('radar','按平台浏览'))+
+  section('开发者在聊什么','查看公开开发日志、开源项目和社区讨论。',devItems.length?discoveryCards(highlights(devItems)):cards(signals.slice(0,3).map(signalCard)),jump('signals','查看开发者动态'))+
+  section('游戏专题','把游戏作为一类收入机会，观察各题材、玩法和平台的发行与商业模式。',
+    rows([
+      {title:'游戏雷达与开发复盘',desc:'浏览海外和国内的独立作品、榜单、试玩和作者经验。',mark:'game',action:jump('radar','看作品样本')},
+      {title:'发行平台',desc:'核对网页试玩、移动小游戏和 PC 商店的不同准入条件。',mark:'flag',action:jump('platforms','比较渠道')},
+      {title:'新手路线与资料库',desc:'从玩法测试到发布验收，可继续按阶段找工具、源码和素材。',mark:'book',action:jump('learn','打开路线')},
+    ]),jump('ideas','看 MVP 候选'));
 };
 const radar = () => {
   const current = fresh.entries.filter(x=>x.category==='game');
@@ -225,17 +266,38 @@ const resourceCard = (item) => {
   return card({type:'resource',id:item.id,title:item.title,desc:item.summary,badge:item.category,
     label:local.resourceBookmarks[item.id]?'已收藏':item.license,tags:[],image:imageUrl(item.image),alt:item.imageAlt??'',mark,tone,cta:item.prompt?'打开与复制':'使用方法'});
 };
+const learningRow = (item) => ({
+  title:item.title,desc:item.summary,mark:'book',badge:local.resourceBookmarks[item.id]?'已收藏':item.category,
+  action:open('resource',item.id,'看练习与来源'),
+});
+const learn = () => {
+  const stage = learning.stages.find(item=>item.id===filters.learn);
+  const items = learning.items.filter(item=>item.stage===stage.id);
+  const stageButtons = learning.stages.map((item,index)=>`<button type="button" class="learning-stage" data-filter="learn" data-value="${esc(item.id)}" aria-pressed="${item.id===stage.id}"><span>${String(index+1).padStart(2,'0')}</span><strong>${esc(item.title)}</strong></button>`).join('');
+  return heading('01 / FIRST GAME','新手做游戏','从第一个点子做到别人能试玩的版本。按阶段找方法、工具和练习，每项都附验收方法与原始出处。')+
+    `<div class="learning-stages filters" role="group" aria-label="开发阶段">${stageButtons}</div>`+
+    `<section class="panel learning-intro" aria-label="阶段目标"><div><div class="eyebrow">这一阶段 / ${items.length} 项</div><h2>${esc(stage.title)}</h2>${paragraph(stage.intro)}</div><div class="learning-deliverable"><strong>完成时留下</strong>${paragraph(stage.deliverable)}</div></section>`+
+    section('练习与参考','从这一阶段的第一项开始，或按手头的问题选一项。',rows(items.map(learningRow)))+
+    section('这一专题的出处',`核对日期 ${esc(learning.reviewedAt)} · OhMyGame ${esc(learning.upstreamVersion)}。原始工作流、官方文档与探索台整理的练习在条目里分别注明。`,
+      `<div class="dialog-links">${ext(learning.source.url,learning.source.label,'button quiet')}${ext(learning.release.url,learning.release.label,'button quiet')}${jump('library','其他素材与工具','button quiet')}</div>`);
+};
 const library = () => {
   const selected = filters.library;
   const items = resources.filter(item=>selected==='全部'||selected===item.category||(selected==='已收藏'&&local.resourceBookmarks[item.id]));
-  const previews = items.filter(item=>imageUrl(item.image));
-  const textItems = items.filter(item=>!imageUrl(item.image));
+  const regular = items.filter(item=>!item.stage);
+  const lessons = items.filter(item=>item.stage);
+  const previews = regular.filter(item=>imageUrl(item.image));
+  const textItems = regular.filter(item=>!imageUrl(item.image));
   const resourcesView = (previews.length?cards(previews.map(resourceCard)):'')+
     (textItems.length?`${previews.length?'<h3 class="watch-subheading">文档、工具与其他资料</h3>':''}${cards(textItems.map(resourceCard))}`:'');
   return heading('01 / GAME DEVELOPMENT LIBRARY','游戏开发资料库','找能直接使用的素材和提示词，也能按用途查源码、工具与 Skill。')+
+    banner('book',`<strong>第一次做游戏？</strong> 新手路线把 ${learning.items.length} 项资料按开发阶段整理。 ${jump('learn','打开新手路线')}`)+
     `<div class="cards two library-feature">${resourceGroups.map(({data,mark,tone,label})=>`<article class="panel library-lead"><span class="quick-icon ${tone}">${icon(mark)}</span><div>${pill(label)}<h3>${esc(data.overview.title)}</h3>${paragraph(data.overview.summary)}${paragraph(data.overview.usage)}<p class="license-note">${esc(data.overview.licenseNote)}</p>${ext(data.overview.url,'打开原站')}</div></article>`).join('')}</div>`+
-    section('可调用资料',`核对于 ${esc(kit.reviewedAt)}。收藏保存在本机浏览器。`,
-      filterButtons('library',['素材','源码','Skill','Prompt','工具','已收藏'])+(resourcesView||empty('还没有收藏的资料。打开资料详情即可收藏。')));
+    section('可调用资料','查看每条资料的出处与核对日期。收藏保存在本机浏览器。',
+      filterButtons('library',['素材','源码','Skill','Prompt','工具','已收藏'])+
+      resourcesView+
+      (lessons.length?`<details class="panel learning-library" ${selected==='全部'?'':'open'}><summary>新手路线资料（${lessons.length} 项）</summary>${rows(lessons.map(learningRow))}</details>`:'')+
+      (items.length?'':empty('还没有收藏的资料。打开资料详情即可收藏。')));
 };
 const content = () => heading('02 / CREATOR STUDIO','小红书 AI 内容','两套可以直接审阅的稿件。用可复现操作、原创素材和清楚的 AI 声明说明做法。')+
   cards(creator.notes.map(draftCard),'two')+
@@ -243,18 +305,64 @@ const content = () => heading('02 / CREATOR STUDIO','小红书 AI 内容','两�
   section('同类笔记观察','2026-11-07 小红书站内搜索样本，点赞数为当时页面展示。',rows(kit.creator.sources.map(x=>({title:x.title,desc:x.summary,mark:'film',badge:x.tag}))),ext(kit.creator.sampleSearch,'打开站内搜索'))+
   section('发布前检查',`规则来源核对于 ${esc(creator.checkedAt)}。站内细则与发布界面按账号实际情况复核。`,
     rows(creator.rules.map(x=>({title:x.title,desc:x.detail,mark:'book',action:ext(x.url,x.source?'查看依据':'打开入口')}))));
-const income = () => heading('03 / VALIDATION LAB','AI 收入实验','从电脑能交付的具体服务开始，用一个小样例测试付费意愿，记录实际工时和工具成本。')+
-  cards(creator.experiments.map(incomeCard))+
+const methods = () => {
+  const inputCount = methodStudy.sources.filter(item=>item.group==='原始输入').length;
+  const selected = methodStudy.sources.filter(item=>filters.methodSource==='全部'||item.group===filters.methodSource);
+  const latest = fresh.entries.filter(item=>item.category==='creator');
+  return heading('METHODS LAB','方法实验室','从原文找出真正起作用的步骤，沿作者和独立案例再查一层，然后拿一个不同领域的任务验证。')+
+    banner('book',`<strong>${esc(methodStudy.observedOn)} 专题</strong>　${inputCount} 条给定来源 · ${methodStudy.sources.length-inputCount} 条延伸出处 · ${methodStudy.cases.length} 个待验证的新做法`)+
+    section('把方法用到别处','打开每个做法，可对照出处、国内外载体、验收指标和适用条件。',
+      cards(methodStudy.cases.map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,
+        label:'可测试方案',mark:item.mark,tone:'violet',cta:'看做法与实验'}))))+
+    section('来源、追读与对照',esc(methodStudy.coverage),
+      filterButtons('methodSource',methodSourceGroups,'来源类型')+
+      rows(selected.map(item=>({title:item.title,desc:`${item.by} · ${item.note}`,mark:item.group==='原始输入'?'link':'book',
+        badge:item.access,action:open('methodSource',item.id,'出处与启发')}))))+
+    (latest.length?section('持续方法记录','后续研究中有出处的方法与验证线索。',feedRows(latest)):'');
+};
+const incomeEmpty = () => empty(feedState==='loading'?'正在读取机会记录…':feedState==='unavailable'?'机会记录暂不可读取，稍后刷新页面可重试。':'机会库会持续收录有原始出处的案例。');
+const income = () => {
+  const selected = fresh.incomeEntries.filter(item=>{
+    const {market,mode} = incomeTags(item);
+    return (filters.incomeMarket==='全部'||filters.incomeMarket===market)&&(filters.incomeMode==='全部'||filters.incomeMode===mode);
+  });
+  return heading('GLOBAL INCOME RESEARCH','网络收入机会库','研究不同市场的真实收入结构。对照客户、渠道、收费、成本和准入，给每个值得学的案例留一个可验证的问题。')+
+  section('收入案例','地区按案例面向的市场或平台归类。此处显示最近 50 条收入研究，包含海外、国内和跨境样本。',`
+    <div class="opportunity-filter"><span>地区</span>${filterButtons('incomeMarket',incomeMarkets,'按地区筛选')}</div>
+    <div class="opportunity-filter"><span>模式</span>${filterButtons('incomeMode',incomeModes.map(([name])=>name),'按收入模式筛选')}</div>`+
+    (selected.length?feedRows(selected,'incomeRecord'):fresh.incomeEntries.length?empty('这个筛选下暂无案例，可切换地区或模式。'):incomeEmpty()),
+    jump('sources','最近研究状态'))+
+  section('AI 服务验证','用一个可交付的小样例测试付费意愿，记录实际工时和工具成本。',cards(creator.experiments.map(incomeCard)))+
   section('如何记账','一条记录对应一次沟通或交付。',rows([
     {title:'需求',desc:'客户是谁、手工流程卡在哪里、同类问题多久出现一次。',mark:'search'},
     {title:'交付',desc:'记录实收、工具费用、制作和返工时间，便于算每小时收益。',mark:'book'},
     {title:'复盘',desc:'按各自实验的成功条件和停止条件，决定继续、缩小范围或换方向。',mark:'radar'},
   ]));
+};
 const dateText = (value) => {
   const date = new Date(value);
   return Number.isNaN(+date) ? String(value??'') : new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',dateStyle:'medium',timeStyle:'short'}).format(date);
 };
-const feedRows = (items) => rows(items.map(item=>({title:item.title,desc:`${item.platform} · ${item.observedOn} · ${item.summary}`,mark:item.category==='game'?'game':'bulb',action:open('feed',item.id,'查看记录')})));
+const feedRows = (items,type='feed') => rows(items.map(item=>{
+  const tags = item.category==='income' ? incomeTags(item) : null;
+  return {title:item.title,desc:`${item.platform} · ${item.observedOn} · ${item.summary}`,mark:tags?'coin':item.category==='game'?'game':'bulb',
+    badge:tags?`${tags.market} · ${tags.mode}`:undefined,action:open(type,item.id,'查看记录')};
+}));
+const feedDetail = (item) => {
+  const notes = [];
+  const sources = [ext(item.sourceUrl,'查看原始来源','button quiet')];
+  for (const line of (item.detail??'').split('\n')) {
+    const source = line.match(/^来源 (.+) (https?:\/\/\S+)$/);
+    if (source) sources.push(ext(source[2],source[1],'button quiet'));
+    else if (line && !(item.category==='income'&&/^(市场|模式) /.test(line))) notes.push(paragraph(line));
+  }
+  const tags = item.category==='income'?incomeTags(item):null;
+  return panel(esc(item.platform)+' · '+esc(item.observedOn),paragraph(item.summary))+
+    (tags?paragraph(tags.market+' · '+tags.mode):'')+
+    (notes.length?panel('分析与下一步',notes.join('')):'')+
+    panel('来源',`<div class="dialog-links">${sources.join('')}</div>`);
+};
+const runStatus = {complete:'核对完成',partial:'部分覆盖',no_change:'无新增'};
 const monitorRows = () => {
   if (!monitor.sources.length) return empty(monitorState==='loading'?'正在读取采集状态…':monitorState==='unavailable'?'采集状态暂不可读取。':'等待首次采集。');
   const states = {ok:'采集成功',stale:'沿用上次结果',error:'暂未取得结果',manual:'人工观察'};
@@ -265,30 +373,42 @@ const monitorRows = () => {
   })));
 };
 const sources = () => heading('04 / EVIDENCE LOG','来源与更新','查每个渠道能看到的数据、是否需要授权，以及最近的研究写入状态。')+
-  section('自动监测状态','每 6 小时检查一次。失败时会标明状态并保留上次成功结果。',monitorRows())+
-  banner('radar',fresh.lastRun?`<strong>最近研究 ${esc(dateText(fresh.lastRun.finishedAt))}</strong>　${esc(fresh.lastRun.note)}`:
+  section(isMonitorSnapshot()?'ECS 采集发布快照':'自动监测状态',isMonitorSnapshot()?`采集于 ${esc(dateStamp(monitor.checkedAt))}（北京时间）。此处展示已发布的采集结果。`:monitorState==='ready'?'每 6 小时检查一次。失败时会标明状态并保留上次成功结果。':'查看各来源的采集状态。',monitorRows())+
+  banner('radar',fresh.lastRun?`<strong>最近研究 ${esc(dateText(fresh.lastRun.finishedAt))} · ${esc(runStatus[fresh.lastRun.status]??fresh.lastRun.status)}</strong>　${esc(fresh.lastRun.note)}`:
     feedState==='loading'?'<strong>正在读取持续研究记录…</strong>':feedState==='ready'?'<strong>研究记录可接收更新。</strong> 等待首条持续研究记录。': '<strong>持续研究记录暂不可读取。</strong> 当前可浏览已核验的研究快照。')+
-  (fresh.entries.length?feedRows(fresh.entries):'')+
-  section('主要监测渠道','应用内、授权来源和公开网页分开记录。',rows([
+  section('研究范围与口径','每天轮换收入模式，优先找海外作者和平台的一手证据。',rows([
+    {title:'周一至周四',desc:'依次看数字产品与素材、软件和开源商业化、内容与会员、服务与接单。',mark:'radar'},
+    {title:'周五至周日',desc:'依次看电商与联盟、不同题材和平台的游戏、新出现的收入模式与跨市场对照。',mark:'radar'},
+    {title:'跨市场对照',desc:'区分标价、成交、毛收入和净收入，比较支付与资格、语言获客、成本和交付工时。',mark:'book'},
+  ]),jump('methods','看方法研究和出处'))+
+  (fresh.entries.length?section('近期研究记录','打开记录查看日期、证据口径、实验假设和原始出处。',feedRows(fresh.entries)):'')+
+  section('游戏专题监测渠道','应用内、授权来源和公开网页分开记录。',rows([
     ...games.platforms.map(x=>({title:x.name,desc:x.monitor,badge:x.status,mark:'radar',action:ext(x.source.url,'来源入口')})),
     {title:'X',desc:'开发者帖子。手动检索或具备相应访问权限后接入搜索 API。',badge:'待授权',action:ext('https://docs.x.com/x-api/posts/search/introduction','API 文档')},
     {title:'GitHub',desc:'公开仓库、独立游戏样例、Game Jam 公告。优先记录原文和许可证。',badge:'公开来源',action:ext('https://github.blog/open-source/gaming/','打开来源')},
   ]))+
-  section('扩展来源与历史记录','来源覆盖作品样本、玩家社区和开发者复盘。',rows((legacy.sources??[]).map(x=>({title:x.name,desc:x.limit,badge:x.status,action:ext(x.url,'打开来源')}))));
+  section('扩展来源与历史记录','来源覆盖作品样本、玩家社区和开发者复盘。',rows([
+    {title:learning.source.label,desc:`新手做游戏专题 · ${learning.upstreamVersion} · ${learning.reviewedAt} 核对`,badge:'版本固定',mark:'book',action:ext(learning.source.url,'打开出处')},
+    ...(legacy.sources??[]).map(x=>({title:x.name,desc:x.limit,badge:x.status,action:ext(x.url,'打开来源')})),
+  ]));
 const tasks = () => heading('04 / WORK NOTES','工作笔记','集中记录时间、技能、预算和当前可用的平台账号。笔记和候选方案保存在此浏览器。')+
   `<div class="panel"><div class="form-fields"><label for="notes">我的约束与观察</label><textarea id="notes" rows="5" placeholder="例如每周可投入 5 小时、先做手机竖屏原型">${esc(local.notes)}</textarea><div class="dialog-links"><button type="button" class="button primary" data-action="save-note">保存笔记</button><button type="button" class="button quiet" data-action="export">导出研究与笔记</button></div></div></div>`+
   section('我的候选','可以将确认文案带回对话。',mvp.some(x=>local.shortlist[x.id])?rows(mvp.filter(x=>local.shortlist[x.id]).map(x=>({title:x.title,desc:x.pitch,badge:'待手动确认',action:open('idea',x.id,'看范围')}))):empty('还没有加入候选的方向。'),jump('ideas','比较方向'))+
   section('原研究计划','保留已有任务及本地进度。',rows((legacy.tasks??[]).map(x=>({title:x.title,desc:x.output,badge:x.locked?'必须手动确认':({todo:'待开始',inprogress:'研究中',waiting:'待确认',paused:'已暂停',done:'本地完成'}[local.states?.[x.id]??x.status]||x.priority),mark:'book',action:open('task',x.id,'看任务')}))));
-const views = {overview,radar,signals:inspiration,platforms,ideas,library,content,income,sources,tasks};
+const views = {overview,radar,signals:inspiration,platforms,ideas,learn,library,content,methods,income,sources,tasks};
 let active = 'overview';
 function render(reset=false) {
-  const route = location.hash.slice(1).split('/')[0];
+  const [route,mode] = location.hash.slice(1).split('/');
   if (route==='main') return;
   const target = aliases[route] ?? route;
-  active = views[target] ? target : 'overview';
+  if (target==='income'&&(reset||active!=='income')) {
+    filters.incomeMode = incomeModes.find(([name])=>encodeURIComponent(name)===mode)?.[0]??'全部';
+    filters.incomeMarket = '全部';
+  }
+  active = Object.hasOwn(views,target) ? target : 'overview';
   $('#nav').innerHTML = groups.map(([caption,keys])=>`<div class="nav-group"><div class="nav-caption">${caption}</div>${keys.map(name=>`<a class="nav-link" href="#${name}" ${name===active?'aria-current="page"':''}>${icon(links[name][1])}${links[name][0]}</a>`).join('')}</div>`).join('');
   $('#breadcrumb').textContent = links[active][0];
-  $('#date-status').textContent = monitor.checkedAt ? '最近采集 · '+dateStamp(monitor.checkedAt) : '研究快照 · '+games.reviewedAt.slice(5).replace('-','/');
+  $('#date-status').textContent = monitor.checkedAt ? (isMonitorSnapshot()?'发布快照 · ':'最近采集 · ')+dateStamp(monitor.checkedAt) : '研究快照 · '+games.reviewedAt.slice(5).replace('-','/');
   document.title = links[active][0]+' · 探索台';
   $('#main').innerHTML = views[active]();
   if (reset) {
@@ -315,12 +435,19 @@ const detailViews = {
     `<div class="dialog-links">${ext(item.source.url,item.source.label,'button quiet')}${item.secondary?ext(item.secondary.url,item.secondary.label,'button quiet'):''}</div>`],
   platform:[games.platforms,'发行平台',item=>
     panel('适用场景和接入条件',paragraph(item.description))+panel('监测方式',paragraph(item.monitor))+
-    `<div class="dialog-links">${ext(item.source.url,item.source.label,'button quiet')}${item.secondary?ext(item.secondary.url,item.secondary.label,'button quiet'):''}</div>`],
+    (item.requirements?panel('包体与兼容性',paragraph(item.requirements)):'')+
+    (item.test?panel('建议的首次试玩验证',paragraph(item.test)):'')+
+    (item.commercial?panel('商业化能力',paragraph(item.commercial)):'')+
+    `<div class="dialog-links">${ext(item.source.url,item.source.label,'button quiet')}${item.secondary?ext(item.secondary.url,item.secondary.label,'button quiet'):''}${(item.sources??[]).map(source=>ext(source.url,source.label,'button quiet')).join('')}</div>`],
   idea:[mvp,'MVP 设计',item=>ideaDetail(item,true)],
   concept:[games.concepts,'备选灵感',item=>ideaDetail(item,false)],
   resource:[resources,'游戏开发资料',item=>
-    referenceFigure(item)+panel('适用场景',paragraph(item.summary))+panel('怎么用',paragraph(item.usage))+
-    panel('来源与许可',paragraph(item.license)+`<div class="dialog-links">${ext(item.url,'打开原始资源','button quiet')}${ext(item.licenseUrl,'核对许可','button quiet')}${ext(item.downloadUrl,'下载官方 ZIP','button quiet')}</div>`)+
+    referenceFigure(item)+
+    (item.stage?paragraph(`新手做游戏 · ${stageTitles[item.stage]} · ${item.reviewedAt} 核对资料，练习待实测`):'')+
+    panel('适用场景',paragraph(item.summary))+panel('怎么用',paragraph(item.usage))+
+    (item.verify?panel('怎么验收',paragraph(item.verify)):'')+
+    (item.limit?panel('使用条件与证据范围',paragraph(item.limit)):'')+
+    panel('来源与许可',paragraph(item.license)+(item.sourceNote?paragraph(item.sourceNote):'')+`<div class="dialog-links">${ext(item.url,item.sourceLabel||'打开原始资源','button quiet')}${(item.sources??[]).map(source=>ext(source.url,source.label,'button quiet')).join('')}${ext(item.licenseUrl,'核对许可','button quiet')}${ext(item.downloadUrl,'下载官方 ZIP','button quiet')}</div>`)+
     (item.prompt?panel('可复制的调用文本',`<pre class="prompt-copy">${esc(item.prompt)}</pre>`):'')+
     `<div class="dialog-links">${item.prompt?`<button type="button" class="button primary" data-action="copy-resource" data-id="${esc(item.id)}">复制调用文本</button>`:''}<button type="button" class="button quiet" data-action="bookmark-resource" data-id="${esc(item.id)}">${local.resourceBookmarks[item.id]?'取消收藏':'收藏到本机'}</button></div>`],
   draft:[creator.notes,'小红书样稿',item=>
@@ -333,9 +460,20 @@ const detailViews = {
   income:[creator.experiments,'AI 收入实验',item=>
     panel('面向谁',paragraph(item.audience))+panel('可交付',paragraph(item.deliverable))+
     panel('第一轮实验',paragraph(item.test))+panel('通过条件',paragraph(item.metric))+panel('何时调整',paragraph(item.stop))],
-  feed:[fresh.entries,'持续研究记录',item=>
-    panel(esc(item.platform)+' · '+esc(item.observedOn),paragraph(item.summary))+
-    (item.detail?panel('分析与下一步',paragraph(item.detail)):'')+ext(item.sourceUrl,'查看原始来源','button quiet')],
+  methodCase:[methodStudy.cases,'方法实验 · 待验证',item=>
+    paragraph(item.summary)+
+    panel('从原文提炼的做法',`<div class="method-evidence">${item.evidence.map(proof=>`<div>${paragraph(proof.text)}<div class="dialog-links">${methodSourceLinks(proof.refs)}</div></div>`).join('')}</div>`)+
+    panel('跨平台和跨行业用法',rows(item.applications.map(x=>({title:x.title,desc:x.detail,mark:'spark'}))))+
+    panel('最小验证',paragraph(item.test))+
+    panel('适用条件',paragraph(item.boundary))+
+    `<button type="button" class="button quiet" data-action="copy-method" data-id="${esc(item.id)}">复制验证步骤</button>`],
+  methodSource:[methodStudy.sources,'方法研究来源',item=>
+    panel(esc(`${item.by} · ${methodStudy.observedOn} · ${item.access}`),paragraph(item.note))+
+    (item.limit?panel('核对范围',paragraph(item.limit)):'')+
+    (item.next?panel('可继续尝试',paragraph(item.next)):'')+
+    `<div class="dialog-links">${ext(item.url,'打开原始链接','button quiet')}${methodSourceLinks(item.refs??[])}</div>`],
+  incomeRecord:[fresh.incomeEntries,'收入机会',feedDetail],
+  feed:[fresh.entries,'持续研究记录',feedDetail],
   monitor:[monitorDetails,'持续监测',item=>{
     const source = monitor.sources.find(source=>source.id===item.sourceId);
     const game = monitorKind(item)==='game';
@@ -405,7 +543,7 @@ async function copyText(text) {
   }
 }
 function exportResearch() {
-  const blob = new Blob([JSON.stringify({legacy,games,creator,mvp,meow,resources,research:fresh,monitor,local},null,2)],{type:'application/json'});
+  const blob = new Blob([JSON.stringify({legacy,games,creator,mvp,meow,resources,learningStages:learning.stages,methods:methodStudy,research:fresh,monitor,local},null,2)],{type:'application/json'});
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
@@ -434,6 +572,10 @@ const actions = {
     const item = creator.notes.find(x=>x.id===id);
     if(item)copyText(item.caption+'\n\n'+item.disclosure);
   },
+  'copy-method':id => {
+    const item = methodStudy.cases.find(x=>x.id===id);
+    if(item)copyText(item.title+'\n\n'+item.test+'\n\n'+item.boundary);
+  },
   'copy-resource':id => {
     const item = resources.find(x=>x.id===id);
     if(item?.prompt)copyText(item.prompt);
@@ -441,7 +583,7 @@ const actions = {
   'bookmark-resource':id => {
     local.resourceBookmarks[id] = !local.resourceBookmarks[id];
     const saved = persist();
-    if(active==='library')$('#main').innerHTML=library();
+    if(active==='library'||active==='learn')$('#main').innerHTML=views[active]();
     display('resource',id,false);
     detail.querySelector('[data-action=bookmark-resource]').focus();
     if(saved)notify(local.resourceBookmarks[id]?'已收藏到本机':'已取消收藏');
@@ -450,9 +592,10 @@ const actions = {
 function showSearchResults() {
   const terms = searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const hits = Object.entries(detailViews).flatMap(([type,[items,label]])=>items.filter(item=>{
-    const text = JSON.stringify(item).toLowerCase();
+    if (type==='feed'&&item.category==='income') return false;
+    const text = (JSON.stringify(item)+' '+(stageTitles[item.stage]??'')).toLowerCase();
     return terms.every(term=>text.includes(term));
-  }).map(item=>({type,id:item.id,title:item.title??item.name,label}))).slice(0,12);
+  }).map(item=>({type,id:item.id,title:item.title??item.name,label:item.stage?'新手做游戏':label}))).slice(0,12);
   $('#search-results').innerHTML = hits.length ? hits.map(item=>`<button type="button" data-detail="${item.type}" data-id="${esc(item.id)}"><strong>${esc(item.title)}</strong>${pill(item.label,'gray')}</button>`).join('') : empty('没有匹配结果，试试平台或玩法关键词。');
 }
 $('#search-open').innerHTML = icon('search');
@@ -475,9 +618,8 @@ document.addEventListener('click',event=>{
   const filter = event.target.closest('[data-filter]');
   if(filter){
     filters[filter.dataset.filter]=filter.dataset.value;
-    const index = [...filter.parentElement.children].indexOf(filter);
     $('#main').innerHTML = views[active]();
-    $('#main .filters').children[index]?.focus({preventScroll:true});
+    $(`#main [data-filter="${CSS.escape(filter.dataset.filter)}"][aria-pressed="true"]`)?.focus({preventScroll:true});
     return;
   }
   const button = event.target.closest('[data-detail]');
@@ -501,10 +643,17 @@ async function loadFeed(path) {
   return data;
 }
 const refreshFeedView = () => {
-  if(['overview','radar','signals','sources'].includes(active) && !detail.open && !search.open && !$('#main').contains(document.activeElement)) render();
+  const main = $('#main');
+  const focused = document.activeElement;
+  const filter = focused?.dataset?.filter;
+  if (!['overview','radar','signals','methods','income','sources'].includes(active) ||
+      detail.open || search.open || (!filter && focused!==main && main.contains(focused))) return;
+  render();
+  if (filter) main.querySelector('[data-filter="'+CSS.escape(filter)+'"][aria-pressed="true"]')?.focus({preventScroll:true});
 };
-void loadFeed('/api/research').then(data=>{
+void loadFeed('/api/research?include=income').then(data=>{
   fresh.entries.push(...data.entries);
+  fresh.incomeEntries.push(...(Array.isArray(data.incomeEntries)?data.incomeEntries:data.entries.filter(item=>item.category==='income')));
   fresh.lastRun = data.lastRun;
   feedState = 'ready';
 }).catch(()=>{feedState='unavailable';}).finally(refreshFeedView);
@@ -515,5 +664,6 @@ void loadFeed('/api/monitor').then(data=>{
   monitorDetails.push(...monitor.entries,...monitor.history);
   monitor.sources = data.sources;
   monitor.checkedAt = data.checkedAt;
+  monitor.mode = data.mode==='release-snapshot'?data.mode:null;
   monitorState = 'ready';
 }).catch(()=>{monitorState='unavailable';}).finally(refreshFeedView);

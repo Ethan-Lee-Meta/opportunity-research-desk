@@ -41,7 +41,7 @@ const toolDefinitions = [
   },
   {
     name: 'game_resources',
-    description: '查询探索台游戏开发资料库。按类型或关键词搜索素材、源码、Skill、Prompt、工具。用结果的 id 读取完整许可、下载链接和调用提示词。',
+    description: '查询探索台游戏开发资料库和新手路线。可按类型、关键词或阶段名称查询。用结果的 id 读取来源、许可、验收方法和调用提示词。',
     inputSchema: {
       type: 'object',
       additionalProperties: false,
@@ -89,14 +89,23 @@ function plainObject(value) {
 }
 
 function readGameResources(input = {}) {
+  const learningAsset = assets['/game-learning.json'];
+  const learning = learningAsset ? JSON.parse(learningAsset.data) : { stages: [], items: [] };
+  const stageTitles = Object.fromEntries(learning.stages.map(stage => [stage.id,stage.title]));
   const items = ['/followup-git.json','/followup-forge.json','/followup-kit.json']
-    .flatMap(path => JSON.parse(assets[path].data).items);
-  if (input.id) return {item:items.find(item => item.id === input.id) ?? null};
-  const query = typeof input.query === 'string' ? input.query.trim().toLowerCase() : '';
-  const matches = items.filter(item => (!input.category || item.category === input.category) &&
-    (!query || [item.id,item.title,item.summary,item.usage,item.license].join(' ').toLowerCase().includes(query)));
-  return {total:matches.length,items:matches.slice(0,8).map(({id,title,category,summary,license,url,prompt}) =>
-    ({id,title,category,summary,license,url,hasPrompt:!!prompt}))};
+    .flatMap(path => JSON.parse(assets[path].data).items).concat(learning.items);
+  if (input.id) {
+    const item = items.find(resource => resource.id === input.id);
+    return {item:item?.stage ? {...item,stageTitle:stageTitles[item.stage]} : item ?? null};
+  }
+  const terms = typeof input.query === 'string' ? input.query.trim().toLowerCase().split(/\s+/).filter(Boolean) : [];
+  const matches = items.filter(item => {
+    if (input.category && item.category !== input.category) return false;
+    const searchable = [item.id,item.title,item.summary,item.usage,item.license,item.collection,item.keywords,stageTitles[item.stage]].join(' ').toLowerCase();
+    return terms.every(term => searchable.includes(term));
+  });
+  return {total:matches.length,items:matches.slice(0,8).map(({id,title,category,summary,license,url,prompt,stage,reviewedAt}) =>
+    ({id,title,category,summary,license,url,hasPrompt:!!prompt,...(stage?{stageTitle:stageTitles[stage],reviewedAt}:{})}))};
 }
 
 function normalizeEntry(value, index) {
@@ -132,19 +141,22 @@ function normalizeEntry(value, index) {
   };
 }
 
-async function readResearch(db) {
-  const [entries, runs] = await db.batch([
-    db.prepare(`
-      SELECT id, category, platform, title, summary, source_url AS sourceUrl,
-             observed_on AS observedOn, detail, updated_at AS updatedAt
-      FROM research_entries ORDER BY observed_on DESC, updated_at DESC, id DESC LIMIT 50
-    `),
+async function readResearch(db, includeIncome = false) {
+  const selectEntries = `
+    SELECT id, category, platform, title, summary, source_url AS sourceUrl,
+           observed_on AS observedOn, detail, updated_at AS updatedAt
+    FROM research_entries`;
+  const latest = 'ORDER BY observed_on DESC, updated_at DESC, id DESC LIMIT 50';
+  const queries = [
+    db.prepare(`${selectEntries} ${latest}`),
     db.prepare(`
       SELECT status, note, finished_at AS finishedAt, entry_count AS entryCount
       FROM research_last_run WHERE id = 1
     `),
-  ]);
-  return { entries: entries.results, lastRun: runs.results[0] ?? null };
+  ];
+  if (includeIncome) queries.push(db.prepare(`${selectEntries} WHERE category = 'income' ${latest}`));
+  const [entries, runs, income] = await db.batch(queries);
+  return { entries: entries.results, lastRun: runs.results[0] ?? null, ...(income ? { incomeEntries: income.results } : {}) };
 }
 
 async function writeResearch(db, input) {
@@ -249,7 +261,7 @@ async function handleMcp(request, env) {
 }
 
 export async function handleResearch(request, env) {
-  const path = new URL(request.url).pathname;
+  const { pathname: path, searchParams } = new URL(request.url);
   if (path === '/mcp') return handleMcp(request, env);
   if (path !== '/api/research') return null;
   if (request.method === 'POST') {
@@ -268,7 +280,7 @@ export async function handleResearch(request, env) {
     return new Response(null, { status: 405, headers: { allow: 'GET, POST' } });
   }
   try {
-    return json(await readResearch(env.DB));
+    return json(await readResearch(env.DB, searchParams.get('include') === 'income'));
   } catch {
     return json({ error: '研究数据库暂不可用。' }, 503);
   }

@@ -1,0 +1,843 @@
+{
+  "reviewedAt": "2026-11-08",
+  "upstreamVersion": "v0.0.0-beta.5.5",
+  "source": {
+    "label": "WhiteTowerAI · OhMyGame 文档索引",
+    "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/README.md"
+  },
+  "release": {
+    "label": "Beta 5.5 发布记录",
+    "url": "https://github.com/WhiteTowerAI/ohmygame/releases/tag/v0.0.0-beta.5.5"
+  },
+  "stages": [
+    {
+      "id": "plan",
+      "title": "选题与原型",
+      "intro": "确定玩家在一局里反复做什么，以及这一局为什么值得重来。",
+      "deliverable": "一页玩法说明、一关可重玩的灰盒和一张首轮试玩记录。"
+    },
+    {
+      "id": "engine",
+      "title": "引擎与工程",
+      "intro": "先确定设备、输入和发行目标，再决定要用的工具。",
+      "deliverable": "一种运行方式、一套清楚的工程结构，以及能从开局操作到重开的版本。"
+    },
+    {
+      "id": "levels",
+      "title": "关卡与手感",
+      "intro": "把关卡当成可验证的数据，逐次调整难度、反馈和输入。",
+      "deliverable": "三个可解关卡或三个动作场景、一份参数表、至少一条可复现的失败记录。"
+    },
+    {
+      "id": "assets",
+      "title": "美术与音频",
+      "intro": "从可用的角色、界面和反馈入手，把每个文件的出处和游戏内用途记下来。",
+      "deliverable": "一套进了引擎的素材、实际尺寸预览，以及源文件与许可台账。"
+    },
+    {
+      "id": "qa",
+      "title": "试玩与优化",
+      "intro": "按玩家的操作顺序验收，用日志和实机画面定位问题。",
+      "deliverable": "版本、机型、操作步骤、结果、日志及代表性画面齐全的试玩记录。"
+    },
+    {
+      "id": "release",
+      "title": "发布与变现",
+      "intro": "选一个能触达目标玩家的渠道，按打包、预览、审核和上线分别检查。",
+      "deliverable": "一个候选渠道、一份发行检查表和一个待验证的变现假设。"
+    },
+    {
+      "id": "manage",
+      "title": "管理与扩展",
+      "intro": "先能恢复版本，再把 AI、插件和互动叙事接进自己的流程。",
+      "deliverable": "可恢复的工程备份、AI 任务模板及独立的实验副本。"
+    }
+  ],
+  "items": [
+    {
+      "id": "learn-one-page",
+      "stage": "plan",
+      "category": "Prompt",
+      "title": "一页策划：先说清核心循环",
+      "summary": "把点子写成玩家目标、一个主要动作、即时反馈、胜负和重开。",
+      "usage": "用一句话描述玩家在做什么。画出开局、操作中和结算三屏，写下首版只做的一种玩法，以及哪项结果会让你决定继续。",
+      "verify": "交给一个没参与的人。他能说出怎么赢、第一步点哪里、失败后怎么再来。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-studio/SKILL.md",
+      "sourceLabel": "Game Studio · 从设计到试玩",
+      "sources": [
+        {
+          "label": "Game Foundations · 实现前检查",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-foundations/SKILL.md"
+        }
+      ],
+      "prompt": "把【点子】写成一页游戏策划。目标设备是【设备】，每局预计【时长】。请给核心动作、反馈、胜负、重开、三屏草图说明、一个完整关卡和最小素材清单。把已核对的来源、你的设计推断和待测假设分别标明。先交设计供我确认。",
+      "keywords": "游戏策划 GDD MVP 核心循环 选题"
+    },
+    {
+      "id": "learn-graybox",
+      "stage": "plan",
+      "category": "Skill",
+      "title": "灰盒原型：一关先做成可玩",
+      "summary": "用方块和简单标记搭一关，尽快看到输入、规则和重试是否成立。",
+      "usage": "先定一个主动作、一个目标和一个失败条件。例如点一次把方块推到停点，再决定下一次点谁。准备一条成功路径、一条卡住的路径和重置入口。",
+      "verify": "从启动到通关能走完，故意走错也能得到明确反馈并在一键后重试。把尚未实现的内容记在范围清单里。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-studio/SKILL.md",
+      "sourceLabel": "Game Studio · 最小可玩范围",
+      "sources": [
+        {
+          "label": "Web Game Studio · 灰盒工作模式",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/web-game-studio/SKILL.md"
+        }
+      ],
+      "limit": "灰盒练习和方块示例由探索台整理。"
+    },
+    {
+      "id": "learn-first-playtest",
+      "stage": "plan",
+      "category": "Prompt",
+      "title": "找人试玩：用观察决定做不做",
+      "summary": "先记录玩家的实际操作，再记录他们怎么评价。首轮重点看能否独立上手。",
+      "usage": "让几位没看过规则的人各玩一局。观察第一次正确操作、首次卡住的位置和是否主动重来。固定版本和起始关卡，下一轮只改一个变量。",
+      "verify": "每位试玩者都有一条带版本的记录。能把某个具体卡点转成一项修改，并给出复测标准。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-qa/SKILL.md",
+      "sourceLabel": "Game QA · 玩家视角检查",
+      "sources": [
+        {
+          "label": "Game Playtest · 记录玩法验证",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/game-playtest/SKILL.md"
+        }
+      ],
+      "limit": "人数、观察指标和阈值是本工作台的试验建议。",
+      "prompt": "请为【可玩版本/原型说明】写首轮 5 人试玩任务卡。每人用同一版本，不口头提示。记录第一次正确操作用时、卡住位置、独立完成、是否主动重来及原话。给一张可填写的记录表和一项单变量复测方案。5 人仅作探索样本。"
+    },
+    {
+      "id": "learn-choose-engine",
+      "stage": "engine",
+      "category": "Prompt",
+      "title": "选引擎：从设备和玩法倒推",
+      "summary": "用输入方式、2D 或 3D、交付渠道、现有工程和可用工具筛选引擎。",
+      "usage": "网页 2D 可研究 Phaser，网页 3D 可研究 Three.js，原生 2D 或 3D 可研究 Godot。已有 Cocos、Unity 或 Unreal 工程时，先用现有版本做构建验证。若目标是小游戏，先验证目标平台的导出和预览入口。",
+      "verify": "只保留一个首版选项，并写清选择理由、目标设备、导出产物和第一次成功运行的检查步骤。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-foundations/SKILL.md",
+      "sourceLabel": "Game Foundations · 引擎选择",
+      "sources": [
+        {
+          "label": "Web Game Foundations · 运行时选择",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/web-game-foundations/SKILL.md"
+        }
+      ],
+      "prompt": "根据【已有工程/无】、【目标设备】、【发行渠道】、【玩法和视角】、【已安装工具】对比最多 3 种路线。各写出首个可玩版本的难点、导出条件和验证步骤，推荐 1 种。把各引擎的官方依据附在对应结论后。"
+    },
+    {
+      "id": "learn-state-save",
+      "stage": "engine",
+      "category": "Skill",
+      "title": "规则、画面和存档分开",
+      "summary": "游戏规则决定状态，画面根据状态展示，按键和触屏则映射成统一动作。",
+      "usage": "把过关条件、计时、分数写成可独立检查的数据逻辑。用稳定 ID 加载素材。存档只保存关卡、进度等可序列化数据，并留一个格式版本。",
+      "verify": "关掉动画也能判断胜负。按键与触屏调用同一动作。关闭再开能恢复原进度，旧存档有明确的兼容或回退规则。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-foundations/SKILL.md",
+      "sourceLabel": "Game Foundations · 状态与存档",
+      "sources": [
+        {
+          "label": "Web Game Foundations · 输入与资源边界",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/web-game-foundations/SKILL.md"
+        }
+      ]
+    },
+    {
+      "id": "learn-phaser",
+      "stage": "engine",
+      "category": "Skill",
+      "title": "Phaser：2D 网页游戏",
+      "summary": "适合精灵、瓦片地图、横版动作或棋盘玩法，能借用场景、相机、输入和动画工具。",
+      "usage": "先做加载和玩法两个场景。把规则放在独立的逻辑层，场景负责贴图、镜头和输入。密集文字可用 HTML 叠在游戏画面外。",
+      "verify": "在电脑用鼠标、在窄屏用触摸各走一遍开局、行动、结算和重开。检查缩放后点击位置仍与画面一致。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/phaser-2d-game/SKILL.md",
+      "sourceLabel": "Phaser 2D · 架构与验证",
+      "sources": [
+        {
+          "label": "Web Game Foundations · 场景边界",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/web-game-foundations/SKILL.md"
+        }
+      ],
+      "keywords": "TypeScript Vite JavaScript HTML5 2D"
+    },
+    {
+      "id": "learn-godot",
+      "stage": "engine",
+      "category": "Skill",
+      "title": "Godot：2D 与 3D 原型",
+      "summary": "用场景、节点和输入动作组织项目，原生运行和 Web 导出分别验证。",
+      "usage": "先用相同版本的 Godot 做一个能操作的本地场景。要交 Web 时，再检查导出预设、模板、渲染器与浏览器限制。把碰撞与脚本放在可保留的场景层，便于重新导入模型。",
+      "verify": "本地可运行。目标导出路径能启动同一关，输入、声音和重开分别记录。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/godot/skills/godot-game/SKILL.md",
+      "sourceLabel": "Godot Game · 编辑、素材与导出",
+      "sources": [
+        {
+          "label": "OhMyGame · 预览运行方式",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/preview-runtime.md"
+        }
+      ],
+      "limit": "编辑器和导出模板需要安装，目标平台兼容性按项目版本核对。"
+    },
+    {
+      "id": "learn-three",
+      "stage": "engine",
+      "category": "Skill",
+      "title": "Three.js / R3F：网页 3D 与可探索场景",
+      "summary": "Three.js 可直接管理 3D 场景。已经需要 React 组件和状态组合时，可进一步评估 R3F。",
+      "usage": "先搭一条可走的路线、一个可辨识目标和一套相机控制。把规则与渲染分开，预留安全区；先看实际窄屏，再决定视觉细节。",
+      "verify": "玩家能在窄屏找到目标。能保存入口、目标特写和一条走动路径的截图，并记录加载、光照和碰撞结果。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/three-webgl-game/SKILL.md",
+      "sourceLabel": "Three.js · WebGL 工作流",
+      "sources": [
+        {
+          "label": "React Three Fiber · 架构",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/react-three-fiber-game/SKILL.md"
+        },
+        {
+          "label": "Three.js World · 场景设计与验收",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/threejs-world/skills/threejs-world/SKILL.md"
+        }
+      ],
+      "keywords": "网页 3D WebGL 场景 相机 React Three Fiber R3F"
+    },
+    {
+      "id": "learn-cocos",
+      "stage": "engine",
+      "category": "Skill",
+      "title": "Cocos Creator：已有工程与多端导出",
+      "summary": "读项目声明的 Creator 版本，用匹配的编辑器操作，保留 .meta 和资源 UUID。",
+      "usage": "从工程的原有场景开始。先本地运行，再用该版本编辑器导出 Web；要适配小游戏时，为各平台保存独立构建配置和输出目录。",
+      "verify": "同一关在编辑器和目标产物里都能走完。构建日志包含编辑器版本、配置、目录与错误；重新打开项目后组件引用仍在。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/cocos-creator/skills/cocos-creator/SKILL.md",
+      "sourceLabel": "Cocos Creator · 3.8 LTS 工作流",
+      "sources": [
+        {
+          "label": "作者 · 中文 Beta 验收",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/plugin-beta-testing.zh-CN.md"
+        }
+      ],
+      "limit": "仓库流程面向 Creator 3.8 LTS。作者清单把插件的真实工作流列为待人工验收。"
+    },
+    {
+      "id": "learn-unity-unreal",
+      "stage": "engine",
+      "category": "Skill",
+      "title": "Unity / Unreal：已有项目或进阶场景",
+      "summary": "两条路线各有编辑器、连接方式和本地验收要求，适合已有项目或明确需要其能力时研究。",
+      "usage": "Unity 先核对已安装编辑器和该项目的工具链。Unreal 先核对编辑器是否提供文档对应的实验性 MCP，再确认连到正确项目。先用一个可反复开关的测试场景。",
+      "verify": "编辑后能保存重开，用游戏模式实际操作，留场景路径和运行日志。把连接成功、保存成功和游玩通过分开写。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/unity/skills/unity-game/SKILL.md",
+      "sourceLabel": "Unity Game · 官方 CLI 与验证",
+      "sources": [
+        {
+          "label": "Unreal Game · 编辑器连接与验证",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/unreal-engine/skills/unreal-game/SKILL.md"
+        },
+        {
+          "label": "作者 · 中文 Beta 验收",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/plugin-beta-testing.zh-CN.md"
+        }
+      ],
+      "limit": "上游清单中的 Unity、Unreal 工作流待实机验收。具体版本、安装组件和平台支持需要另查。"
+    },
+    {
+      "id": "learn-difficulty",
+      "stage": "levels",
+      "category": "Prompt",
+      "title": "关卡难度：从教学到真正的选择",
+      "summary": "先教会一条规则，再让它与新约束组合。保留解法、失败例和重试点。",
+      "usage": "先写三关：第一关必须用一次核心动作；第二关让操作顺序影响结果；第三关加入一种限制。格子谜题记录解法路径，规则足够小的时候可枚举合法状态。",
+      "verify": "每关至少留一条可复现解法与一条典型走错的路径。试玩者能说出第二关难在哪一步。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-studio/SKILL.md",
+      "sourceLabel": "Game Studio · 进度与胜负",
+      "sources": [
+        {
+          "label": "Game QA · 进度与失败验证",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-qa/SKILL.md"
+        },
+        {
+          "label": "Tiled Maps · 目标与碰撞",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/tiled/skills/tiled-maps/SKILL.md"
+        }
+      ],
+      "limit": "三关练习与枚举思路为探索台补充，具体难度由试玩判断。",
+      "prompt": "给【规则】设计三关。输出关卡坐标、状态、合法操作、逐步解法、典型失败、重开后状态。区分可解性与难度，对能枚举的关卡描述如何找出无解、多解和最短解。先交关卡数据方案与验证计划。"
+    },
+    {
+      "id": "learn-tiled",
+      "stage": "levels",
+      "category": "工具",
+      "title": "Tiled：关卡、碰撞和装饰分层",
+      "summary": "用地图数据分开记录出生点、终点、碰撞和装饰，让改关卡不必改规则代码。",
+      "usage": "先看引擎能读哪种地图格式、图块大小和属性类型。做一个出生点、一面墙和一个终点，保存可编辑地图，另导出游戏使用的文件。",
+      "verify": "重新导入后，墙挡得住、终点触发得了、图块翻转方向正确。把工程移到另一目录仍可读相对路径。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/tiled/skills/tiled-maps/SKILL.md",
+      "sourceLabel": "Tiled Maps · 图层、对象和导出",
+      "sources": [
+        {
+          "label": "作者 · Tiled 验收步骤",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/plugin-beta-testing.zh-CN.md"
+        }
+      ]
+    },
+    {
+      "id": "learn-physics",
+      "stage": "levels",
+      "category": "工具",
+      "title": "动作与物理：命中盒、刚体和关节",
+      "summary": "角色主动动作、击中判定和受力反馈可以分开设计。Godot 官方文档提供 2D 刚体及关节的行为说明。",
+      "usage": "先固定一个挥拳动作，只在有效帧开启命中范围。另做一个独立的撞击练习，用两个刚体和一个关节对比正撞、斜撞和擦过，记录碰撞点与反馈。",
+      "verify": "同一攻击只结算一次。碰撞反应随命中方向变化，关节在约束范围内，重置后能重复验证。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "官方文档 · 资料引用",
+      "url": "https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html",
+      "sourceLabel": "Godot 官方 · 物理入门",
+      "sources": [
+        {
+          "label": "Godot 官方 · PinJoint2D",
+          "url": "https://docs.godotengine.org/en/stable/classes/class_pinjoint2d.html"
+        },
+        {
+          "label": "OhMyGame · 规则与表现分工",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-foundations/SKILL.md"
+        }
+      ],
+      "limit": "碰撞练习为探索台建议，物理反应和动画混合需要按引擎验证。",
+      "keywords": "火柴人 碰撞角度 受击 物理布娃娃 hitbox ragdoll"
+    },
+    {
+      "id": "learn-tuning",
+      "stage": "levels",
+      "category": "Skill",
+      "title": "调手感：把速度、重力和难度做成参数",
+      "summary": "把最影响体验的少量数值放在可调表里，保留原默认值。",
+      "usage": "从速度、加速度、攻击判定时长、重力和关卡时间里选几个。每次只改一项，记录版本与范围，比较同一局的完成率、失误次数或输入响应。",
+      "verify": "改参数后正在运行的原型会体现变化，恢复默认值后回到旧行为。记录试玩者实际感到的变化。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/game-tuning/SKILL.md",
+      "sourceLabel": "Game Tuning · 参数与实时调试",
+      "sources": [],
+      "limit": "上游 Tune 面板面向已接入 OhMyGame 的网页游戏，独立工程可借用参数化思路。"
+    },
+    {
+      "id": "learn-canvas",
+      "stage": "assets",
+      "category": "Skill",
+      "title": "资产清单：从参考到能进游戏的文件",
+      "summary": "把角色、场景、界面、音效逐项登记。用已确认的角色参考统一同一系列资产。",
+      "usage": "给每项写文件名、尺寸或面数、透视方向、预期用途、目标引擎路径、原链接、作者和许可。用画布保存生成输入与输出，再挑一个文件进引擎。",
+      "verify": "能从画面中的一个素材反查到源文件、生成参考、许可和导出件，并检查它在实际尺寸下仍清楚。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/canvas-agent.md",
+      "sourceLabel": "Canvas And The Agent · 设计与素材画布",
+      "sources": [
+        {
+          "label": "Game Studio · 制作资产及登记",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-studio/SKILL.md"
+        }
+      ],
+      "limit": "公开链接或 AI 生成历史只能证明出处，具体使用许可仍看素材及服务条款。"
+    },
+    {
+      "id": "learn-opengameart",
+      "stage": "assets",
+      "category": "素材",
+      "title": "OpenGameArt · 游戏素材与逐件授权",
+      "summary": "社区游戏素材库，按 2D 美术、3D 模型、贴图、音乐和音效等类型浏览。",
+      "usage": "先按游戏的视角、尺寸与画风选一套占位素材。打开单件作品页，登记标题、作者、原始链接、许可证版本、署名要求和导入文件名。修改过的素材另记改动。",
+      "verify": "选一个角色图集或一段音效导入测试关。在游戏内看清缩放、透明度或播放效果，并能从使用位置找到原始页面和署名文字。",
+      "reviewedAt": "2026-11-08",
+      "collection": "外部素材 · 新手做游戏",
+      "license": "按单件素材的许可与署名说明",
+      "licenseUrl": "https://opengameart.org/content/faq",
+      "url": "https://opengameart.org/",
+      "sourceLabel": "OpenGameArt · 官方素材库",
+      "sources": [],
+      "limit": "站点 FAQ 解释 CC0、CC BY、CC BY-SA、OGA-BY、GPL 等许可。发布前核对所选素材页和实际许可文本，尤其是署名、改作及分发要求。",
+      "keywords": "OpenGameArt OGA 游戏素材 素材库 像素图 图集 瓦片 音乐 音效 授权 署名"
+    },
+    {
+      "id": "learn-sprite",
+      "stage": "assets",
+      "category": "Skill",
+      "title": "2D 动画和 Aseprite：动作条、锚点与图集",
+      "summary": "先定动作、方向、帧数和节奏，再统一透明画布、比例和脚底或接触点。",
+      "usage": "保留可编辑源文件。按加载器选择固定格子或带帧坐标的图集，同时导出 PNG 和帧标签、帧时长的 JSON。先做待机和一种动作。",
+      "verify": "角色脚底在相同位置，图集不裁断手脚，切换动作时比例不跳变。实际进引擎播放，检查帧顺序、透明度和循环。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/sprite-pipeline/SKILL.md",
+      "sourceLabel": "Sprite Pipeline · 2D 动画规范",
+      "sources": [
+        {
+          "label": "Aseprite Assets · 图集和 JSON",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/aseprite/skills/aseprite-assets/SKILL.md"
+        }
+      ],
+      "keywords": "精灵图 序列帧 动画 spritesheet 锚点 火柴人"
+    },
+    {
+      "id": "learn-ui",
+      "stage": "assets",
+      "category": "Skill",
+      "title": "游戏 UI：竖屏、拇指区与操作反馈",
+      "summary": "界面只保留当下决策用的信息。重要反馈在主动作发生的位置出现。",
+      "usage": "画游戏中的 HUD、暂停和结算三屏。用小屏检查触控区和设备安全区。给可用、按下、禁用、成功和失败各一个清楚的视觉状态。",
+      "verify": "在窄屏能看清目标和关键按钮，菜单打开时点不到背后的游戏，关闭后控制恢复。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/game-ui-frontend/SKILL.md",
+      "sourceLabel": "Game UI Frontend · 布局与触控",
+      "sources": [
+        {
+          "label": "Game Playtest · 窄屏与交互检查",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/game-playtest/SKILL.md"
+        }
+      ],
+      "prompt": "给【玩法】设计竖屏 HUD、暂停和结算三屏。列出每屏必须显示的信息、按钮状态和不能遮挡的区域。附最小视口验收与一套资产登记字段。用现有素材规格，先给方案。"
+    },
+    {
+      "id": "learn-blender",
+      "stage": "assets",
+      "category": "Skill",
+      "title": "Blender 和 GLB：3D 模型进引擎",
+      "summary": "保留 Blender 可编辑源文件，单独导出游戏运行使用的 GLB。",
+      "usage": "先定单位、轴向、原点、纹理大小和动作命名。导出一个模型到目标引擎，确认缩放、朝向、材质、骨架和动画。浏览器版本再量加载成本。",
+      "verify": "模型摆放位置正确、贴图齐、动作能播放，碰撞边界和视觉对齐。留一份源文件、运行文件与预览图。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/blender/skills/blender-assets/SKILL.md",
+      "sourceLabel": "Blender Assets · 导出与验收",
+      "sources": [
+        {
+          "label": "Web 3D Asset Pipeline · 优化与验证",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/web-3d-asset-pipeline/SKILL.md"
+        }
+      ],
+      "keywords": "bpy 3D glTF GLB pivot 轴向 原点 贴图 材质"
+    },
+    {
+      "id": "learn-ai3d",
+      "stage": "assets",
+      "category": "工具",
+      "title": "AI 3D：生成、贴图、绑骨与动作",
+      "summary": "OhMyGame 的文档分别列出 Meshy、Tripo、Hyper3D 的生成、重贴图与绑骨能力。",
+      "usage": "按目标角色找适配供应商，先确认骨架类型和动作库。用一个低成本样件验证生成的 GLB 能否导入，检查骨骼映射、轴向与动作循环，再扩批量。",
+      "verify": "导入后尺寸、骨架和一个动作均通过，生成记录能追溯到工具和任务。把是否可商用与生成质量分别核对。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/3d-providers.md",
+      "sourceLabel": "3D Provider Workflows · 能力与限制",
+      "sources": [
+        {
+          "label": "Web 3D Asset Pipeline · 导入验证",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/web-3d-asset-pipeline/SKILL.md"
+        }
+      ],
+      "limit": "模型与动作需要外部服务。可用操作随供应商、模型与账号变化，费用与素材授权按实际条款复核。"
+    },
+    {
+      "id": "learn-audio-media",
+      "stage": "assets",
+      "category": "Skill",
+      "title": "音效、音乐和短视频：先服务玩法",
+      "summary": "用音效标明成功、撞击、失败和重开，按实际用途选择循环或一次播放。",
+      "usage": "先做三个能区分的短音效，统一响度和导出规格。记录素材的授权与生成输入。视频只在需要叙事、教程或演示时加入，并测试加载和切后台。",
+      "verify": "静音时视觉反馈仍可辨认，重复触发不刺耳，切回前台后声音状态正确。音频和视频路径可从素材台账追溯。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/media-tools.md",
+      "sourceLabel": "Media Processing Tools · 音视频处理",
+      "sources": [
+        {
+          "label": "OhMyGame · 媒体服务与配置",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/README.md"
+        },
+        {
+          "label": "Game Studio · 资产和玩家反馈",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-studio/SKILL.md"
+        }
+      ],
+      "limit": "三种音效是练习范围。提供方、模型和素材许可需要分别核对。"
+    },
+    {
+      "id": "learn-qa-checklist",
+      "stage": "qa",
+      "category": "Prompt",
+      "title": "通用试玩：开局、输入、胜负和重开",
+      "summary": "把能编译、能打开、能操作、画面正确和性能达标分成可检查的结果。",
+      "usage": "记录设备、版本、初始状态、实际操作和预期结果。至少走成功、失败、重开各一次。修改已有问题后，重测旧失败步骤和它附近的功能。",
+      "verify": "任何测试记录都能由别人照着重做。每项明确标记通过、失败或未测，并附可用的日志和截图。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-qa/SKILL.md",
+      "sourceLabel": "Game QA · 跨引擎验收",
+      "sources": [
+        {
+          "label": "作者 · 实机验收记录格式",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/plugin-beta-testing.zh-CN.md"
+        }
+      ],
+      "prompt": "请按【版本】【设备】【开局、输入、胜利、失败、重开、存档、窄屏】为【项目】列验收用例。逐项写前置状态、步骤、预期、实际和证据位置。区分编译、运行、交互、画面和性能。无法实测的项标明原因，别给通过结论。"
+    },
+    {
+      "id": "learn-web-playtest",
+      "stage": "qa",
+      "category": "源码",
+      "title": "Web 试玩：真实输入与截图",
+      "summary": "OhMyGame 提供试玩工具代码入口，可检查运行状态、真实输入、画面和部分错误。适用操作随运行时而异。",
+      "usage": "先开预览，看是否白屏或资源加载失败。用坐标或语义按钮完成一局并重开，记录实际渲染图。可选的固定种子用于复现同一局。",
+      "verify": "桌面和窄屏都有可回看的截图及输入记录，控制台、网络错误和失败路径分别说明。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/game-playtest/SKILL.md",
+      "sourceLabel": "Game Playtest · 浏览器试玩流程",
+      "sources": [
+        {
+          "label": "game_use · 工具源码",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/src/daemon/playtest-tools.ts"
+        },
+        {
+          "label": "OhMyGame · 预览诊断",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/preview-runtime.md"
+        }
+      ],
+      "limit": "源码和文档已核对。自动试玩覆盖取决于项目的适配器，真机触摸和最终画面需要相应设备核验。"
+    },
+    {
+      "id": "learn-performance",
+      "stage": "qa",
+      "category": "Skill",
+      "title": "包体与性能：先量再压",
+      "summary": "区分首屏加载慢、帧率掉、内存高和安装包大，每种问题需要不同的证据。",
+      "usage": "在代表机型测一次启动、开始操作和重开，记录包体、首屏时间、帧率或关键卡顿。一次只改一种资源规格或加载方式，然后同场景复测。",
+      "verify": "留一组优化前后的同口径数据，再核对画面和声音的体验是否退步。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-qa/SKILL.md",
+      "sourceLabel": "Game QA · 性能测量",
+      "sources": [
+        {
+          "label": "Game Foundations · 资源与性能",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-foundations/SKILL.md"
+        },
+        {
+          "label": "Web 3D Asset Pipeline · 资源优化",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/web-3d-asset-pipeline/SKILL.md"
+        }
+      ],
+      "keywords": "包体 压缩 首屏 内存 FPS 资源加载"
+    },
+    {
+      "id": "learn-web-itch",
+      "stage": "release",
+      "category": "工具",
+      "title": "网页试玩与 itch.io：做可分享版本",
+      "summary": "OhMyGame 文档提供浏览器分享流程，itch.io 官方文档说明 HTML5 项目的打包和预览。",
+      "usage": "整理构建产物及资源相对路径，按渠道要求准备 ZIP。先在新浏览器会话和一台手机实际打开链接。再准备操作说明、真实画面与反馈入口。",
+      "verify": "没有本地文件依赖。外部玩家能完成一局并重开，版本号、操作说明和反馈位置清楚。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/README.md",
+      "sourceLabel": "OhMyGame · 浏览器发布",
+      "sources": [
+        {
+          "label": "itch.io 官方 · 上传 HTML5 游戏",
+          "url": "https://itch.io/docs/creators/html5"
+        }
+      ],
+      "limit": "渠道托管和发布要求按官方页面复核，公开分享由项目所有者确认。"
+    },
+    {
+      "id": "learn-mini-game",
+      "stage": "release",
+      "category": "Skill",
+      "title": "微信 / 抖音小游戏：分别打包与实机验证",
+      "summary": "同一工程可有不同平台产物，微信与抖音各自使用引擎导出目标、开发者工具与 AppID。",
+      "usage": "核对包结构、分包和资源路径，在各自开发者工具打开，再在设备上测试触摸、前后台、存档和广告异常处理。把预览、上传、审核、正式发布分别记录。",
+      "verify": "两端独立跑完测试，设备和版本记录完整。无网、广告无法播放或意外切后台时，主循环和存档仍有可验证的处理。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/wechat-minigame/skills/wechat-minigame/SKILL.md",
+      "sourceLabel": "微信小游戏 · 仓库工作流",
+      "sources": [
+        {
+          "label": "抖音小游戏 · 仓库工作流",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/douyin-minigame/skills/douyin-minigame/SKILL.md"
+        },
+        {
+          "label": "作者 · 双端真机验收",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/plugin-beta-testing.zh-CN.md"
+        }
+      ],
+      "limit": "上游插件为 Beta。资质、平台规则与账号能力需到官方后台核对。"
+    },
+    {
+      "id": "learn-taptap",
+      "stage": "release",
+      "category": "Skill",
+      "title": "TapTap Maker：制作、预览与商店页",
+      "summary": "OhMyGame 的 Maker 工作流面向已绑定的 UrhoX/Lua 项目，作者分开说明游戏构建与商店页面。",
+      "usage": "先确认项目绑定与预览流程，再准备真实游戏截图、图标和描述。把构建版本、商店绑定、预检、审核及正式发布列在不同阶段。",
+      "verify": "打开预览实际完成一局。能在准备表里对上项目、目标包版本、商店展示和每个未满足的条件。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/taptap-maker/skills/taptap-maker/SKILL.md",
+      "sourceLabel": "TapTap Maker · 工程与原生预览",
+      "sources": [
+        {
+          "label": "TapTap Release · 资料、预检与审核",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/taptap-maker/skills/taptap-release/SKILL.md"
+        }
+      ],
+      "limit": "上游提示远程 Maker 构建会提交并推送；账号、素材与具体发布操作应先核对。"
+    },
+    {
+      "id": "learn-steam",
+      "stage": "release",
+      "category": "工具",
+      "title": "Steam：试玩版与商店页",
+      "summary": "Steamworks 官方文档说明如何建立 Demo，以及如何关联正式游戏。",
+      "usage": "先定试玩从哪开始、在哪结束、核心玩法展示几分钟。按官方流程确认基础游戏与 Demo 的关系，准备真实截图、操作说明和试玩反馈入口。",
+      "verify": "从试玩入口到退出可独立跑通，玩家知道正式版还会增加什么。若计划继承存档，验证两边都能读取同一测试存档。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "官方文档 · 资料引用",
+      "url": "https://partner.steamgames.com/doc/store/application/demos",
+      "sourceLabel": "Steamworks 官方 · Demos",
+      "sources": [
+        {
+          "label": "OhMyGame · 引擎导出与渠道概览",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/README.md"
+        }
+      ],
+      "limit": "存档继承是可选设计。账号、审核、收费和发行日程查 Steamworks 当前要求。"
+    },
+    {
+      "id": "learn-metrics",
+      "stage": "release",
+      "category": "Prompt",
+      "title": "运营与变现：先测复玩，再测广告或付费",
+      "summary": "把玩法指标和收入指标分开。先看玩家能否完成一局并主动再开，再比较可选广告或付费入口。",
+      "usage": "选一个变体做小规模测试，例如失败后自愿看广告换提示，对照无广告提示。记录完整率、下一局开始率、广告触发/看完/实际发奖和反馈。买断制可另记试玩到商店或愿望单的点击。",
+      "verify": "数据能分清人数、次数、收入与成本。对同一版本记录样本数和时间窗，实际营收、平台分成与实验假设分开。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "官方文档 · 资料引用",
+      "url": "https://partner.open-douyin.com/docs/resource/zh-CN/mini-game/guide/minigame/introduction",
+      "sourceLabel": "抖音开放平台 · 小游戏广告与内购概览",
+      "sources": [
+        {
+          "label": "抖音开放平台 · 小游戏行为规范",
+          "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/norms/game-rule"
+        },
+        {
+          "label": "OhMyGame · 单独调节玩法参数",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/game-tuning/SKILL.md"
+        }
+      ],
+      "limit": "测试方案为探索台补充。广告、内购和结算按平台及账号的当前规则处理。",
+      "prompt": "按【玩法】【可用平台】设计一项首轮复玩或变现实验。只改一个变量，列出分组、事件、时间窗、样本数及判断条件。包含广告取消、加载失败、发奖和重进的异常用例。标清平台官方依据、实验假设和已测数据。",
+      "keywords": "IAA IAP 广告 买断 愿望单 留存 复玩"
+    },
+    {
+      "id": "learn-scenario-playable-ads",
+      "stage": "release",
+      "category": "工具",
+      "title": "Scenario · 可玩广告案例与制作流程",
+      "summary": "Scenario 的官方专题展示 24 个可玩广告案例，涵盖消除、解谜、跑酷和塔防，并附 HTML5 制作与分平台打包指南。",
+      "usage": "选两个与自己玩法相近的案例，拆解首屏怎么引导手势、第一次操作给什么反馈、怎样收尾和引导安装。用自有游戏录屏或获授权素材，设计一段只展示一个核心动作的交互试玩。",
+      "verify": "请没玩过的人在手机上试一次，记录首次正确操作用时、完成率和能否说清原游戏玩法。准备投放时，按目标广告网络另验包体、启动、静音和结尾按钮。",
+      "reviewedAt": "2026-11-08",
+      "collection": "外部案例 · 新手做游戏",
+      "license": "案例供参考 · 复用素材逐项核权",
+      "url": "https://www.scenario.com/explorations/playable-ads/#all",
+      "sourceLabel": "Scenario · 全部可玩广告案例",
+      "sources": [
+        {
+          "label": "Scenario · 官方制作指南",
+          "url": "https://www.scenario.com/explorations/playable-ads/guide.html"
+        },
+        {
+          "label": "Scenario · Skill 原文（自标 MIT）",
+          "url": "https://github.com/scenario-labs/skills/blob/main/skills/scenario-playable-ads/SKILL.md"
+        }
+      ],
+      "limit": "这里的可玩广告用于推广游戏。场景素材、商标、音频及第三方输入需单独核对广告用途授权。官方制作流程依赖 Scenario MCP；本条为资料核对，生成及投放流程待实测。",
+      "keywords": "Scenario playable ads 可玩广告 互动广告 HTML5 买量 获客 UA CTA"
+    },
+    {
+      "id": "learn-backup",
+      "stage": "manage",
+      "category": "Skill",
+      "title": "项目备份：源码、素材与可恢复版本",
+      "summary": "同时保留版本历史和可搬运的工程备份，连同可编辑素材、构建说明及资源来源。",
+      "usage": "每次稳定版本记录变更、引擎版本和启动方法。备份源码、关卡和可编辑素材；环境变量与密钥独立管理。在另一目录试一次恢复。",
+      "verify": "能用备份打开一个项目副本并启动原来的关卡，复现所需引擎、配置及素材目录有记录。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/project-archives.md",
+      "sourceLabel": "OhMyGame · 导出归档与导入",
+      "sources": [
+        {
+          "label": "OhMyGame · 项目检查点与撤销",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/README.md"
+        }
+      ],
+      "keywords": "Git ZIP 备份 版本管理 撤销 迁移"
+    },
+    {
+      "id": "learn-ai-agents",
+      "stage": "manage",
+      "category": "工具",
+      "title": "接入 AI：本机 Codex、其他代理和工具",
+      "summary": "OhMyGame 记录了使用本机 Codex、Claude Code 或 OpenCode 的方式，也能以 MCP 提供部分工作室能力。",
+      "usage": "先给 AI 一次只读任务：读设计、找资产、列实现入口与检查步骤。验收后再授权单个小改动，要求它记录文件、版本、原始依据和实测结果。",
+      "verify": "能追溯 AI 每一步看了什么、改了什么、如何验证。模型登录、调用权限和素材生成服务按各自配置核对。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/coding-agents.md",
+      "sourceLabel": "Coding Agents · 本地代理与权限",
+      "sources": [
+        {
+          "label": "External Agents · MCP 工具边界",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/external-agents.md"
+        }
+      ],
+      "limit": "本次仅核对仓库资料，未试装客户端或连接本机代理。"
+    },
+    {
+      "id": "learn-plugin-review",
+      "stage": "manage",
+      "category": "Skill",
+      "title": "插件与许可证：把来源登记成可查的台账",
+      "summary": "第三方插件可能包含本机代码。登记作者、原始链接、固定版本、权限、许可证和用途。",
+      "usage": "先读许可和插件权限，按需要只启用一个，在副本核对行为。仓库代码、商标、第三方素材、外部 AI 输出各查对应许可。记录复用的是方法、原文件还是改动后的文件。",
+      "verify": "随便挑一个素材或模块，都能找到许可证、来源版本、实际使用位置和验收证据。分发上游文件时核对许可和署名要求。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/plugin-security.md",
+      "sourceLabel": "Plugin Security · 权限与代码",
+      "sources": [
+        {
+          "label": "OhMyGame · Apache-2.0 原文",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE"
+        },
+        {
+          "label": "OhMyGame · 商标和仓库说明",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/README.md"
+        }
+      ],
+      "limit": "仓库许可证不等同于第三方素材、工具服务或品牌授权。",
+      "keywords": "版权 授权 Apache-2.0 素材台账"
+    },
+    {
+      "id": "learn-interactive-story",
+      "stage": "manage",
+      "category": "Skill",
+      "title": "可选方向：互动故事、分支和小玩法",
+      "summary": "OhMyGame 的 Playable Nodes 将画面、文字、视频和小游戏放在可跳转的屏幕节点里，由项目维护流程和状态。",
+      "usage": "先设计三个节点：开场、一个需要作选择的场景、一个结局。记录信号与跳转目标，保持跨场景变量少且可读；需要时再加入小玩法节点。",
+      "verify": "两条选择路径都能到达预期结局，返回和读档后流程与状态一致。各节点的图像、视频与声音可追溯。",
+      "reviewedAt": "2026-11-08",
+      "collection": "OhMyGame · 新手做游戏",
+      "license": "Apache-2.0 · OhMyGame 仓库",
+      "licenseUrl": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/LICENSE",
+      "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/playable-nodes/README.md",
+      "sourceLabel": "Playable Nodes · 节点、信号和存档",
+      "sources": [
+        {
+          "label": "Canvas And The Agent · 共享素材",
+          "url": "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/docs/canvas-agent.md"
+        }
+      ],
+      "keywords": "互动短片 视觉小说 解谜 剧情分支 Interactive Story"
+    }
+  ]
+}

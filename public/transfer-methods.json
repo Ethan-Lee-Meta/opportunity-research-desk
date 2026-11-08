@@ -1,0 +1,1843 @@
+{
+  "observedOn": "2026-11-09",
+  "coverage": "31 条给定 X 原帖中 26 条正文可读、5 条仅核对公开摘要。AnliBili 入口不可用，开发者原帖可读。Kenney 的许可用官方支持与单包索引对照。新增两条原帖正文可读，微信表情投稿官方入口未能打开。",
+  "sources": [
+    {
+      "id": "ohmygame-original",
+      "title": "OhMyGame · AI 游戏工作室原始仓库",
+      "by": "WhiteTowerAI · GitHub",
+      "url": "https://github.com/WhiteTowerAI/ohmygame",
+      "group": "原始输入",
+      "access": "仓库可读",
+      "note": "主仓库介绍游戏画布、素材库、代码代理、试玩和导出。工作台的「新手做游戏」按固定版本拆解这些流程，并保留每项的原始文档。",
+      "limit": "仓库处于 beta，主分支会更新。功能以实际安装版本为准，目标平台仍需真机测试并核对发行条件。",
+      "next": "先从原始仓库核对版本，再到「新手做游戏」按阶段选择资料。"
+    },
+    {
+      "id": "x30",
+      "title": "GitTrend0x 的五个 Agent Skills 线索",
+      "by": "GitTrend0x",
+      "url": "https://x.com/gittrend0x/status/2119392023291523423",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "汇集剪映故事草稿、代码动画、证据式代码审查、医学论文与微信表情包五类项目。逐一回到仓库核对交付物和许可。",
+      "limit": "帖子是项目推荐，成本、审核、实际效果和可商用范围需各自核对。",
+      "next": "让每个工作流交付可编辑稿、引用或素材清单、待审事项。脚本、事实和素材变动时只重跑受影响的部分。",
+      "refs": [
+        "gt-story-studio",
+        "gt-animation",
+        "gt-code-review",
+        "gt-medpaper",
+        "gt-sticker",
+        "gt-eval-post"
+      ]
+    },
+    {
+      "id": "x31",
+      "title": "BeyondTheBoxCN 的像素建筑工坊分享",
+      "by": "BeyondTheBoxCN",
+      "url": "https://x.com/beyondtheboxcn/status/2119515297363251308",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "介绍按建筑类型、楼层、屋顶和风格生成多角度像素图的本地工具。仓库说明同一配方可从网页和 CLI 重画，也可导出 Godot 预制体。",
+      "limit": "转述中的批量生成是设计设想。碰撞和遮挡以配套裁剪图和项目逻辑为准，第三方图集需分别核对。",
+      "next": "用一份街区表维护位置、入口和可走区域，派生游戏精灵、导览图与公众号分镜。",
+      "refs": [
+        "box-pixel-workshop",
+        "box-video-post",
+        "box-style-post",
+        "box-cocos-sprite",
+        "box-godot-polygon"
+      ]
+    },
+    {
+      "id": "gt-eval-post",
+      "title": "GitTrend0x 追读 · Agent 评测与测试",
+      "by": "GitTrend0x",
+      "url": "https://x.com/GitTrend0x/status/2119422226428555298",
+      "group": "作者追读",
+      "access": "正文可读",
+      "note": "另一篇整理了 Agent 轨迹评测、任务路由和浏览器测试项目，提示生产过程也可被检查。",
+      "limit": "速度和单次费用引用的是作者示例，不能推算自身质量或成本。",
+      "refs": [
+        "gt-jevals"
+      ]
+    },
+    {
+      "id": "box-video-post",
+      "title": "BeyondTheBoxCN 追读 · 先做概念视频再做原型",
+      "by": "BeyondTheBoxCN",
+      "url": "https://x.com/BeyondTheBoxCN/status/2115836055928938685",
+      "group": "作者追读",
+      "access": "正文可读",
+      "note": "作者介绍 Lovis Odin 从概念片提取镜头、角色与玩法，再做浏览器游戏和实际操作录屏的项目。",
+      "limit": "游戏数、用量和成本属于项目样例。概念片不证明功能已实现。",
+      "refs": [
+        "box-video-game"
+      ]
+    },
+    {
+      "id": "box-style-post",
+      "title": "BeyondTheBoxCN 追读 · 保留模型换渲染风格",
+      "by": "BeyondTheBoxCN",
+      "url": "https://x.com/BeyondTheBoxCN/status/2119535436142182667",
+      "group": "作者追读",
+      "access": "正文可读",
+      "note": "转帖提出复用同一套 3D 模型并切换表现。其链接的 KANA 原作与官方发布页对应 KiraPaint。",
+      "limit": "转帖写了六种画风；对应 KiraPaint 的官方发布页列四种风格、十种背景，按官方所列口径记。",
+      "refs": [
+        "box-kirapaint"
+      ]
+    },
+    {
+      "id": "gt-story-studio",
+      "title": "Story Studio · 可编辑的剪映草稿",
+      "by": "konlu · GitHub",
+      "url": "https://github.com/konlu/story-studio",
+      "group": "独立对照",
+      "access": "仓库可读",
+      "note": "分离选题、脚本、配音、对齐时间轴、画面和剪映专业版草稿；可只做部分步骤或接续已有文稿和录音。",
+      "limit": "项目标注 CC BY-NC-SA 4.0。商用方案参考工作流并使用自行编写的内容和明确授权的工具、素材；内置对标内容及配音权利单独核对。"
+    },
+    {
+      "id": "gt-animation",
+      "title": "Claude Animation Skills · 地图、图解与动画",
+      "by": "Artem Novitckii · GitHub",
+      "url": "https://github.com/artemnovitckii/claude-animation-skills",
+      "group": "独立对照",
+      "access": "仓库可读",
+      "note": "包含可用代码生成的路线、折线图、拆解图等，README 说明本机渲染并按其 Instagram 模板检查安全区。",
+      "limit": "仓库代码 MIT，字体标注 SIL OFL 1.1。示例依赖与不同渠道画幅需单独实测。"
+    },
+    {
+      "id": "gt-code-review",
+      "title": "Code Review Skill · 带证据的审查和快照复核",
+      "by": "kyy-logs · GitHub",
+      "url": "https://github.com/kyy-logs/code-review-skill",
+      "group": "独立对照",
+      "access": "仓库可读",
+      "note": "审查把问题关联到位置、代码路径或约定和严重度，结构化记录形成审查结论。v0.2.0 记录了快照时效检查。",
+      "limit": "MIT。README 的覆盖范围为静态优先，审查结果、运行测试和人工验收分别保留。"
+    },
+    {
+      "id": "gt-medpaper",
+      "title": "DYZ MedPaper · 双语检索和审稿修回",
+      "by": "duyunzhoudyz · GitHub",
+      "url": "https://github.com/duyunzhoudyz/dyz-med-paper-skills",
+      "group": "独立对照",
+      "access": "仓库可读",
+      "note": "按选题、PubMed 文献检索、写作、改稿和审稿回复拆分研究交付。可借鉴每项主张对应出处与修改记录。",
+      "limit": "PolyForm Noncommercial 1.0.0。仅研究公开的工作流说明，引用、数据权限和专业结论需由研究者核验。"
+    },
+    {
+      "id": "gt-sticker",
+      "title": "Ray Sticker Shop · 一套角色的动态表情交付",
+      "by": "Ray Wang · GitHub",
+      "url": "https://github.com/imraywang/ray-sticker-shop",
+      "group": "独立对照",
+      "access": "仓库可读",
+      "note": "从角色参考图派生多种表情和配套图，整理成动态文件和投稿、客户交付所需材料。",
+      "limit": "代码 MIT。角色和照片使用权另核；微信官方入口本轮不可读，实际投稿规格和审核结果不能由仓库说明代替。"
+    },
+    {
+      "id": "gt-jevals",
+      "title": "jevals · 针对 Agent 轨迹的分项评测",
+      "by": "Openlayer · GitHub",
+      "url": "https://github.com/openlayer-ai/jevals",
+      "group": "独立对照",
+      "access": "仓库可读",
+      "note": "为工具选择、结论有无证据、范围等定义独立检查项，按轨迹记录判断。",
+      "limit": "README 速度、价格与准确度依赖模型和样例。只借鉴小粒度检查，用有已知答案的样本验证。"
+    },
+    {
+      "id": "box-pixel-workshop",
+      "title": "参数化 Topdown 建筑工坊 · 本地网页与 Godot",
+      "by": "Zengkailin · GitHub",
+      "url": "https://github.com/Zengkailin/parametric-topdown-pixel-architecture",
+      "group": "独立对照",
+      "access": "仓库可读",
+      "note": "参数化 3D 建筑渲染成 2D 多角度图，ZIP 含精灵表和配方，PNG 可回读生成参数。v1.2 可导出配套裁剪图和 Godot 场景。",
+      "limit": "项目 LICENSE 为 MIT；上游 Godot 插件与内置图集的权利需分别核对。碰撞和遮挡以同一张裁剪图及场景原点计算，实际导入待测。"
+    },
+    {
+      "id": "box-video-game",
+      "title": "Lovis Odin 的 Video to Game 原始仓库",
+      "by": "Lovis Odin · GitHub",
+      "url": "https://github.com/lovisdotio/video-to-game",
+      "group": "独立对照",
+      "access": "仓库可读",
+      "note": "从一段概念片标记镜头、角色和一个核心机制，再实现浏览器原型、录制实际操作并做画面对照。",
+      "limit": "展示的是作者原型与其费用口径，不能用来推算新项目预算或证明任一引擎可移植。"
+    },
+    {
+      "id": "box-kirapaint",
+      "title": "KiraPaint 官方发布记录",
+      "by": "Tokyo AI Visuals",
+      "url": "https://www.tokyoaivisuals.com/en/news/kirapaint-release",
+      "group": "独立对照",
+      "access": "官方说明",
+      "note": "发布页写明 Blender 5.0+、EEVEE、四种风格和十种背景，说明用渲染变化保留模型本身。",
+      "limit": "软件许可为 GPL-3.0。原模型、纹理及交付权利分别核对，未运行插件。"
+    },
+    {
+      "id": "box-cocos-sprite",
+      "title": "Cocos Creator 3.8 的 Sprite 组件",
+      "by": "Cocos Creator",
+      "url": "https://docs.cocos.com/creator/3.8/manual/zh/ui-system/components/editor/sprite.html",
+      "group": "独立对照",
+      "access": "官方说明",
+      "note": "SpriteFrame 可作为 2D 美术导入入口，节点尺寸和裁切方式按项目配置。",
+      "limit": "建筑工具声明的场景格式是 Godot .tscn。Cocos 的锚点、碰撞和前后层需要适配和验证。"
+    },
+    {
+      "id": "box-godot-polygon",
+      "title": "Godot 的 CollisionPolygon2D",
+      "by": "Godot Engine",
+      "url": "https://docs.godotengine.org/en/stable/classes/class_collisionpolygon2d.html",
+      "group": "独立对照",
+      "access": "官方说明",
+      "note": "多边形可为碰撞对象定义形状，用于核对建筑生成的地基和检测区域。",
+      "limit": "项目仍需实现实际遮挡行为，按导出图原点、缩放和节点配置进行检查。"
+    },
+    {
+      "id": "x01",
+      "title": "像素风农场的 3D 场景取舍",
+      "by": "dngzsn37461",
+      "url": "https://x.com/dngzsn37461/status/2119425533566181759",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "作者转述 Daniil 的小型农场原型。3D 保留空间、时间和天气变化，像素化后处理统一视觉。",
+      "limit": "属于转述，制作栈和进度以开发者自己的说明为准。",
+      "next": "先用一块可操作的小区域对比低模与像素后处理，也可以迁移到互动展陈和场景宣传。",
+      "refs": [
+        "daniil-original",
+        "daniil-note"
+      ]
+    },
+    {
+      "id": "x02",
+      "title": "MeticulAi 的摄像头手势游戏",
+      "by": "MeticulAi",
+      "url": "https://x.com/meticulai/status/2117474458671689995",
+      "group": "原始输入",
+      "access": "公开摘要",
+      "note": "公开摘要展示一组用手势操控的网页小游戏，关联仓库说明了识别、去抖和输入事件。",
+      "limit": "原帖正文与演示未完整核对，仓库可独立读。",
+      "next": "让手势和鼠标、触屏共用一组输入事件。可试展台演示或交互课堂，先测光照、误触和拒绝权限后的替代操作。",
+      "refs": [
+        "hands-kit"
+      ]
+    },
+    {
+      "id": "x03",
+      "title": "小晚的小红书对标与首轮内容",
+      "by": "bbkirstry",
+      "url": "https://x.com/bbkirstry/status/2119430655390122208",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "建议先拆解少量对标的读者、选题、呈现与商品承接，做一批原创内容，再用反馈调整。",
+      "limit": "涨粉与赞藏来自作者个案。",
+      "next": "把同一个问题写成小红书可收藏步骤和 X 的可复现过程，分别记后续咨询与复现反馈。",
+      "refs": [
+        "bb-compare"
+      ]
+    },
+    {
+      "id": "x04",
+      "title": "Lieflat 的同题配对写作测评",
+      "by": "lieflat_3",
+      "url": "https://x.com/lieflat_3/status/2118355780474937831",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "第一轮跨主题语料有混杂因素，第二轮用同题、同材料、相近长度配对，并结合脚本、语义和人工判断。",
+      "limit": "语料规模与识别表现为作者实验，外推到新领域需要重测。",
+      "next": "给公众号草稿、商店页和游戏教程做同事实盲评，分别测准确度、可操作性和修订时间。",
+      "refs": [
+        "tone-repo",
+        "teacher"
+      ]
+    },
+    {
+      "id": "x05",
+      "title": "李岳的公众号出稿流程",
+      "by": "liyue_ai",
+      "url": "https://x.com/liyue_ai/status/2117945151431864391",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "把选题、素材、初稿、排版和交付拆成工序，作者保留审稿和最终发布。",
+      "limit": "时间是作者的工作记录，账户能力和发布环节未实跑。",
+      "next": "把素材库改成一页事实和引用表，改写为游戏更新说明、商品 FAQ 或站点教程。",
+      "refs": [
+        "liyue-motion",
+        "liyue-brand",
+        "liyue-identity"
+      ]
+    },
+    {
+      "id": "x06",
+      "title": "Dan Koe 一人创意团队的中文译文",
+      "by": "leo_xiaolei",
+      "url": "https://x.com/leo_xiaolei/status/2117779253660201239",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "译文呈现两种做法。为自己积累受众和产品，或为客户提供研究、写作和分发的创意交付。",
+      "limit": "预测、推广和估算是原作者口径。",
+      "next": "拿一条真实产品更新做定范围样件，比较按次版本包与月度内容服务。",
+      "refs": [
+        "dan-original",
+        "leo-launch"
+      ]
+    },
+    {
+      "id": "x07",
+      "title": "冬青的数字资料单品复盘",
+      "by": "DongQingAsk",
+      "url": "https://x.com/dongqingask/status/2117527351605207182",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "作者描述选题信号、竞品记录、原创笔记和单个资料商品之间的承接。",
+      "limit": "提现为作者自述，探索台收入机会库已有记录。",
+      "next": "把商品验证迁移到模板站或付费资料。对照同一需求的站内询问、样品使用和实际愿付价。",
+      "refs": [
+        "dong-xianyu",
+        "dong-toy"
+      ]
+    },
+    {
+      "id": "x08",
+      "title": "0xKense1 的四视图到角色模型",
+      "by": "0xKense1",
+      "url": "https://x.com/0xkense1/status/2117273092284112963",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "作者先做空手四视图，再生成模型、检查尺寸、在 Blender 绑骨，把道具和服装运动分开处理。",
+      "limit": "成本、面数与时间是单个作者样本。",
+      "next": "把空手角色、挂点、换装和动作分成验收项，迁移到游戏角色、动画主持人或品牌 IP。",
+      "refs": [
+        "kense-guide",
+        "tripo-jelly"
+      ]
+    },
+    {
+      "id": "x09",
+      "title": "Songsong 推荐免费 GLB 目录",
+      "by": "songsong",
+      "url": "https://x.com/songsong/status/2116715814061789672",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "帖子介绍按题材选成套 GLB 资源，统一尺度、色板和环境物件。",
+      "limit": "素材数与许可口径以目录及单件记录为准。",
+      "next": "先定风格、比例、面数和文件大小预算，再找一套素材做游戏灰盒、展厅或商品场景。",
+      "refs": [
+        "asset-3d",
+        "kenney-support"
+      ]
+    },
+    {
+      "id": "x10",
+      "title": "Alinsees 的海外案例线索",
+      "by": "Alinsees",
+      "url": "https://x.com/alinsees/status/2115773391282020862",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "列出多位讲解一人商业与获客的作者和案例平台，适合当研究入口。",
+      "limit": "推荐名单与标题数字属于发现线索，收入需找经营者原文并区分口径。",
+      "next": "给案例加客户、原始证据、订单口径、成本与失败记录五项，避免被爆款标题筛选。",
+      "refs": [
+        "justin",
+        "dan-original"
+      ]
+    },
+    {
+      "id": "x11",
+      "title": "姚红安的 GEO 入门",
+      "by": "yaohongan2025",
+      "url": "https://x.com/yaohongan2025/status/2111609081127407666",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "围绕真实问题、明确事实、独立证据和可阅读网页讨论搜索与 AI 摘要能看到什么。",
+      "limit": "搜索 API 字段仅能说明该产品口径，不能推断其他引擎排名或引用。",
+      "next": "做一个能直接解题的专题页，记录可抓取、收录和实际使用；同问题分别做公众号站内版和公开网页。",
+      "refs": [
+        "google-ai",
+        "deepseek",
+        "yao-tests"
+      ]
+    },
+    {
+      "id": "x12",
+      "title": "烤妹儿的微缩树屋过程短片",
+      "by": "CrazyKaomei",
+      "url": "https://x.com/crazykaomei/status/2114322832993988820",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "作者用逐步搭建、细节声和亮灯揭晓组织微缩树屋视频。",
+      "limit": "完播效果是作者判断，评论区分镜和视频指标未核验。",
+      "next": "迁移为互动式搭建任务，或把修复、打包、做模型等真实过程拍成前后对比。",
+      "refs": [
+        "kaomei-repo",
+        "kaomei-interactive",
+        "capsule"
+      ]
+    },
+    {
+      "id": "x13",
+      "title": "Nenlyonis 的独立游戏开发复盘",
+      "by": "Nenlyonis",
+      "url": "https://x.com/nenlyonis/status/2115414690092253209",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "开发者回顾从选题、拆任务、原型到测试、发布和修复的过程。Steam 可核对作品与开发者。",
+      "limit": "入库数、评测和工作时长分别保留作者与商店口径，不推算销量或收入。",
+      "next": "每次提交只验证一个机制，记录首局理解、第二局选择和回归问题，移植时单独测 UI 与输入。",
+      "refs": [
+        "nenly-steam",
+        "nenly-port"
+      ]
+    },
+    {
+      "id": "x14",
+      "title": "Mileson07 的内容状态与到期复盘",
+      "by": "Mileson07",
+      "url": "https://x.com/mileson07/status/2114746056005329363",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "作者用 Dot 串联选题、出处、稿件、平台状态和复盘，并以表格追踪下一次改动。",
+      "limit": "属于作者的授权环境，发布和审核能力以实际账户为准。",
+      "next": "把状态拆成证据待核、样稿待审和效果待复盘，复用到知识库维护、开发日志或客户内容交付。",
+      "refs": [
+        "miles-x",
+        "teacher"
+      ]
+    },
+    {
+      "id": "x15",
+      "title": "凯迪的公众号搜索词与网盘推广",
+      "by": "kaidkeji",
+      "url": "https://x.com/kaidkeji/status/2101516763443933213",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "文章把关键词需求、公众号图文、网盘交付和推广结算串起来，并含渠道推广。",
+      "limit": "收益、转存量和准入为作者或推广口径，链接里的资源权属与公众号后台未核验。",
+      "next": "用原创资料先验证搜索用户能否完成实际任务。单列权益、有效行为和结算规则，不用阅读量推算收入。",
+      "refs": [
+        "drive-program"
+      ]
+    },
+    {
+      "id": "x16",
+      "title": "虚拟角色的内容与订阅案例转述",
+      "by": "0xLuffy_eth",
+      "url": "https://x.com/0xluffy_eth/status/2109829072360771992",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "帖子描述以角色设定、固定视觉、短片、更新计划和订阅内容组成一条路径。",
+      "limit": "收入与粉丝数字来自转述，未见可独立核对的订单或原经营者复盘。",
+      "next": "把一致性方法用在明确标注的原创虚拟讲解员或动画角色上，测角色辨识和用户是否期待下一期。",
+      "refs": [
+        "tt-label",
+        "liyue-identity"
+      ]
+    },
+    {
+      "id": "x17",
+      "title": "Supermm 的网盘拉新复盘",
+      "by": "supermm518",
+      "url": "https://x.com/supermm518/status/2110723386133614603",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "作者区分资源本身的低价和按有效行为结算的推广，并记录不同阶段的试错。",
+      "limit": "数字为作者自述，邀请码、下载包和当前个人结算资格未核对。",
+      "next": "做可验证的原创交付样本，分别记成功领取、有效行为、退款和人工成本。",
+      "refs": [
+        "drive-program"
+      ]
+    },
+    {
+      "id": "x18",
+      "title": "蜗牛的公众号起号流程",
+      "by": "isnail",
+      "url": "https://x.com/isnail/status/2060928267046060445",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "用定位、对标、选题、制作和复盘组织新号起步，文章同时介绍其商业产品。",
+      "limit": "增长说法、推荐机制与商业结果为作者经验。",
+      "next": "做三篇同类读者的原创教程，预先写清成功动作，记录搜到后是否真的完成任务。",
+      "refs": [
+        "bb-compare",
+        "wechat-ads"
+      ]
+    },
+    {
+      "id": "x19",
+      "title": "烤妹儿的治愈故事火柴人风格",
+      "by": "CrazyKaomei",
+      "url": "https://x.com/crazykaomei/status/2110318847123447940",
+      "group": "原始输入",
+      "access": "公开摘要",
+      "note": "摘要介绍火柴人故事风格及对应仓库。仓库可读，记录了剧本、画面、字幕和音效的生产分工。",
+      "limit": "仅核对原帖摘要及仓库，自动生成效果和获客未实测。",
+      "next": "为解释动画固定角色与字幕规则，用独立脚本改成课程、职场故事或游戏教学。",
+      "refs": [
+        "kaomei-repo",
+        "ypp"
+      ]
+    },
+    {
+      "id": "x20",
+      "title": "西语无露脸 YouTube 教程",
+      "by": "maarcoofdezz",
+      "url": "https://x.com/maarcoofdezz/status/2110322004909793461",
+      "group": "原始输入",
+      "access": "公开摘要",
+      "note": "公开摘要提到一段无露脸 YouTube 变现教学。",
+      "limit": "只能确认题目，视频教程步骤、作者收入与资格未核验。",
+      "next": "可独立比较实录解说、原创动画和屏幕教程三种交付。先按 YouTube 官方原创与变现要求核对。",
+      "refs": [
+        "ypp"
+      ]
+    },
+    {
+      "id": "x21",
+      "title": "VibeShotClub 的场景化摄影提示",
+      "by": "manish1027512",
+      "url": "https://x.com/manish1027512/status/2095347397509652954",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "作者拆解镜头视角、构图、光线、生活细节和人物姿态，并介绍可复用的摄影工作流。",
+      "limit": "视觉效果是样例，人物授权、模型和参考图影响复现。",
+      "next": "把主体身份、镜头、光线与材料分层，做一组虚构人物或自有产品的摄影测试。",
+      "refs": [
+        "vibeshot",
+        "liyue-identity"
+      ]
+    },
+    {
+      "id": "x22",
+      "title": "魏巍的英文网页益智站思路",
+      "by": "wei_wang",
+      "url": "https://x.com/wei_wang/status/2057666488530596258",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "以数字和文字游戏搜索为例，讨论用小站承接一个明确需求并上线验证。",
+      "limit": "估计流量、月收入区间和软件费用来自作者引用或推算，未核对实收。",
+      "next": "在一个细分问题里比较可玩页面、题库、教程三个入口，先测陌生用户是否能独立完成一次。",
+      "refs": [
+        "google-ai",
+        "nenly-steam"
+      ]
+    },
+    {
+      "id": "x23",
+      "title": "何志岩的出海文章目录",
+      "by": "hezhiyan7",
+      "url": "https://x.com/hezhiyan7/status/2057607672875385264",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "作者按找词、竞品、上站、增长和复盘整理经验，并链接自己维护的案例站。",
+      "limit": "收入为作者自述，公众号后台和订单未核验。",
+      "next": "用同一张记录比较国内搜索问法和海外关键词，分别测试同类任务的完成率与愿付价。",
+      "refs": [
+        "he-web",
+        "yao-tests"
+      ]
+    },
+    {
+      "id": "x24",
+      "title": "20mprofitai 的榜单入口",
+      "by": "20mprofitai",
+      "url": "https://x.com/20mprofitai/status/2048003833469825424",
+      "group": "原始输入",
+      "access": "公开摘要",
+      "note": "可读摘要和链接指向 TrustMRR、Toolify、TAAFT、Product Hunt 等候选发现入口。",
+      "limit": "仅记录可辨认链接，榜单、营收和流量口径要回原平台或经营者。",
+      "next": "把榜单作线索池，用公开支持问题或创始人原帖作为独立第二证据。",
+      "refs": [
+        "gtrends",
+        "agent-method"
+      ]
+    },
+    {
+      "id": "x25",
+      "title": "Jason Yu 的需求查找渠道",
+      "by": "ai_jasonyu",
+      "url": "https://x.com/ai_jasonyu/status/2048015281713209612",
+      "group": "原始输入",
+      "access": "公开摘要",
+      "note": "摘要列出 Google Trends、Indie Hackers 和 Reddit 作为补充来源。",
+      "limit": "当前只核对公开摘要及可见链接，平台热度不能直接代替需求。",
+      "next": "同一个关键词分别找趋势、社区投诉和实际替代品，记录这些线索指向的用户任务。",
+      "refs": [
+        "gtrends",
+        "google-ai"
+      ]
+    },
+    {
+      "id": "x26",
+      "title": "无极的可拉扯小票交互规格",
+      "by": "wuji3381",
+      "url": "https://x.com/wuji3381/status/2043915535512154417",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "示例把顶部固定、手势拉扯、纸张回弹和材质质感写成可以检查的约束。",
+      "limit": "读到的是提示和演示说明，未独立运行。",
+      "next": "在站内订单示意或交互展中用纸张反馈，但保持信息先可读，触屏、键盘和静态版本也能完成任务。",
+      "refs": [
+        "atlas-packing",
+        "phet"
+      ]
+    },
+    {
+      "id": "x27",
+      "title": "球球转述的出海收款清单",
+      "by": "0xqiuqiuu",
+      "url": "https://x.com/0xqiuqiuu/status/2041426666342563963",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "帖子链接秋枫的独立开发指南，把主体、收款、税务和维护列成经营前置条件。",
+      "limit": "金额为个案估算，具体司法辖区、平台规则和中介服务费需要分别核对。",
+      "next": "先用模拟订单记录支付地区、退款和售后步骤，核对官方要求后再评估主体与收款方案。",
+      "refs": [
+        "indie-guide",
+        "stripe-check",
+        "irs-ein"
+      ]
+    },
+    {
+      "id": "x28",
+      "title": "小鸟子明的视频号传播经验",
+      "by": "xiaoniaoziming",
+      "url": "https://x.com/xiaoniaoziming/status/2040070195218395600",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "文章从微信关系链、分享动机和后端转化讲视频号，附作者的流量和收入说法。",
+      "limit": "极端数据为作者口径，未见后台证据，平台体验也会随人群变化。",
+      "next": "同题做一条能转给同事的实用示例和一条情绪短片，测试分享理由与后续任务完成。",
+      "refs": [
+        "wechat-ads",
+        "bb-compare"
+      ]
+    },
+    {
+      "id": "x29",
+      "title": "王赞的公众号与 X 双平台复盘",
+      "by": "wangzan101",
+      "url": "https://x.com/wangzan101/status/2025948108098854969",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "作者比较文章、短帖、互动、长尾和收入方式，并说明内容由作者与 AI 协作。",
+      "limit": "涨粉、收入及旧门槛是当时自述，当前资格需查平台规则。",
+      "next": "复用同一论点和出处，分别重写成搜索教程和公共讨论，再按阅读目标比较有效反馈。",
+      "refs": [
+        "bb-compare",
+        "dan-original"
+      ]
+    },
+    {
+      "id": "web01",
+      "title": "rea-video 逐镜拆解",
+      "by": "JuneYaooo · GitHub",
+      "url": "https://github.com/JuneYaooo/rea-video",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "仓库把画面、音轨、字幕按镜头拆开，给出实拍、生成与代码制作的判断证据和重做计划。",
+      "limit": "作者样例和分析方法可读，转码会干扰判断，未运行 CLI。",
+      "next": "用有权使用的片段建素材与事实表，一次录制可改成游戏预告、产品说明、短视频和交互教程。",
+      "refs": [
+        "capsule",
+        "teacher",
+        "remotion",
+        "revid-launch"
+      ]
+    },
+    {
+      "id": "web02",
+      "title": "Agent Use Cases 的用例目录",
+      "by": "Agent Use Cases",
+      "url": "https://agentusecases.ai/",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "目录按用户任务、代理和主题组织案例，提供原始讨论线索，也展示通讯、课程和赞助入口。",
+      "limit": "站方收录与标签是编辑口径，案例效果和收入回到原作者核验。",
+      "next": "按任务而非工具名做小目录，给每个案例加权限、输入、失败回退和一个可复用样例。",
+      "refs": [
+        "hackertube",
+        "agent-method"
+      ]
+    },
+    {
+      "id": "web03",
+      "title": "AnliBili 站点入口",
+      "by": "AnliBili · Teamily",
+      "url": "https://anlibili-site-bxlxh4ai.teamily.run/",
+      "group": "原始输入",
+      "access": "站点不可访问",
+      "note": "公开地址返回 Site Unavailable 占位页，保留用户给定链接供复查。",
+      "limit": "站点正文、目录和更新频率未核对；已另读作者公开原帖，保留不同证据状态。",
+      "next": "把不同人、不同日期的重复推荐迁移到学习资源或需求目录，按原创讨论去重。",
+      "refs": [
+        "anli-author",
+        "hackertube"
+      ]
+    },
+    {
+      "id": "web04",
+      "title": "Gameplay Atlas 玩法图鉴",
+      "by": "Loopyhop",
+      "url": "https://gameplayatlas.loopyhop.com/",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "把机制拆成操作、约束、反馈与取舍，并区分观察、编辑推演和原型建议。",
+      "limit": "站内归纳不是游戏成绩或授权；参考作品图像单独看原始权利。",
+      "next": "把形状装箱或结构支撑变成物流、选型或科普中的一项可操作任务。",
+      "refs": [
+        "atlas-packing",
+        "phet"
+      ]
+    },
+    {
+      "id": "web05",
+      "title": "Kenney 游戏素材目录",
+      "by": "Kenney",
+      "url": "https://kenney.nl/assets",
+      "group": "原始输入",
+      "access": "官方旁证",
+      "note": "目录直开受限。官网支持和具体素材索引说明资产页素材采用 CC0，署名可选。",
+      "limit": "按所选包许可和版本验收。Kenney 标志单独保留，未下载导入。",
+      "next": "先用一套占位素材做界面和空间动线，量化更换正式美术前能否看懂。",
+      "refs": [
+        "kenney-support",
+        "kenney-pack"
+      ]
+    },
+    {
+      "id": "web06",
+      "title": "Tripo 的 3D 提示词与可玩示例",
+      "by": "Tripo",
+      "url": "https://www.tripo3d.ai/zh/3d-prompts/models/gpt-6-astra",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "目录把提示、创作者、输出和部分源码线索放到一起，可追溯到原始示例。",
+      "limit": "商用按具体账号和素材条款。作品展示、署名与模型标签不能推导通用复现结果。",
+      "next": "同镜头先跑灰盒再替换一项 GLB，比较输入、性能和判断质量。",
+      "refs": [
+        "tripo-jelly",
+        "vib3-dam",
+        "tripo-terms"
+      ]
+    },
+    {
+      "id": "web07",
+      "title": "AI Website Cloner 的页面拆解流程",
+      "by": "JCodesMore · GitHub",
+      "url": "https://github.com/JCodesMore/ai-website-cloner-template",
+      "group": "原始输入",
+      "access": "正文可读",
+      "note": "README 依次梳理路由、观察宽度和交互状态、实现组件、对比验收，特别适合有权迁移的旧站。",
+      "limit": "仓库 MIT 许可与参考网站的商标、素材、原文权利分别处理。",
+      "next": "用观察到的导航与信息层次重新设计原创商品页，保留手机、键盘、错误和空状态的验收。",
+      "refs": [
+        "google-ai",
+        "shopify"
+      ]
+    },
+    {
+      "id": "daniil-original",
+      "title": "Daniil 的原型原帖",
+      "by": "Daniil",
+      "url": "https://x.com/daniildesigns/status/2117571497665663044",
+      "access": "公开摘要",
+      "note": "原作者介绍自己正在制作第一款游戏，原帖关联演示视频。",
+      "limit": "公开摘要可见，技术细节主要来自给定的转述。",
+      "group": "作者追读"
+    },
+    {
+      "id": "daniil-note",
+      "title": "Daniil 介绍自己的设计背景",
+      "by": "Daniil",
+      "url": "https://x.com/daniildesigns/status/2117928425188934104",
+      "access": "正文可读",
+      "note": "他自述白天做教育工具设计，业余制作小型实验。",
+      "limit": "它交代作者背景；教育产品与这个游戏是否复用实现未核对。",
+      "group": "作者追读"
+    },
+    {
+      "id": "hands-kit",
+      "title": "Open Source Hands 手势工具与样例",
+      "by": "MeticulAi 项目仓库",
+      "url": "https://github.com/abouchedidxcode/open-source-hands",
+      "access": "仓库可读",
+      "note": "README 描述 MediaPipe 手部关键点、平滑和进入退出阈值、鼠标触屏替代输入、合成手测试和样板游戏。",
+      "limit": "处理位置与支持范围为仓库说明，未启用摄像头实测。",
+      "group": "作者追读"
+    },
+    {
+      "id": "bb-compare",
+      "title": "小晚对比小红书、抖音与 X",
+      "by": "bbkirstry",
+      "url": "https://x.com/bbkirstry/status/2106604723738710380",
+      "access": "正文可读",
+      "note": "作者从受众目的、内容形态和传播方式区分三平台，并讨论个人资源与平台匹配。",
+      "limit": "平台判断基于创作者经验，当前产品规则需另查。",
+      "group": "作者追读"
+    },
+    {
+      "id": "tone-repo",
+      "title": "Lieflat 的方法、样本与编辑报告",
+      "by": "Lieflat · GitHub",
+      "url": "https://github.com/larashero3-dotcom/lieflat-less-ai-tone",
+      "access": "仓库可读",
+      "note": "README 解释两轮对照、配对语料、分层标记和提出修改后复核的方式。",
+      "limit": "报告检验的是样本中的风格差异，发布质量、事实正确性和受众反应另测。",
+      "group": "作者追读"
+    },
+    {
+      "id": "liyue-motion",
+      "title": "李岳用白模约束动作",
+      "by": "liyue_ai",
+      "url": "https://x.com/liyue_ai/status/2115718062045532341",
+      "access": "正文可读",
+      "note": "分开用角色视图与白模轨迹描述要保留的身份和动作。",
+      "limit": "作者视频是个案；参考资产权利与实际迁移效果另核对。",
+      "group": "作者追读"
+    },
+    {
+      "id": "liyue-brand",
+      "title": "李岳的奶茶品牌概念视觉",
+      "by": "liyue_ai",
+      "url": "https://x.com/liyue_ai/status/2108498310893814136",
+      "access": "正文可读",
+      "note": "同一份色板、文字和品牌气质被用于杯子、包装、门店与概念广告。",
+      "limit": "是作者的虚构品牌演示，印刷和实物一致性未核验。",
+      "group": "作者追读"
+    },
+    {
+      "id": "liyue-identity",
+      "title": "李岳的参考图串扰复盘",
+      "by": "liyue_ai",
+      "url": "https://x.com/liyue_ai/status/2076965006357520500",
+      "access": "正文可读",
+      "note": "作者比较有无参考图的结果，记录身份、背景、风格和光线混在一张图时的偏移。",
+      "limit": "模型与输入是当时样本，适合复做同条件对照。",
+      "group": "作者追读"
+    },
+    {
+      "id": "dan-original",
+      "title": "Dan Koe 的一人创意团队原文",
+      "by": "Dan Koe",
+      "url": "https://letters.thedankoe.com/p/the-most-lucrative-ai-business-to",
+      "access": "正文可读",
+      "note": "把品牌材料、内容研究、编辑与分发作为一项工作，并区分自己经营和服务客户。",
+      "limit": "收入前景与推广是作者观点，不是行业实收数据。",
+      "group": "作者追读"
+    },
+    {
+      "id": "leo-launch",
+      "title": "刘老板的 APS Deck 出海上线记录",
+      "by": "leo_xiaolei",
+      "url": "https://x.com/leo_xiaolei/status/2118315850386272559",
+      "access": "正文可读",
+      "note": "作者将现有本地工具带到公开网站，按受众与目的拆交互、导出、注册、支付与搜索入口。",
+      "limit": "上线、耗时和支付通过是作者自述；购买与留存另查。",
+      "group": "作者追读"
+    },
+    {
+      "id": "dong-xianyu",
+      "title": "冬青的闲鱼交付实验",
+      "by": "DongQingAsk",
+      "url": "https://x.com/DongQingAsk/status/2117918728956596385",
+      "access": "正文可读",
+      "note": "按选品、自制、质检、商品 ID 与文件匹配记录交付过程。",
+      "limit": "收入机会库已有案例。账户、自动发货与可售类目需按平台核对。",
+      "group": "作者追读"
+    },
+    {
+      "id": "dong-toy",
+      "title": "冬青对 Toy、网盘与 CPS 的设想",
+      "by": "DongQingAsk",
+      "url": "https://x.com/DongQingAsk/status/2119301955348824295",
+      "access": "正文可读",
+      "note": "作者提出用站内互动工具承接观众问题，并记录自己提审的个案。",
+      "limit": "原研究已有记录。实际结算与 Toy 站外推广权限需要独立核对。",
+      "group": "作者追读"
+    },
+    {
+      "id": "kense-guide",
+      "title": "0xKense1 的 15 步模型流程",
+      "by": "0xKense1",
+      "url": "https://x.com/0xKense1/status/2118717647357395170",
+      "access": "正文可读",
+      "note": "把规则道具和建筑交给程序化建模，角色网格再做清理、骨骼、权重、动画与导出。",
+      "limit": "作者给出的成本估算包含其特定资源和工具，需记录自己的费用与返工。",
+      "group": "作者追读"
+    },
+    {
+      "id": "yao-tests",
+      "title": "姚红安的多个出海小站复盘",
+      "by": "yaohongan2025",
+      "url": "https://x.com/yaohongan2025/status/2117599496242860127",
+      "access": "正文可读",
+      "note": "作者对比搜索词站和热点视频站，披露小样本付款、模板费用与尚未回本的情况。",
+      "limit": "这是含失败与成本的自述样本，不能由一个热点推断常态。",
+      "group": "作者追读"
+    },
+    {
+      "id": "kaomei-repo",
+      "title": "火柴人视频导演仓库",
+      "by": "CrazyKaomei · GitHub",
+      "url": "https://github.com/kaomei/stickman-video-director",
+      "access": "仓库可读",
+      "note": "将剧本、画面风格、字幕、配音和音效写成可选择的工作流。",
+      "limit": "作者演示与代码范围可查。原故事、音色、素材和商业发布资格分别核对。",
+      "group": "作者追读"
+    },
+    {
+      "id": "kaomei-workflow",
+      "title": "烤妹儿的火柴人制作复盘",
+      "by": "CrazyKaomei",
+      "url": "https://x.com/CrazyKaomei/status/2102311241046008268",
+      "access": "正文可读",
+      "note": "作者拆解选题、故事推进和多种简化画风，解释低复杂度画面为何能让注意力留给故事。",
+      "limit": "播放及收入描述包含对标和推测；不作为已核实结果。",
+      "group": "作者追读"
+    },
+    {
+      "id": "kaomei-interactive",
+      "title": "烤妹儿的互动叙事实例",
+      "by": "CrazyKaomei",
+      "url": "https://x.com/CrazyKaomei/status/2119415392737141122",
+      "access": "正文可读",
+      "note": "同一作者介绍以物件视角作选择的《1001人生模拟器》，并给出 B 站视频与 Toy 链接。",
+      "limit": "原帖有入口，未在账号内试玩或核对收益。",
+      "group": "作者追读"
+    },
+    {
+      "id": "nenly-port",
+      "title": "Nenlyonis 的三语与手机移植",
+      "by": "Nenlyonis",
+      "url": "https://x.com/Nenlyonis/status/2119113446851768326",
+      "access": "正文可读",
+      "note": "作者区分文本本地化、触屏 UI、平台 SDK、数据和传包。",
+      "limit": "两周和文本量为作者自述，未实测其各平台包。",
+      "group": "作者追读"
+    },
+    {
+      "id": "nenly-launch",
+      "title": "Nenlyonis 的上线后修复记录",
+      "by": "Nenlyonis",
+      "url": "https://x.com/Nenlyonis/status/2097583125593497819",
+      "access": "正文可读",
+      "note": "开发者说发布后同时收到试玩反馈和积累的代码问题，需要持续修复。",
+      "limit": "时间、愿望单与传播来自作者口径。",
+      "group": "作者追读"
+    },
+    {
+      "id": "miles-x",
+      "title": "Mileson07 的 X 获客与商单复盘",
+      "by": "Mileson07",
+      "url": "https://x.com/Mileson07/status/2117906587582886361",
+      "access": "正文可读",
+      "note": "作者把自己跑过的流程、教程和真实产品输出用于 X 交流，并区分平台收入、商单和产品。",
+      "limit": "订单与收入由作者报告。",
+      "group": "作者追读"
+    },
+    {
+      "id": "vibeshot",
+      "title": "VibeShotClub 的摄影工作流",
+      "by": "VibeShotClub · GitHub",
+      "url": "https://github.com/vibeshotclub/vsc-skills/tree/main/vibeshot-candid-photography",
+      "access": "原始仓库",
+      "note": "原帖链接了拆分镜头、视角和细节的工作流目录。",
+      "limit": "使用项目配置或图片之前核对对应许可，效果未实测。",
+      "group": "作者追读"
+    },
+    {
+      "id": "he-web",
+      "title": "何志岩的出海案例索引",
+      "by": "AI 网站出海",
+      "url": "https://aichuhai.dev/",
+      "access": "正文可读",
+      "note": "作者在原帖链接自己维护的目录，按新词、增长和工具记录。",
+      "limit": "公众号文章和收款后台的访问范围另计。",
+      "group": "作者追读"
+    },
+    {
+      "id": "capsule",
+      "title": "Capsule Cinema 的视频配方",
+      "by": "JuneYaooo · GitHub",
+      "url": "https://github.com/JuneYaooo/capsule-cinema",
+      "access": "仓库可读",
+      "note": "同一作者将镜头结构、可替换素材和返工验收沉淀为配方。",
+      "limit": "跨模型复用是作者示例，质量与成本需按输入复测。",
+      "group": "作者追读"
+    },
+    {
+      "id": "teacher",
+      "title": "Teacher-to-Skills 的迁移验收",
+      "by": "JuneYaooo · GitHub",
+      "url": "https://github.com/JuneYaooo/teacher-to-skills",
+      "access": "仓库可读",
+      "note": "同一作者按出处、判断、纠错和新场景练习提炼可用技能。",
+      "limit": "原始材料与输出许可分别核对，本次参考方法设计。",
+      "group": "作者追读"
+    },
+    {
+      "id": "claim-cards",
+      "title": "Social Account Doctor 的商品事实卡",
+      "by": "JuneYaooo · GitHub",
+      "url": "https://github.com/JuneYaooo/social-account-doctor",
+      "access": "仓库可读",
+      "note": "同一作者用带来源的商品卖点卡约束口播和分镜。",
+      "limit": "项目工作流和平台实际审核分别核对。",
+      "group": "作者追读"
+    },
+    {
+      "id": "vib3-jelly",
+      "title": "Vib3Coded 的果冻岛原始实验",
+      "by": "Vib3Coded",
+      "url": "https://x.com/vib3coded/status/2107617244301664483",
+      "access": "正文可读",
+      "note": "同题比较 WebGPU 果冻岛的交互效果。",
+      "limit": "作者费用和主观对比为个案。",
+      "group": "作者追读"
+    },
+    {
+      "id": "vib3-dam",
+      "title": "Vib3Coded 的果冻水坝",
+      "by": "Vib3Coded",
+      "url": "https://x.com/vib3coded/status/2114512807500615723",
+      "access": "正文可读",
+      "note": "另一篇作品把相似材质表现用于进水、闸门、水位和功率关系的交互。",
+      "limit": "两作品是否共用代码未核对，教学物理需要单独验算。",
+      "group": "作者追读"
+    },
+    {
+      "id": "asset-3d",
+      "title": "3DAssets.dev 免费 GLB 目录",
+      "by": "3DAssets.dev",
+      "url": "https://3dassets.dev/assets",
+      "access": "正文可读",
+      "note": "目录展示按类型与主题筛选的 GLB，并声明目录资产采用 CC0。",
+      "limit": "下载前记录单件来源、许可和导入条件，未安装 MCP。",
+      "group": "独立对照"
+    },
+    {
+      "id": "kenney-support",
+      "title": "Kenney 的素材使用说明",
+      "by": "Kenney",
+      "url": "https://kenney.nl/support",
+      "access": "官方说明",
+      "note": "官方支持说明资产页游戏素材为 CC0，可用于商业项目，署名可选。",
+      "limit": "标志仅用于官方项目，具体包以附带许可为准。",
+      "group": "独立对照"
+    },
+    {
+      "id": "kenney-pack",
+      "title": "Kenney 的 Board Game Info 素材",
+      "by": "Kenney",
+      "url": "https://kenney.nl/assets/board-game-info",
+      "access": "官方索引",
+      "note": "具体素材页标注 CC0，适合先做简单棋盘和操作提示。",
+      "limit": "未下载或验证导入。",
+      "group": "独立对照"
+    },
+    {
+      "id": "atlas-packing",
+      "title": "形状装箱机制拆解",
+      "by": "Gameplay Atlas",
+      "url": "https://gameplayatlas.loopyhop.com/mechanic/inventory-shape-packing/",
+      "access": "正文可读",
+      "note": "从观察形状、旋转与摆放，到取舍和确认结果。",
+      "limit": "属于机制分析和编辑原型建议。",
+      "group": "独立对照"
+    },
+    {
+      "id": "tripo-jelly",
+      "title": "jared 的果冻别墅场景对照",
+      "by": "Tripo · jared",
+      "url": "https://www.tripo3d.ai/zh/3d-prompts/jelly-villa",
+      "access": "正文可读",
+      "note": "场景先可操作，再在同一镜头和环境里对照程序模型与 GLB。",
+      "limit": "目录区分改编和原作，性能与素材授权待单项验证。",
+      "group": "独立对照"
+    },
+    {
+      "id": "tripo-terms",
+      "title": "Tripo 资产生成条款",
+      "by": "Tripo",
+      "url": "https://www.tripo3d.ai/terms",
+      "access": "官方说明",
+      "note": "条款区分免费与付费用户对生成资产的权利。",
+      "limit": "帮助与价格页面的表述可能不同。具体商业用途按账号和生成时条款核对。",
+      "group": "独立对照"
+    },
+    {
+      "id": "nenly-steam",
+      "title": "《群侠传：幸存者》商店页",
+      "by": "Nenly Studio · Steam",
+      "url": "https://store.steampowered.com/app/4957110/",
+      "access": "官方作品页",
+      "note": "开发者页面提供作品、抢先体验状态和玩法描述。",
+      "limit": "商店数字随时间变动，免费入库与销量分别记录。",
+      "group": "独立对照"
+    },
+    {
+      "id": "phet",
+      "title": "PhET 的互动活动设计",
+      "by": "University of Colorado Boulder",
+      "url": "https://phet.colorado.edu/assets/virtual-workshop/Activity_Sheet_Design.pdf",
+      "access": "原始教学资料",
+      "note": "平衡实验先让学生操作，再找两种平衡并记录原因。",
+      "limit": "本专题借鉴活动设计，教学效果由新题实测。",
+      "group": "独立对照"
+    },
+    {
+      "id": "shopify",
+      "title": "Shopify 的商品 3D 制作验收",
+      "by": "Shopify",
+      "url": "https://help.shopify.com/en/manual/products/product-media/expert-3d-model",
+      "access": "官方说明",
+      "note": "把商品照片、实际尺寸、材质、比例和 GLB 导出用于委托与验收。",
+      "limit": "实际显示依赖主题与设备，销售提升待测。",
+      "group": "独立对照"
+    },
+    {
+      "id": "revid-launch",
+      "title": "Revid 的 Squad.so 产品发布片",
+      "by": "Revid",
+      "url": "https://www.revid.ai/university/launch-video-with-the-revid-cli",
+      "access": "正文可读",
+      "note": "制作方用真实录屏承载产品步骤，另外制作叙事镜头和转场。",
+      "limit": "公开案例是供应方展示，未独立核验转化。",
+      "group": "独立对照"
+    },
+    {
+      "id": "revid-price",
+      "title": "Revid 的付费订阅展示",
+      "by": "Revid",
+      "url": "https://www.revid.ai/pricing",
+      "access": "官方定价",
+      "note": "按套餐与额度出售视频制作能力，可对照单次和长期交付。",
+      "limit": "标价与促销以观察页为准，不能据此推断收入。",
+      "group": "独立对照"
+    },
+    {
+      "id": "remotion",
+      "title": "Remotion 的参数化视频",
+      "by": "Remotion",
+      "url": "https://www.remotion.dev/docs/parameterized-rendering",
+      "access": "官方说明",
+      "note": "一组参数可驱动同一组件里的文案、画幅、时长及实时预览。",
+      "limit": "实际渲染和商用条件需按部署选项核对。",
+      "group": "独立对照"
+    },
+    {
+      "id": "steam-trailer",
+      "title": "Steam 的预告片说明",
+      "by": "Steamworks",
+      "url": "https://partner.steamgames.com/doc/store/trailer",
+      "access": "官方说明",
+      "note": "预告片可按语言设置，真实玩法与静音情况下的表达对买家理解很重要。",
+      "limit": "适用 Steam 商店内容，其他平台规格另核对。",
+      "group": "独立对照"
+    },
+    {
+      "id": "google-ai",
+      "title": "Google AI 搜索的站点要求",
+      "by": "Google Search Central",
+      "url": "https://developers.google.com/search/docs/appearance/ai-features",
+      "access": "官方说明",
+      "note": "Google AI 搜索功能沿用站点收录与内容质量基础，并说明无额外特殊标记要求。",
+      "limit": "适用于 Google 相关功能，收录、排名和引用都需要实测。",
+      "group": "独立对照"
+    },
+    {
+      "id": "deepseek",
+      "title": "DeepSeek 网页搜索与抓取",
+      "by": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/zh-cn/guides/search/",
+      "access": "官方说明",
+      "note": "公开文档描述 Search 与 Fetch 返回字段、适用场景和访问方式。",
+      "limit": "仅代表该接口，其他产品的排序与引用不能推知。",
+      "group": "独立对照"
+    },
+    {
+      "id": "gtrends",
+      "title": "Google Trends 的数据口径",
+      "by": "Google",
+      "url": "https://support.google.com/trends/answer/4365533?hl=en",
+      "access": "官方说明",
+      "note": "趋势按时间和地区归一化为相对热度。",
+      "limit": "地区间同分可对应不同绝对量，不能由热度推算成交。",
+      "group": "独立对照"
+    },
+    {
+      "id": "agent-method",
+      "title": "Agent Use Cases 的目录说明",
+      "by": "Agent Use Cases",
+      "url": "https://agentusecases.ai/about",
+      "access": "原站说明",
+      "note": "目录按使用场景和工具索引公开讨论，并给原出处以便复核。",
+      "limit": "条目是研究线索，应用是否跑通要回原始记录。",
+      "group": "独立对照"
+    },
+    {
+      "id": "hackertube",
+      "title": "HackerTube 的公开视频目录",
+      "by": "HackerTube",
+      "url": "https://hackertube.org/",
+      "access": "原始项目",
+      "note": "打开可见目录的搜索、类别和播放列表入口。",
+      "limit": "推荐规则的数字与流程另由作者原帖核对。",
+      "group": "独立对照"
+    },
+    {
+      "id": "justin",
+      "title": "Justin Welsh 的内容生产产品",
+      "by": "Justin Welsh",
+      "url": "https://learn.justinwelsh.me/content",
+      "access": "官方产品页",
+      "note": "展示长通讯衍生多条适配平台的原创内容，并把生产流程做成课程。",
+      "limit": "产品页案例与增长为作者口径。",
+      "group": "独立对照"
+    },
+    {
+      "id": "stripe-check",
+      "title": "Stripe 的跨地开户要求",
+      "by": "Stripe",
+      "url": "https://support.stripe.com/questions/requirements-to-open-a-stripe-account-in-another-country",
+      "access": "官方说明",
+      "note": "按所在地区与实际主体核对身份、网站、银行账户及收款等条件。",
+      "limit": "作为核对入口，申请通过与持续合规依具体情况。",
+      "group": "独立对照"
+    },
+    {
+      "id": "irs-ein",
+      "title": "IRS 的 EIN 申请说明",
+      "by": "IRS",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+      "access": "官方说明",
+      "note": "IRS 说明官方 EIN 申请免费，并区分能否用线上工具。",
+      "limit": "与中介费用、州费用和税务申报分开核对。",
+      "group": "独立对照"
+    },
+    {
+      "id": "indie-guide",
+      "title": "秋枫的独立开发操作记录",
+      "by": "hua1995116 · GitHub",
+      "url": "https://github.com/hua1995116/indiehackers-steps",
+      "access": "仓库可读",
+      "note": "作者记录主体、服务、银行和收款的过程，可作为核对清单起点。",
+      "limit": "这是个人个案，具体法律和平台条件查对应官方来源。",
+      "group": "独立对照"
+    },
+    {
+      "id": "ypp",
+      "title": "YouTube 频道变现政策",
+      "by": "YouTube",
+      "url": "https://support.google.com/youtube/answer/1311392",
+      "access": "官方说明",
+      "note": "政策区分原创、重复批量生产和复用内容的变现资格。",
+      "limit": "实际资格与审核看频道和所在地。",
+      "group": "独立对照"
+    },
+    {
+      "id": "tt-label",
+      "title": "TikTok 的 AI 内容标识",
+      "by": "TikTok",
+      "url": "https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content",
+      "access": "官方说明",
+      "note": "公开说明对逼真合成图像、声音或视频的标识和部分禁止情形。",
+      "limit": "按实际使用的形象、素材、地区和最新规则核对。",
+      "group": "独立对照"
+    },
+    {
+      "id": "toy-intro",
+      "title": "B 站 Toy 的站内互动能力",
+      "by": "哔哩哔哩",
+      "url": "https://www.bilibili.com/toy/intro",
+      "access": "官方说明",
+      "note": "支持网页互动、工具、小游戏与关联视频，公布发布权限入口。",
+      "limit": "能否使用摄像头、提交与审核通过需针对账号和作品实测。",
+      "group": "独立对照"
+    },
+    {
+      "id": "drive-program",
+      "title": "阿奇索合作渠道的拉新口径",
+      "by": "阿奇索",
+      "url": "https://www.agiso.com/detail/1965",
+      "access": "渠道原始规则",
+      "note": "列出有效注册、转存和部分会员行为的渠道结算标准及限制范围。",
+      "limit": "适用于该渠道和当时活动，按最新条款核对，站内已有收入记录。",
+      "group": "独立对照"
+    },
+    {
+      "id": "wechat-ads",
+      "title": "微信公众号的官方广告位",
+      "by": "腾讯广告",
+      "url": "https://tencentads.com/faqlist/detail?id=374",
+      "access": "官方说明",
+      "note": "介绍开通流量主的公众号图文及互选广告等商业形式。",
+      "limit": "本次未登录任何公众号后台，广告位与资格以账号实际为准。",
+      "group": "独立对照"
+    },
+    {
+      "id": "substack",
+      "title": "Substack 收款与订阅说明",
+      "by": "Substack",
+      "url": "https://support.substack.com/hc/en-us/articles/34520598069396-How-do-I-connect-to-Stripe-on-the-Substack-app-to-start-receiving-payments",
+      "access": "官方说明",
+      "note": "说明订阅的 Stripe 开通与不同入口的付款费用。",
+      "limit": "地区和收款资格需按账户核对。",
+      "group": "独立对照"
+    },
+    {
+      "id": "anli-author",
+      "title": "Sac 的 AnliBili 开发原帖",
+      "by": "Saccc_c",
+      "url": "https://x.com/Saccc_c/status/2117620059392942489",
+      "group": "作者追读",
+      "access": "正文可读",
+      "note": "作者说项目受 HackerTube 启发，以不同人、不同月份的重复推荐筛选，并把整理、筛选与分类做成周期流程。",
+      "limit": "来源量、筛选结果与自动更新是作者口径。原站返回不可用页，当前目录未核对。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "versioned-approval",
+      "title": "让每份 AI 草稿都带一张可回查的审阅单",
+      "area": "内容生产与质检",
+      "mark": "book",
+      "summary": "把工序拆开，并给需要复核的事实、素材和交付规格标上来源与版本。改了一处，就知道要重新检查哪几项。",
+      "evidence": [
+        {
+          "text": "Story Studio 的中间工序能接续，动画仓库把画面代码和安全区检查组合起来，表情包工具把同一个角色和多种交付规格分开。",
+          "refs": [
+            "x30",
+            "gt-story-studio",
+            "gt-animation",
+            "gt-sticker"
+          ]
+        },
+        {
+          "text": "Code Review Skill 把结论关联到可定位的证据和审查快照。GitTrend0x 的后续帖与 jevals 则展示把轨迹检查拆成单项。",
+          "refs": [
+            "gt-code-review",
+            "gt-eval-post",
+            "gt-jevals"
+          ]
+        },
+        {
+          "text": "医学论文工作流把检索、稿件与审稿修回分开，可抽取引用核对和修订记录的方法。该仓库和 Story Studio 各有非商业许可约束。",
+          "refs": [
+            "gt-medpaper",
+            "gt-story-studio"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "公众号、短视频和海外图解",
+          "detail": "给每段旁白记出处、镜头时刻和当前稿版本。国内保留可编辑剪映草稿，海外用相同的原创时间轴制作独立的竖版动画，再按渠道检查字幕边界。"
+        },
+        {
+          "title": "表情包和原创角色定制",
+          "detail": "同一角色锁定轮廓、配色和授权来源。分开验收表情是否看得懂、文件是否满足当前渠道要求、上架文案是否和成品一致。"
+        },
+        {
+          "title": "游戏、网站与客户交付",
+          "detail": "把截图或实际录屏关联到具体版本和验收动作。旧录屏对应的功能改了，就重新录这一步。技术文章或课程同样对改变的事实重新查证。"
+        }
+      ],
+      "test": "用一段自有录屏做一条短稿和一张图解。为每项保留出处、时间点、版本和处理结果。故意放入 6 处错误，涵盖过期数字、画面和脚本不符、字幕越界。盲查至少定位 5 处且错拦不超过 1 处，再比较只重做受影响片段和整条重做的工时。",
+      "boundary": "审阅单让问题可定位，样片、运行结果和人工核对仍分别验收。商业交付用自己写的稿件和获授权素材，核对各仓库和渠道的许可条件。"
+    },
+    {
+      "id": "rebuildable-street",
+      "title": "一份建筑配方，生成可玩的街区和可看的导览",
+      "area": "游戏资产与互动地图",
+      "mark": "layers",
+      "summary": "把位置、入口和通行规则固定在街区表里，把造型、朝向和配色放进可复现配方，分别输出不同载体。",
+      "evidence": [
+        {
+          "text": "建筑工坊可导出多方向图、配方和 Godot 场景。场景碰撞、遮挡与配套裁剪图共用原点。",
+          "refs": [
+            "x31",
+            "box-pixel-workshop",
+            "box-godot-polygon",
+            "box-cocos-sprite"
+          ]
+        },
+        {
+          "text": "同一推荐者还介绍了视频到游戏。原始仓库从概念片提取一个机制，再录制真正可以操作的原型验证。",
+          "refs": [
+            "box-video-post",
+            "box-video-game"
+          ]
+        },
+        {
+          "text": "同一推荐者的风格化帖子指向 KiraPaint。官方资料可对照从相同模型导出不同视觉表现，并按具体产品核对风格数。",
+          "refs": [
+            "box-style-post",
+            "box-kirapaint"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "经营或探索游戏",
+          "detail": "先排一间旅店、一间店铺和一间民居。把地基、门口、前后层和可走格固定，改屋顶或昼夜仍能验证同一条路线。Godot 用配套场景；Cocos 先导入 PNG，按同一锚点重设层级与碰撞。"
+        },
+        {
+          "title": "公众号和活动内容",
+          "detail": "从同一地图输出路线图、三个地标的故事卡和一段昼夜变化。用国内外不同节庆或街区主题时，换配方和文案，保留地图数据。"
+        },
+        {
+          "title": "独立站、展览和客户模板",
+          "detail": "点建筑看展位、店铺或课程信息。可进一步做街区样图、导览页和地标图包的固定交付，客户用自有地图和许可明确的美术。"
+        }
+      ],
+      "test": "用 3 栋建筑做两版皮肤，只改屋顶、色板或光线。对照 5 条走法核对门口、碰撞和遮挡都没有漂移。请 5 人看导览，至少 4 人能按图找到指定地标，再记录同一配方改版耗时和不同端的图片体积。",
+      "boundary": "配方 JSON 单独留存，避免发布后的图片丢失可编辑信息。Godot 的裁剪图与场景成对保存，项目需接入实际遮挡逻辑。图集、上游插件和最终素材的许可按各自出处核对。"
+    },
+    {
+      "id": "record-once",
+      "title": "一段真实素材，做成四种交付",
+      "area": "内容生产",
+      "mark": "film",
+      "summary": "录一次真实操作，把功能证据和叙事镜头分开，再按观看者要完成的任务重排。",
+      "evidence": [
+        {
+          "text": "rea-video 把每个镜头分配给实录、生成或代码，并留下时间点与判断依据。Capsule Cinema 把可替换内容、返工点和验收写成配方。",
+          "refs": [
+            "web01",
+            "capsule"
+          ]
+        },
+        {
+          "text": "Revid 的发布片把真实产品录屏用于功能说明，另做故事镜头。Remotion 说明同一组件可按数据改画幅、时长和文案。",
+          "refs": [
+            "revid-launch",
+            "remotion"
+          ]
+        },
+        {
+          "text": "李岳先准备选题和材料再做稿件，Steam 预告文档则强调让潜在买家在无声观看时也理解玩法。",
+          "refs": [
+            "x05",
+            "steam-trailer"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "游戏商店或试玩页",
+          "detail": "一段自有录屏只留玩家输入、画面反馈和本局结果。做 16:9 玩法预告，附 3 个关键帧和一句操作说明。"
+        },
+        {
+          "title": "公众号与小红书",
+          "detail": "从录屏抽 3–5 张截图，写成遇到问题、具体操作、实际结果。公众号保留步骤和适用条件，小红书把成品与要解决的困难放首屏。"
+        },
+        {
+          "title": "视频号、B 站与海外短视频",
+          "detail": "竖版先给结果，再用一段动作解释。中文和英文分别改字幕、例子和语音节奏。需要承接教程时，按渠道允许的入口安排下一步。"
+        },
+        {
+          "title": "独立站、教学或客户售后",
+          "detail": "同一证据做成前后对比、可尝试的一个输入和一条失败 FAQ。比如把裁图工具的真实操作做成示范短片、图文教程、可拖一张样图的演示和新手帮助卡。"
+        }
+      ],
+      "test": "挑一项自有任务，录 20 秒，建一页记录，包含源文件、时间点、可公开范围、动作和结果。做竖版和三帧版，请 8 人静音看 8 秒。至少 6 人能正确复述任务与结果，再做第二个样本，记录改版工时是否比从头做减少 30%。",
+      "boundary": "录屏提供功能证据，生成镜头适合氛围、比喻和过渡。各平台按画幅、字幕可读性、原始素材许可和当前审核规则验收。首次发布的表现仍待测试。"
+    },
+    {
+      "id": "demand-radar",
+      "title": "用重复出现的问题决定做什么",
+      "area": "选题与需求",
+      "mark": "radar",
+      "summary": "先证明多人在不同时间遇到同一个任务，再决定做教程、模板、网页工具还是服务。",
+      "evidence": [
+        {
+          "text": "Agent Use Cases 按用户任务索引。HackerTube 提供社区推荐视频目录，Sac 原帖说明自己把多人、多月重复推荐移到 B 站视频；AnliBili 站点当前不可访问。",
+          "refs": [
+            "web02",
+            "agent-method",
+            "hackertube",
+            "anli-author",
+            "web03"
+          ]
+        },
+        {
+          "text": "冬青从产品和笔记的对应变化选题。姚红安的原始复盘同时给了付款、模板费用与未回本信息，可用来区分话题热度和收入。",
+          "refs": [
+            "x07",
+            "yao-tests"
+          ]
+        },
+        {
+          "text": "工具榜与社区帖可用于发现线索。Google Trends 是相对热度，Google 和 DeepSeek 的官方说明适用各自产品。",
+          "refs": [
+            "x10",
+            "x11",
+            "x23",
+            "x24",
+            "x25",
+            "gtrends",
+            "google-ai",
+            "deepseek"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "做国内题库或内容",
+          "detail": "从公开可读的内容、评论和帮助区记录同一个难点。按用户要完成的动作写教程、可打印清单或样例。"
+        },
+        {
+          "title": "做海外小站或扩展",
+          "detail": "英文关键词、公开产品评价和支持问题并行。先做一页能解决一个输入的演示，附真实截图、失败处理与可检索正文。"
+        },
+        {
+          "title": "做本地服务或目录",
+          "detail": "把重复询价转换成固定交付项。用来源、时间、是否实测、需要权限和更新成本来排序，方便复查。"
+        },
+        {
+          "title": "做可持续的课程或垂直目录",
+          "detail": "公开目录给原始出处和筛选口径。将持续维护的学习顺序、可操作示例和亲测对照单列成可能收费的增量，先验证用户是否需要这些更新。"
+        }
+      ],
+      "test": "选一个任务，在两个不同公开渠道记 20 条原始信号。去掉转载和同账号重复，至少找到三个相互独立、跨两个日期的同类问题。给 5 位目标用户一个手工样例，记录能否完成和是否愿按报价继续，至少 3 人完成、2 人有明确后续需求再扩大。",
+      "boundary": "区分相对热度、真实任务、支付意愿与实收。Google 搜索的收录和引用分别观察。只用可访问资料，标注无法核对的地域、时间和作者利益。"
+    },
+    {
+      "id": "mechanic-to-task",
+      "title": "把一条游戏机制移到真实任务",
+      "area": "互动与游戏",
+      "mark": "game",
+      "summary": "保留动作、约束和反馈，让用户先预测、亲手操作，再用结果解释自己的选择。",
+      "evidence": [
+        {
+          "text": "Gameplay Atlas 的形状装箱先看形状、摆放和取舍，再核对结果。PhET 的活动将操作、记录与解释分开。",
+          "refs": [
+            "web04",
+            "atlas-packing",
+            "phet"
+          ]
+        },
+        {
+          "text": "无极的小票示例把固定边界和形变写成测试条件。Open Source Hands 把手势变成事件，并有鼠标触屏回退及合成输入。",
+          "refs": [
+            "x26",
+            "x02",
+            "hands-kit"
+          ]
+        },
+        {
+          "text": "Nenlyonis 的商店与移植记录表明，跨平台需要分别处理文本、输入和 UI；烤妹儿也有从叙事内容到物件视角互动的独立实例。",
+          "refs": [
+            "x13",
+            "nenly-steam",
+            "nenly-port",
+            "kaomei-interactive",
+            "toy-intro"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "科普与课程",
+          "detail": "做一张跷跷板预测卡，先判断哪边下沉，再拖动砝码，最后用质量和力臂解释。图文给三帧，独立站或有发布权限的 Toy 放两题，课件用可打印练习。"
+        },
+        {
+          "title": "电商或售后",
+          "detail": "做尺寸选配或打包模拟，先让用户摆放商品，空间不足时用具体边界解释，再给真实尺寸和可用替代方案。"
+        },
+        {
+          "title": "游戏、展厅和站点交互",
+          "detail": "在游戏里可用一手拖拽和回弹做短局，在展台上可试手势控制。保留点击、触屏与键盘的等价动作，让设备权限不影响核心流程。"
+        }
+      ],
+      "test": "用相同知识做静图版和一个 30 秒互动版。请 6 人分两种顺序做等难的未见题，记首次完成、误触和答对原因。至少 4 人能独立说明规律，并且互动版没有增加错误，再做下一题或加新的输入方式。",
+      "boundary": "先验证互动帮助理解还是单纯增加操作。镜头与手势在低光、移动浏览器和拒绝授权时要有替代方案。国内站内容器的权限需要单独核对。"
+    },
+    {
+      "id": "asset-proof",
+      "title": "一个场景，只换一项 3D 资产",
+      "area": "3D 与商品",
+      "mark": "layers",
+      "summary": "在同一镜头、状态和光照里，用灰盒与正式模型做对照，判断美术是否改善任务。",
+      "evidence": [
+        {
+          "text": "Tripo 的果冻别墅案例先搭可操作场景，再切换 GLB。追读 Vib3Coded 的另一个作品，发现类似材质交互也可用于让人调闸门观察水位。",
+          "refs": [
+            "web06",
+            "tripo-jelly",
+            "vib3-jelly",
+            "vib3-dam"
+          ]
+        },
+        {
+          "text": "Daniil 的原型及其转述提供小区域和统一画风的思路。0xKense1 则将四视图、尺度、骨架与动画逐项检查。",
+          "refs": [
+            "x01",
+            "daniil-original",
+            "x08",
+            "kense-guide"
+          ]
+        },
+        {
+          "text": "Kenney 和 3DAssets.dev 可提供明确许可的起步素材。Shopify 的商品 3D 委托说明把实物尺寸、比例、材质和 GLB 写成验收项。",
+          "refs": [
+            "web05",
+            "kenney-support",
+            "x09",
+            "asset-3d",
+            "shopify"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "游戏和沉浸短片",
+          "detail": "用一处 3D 场景输出像素风和常规渲染，保持相机、输入和场景物件相同，比较方向辨认和首局理解；再用同一场景录短片。"
+        },
+        {
+          "title": "国内商品图文或展陈",
+          "detail": "选一个自有物件，准备实测尺寸、固定角度三图和三个有解释的热点，低端设备先给可读静态对照。"
+        },
+        {
+          "title": "海外独立站或电商服务",
+          "detail": "同一件商品交付 GLB、图片和说明，兼容时再接到 Shopify 商品主题。按可检验的尺寸、接口和材质报价。"
+        }
+      ],
+      "test": "做一个物件、两种材质、三个热点。请 5 位目标用户回答尺寸、接口和颜色，和静态三图对照。至少 4 人无帮助答对，错误不多于静态版，同时记录加载时间、文件体积和返工小时，再决定是否值得做更多模型。",
+      "boundary": "目录的素材、程序模块、生成资产和平台商业权分别核对。Tripo 免费商用口径以账号及适用条款为准。先保留可用的静态版。"
+    },
+    {
+      "id": "channel-job",
+      "title": "同一研究，按平台分配不同任务",
+      "area": "分发与本地化",
+      "mark": "film",
+      "summary": "复用事实与素材，为每个渠道改读者、结构和下一步，追踪实际行为而非统一播放指标。",
+      "evidence": [
+        {
+          "text": "小晚比较小红书、抖音与 X 的受众动机。王赞和 Mileson07 的复盘则分别描述长文、公开讨论和实际合作的差异。",
+          "refs": [
+            "x03",
+            "bb-compare",
+            "x29",
+            "miles-x"
+          ]
+        },
+        {
+          "text": "视频号与公众号文章提供两种国内经验。Justin Welsh 的产品页展示将长通讯拆成适合社交平台的多篇原创内容。",
+          "refs": [
+            "x28",
+            "x18",
+            "justin"
+          ]
+        },
+        {
+          "text": "YouTube 对批量、重复与复用内容有变现规则。TikTok 对逼真的生成内容有标识要求。",
+          "refs": [
+            "x20",
+            "ypp",
+            "tt-label",
+            "substack"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "国内三个位置",
+          "detail": "小红书版给能收藏的步骤，公众号版讲证据、过程和边界，视频号版围绕一个读者能转给具体对象的实用问题。"
+        },
+        {
+          "title": "海外三个位置",
+          "detail": "X/LinkedIn 用一个实测发现邀同行补充，YouTube 解决一个能搜到的问题，英文站或 newsletter 留完整样例和后续更新。"
+        },
+        {
+          "title": "双语销售与客户支持",
+          "detail": "保留测试样本、数值和产品事实，更换问法、术语、币种示例和售后入口。只把渠道明确允许的行为当作可用承接。"
+        }
+      ],
+      "test": "选同一项任务做四种小样，找两组各 4 位目标读者看适合自己的版本。分别问能否复述、会不会收藏或转给谁，以及能否找到下一步。至少 3/4 能说清该版本要完成的动作才继续。后续获准发布再测真实转化。",
+      "boundary": "不同平台用不同分母。短帖看有效讨论，教程看复现，商品页看愿付或成交。增长与流量数字保留作者口径，发布和分成资格单独核对。"
+    },
+    {
+      "id": "paired-review",
+      "title": "用同题盲评检验 AI 做法",
+      "area": "审核与学习",
+      "mark": "book",
+      "summary": "固定任务、事实和难度，比较前后版本在正确性、可操作性和返工上的差异。",
+      "evidence": [
+        {
+          "text": "Lieflat 的作者在第二轮控制主题、事实材料和长度，用匹配样本评估写作差异。Teacher-to-Skills 用证据、规则、纠错与未见过的任务验证是否学会。",
+          "refs": [
+            "x04",
+            "tone-repo",
+            "teacher"
+          ]
+        },
+        {
+          "text": "李岳把流程拆成素材、稿件、排版和人审。Mileson07 把出处、状态与到期复盘写进运营表。June 的另一个仓库把商品证据卡放在分镜前。",
+          "refs": [
+            "x05",
+            "x14",
+            "claim-cards"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "公众号、帖子和站点内容",
+          "detail": "初稿每条可验证主张都能回到原始事实。对照改写前后，先查数字、单位和条件，再看读者能否做出下一步。"
+        },
+        {
+          "title": "游戏教学和界面微文案",
+          "detail": "同一关卡给 A、B 两种说明，记录第一步、完成时间和求助。观察新手是否会把在此关学到的规则用于另一关。"
+        },
+        {
+          "title": "客户交付、网站迁移和知识库",
+          "detail": "按路由、状态和手机尺寸做对照。留错误样例、修订原因和可复核的真实截图。每次复盘把最常错的一项变成下次必查。"
+        }
+      ],
+      "test": "取 6 个同题样本，每个做原版与改版。盲测给 2 位审阅者，分别评分事实错误、完成任务、阅读时间。至少 4/6 改善、重大事实错误为零，且改版实际工时下降，再把判断写进模板。用未见过的新任务复测一次。",
+      "boundary": "风格差异不能替代事实核验，也不作为判断作者身份的依据。测试要让版本只改变目标变量，复用前保留一个不适用的反例。"
+    },
+    {
+      "id": "character-motion",
+      "title": "把角色、动作和镜头拆开做",
+      "area": "角色与视觉",
+      "mark": "spark",
+      "summary": "角色资产固定身份，白模固定动作，场景与画幅单独替换。同一角色可跨游戏、图文和短片。",
+      "evidence": [
+        {
+          "text": "李岳的其他帖分别展示参考图串扰、白模动作和虚构品牌视觉。VibeShotClub 以视角、环境、光线和姿态分层。",
+          "refs": [
+            "liyue-identity",
+            "liyue-motion",
+            "liyue-brand",
+            "x21",
+            "vibeshot"
+          ]
+        },
+        {
+          "text": "烤妹儿的树屋短片以逐步进展和揭晓组织画面，火柴人仓库把风格、字幕、音效拆开；虚拟角色商业帖里的收入与订阅属转述。",
+          "refs": [
+            "x12",
+            "x19",
+            "kaomei-workflow",
+            "kaomei-repo",
+            "x16",
+            "tt-label"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "原创角色和小游戏",
+          "detail": "固定轮廓、比例、配色和挂点。只替换走、停、撞击反馈等动作资产，用摄像机和背景换场。"
+        },
+        {
+          "title": "科普、品牌与连载",
+          "detail": "让一个公开标注的虚构角色讲三期不同问题。画面把道具、姿态、镜头和语音分开。公众号漫画保留关键表情，短片用前后变化，网站交互给读者可选结果。"
+        },
+        {
+          "title": "手工或产品过程内容",
+          "detail": "先用真实步骤记录进度，再加原创动画来解释内部结构。收尾揭晓可以是修好、打包、组装成功或用户选择造成的结果。"
+        }
+      ],
+      "test": "制作一个原创角色、三个动作、两个画幅。请 5 人混看不同镜头，至少 4 人能认出是同一角色并正确判断动作。记录漂移、穿模和补帧时间。先比仅改变场景和同时改变场景与姿态，再决定是否扩到系列。",
+      "boundary": "真人肖像、音色、参考视频与模型资产分别核对权利。对逼真合成内容按当前平台要求标识，角色身份和商业结果用可核验素材表达。"
+    },
+    {
+      "id": "version-package",
+      "title": "把每次版本更新做成一项固定交付",
+      "area": "服务与收费",
+      "mark": "coin",
+      "summary": "向有持续更新需求的小团队交付可复用的版本说明包，先测真实需求和返工成本。",
+      "evidence": [
+        {
+          "text": "Dan Koe 原文区分自营内容与替别人做创意团队。Revid 有具体产品片示例及套餐标价。刘老板复盘从本地工具走向产品站的各个交付环节。",
+          "refs": [
+            "dan-original",
+            "x06",
+            "revid-launch",
+            "revid-price",
+            "leo-launch"
+          ]
+        },
+        {
+          "text": "独立开发指南把收款和交付纳入上线范围。Stripe 与 IRS 官方页面分别用于核对平台地域与官方 EIN 申请口径。",
+          "refs": [
+            "x27",
+            "indie-guide",
+            "stripe-check",
+            "irs-ein"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "面向开发者的更新包",
+          "detail": "客户提供 20 秒自有录屏、三项改动和使用许可。交付一条 15 秒短片、三张站内图片、双语更新说明和一张可复现 FAQ，约定一轮改动。"
+        },
+        {
+          "title": "面向小商家的产品包",
+          "detail": "输入一个 SKU 的实测尺寸、使用视频与常见咨询，做商品解释图、现场讲解小片和站点 FAQ。单独写清更新频率、版权及需要重新拍摄的条件。"
+        },
+        {
+          "title": "面向海外与国内各试一类",
+          "detail": "国内对照公众号/B 站或客户自己的站点，海外对照 Steam、独立产品页或英文通讯。用同样的交付清单问询，记录语言、收款、费用和售后工时。"
+        }
+      ],
+      "test": "先用自有或模拟材料做两件样品。请 5 位目标买家看范围与报价，至少 2 位能指出下一次真实更新需求，至少 1 位愿意按该范围试单。记录第二份样品工时和修改次数，再比较按次服务、订阅和模板三种方式。",
+      "boundary": "预算口径包括素材、审核、语言和返工。上架报价、实际支付与利润分开。收款、主体、费用与退款按地区和实际平台资格核验。"
+    },
+    {
+      "id": "original-delivery",
+      "title": "用可完成一次任务的样品验证数字产品",
+      "area": "数字产品与推广",
+      "mark": "flag",
+      "summary": "把免费内容当成一次真实任务的示范，分别测试独立产品收费与合规渠道推广的经济性。",
+      "evidence": [
+        {
+          "text": "冬青把原创笔记承接到单个资料产品，另一篇记录商品 ID 与交付文件绑定。凯迪和 Supermm 记录网盘推广，阿奇索公开规则区分注册、转存与有效结算。",
+          "refs": [
+            "x07",
+            "dong-xianyu",
+            "x15",
+            "x17",
+            "drive-program"
+          ]
+        },
+        {
+          "text": "魏巍讨论网页益智站承接具体搜索，何志岩维护出海研究索引。Google 指南支持先让页面内容可读、可找，再观察收录。",
+          "refs": [
+            "x22",
+            "x23",
+            "he-web",
+            "google-ai"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "国内原创资料与学习内容",
+          "detail": "做一份能独立完成的训练表、打印材料或本地流程模板。完整套件多给可编辑版本、更多案例和更新说明。"
+        },
+        {
+          "title": "海外独立站或课程交付",
+          "detail": "同一问题做本地化交付，一页演示、一个可下载样本和明确文件格式。测试用户更愿为批量、节时还是支持付费。"
+        },
+        {
+          "title": "推广作为单独实验",
+          "detail": "在规则明确且有资格的渠道对照有效动作、结算、退款与制作工时。公众号广告、网盘转存和产品订单分别记账。"
+        }
+      ],
+      "test": "用一个自有样品、两个模拟订单和 5 位目标用户核对能否完成、交付文件是否匹配及愿付价格。至少 4 人完成，至少 2 人需要付费版的明确增量再继续。另做一张模拟推广漏斗，按有效行为口径估算每百次交付的成本。",
+      "boundary": "资料许可和分享范围先核对。渠道活动只按当时规则处理，不把阅读、点击、转存和净收入混为一个数字。"
+    }
+  ]
+}
