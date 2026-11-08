@@ -1,0 +1,15 @@
+name: Sites sync connectivity
+on:
+  push:
+    branches: [sites-sync-connectivity]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check routes from hosted runner
+        shell: bash
+        run: |
+          curl -sS --max-time 15 -o /dev/null -w 'Sites HTTP %{http_code} %{content_type}\n' 'https://opportunity-research-desk-20261105.andylee1043.chatgpt.site/api/research'
+          curl -sS --max-time 15 -o /dev/null -w 'ECS HTTP %{http_code} %{content_type}\n' 'http://47.120.61.170/api/monitor'
