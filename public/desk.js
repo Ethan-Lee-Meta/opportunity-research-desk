@@ -73,7 +73,7 @@ const card = ({type,id,title,desc,label,badge,tags=[],image,alt='',mark='game',t
     ${label?`<div class="card-type">${esc(label)}</div>`:''}<h3>${esc(title)}</h3>${paragraph(desc)}
     <div class="card-meta">${tags.map(tag=>pill(tag,tone)).join('')}${open(type,id,cta)}</div></div></article>`;
 };
-const fresh = {entries:[],incomeEntries:[],lastRun:null};
+const fresh = {entries:[],incomeEntries:[],lastRun:null,mode:null};
 const monitor = {entries:[],history:[],sources:[],checkedAt:null,mode:null};
 const monitorDetails = [];
 let feedState = 'loading';
@@ -174,6 +174,7 @@ const monitorCard = (item) => {
 const newMonitorEntries = (kind) => monitor.entries.filter(item=>monitorKind(item)===kind);
 const dateStamp = (value) => value ? dateText(value) : '等待首次采集';
 const isMonitorSnapshot = () => monitor.mode==='release-snapshot';
+const monitorLabel = () => isMonitorSnapshot()?'发布快照':monitor.mode==='synced'?'ECS 同步采集':'最近采集';
 const discoveryCards = (items) => `<div class="watch-grid">${items.map(monitorCard).join('')}</div>`;
 const recentHistory = (view,kind) => {
   const entries = monitor.history.filter(item=>monitorKind(item)===kind&&(filters[view]==='全部'||platformKey(item.platform)===filters[view]));
@@ -181,7 +182,7 @@ const recentHistory = (view,kind) => {
 };
 const monitorIntro = (kind) => {
   const game = kind==='game';
-  return `<div class="watch-intro ${game?'':'developer'}"><div><div class="eyebrow">${game?'GAME DISCOVERY':'DEVELOPER FEED'}</div><h1>${game?'游戏雷达':'开发者灵感'}</h1><p>${game?'按平台查近期榜单和玩法样本。每条记录标明榜单口径、观察日期和建议。':'按平台查开发日志、开源项目和社区讨论。打开卡片看原文、可借鉴的方法和验证建议。'}</p></div><a class="watch-clock" href="#sources">${icon('radar')}<span><small>${isMonitorSnapshot()?'发布快照':'最近采集'} · 北京时间</small><strong>${esc(dateStamp(monitor.checkedAt))}</strong></span>${icon('arrow')}</a></div>`;
+  return `<div class="watch-intro ${game?'':'developer'}"><div><div class="eyebrow">${game?'GAME DISCOVERY':'DEVELOPER FEED'}</div><h1>${game?'游戏雷达':'开发者灵感'}</h1><p>${game?'按平台查近期榜单和玩法样本。每条记录标明榜单口径、观察日期和建议。':'按平台查开发日志、开源项目和社区讨论。打开卡片看原文、可借鉴的方法和验证建议。'}</p></div><a class="watch-clock" href="#sources">${icon('radar')}<span><small>${monitorLabel()} · 北京时间</small><strong>${esc(dateStamp(monitor.checkedAt))}</strong></span>${icon('arrow')}</a></div>`;
 };
 const platformBrowser = (view,kind,manual,renderManual) => {
   const automatic = newMonitorEntries(kind);
@@ -373,9 +374,9 @@ const monitorRows = () => {
   })));
 };
 const sources = () => heading('04 / EVIDENCE LOG','来源与更新','查每个渠道能看到的数据、是否需要授权，以及最近的研究写入状态。')+
-  section(isMonitorSnapshot()?'ECS 采集发布快照':'自动监测状态',isMonitorSnapshot()?`采集于 ${esc(dateStamp(monitor.checkedAt))}（北京时间）。此处展示已发布的采集结果。`:monitorState==='ready'?'每 6 小时检查一次。失败时会标明状态并保留上次成功结果。':'查看各来源的采集状态。',monitorRows())+
+  section(isMonitorSnapshot()?'ECS 采集发布快照':'自动监测状态',isMonitorSnapshot()?`采集于 ${esc(dateStamp(monitor.checkedAt))}（北京时间）。此处展示已发布的采集结果。`:monitor.mode==='synced'?'ECS 每 6 小时采集，结果通过同步任务更新到此处。':monitorState==='ready'?'每 6 小时检查一次。失败时会标明状态并保留上次成功结果。':'查看各来源的采集状态。',monitorRows())+
   banner('radar',fresh.lastRun?`<strong>最近研究 ${esc(dateText(fresh.lastRun.finishedAt))} · ${esc(runStatus[fresh.lastRun.status]??fresh.lastRun.status)}</strong>　${esc(fresh.lastRun.note)}`:
-    feedState==='loading'?'<strong>正在读取持续研究记录…</strong>':feedState==='ready'?'<strong>研究记录可接收更新。</strong> 等待首条持续研究记录。': '<strong>持续研究记录暂不可读取。</strong> 当前可浏览已核验的研究快照。')+
+    feedState==='loading'?'<strong>正在读取持续研究记录…</strong>':feedState==='ready'&&fresh.mode==='site-sync'?'<strong>公开研究已从私有站同步。</strong> 各条记录显示来源和观察日期。':feedState==='ready'?'<strong>研究记录可接收更新。</strong> 等待首条持续研究记录。': '<strong>持续研究记录暂不可读取。</strong> 当前可浏览已核验的研究快照。')+
   section('研究范围与口径','每天轮换收入模式，优先找海外作者和平台的一手证据。',rows([
     {title:'周一至周四',desc:'依次看数字产品与素材、软件和开源商业化、内容与会员、服务与接单。',mark:'radar'},
     {title:'周五至周日',desc:'依次看电商与联盟、不同题材和平台的游戏、新出现的收入模式与跨市场对照。',mark:'radar'},
@@ -408,7 +409,7 @@ function render(reset=false) {
   active = Object.hasOwn(views,target) ? target : 'overview';
   $('#nav').innerHTML = groups.map(([caption,keys])=>`<div class="nav-group"><div class="nav-caption">${caption}</div>${keys.map(name=>`<a class="nav-link" href="#${name}" ${name===active?'aria-current="page"':''}>${icon(links[name][1])}${links[name][0]}</a>`).join('')}</div>`).join('');
   $('#breadcrumb').textContent = links[active][0];
-  $('#date-status').textContent = monitor.checkedAt ? (isMonitorSnapshot()?'发布快照 · ':'最近采集 · ')+dateStamp(monitor.checkedAt) : '研究快照 · '+games.reviewedAt.slice(5).replace('-','/');
+  $('#date-status').textContent = monitor.checkedAt ? monitorLabel()+' · '+dateStamp(monitor.checkedAt) : '研究快照 · '+games.reviewedAt.slice(5).replace('-','/');
   document.title = links[active][0]+' · 探索台';
   $('#main').innerHTML = views[active]();
   if (reset) {
@@ -655,6 +656,7 @@ void loadFeed('/api/research?include=income').then(data=>{
   fresh.entries.push(...data.entries);
   fresh.incomeEntries.push(...(Array.isArray(data.incomeEntries)?data.incomeEntries:data.entries.filter(item=>item.category==='income')));
   fresh.lastRun = data.lastRun;
+  fresh.mode = data.mode;
   feedState = 'ready';
 }).catch(()=>{feedState='unavailable';}).finally(refreshFeedView);
 void loadFeed('/api/monitor').then(data=>{
@@ -664,6 +666,6 @@ void loadFeed('/api/monitor').then(data=>{
   monitorDetails.push(...monitor.entries,...monitor.history);
   monitor.sources = data.sources;
   monitor.checkedAt = data.checkedAt;
-  monitor.mode = data.mode==='release-snapshot'?data.mode:null;
+  monitor.mode = ['release-snapshot','synced'].includes(data.mode)?data.mode:null;
   monitorState = 'ready';
 }).catch(()=>{monitorState='unavailable';}).finally(refreshFeedView);

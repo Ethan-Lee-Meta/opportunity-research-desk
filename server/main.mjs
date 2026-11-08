@@ -1,10 +1,11 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash, createPrivateKey, sign, timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer as createHttpServer } from 'node:http';
 import { createServer as createHttpsServer } from 'node:https';
 import worker from '../dist/server/index.js';
 import { openResearchDatabase, workerDatabase } from './storage.mjs';
+import { createSiteMirror, serveSiteMirror } from './site-mirror.mjs';
 
 const host = process.env.DESK_HOST || '127.0.0.1';
 const port = Number(process.env.DESK_PORT || 8484);
@@ -14,6 +15,12 @@ const cert = process.env.DESK_TLS_CERT;
 const key = process.env.DESK_TLS_KEY;
 const publicRead = process.env.DESK_PUBLIC_READ === '1';
 const monitorCache = process.env.DESK_MONITOR_CACHE ?? 'data/monitor.json';
+const readSiteMirror = createSiteMirror(process.env.DESK_SITE_MIRROR);
+const monitorSigningKey = process.env.DESK_MONITOR_SIGNING_KEY
+  ? createPrivateKey(readFileSync(process.env.DESK_MONITOR_SIGNING_KEY)) : null;
+if (monitorSigningKey && monitorSigningKey.asymmetricKeyType !== 'ed25519') {
+  throw new Error('The monitor signing key must be Ed25519.');
+}
 if (!password || password.length < 16 || user.includes(':')) {
   throw new Error('Set DESK_PASSWORD to a unique password of at least 16 characters.');
 }
@@ -51,11 +58,15 @@ async function serveMonitor(req, res) {
     body = JSON.stringify({ version: 1, checkedAt: null, sources: [], entries: [] });
   }
 
-  res.writeHead(status, {
+  const headers = {
     'cache-control': 'no-store',
     'content-type': 'application/json; charset=utf-8',
     'content-length': Buffer.byteLength(body),
-  }).end(req.method === 'HEAD' ? undefined : body);
+  };
+  if (monitorSigningKey && status === 200) {
+    headers['x-desk-monitor-signature'] = sign(null, Buffer.from(body), monitorSigningKey).toString('base64');
+  }
+  res.writeHead(status, headers).end(req.method === 'HEAD' ? undefined : body);
 }
 
 async function handle(req, res) {
@@ -82,6 +93,11 @@ async function handle(req, res) {
     return;
   }
   try {
+    if (['GET', 'HEAD'].includes(req.method) && (url.pathname === '/api/research' || !url.pathname.startsWith('/api/'))) {
+      const revision = /^\/desk\.(css|js)$/.test(url.pathname) ? url.searchParams.get('v') : null;
+      const mirror = await readSiteMirror(revision);
+      if (serveSiteMirror(req, res, url, mirror)) return;
+    }
     const headers = new Headers();
     for (const name of ['accept', 'content-type']) {
       if (typeof req.headers[name] === 'string') headers.set(name, req.headers[name]);

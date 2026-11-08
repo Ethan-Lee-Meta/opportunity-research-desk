@@ -1,0 +1,90 @@
+name: Relay Desk updates
+
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+    inputs:
+      direction:
+        description: Update direction
+        type: choice
+        default: both
+        options:
+          - both
+          - site
+          - monitor
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desk-sync
+  cancel-in-progress: false
+
+jobs:
+  relay:
+    if: github.ref == 'refs/heads/main' && vars.DESK_SYNC_ENABLED == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      DESK_RELAY_DIR: ${{ runner.temp }}/desk-sync
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Fetch source and relay branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          origin="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader"
+          export GIT_CONFIG_VALUE_0="Authorization: Basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+
+          git init --quiet "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" remote add origin "$origin"
+          git -C "$GITHUB_WORKSPACE" fetch --quiet --no-tags --depth=1 origin "$GITHUB_SHA"
+          git -C "$GITHUB_WORKSPACE" checkout --quiet --detach FETCH_HEAD
+
+          git init --quiet --initial-branch=desk-sync "$DESK_RELAY_DIR"
+          git -C "$DESK_RELAY_DIR" remote add origin "$origin"
+          if git -C "$DESK_RELAY_DIR" ls-remote --exit-code --heads origin refs/heads/desk-sync >/dev/null; then
+            git -C "$DESK_RELAY_DIR" fetch --quiet --no-tags --depth=1 origin refs/heads/desk-sync
+            git -C "$DESK_RELAY_DIR" checkout --quiet -B desk-sync FETCH_HEAD
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then exit "$status"; fi
+          fi
+
+      - name: Fetch and relay verified public snapshots
+        id: relay
+        continue-on-error: true
+        env:
+          DESK_SITES_ORIGIN: ${{ vars.DESK_SITES_ORIGIN }}
+          DESK_SITES_SERVICE_TOKEN: ${{ secrets.DESK_SITES_SERVICE_TOKEN }}
+          DESK_SYNC_KEY: ${{ secrets.DESK_SYNC_KEY }}
+          DESK_MONITOR_PUBLIC_KEY: ${{ vars.DESK_MONITOR_PUBLIC_KEY }}
+          DESK_RELAY_DIRECTION: ${{ inputs.direction || 'both' }}
+        run: node scripts/relay-sync.mjs "$DESK_RELAY_DIR" "$DESK_RELAY_DIRECTION"
+
+      - name: Publish successful updates to desk-sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader"
+          export GIT_CONFIG_VALUE_0="Authorization: Basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          cd "$DESK_RELAY_DIR"
+          for file in site-export.json monitor.json; do
+            if [ -f "$file" ]; then git add -- "$file"; fi
+          done
+          if git diff --cached --quiet; then
+            echo 'No new relay snapshots'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --quiet -m 'Update Desk relay snapshots'
+          git push --quiet origin HEAD:refs/heads/desk-sync
+
+      - name: Report a failed direction after publishing other results
+        if: steps.relay.outcome == 'failure'
+        run: exit 1

@@ -20,12 +20,13 @@ function assetsFrom(directory, prefix = '') {
   });
 }
 
-const assets = Object.fromEntries(assetsFrom('public'));
+const assets = Object.fromEntries(assetsFrom('public').sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
 const fingerprint = createHash('sha256');
-for (const asset of Object.values(assets)) fingerprint.update(asset.data);
+for (const [path, asset] of Object.entries(assets)) fingerprint.update(path + '\0').update(asset.data);
 const revision = fingerprint.digest('hex').slice(0,12);
 assets['/index.html'].data = assets['/index.html'].data.replace(/\/(desk\.css|desk\.js)(?=")/g, `/$1?v=${revision}`);
 const research = readFileSync('worker/research.mjs','utf8');
+const sync = readFileSync('worker/sync.mjs','utf8');
 const router = readFileSync('worker/index.mjs','utf8');
 mkdirSync('dist/server',{recursive:true});
-writeFileSync('dist/server/index.js', `${research}\nconst assets = ${JSON.stringify(assets)};\n${router}`);
+writeFileSync('dist/server/index.js', `${research}\n${sync}\nconst assetRevision = ${JSON.stringify(revision)};\nconst assets = ${JSON.stringify(assets)};\n${router}`);

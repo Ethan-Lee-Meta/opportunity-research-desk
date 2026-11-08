@@ -45,4 +45,8 @@ sudo journalctl -u opportunity-desk-monitor.service -n 30 --no-pager
 
 本 GitHub 仓库是前端与随版本发布资料的唯一维护位置。ECS 和 ChatGPT Site 用同一版 `public/`、`worker/` 与 `scripts/build.mjs` 构建。Sites 的 `.openai/hosting.json`、D1、登录设置和现有研究任务保留在原项目。发布前核对两个产物的前端资源版本。
 
-原 Sites 的每日研究写入 D1。同步至免登录的 ECS 时，先从原库筛出公开资料，再导入 ECS。个人笔记、登录信息与后台统计不属于公开快照。ECS 的自动采集快照可随前端版本发布到 Sites，页面标明采集时间及快照性质。未配置可从两端访问的授权传输前，动态数据按此流程同步，不随代码推送自动互传。
+在 ChatGPT Site 正常发布界面或写入研究后，GitHub Actions 每 30 分钟读取用于公开同步的前端资源和研究字段，更新私有仓库的 `desk-sync` 分支。ECS 每 15 分钟通过本仓库的只读部署密钥拉取该分支，校验后原子切换免登录入口。删除的研究记录随完整快照移除；失败时沿用上一份快照。私人笔记、登录凭证和后台统计不属于公开资料。
+
+ECS 每六小时采集。中转任务核验公开采集响应的 Ed25519 签名，再将新快照写到原 Sites 的 D1 监测表和 GitHub。原站的每日研究任务继续写原 D1。两条链路各自保留最后一次成功结果。GitHub `main` 存服务和构建源码，`desk-sync` 存原站已经发布的前端及公开研究、采集快照。服务与自动化代码升级仍走两个入口的正常发布流程。
+
+部署配置项：Sites 使用 `DESK_SYNC_TOKEN_SHA256`、`DESK_MONITOR_PUBLIC_KEY`；GitHub Actions 使用 `DESK_SITES_SERVICE_TOKEN`、`DESK_SYNC_KEY` 两项加密 Secrets，以及 `DESK_SITES_ORIGIN`、`DESK_MONITOR_PUBLIC_KEY`、`DESK_SYNC_ENABLED` 三项变量。ECS Web 服务使用 `DESK_MONITOR_SIGNING_KEY` 和 `DESK_SITE_MIRROR`。先配置签名与只读 GitHub 访问，用 `deploy/install-site-mirror-service.sh` 安装接收单元，再运行一次 GitHub `Relay Desk updates` 验证两条方向。仓库中不保存私钥或令牌。

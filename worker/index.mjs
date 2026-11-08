@@ -18,12 +18,14 @@ function monitorSnapshot() {
 
 export default {
   async fetch(request, env) {
+    const sync = await handleDeskSync(request, env);
+    if (sync) return sync;
     const research = await handleResearch(request, env);
     if (research) return research;
     if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{allow:'GET, HEAD'}});
     const pathname = new URL(request.url).pathname;
     if (pathname === '/api/monitor') {
-      const body = request.method === 'HEAD' ? null : JSON.stringify(monitorSnapshot());
+      const body = request.method === 'HEAD' ? null : JSON.stringify(await readSyncedMonitor(env) ?? monitorSnapshot());
       return new Response(body,{headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
     }
     const name = pathname === '/' ? '/index.html' : pathname;

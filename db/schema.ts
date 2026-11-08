@@ -22,3 +22,9 @@ export const researchLastRun = sqliteTable('research_last_run', {
   finishedAt: text('finished_at').notNull(),
   entryCount: integer('entry_count').notNull(),
 });
+
+export const researchMonitorSync = sqliteTable('research_monitor_sync', {
+  id: integer('id').primaryKey(),
+  checkedAt: text('checked_at').notNull(),
+  payload: text('payload').notNull(),
+});

@@ -205,6 +205,11 @@ async function authorizedService(request, env) {
   return difference === 0;
 }
 
+function authorizedResearchOwner(request, env) {
+  const caller = request.headers.get('oai-authenticated-user-id');
+  return Boolean(caller && (!env.RESEARCH_OWNER_USER_ID || caller === env.RESEARCH_OWNER_USER_ID));
+}
+
 async function handleMcp(request, env) {
   if (request.method !== 'POST') {
     return new Response(null, { status: 405, headers: { allow: 'POST' } });
@@ -241,8 +246,7 @@ async function handleMcp(request, env) {
     return rpcError(id, -32602, 'Unknown tool');
   }
   // Sites supplies this identity after enforcing the current owner-only audience.
-  const caller = request.headers.get('oai-authenticated-user-id');
-  if (!caller || (env.RESEARCH_OWNER_USER_ID && caller !== env.RESEARCH_OWNER_USER_ID)) {
+  if (!authorizedResearchOwner(request, env)) {
     return rpcResult(id, mcpFailure('请使用有权限的站点所有者账号连接此工具。'));
   }
   if (params.name === 'game_resources') {
@@ -278,6 +282,10 @@ export async function handleResearch(request, env) {
   }
   if (request.method !== 'GET') {
     return new Response(null, { status: 405, headers: { allow: 'GET, POST' } });
+  }
+  // A Sites dispatch bearer grants entry to the Site, not the owner's research.
+  if (syncConfigured(env) && !authorizedResearchOwner(request, env) && !(await authorizedService(request, env))) {
+    return json({ error: '需要研究读取授权。' }, 403);
   }
   try {
     return json(await readResearch(env.DB, searchParams.get('include') === 'income'));
