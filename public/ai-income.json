@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "income",
+  "title": "赚钱方案",
+  "items": [
+    {
+      "id": "demand-radar", "type": "method", "status": "source-reviewed", "title": "用重复出现的问题选题",
+      "summary": "把热度、实际任务、报价意愿和实收分开记录。",
+      "useWhen": "还没决定卖服务、模板还是工具。",
+      "next": "跨两个渠道收集原始问题，按独立用户、时间和要完成的任务去重。先给目标用户一个手工样例。",
+      "check": "至少三个相互独立且跨两个日期的同类问题。试用后记录能否完成和是否愿按报价继续。",
+      "sources": [{"label":"探索台方法案例 demand-radar","url":"/transfer-methods.json"},{"label":"Agent Use Cases 的来源索引说明","url":"https://agentusecases.ai/about"}],
+      "human": "/#methods"
+    },
+    {
+      "id": "spreadsheet-cleanup", "type": "plan", "status": "draft", "title": "小店商品表清洗",
+      "summary": "按次收费。交付清洗表、异常明细和复用说明。",
+      "useWhen": "客户反复遇到重复 SKU、空值或列格式不一致。",
+      "next": "先做 100 行虚构样例，访谈 3 位相关用户，再用获授权的脱敏数据试单。",
+      "check": "争取 1 个付费试单并抽查 20 行关键字段；三次有效沟通无试单就缩小服务范围。",
+      "sources": [{"label":"探索台收入实验 spreadsheet-cleanup","url":"/research-creator.json"}], "human": "/#income"
+    },
+    {
+      "id": "game-qa", "type": "plan", "status": "draft", "title": "小游戏首局体验测试",
+      "summary": "按测试包收费。交付实录、可复现问题和一次复测。",
+      "useWhen": "独立开发者已经有可运行的 Demo。",
+      "next": "获开发者许可后，拿一个 Demo 做示例，记录版本、设备、步骤和严重度。",
+      "check": "优先问题可被开发者独立复现，并验证至少一个付费试单。",
+      "sources": [{"label":"探索台收入实验 game-qa","url":"/research-creator.json"}], "human": "/#income"
+    },
+    {
+      "id": "reusable-templates", "type": "plan", "status": "draft", "title": "把已验证的流程做成模板",
+      "summary": "按份收费。候选产品包括 MVP 一页纸、试玩记录表和填写示例。",
+      "useWhen": "同一流程已反复使用，且交付内容可以复用。",
+      "next": "请 3 人用同一模板完成一页，按卡点改示例，再验证一次付费购买。",
+      "check": "至少 2 人独立填完、1 个真实付费订单；记录成本、退款和实收。",
+      "sources": [{"label":"探索台收入实验 reusable-templates","url":"/research-creator.json"}], "human": "/#income"
+    },
+    {
+      "id": "bistro", "type": "plan", "status": "draft", "title": "午休便当铺的收入实验",
+      "summary": "先做一局订单排序，再评估章节包或可选激励广告。",
+      "useWhen": "希望从小游戏原型验证收入路径。",
+      "next": "做一张订单板与三轮订单。录一段能看清接单、制作和交付的实机片段。",
+      "check": "先观察首次漏单、改进与主动重玩，再单独测试付费意愿并核对平台规则。",
+      "sources": [{"label":"探索台概念 bistro 与参考案例","url":"/research-games.json"}], "human": "/#ideas"
+    }
+  ]
+}

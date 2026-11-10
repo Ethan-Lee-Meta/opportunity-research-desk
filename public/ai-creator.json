@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "creator",
+  "title": "视频与漫剧",
+  "items": [
+    {
+      "id": "idea-to-mvp-video", "type": "case", "status": "example", "title": "35 秒小游戏 MVP 视频",
+      "summary": "已有虚构示例脚本。用口播配自制示意画面，解释如何把点子收成一局。",
+      "useWhen": "需要制作一条解释产品或开发过程的短视频。",
+      "next": "按问题、动作、结果拆镜头；有真实 Demo 时用获授权的实录替换示意片段。",
+      "check": "静音也能看懂主要操作和结果。明确标注示意素材与真实数据。",
+      "sources": [{"label":"探索台样稿 idea-to-mvp-video","url":"/research-creator.json"}], "human": "/#content"
+    },
+    {
+      "id": "record-once", "type": "method", "status": "source-reviewed", "title": "一段实录复用成多种内容",
+      "summary": "记录源文件、时间点、动作和结果，再按受众重排成竖版、图解或教程。",
+      "useWhen": "已经有自己能使用的操作录屏或产品演示。",
+      "next": "录一段约 20 秒的动作，做竖版和三帧图解，用同一份镜头表追踪。",
+      "check": "让观众静音看 8 秒后复述任务和结果；记录第二版的工时和可读性。",
+      "sources": [{"label":"探索台方法案例 record-once","url":"/transfer-methods.json"},{"label":"rea-video 逐镜拆解仓库","url":"https://github.com/JuneYaooo/rea-video"}], "human": "/#methods"
+    },
+    {
+      "id": "versioned-approval", "type": "method", "status": "source-reviewed", "title": "逐镜审阅与素材追溯",
+      "summary": "每个镜头记画面证据、脚本行、素材许可、字幕时间点和版本。",
+      "useWhen": "真人录屏、生成画面与外部素材混合制作。",
+      "next": "给镜头编号，标出需核实的事实和素材；修改后重验受影响镜头。",
+      "check": "口播、画面和字幕一致，安全区和来源可核对，最终样片经过人工预览。",
+      "sources": [{"label":"探索台方法案例 versioned-approval","url":"/transfer-methods.json"},{"label":"Story Studio 仓库","url":"https://github.com/konlu/story-studio"}], "human": "/#methods"
+    },
+    {
+      "id": "motion-comic-pilot", "type": "plan", "status": "draft", "title": "制作 30–60 秒漫剧样片",
+      "summary": "新流程草案。从一场冲突、两个角色和少量镜头验证叙事、成本与返工。",
+      "useWhen": "有原创故事或明确改编授权，想验证漫剧制作流程。",
+      "next": "写一句冲突和结尾钩子；做角色设定、6–8 格分镜和临时配音。先合成粗剪再补画面。",
+      "check": "观众能复述角色目标和冲突。逐镜核对角色连续性、音画、许可及返工成本。",
+      "sources": [{"label":"流程参考 · Story Studio","url":"https://github.com/konlu/story-studio"},{"label":"流程参考 · Capsule Cinema 镜头配方","url":"https://github.com/JuneYaooo/capsule-cinema"}], "human": "/#content"
+    },
+    {
+      "id": "creator-pilot-offer", "type": "plan", "status": "draft", "title": "按样片范围验证视频制作报价",
+      "summary": "先以一条带字幕的短视频或漫剧样片验证付费需求和交付成本。",
+      "useWhen": "已经有可展示的自有样片和明确目标客户。",
+      "next": "用自有样片说明时长、交付格式、修改次数、原素材归属与报价。向少量目标客户验证。",
+      "check": "把观看数据、真实询价、实付和返工工时分开记录。完成一次付费交付后再扩大。",
+      "sources": [{"label":"方法参考 · 需求研究与实录复用","url":"/transfer-methods.json"}], "human": "/#methods"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "games",
+  "title": "游戏开发",
+  "items": [
+    {
+      "id": "trash", "type": "case", "status": "source-reviewed", "title": "今天也在捡垃圾",
+      "summary": "体力与背包空间一起限制搜集，玩家在升级前反复取舍。",
+      "useWhen": "研究轻经营如何在简单操作中引入策略。",
+      "next": "抽出搜集、出售、扩容的循环，用自己的题材画三屏流程。",
+      "check": "试玩时看玩家能否说清为何舍弃一个物品；平台热度不能代替收入证据。",
+      "sources": [{"label":"TapTap 作品页","url":"https://www.taptap.cn/app/965376?os=ios"},{"label":"探索台案例观察于 2026-11-07","url":"/research-games.json"}], "human": "/#radar"
+    },
+    {
+      "id": "learn-graybox", "type": "method", "status": "source-reviewed", "title": "灰盒原型先做成一关",
+      "summary": "用占位素材实现一个主要动作、明确的胜负和重开。",
+      "useWhen": "有一个点子，需要在投入美术和内容之前验证玩法。",
+      "next": "写下目标、动作、反馈和重开，准备一条成功路径和一条故意走错的路径。",
+      "check": "新玩家能自行启动、行动、识别成败并重试。",
+      "sources": [{"label":"探索台新手路线 learn-graybox","url":"/game-learning.json"},{"label":"OhMyGame 固定版本的 game-studio Skill","url":"https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-studio/SKILL.md"}], "human": "/#learn"
+    },
+    {
+      "id": "learn-phaser", "type": "skill", "status": "source-reviewed", "title": "Phaser 的 2D 网页游戏工作流",
+      "summary": "场景处理画面和输入，独立规则层处理结算和胜负。",
+      "useWhen": "打算在网页做棋盘、横版或精灵游戏。",
+      "next": "先实现加载与玩法两个场景，用官方示例核对输入。源码与示例素材分别查许可。",
+      "check": "桌面鼠标和窄屏触摸均能完成一局，缩放后命中位置与画面一致。",
+      "sources": [{"label":"Phaser 官方示例","url":"https://phaser.io/examples"},{"label":"OhMyGame 固定版本的 phaser-2d-game Skill","url":"https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/web-game-studio/skills/phaser-2d-game/SKILL.md"}], "human": "/#learn"
+    },
+    {
+      "id": "storage", "type": "plan", "status": "draft", "title": "下班收纳局",
+      "summary": "在有限空间里拖放物件，为后续大件留位置。",
+      "useWhen": "要做一个短局、规则易懂的轻策略原型。",
+      "next": "先做一张固定收纳格和一关，补上拖拽、碰撞反馈、结算和重开。",
+      "check": "观察前 10 秒能否有效放置、结算后是否主动重玩，再决定是否扩展关卡。",
+      "sources": [{"label":"探索台概念 storage 与参考案例","url":"/research-games.json"}], "human": "/#ideas"
+    },
+    {
+      "id": "learn-first-playtest", "type": "method", "status": "source-reviewed", "title": "首局试玩与复测",
+      "summary": "先记录首次有效操作、卡点和重玩，再听评价。",
+      "useWhen": "一关能完整运行，需要决定迭代优先级。",
+      "next": "固定版本和起始关卡，请没看过规则的玩家各玩一局。下一轮只改一个变量。",
+      "check": "每个卡点能定位到版本和步骤，修复后能用同一口径复测。",
+      "sources": [{"label":"探索台新手路线 learn-first-playtest","url":"/game-learning.json"},{"label":"OhMyGame 固定版本的 game-qa Skill","url":"https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.5.5/plugins/game-studio/skills/game-qa/SKILL.md"}], "human": "/#learn"
+    }
+  ]
+}

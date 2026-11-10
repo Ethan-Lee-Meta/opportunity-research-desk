@@ -5,6 +5,7 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "test:guide": "node scripts/test-ai-guide.mjs",
     "start": "node --env-file-if-exists=.env server/main.mjs",
     "monitor": "node --env-file-if-exists=.env scripts/monitor.mjs",
     "import-research": "node --env-file-if-exists=.env server/import-research.mjs"

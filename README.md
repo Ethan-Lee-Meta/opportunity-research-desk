@@ -43,10 +43,18 @@ sudo journalctl -u opportunity-desk-monitor.service -n 30 --no-pager
 
 ### 两个站点入口
 
-本 GitHub 仓库是前端与随版本发布资料的唯一维护位置。ECS 和 ChatGPT Site 用同一版 `public/`、`worker/` 与 `scripts/build.mjs` 构建。Sites 的 `.openai/hosting.json`、D1、登录设置和现有研究任务保留在原项目。发布前核对两个产物的前端资源版本。
+`main` 维护两端共享的界面、AI 目录和自托管源码。ChatGPT Site 在独立的 Sites 源仓库发布，共享文件应在两个源码仓库一起更新；Sites 专有的 `.openai/hosting.json`、D1、完整 Codex 快照、登录设置和研究任务留在原项目。发布后以首页 CSS/JS 的 `?v=` 和 `desk-sync/site-export.json` 的 `revision` 核对实际对外版本。
 
 在 ChatGPT Site 正常发布界面或写入研究后，GitHub Actions 每 30 分钟读取用于公开同步的前端资源和研究字段，更新私有仓库的 `desk-sync` 分支。ECS 每 15 分钟通过本仓库的只读部署密钥拉取该分支，校验后原子切换免登录入口。删除的研究记录随完整快照移除；失败时沿用上一份快照。私人笔记、登录凭证和后台统计不属于公开资料。
 
 ECS 每六小时采集。中转任务核验公开采集响应的 Ed25519 签名，再将新快照写到原 Sites 的 D1 监测表和 GitHub。原站的每日研究任务继续写原 D1。两条链路各自保留最后一次成功结果。GitHub `main` 存服务和构建源码，`desk-sync` 存原站已经发布的前端及公开研究、采集快照。服务与自动化代码升级仍走两个入口的正常发布流程。
 
 部署配置项：Sites 使用 `DESK_SYNC_TOKEN_SHA256`、`DESK_MONITOR_PUBLIC_KEY`；GitHub Actions 使用 `DESK_SITES_SERVICE_TOKEN`、`DESK_SYNC_KEY` 两项加密 Secrets，以及 `DESK_SITES_ORIGIN`、`DESK_MONITOR_PUBLIC_KEY`、`DESK_SYNC_ENABLED` 三项变量。ECS Web 服务使用 `DESK_MONITOR_SIGNING_KEY` 和 `DESK_SITE_MIRROR`。先配置签名与只读 GitHub 访问，用 `deploy/install-site-mirror-service.sh` 安装接收单元，再运行一次 GitHub `Relay Desk updates` 验证两条方向。仓库中不保存私钥或令牌。
+
+## 方案手册和 AI 目录
+
+- 人类从首页或 `/#plans` 进入手册。每个主题保留适用场景、最小行动、验收、来源和许可。游戏雷达、收入案例和小红书样稿仍可从左侧专题进入。
+- AI 从 `/ai-catalog.json` 选一个主题，只读相应 `path`。需要更完整的游戏资料时，已连接的 Codex 可用 `research_workbench` 按分区、关键词和 ID 精查。Sites 和独立自托管构建有 `/llms.txt`；现有 ECS 镜像保留 JSON 入口，避免旧接收端拒绝 `.txt`。
+- 补充资料时先确认公开来源及许可，归入收益、游戏、视频与漫剧、Skill 与资源之一。稳定条目 ID，记录下一步、验收和原始证据。`source-reviewed` 表示记录了来源；`example` 表示已有案例或样稿；`draft` 表示待验证方案。有实际运行证据时记录版本、环境和日期。
+- 先收录能回答重复问题的精简摘要；完整资料链接回原专题。目录加任意一个主题的预算为 8 KiB，更新后运行 `npm run build`、`npm run test:guide`。这条检查也验证前端导入都能进入现有 ECS 镜像。
+- 离线资源优先预取许可明确、版本固定、当前有用途的小包。清单记录官方来源、实际下载地址、许可、哈希、大小和导入验收；依赖齐全后才算可用。用户本地存放 `E:\Codex\Resources`，站内只发布可公开的来源和许可，不依赖本机路径。

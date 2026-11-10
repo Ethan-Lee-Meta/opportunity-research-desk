@@ -3,6 +3,8 @@ const deskTopLevelAssets = new Set([
   '/index.html', '/desk.css', '/desk.js', '/data.js', '/desk-hero.svg', '/desk-icon.svg',
   '/research-games.json', '/research-creator.json', '/followup-forge.json', '/followup-git.json',
   '/followup-kit.json', '/followup-meow.json', '/game-learning.json', '/transfer-methods.json',
+  '/game-ideas.json', '/resources-3d.json', '/ai-catalog.json', '/ai-income.json',
+  '/ai-games.json', '/ai-creator.json', '/ai-resources.json',
 ]);
 const syncMediaPath = /^\/(?:visuals|creator-media)\/(?:[a-z0-9][a-z0-9_-]*\/)*[a-z0-9][a-z0-9_-]*\.(?:png|svg)$/;
 const sensitiveQuery = /^(?:x-(?:amz|goog)-.*|.*(?:password|credential|signature|session|secret|token|cookie|authorization)|auth|key|api[_-]?key|sig|otp|email|phone|mobile)$/i;

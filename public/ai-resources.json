@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "resources",
+  "title": "Skill 与资源",
+  "items": [
+    {
+      "id": "web-game-skill", "type": "skill", "status": "source-reviewed", "title": "develop-web-game",
+      "summary": "浏览器游戏开发与试玩的操作循环，按小步验证输入、画面和状态。",
+      "useWhen": "正在开发或调试网页小游戏，且当前环境已安装该 Skill。",
+      "next": "让 Codex 调用本机的 develop-web-game；未安装时按现有浏览器工具执行同样的检查。",
+      "check": "走通开局、操作、结算和重开，检查截图、可读状态与控制台。",
+      "sources": [{"label":"探索台收录的调用模板 web-game-skill","url":"/followup-kit.json"}], "human": "/#library"
+    },
+    {
+      "id": "imagegen-skill", "type": "skill", "status": "source-reviewed", "title": "imagegen",
+      "summary": "生成原创概念图、角色设定图和透明背景占位资产。",
+      "useWhen": "当前环境已安装该 Skill 或提供图像生成工具，且需要位图资产。",
+      "next": "说明尺寸、背景、构图与一致性要求，先生成一张小样。",
+      "check": "素材可辨识，透明边缘干净，交付前保存来源、使用条件和生成版本。",
+      "sources": [{"label":"OpenAI imagegen Skill","url":"https://github.com/openai/skills/blob/main/skills/.system/imagegen/SKILL.md"},{"label":"探索台收录的调用模板 imagegen-skill","url":"/followup-kit.json"}], "human": "/#library"
+    },
+    {
+      "id": "kenney-sokoban", "type": "asset", "status": "source-reviewed", "title": "Kenney · Sokoban",
+      "summary": "俯视 2D 的地块、箱子和角色素材，可用于棋盘原型。",
+      "useWhen": "要快速搭出一个能读懂的俯视格子场景。",
+      "next": "从官方包页下载，保存压缩包、许可和 SHA-256，先挑一套统一尺寸。",
+      "check": "每类地块在窄屏可辨识，归档许可与来源。",
+      "license": "此素材包官方页标注 CC0 1.0。",
+      "sources": [{"label":"Kenney 官方素材包","url":"https://kenney.nl/assets/sokoban"}], "human": "/#library"
+    },
+    {
+      "id": "kenney-interface-sounds", "type": "asset", "status": "source-reviewed", "title": "Kenney · Interface Sounds",
+      "summary": "按钮、点击和界面反馈音效。",
+      "useWhen": "需要清晰区分确认、错误和结算等动作。",
+      "next": "从官方包页下载并保留许可。先挑 3 种容易区分的音效。",
+      "check": "低音量下仍可区分，关掉声音也能靠画面反馈理解状态。",
+      "license": "此素材包官方页标注 CC0 1.0。",
+      "sources": [{"label":"Kenney 官方素材包","url":"https://kenney.nl/assets/interface-sounds"}], "human": "/#library"
+    },
+    {
+      "id": "story-studio", "type": "tool", "status": "source-reviewed", "title": "Story Studio",
+      "summary": "仓库展示如何把脚本、配音、对齐时间轴、画面和可编辑草稿分成工序。",
+      "useWhen": "需要可接续或可局部返工的视频和漫剧生产流程。",
+      "next": "先读文档与许可证，在测试目录用一段自有素材跑单个步骤。",
+      "check": "记录工具版本、输出文件和重做点。商业使用前另核对该版本与素材许可。",
+      "sources": [{"label":"Story Studio 项目仓库","url":"https://github.com/konlu/story-studio"}], "human": "/#methods"
+    }
+  ]
+}
