@@ -8,6 +8,7 @@ const deskTopLevelAssets = new Set([
   '/income-sources.json', '/income-evidence.json',
 ]);
 const syncMediaPath = /^\/(?:visuals|creator-media)\/(?:[a-z0-9][a-z0-9_-]*\/)*[a-z0-9][a-z0-9_-]*\.(?:png|svg)$/;
+const syncIncomeCasePath = /^\/income-case-[a-z0-9-]+\.json$/;
 const sensitiveQuery = /^(?:x-(?:amz|goog)-.*|.*(?:password|credential|signature|session|secret|token|cookie|authorization)|auth|key|api[_-]?key|sig|otp|email|phone|mobile)$/i;
 const sensitiveText = [
   /[\w.%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i,
@@ -21,7 +22,7 @@ const sensitiveText = [
 ];
 
 function isDeskFrontendAsset(path) {
-  return deskTopLevelAssets.has(path) || syncMediaPath.test(path);
+  return deskTopLevelAssets.has(path) || syncIncomeCasePath.test(path) || syncMediaPath.test(path);
 }
 
 function syncPublicText(value, maxLength, multiline = false) {

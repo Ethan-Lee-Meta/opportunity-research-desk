@@ -44,6 +44,7 @@ sudo journalctl -u opportunity-desk-monitor.service -n 30 --no-pager
 ## 网络收入平台监测
 
 - `/#coverage` 可按地区、变现方式和采集状态查看平台。`public/income-sources.json` 记录官方入口和访问方式，`public/income-evidence.json` 保留人工核对的规则、收费、经营者自述和平台汇总成交。收录时间、官网更新时间、成交期间和计费口径分别记录。
+- `research/income-cases.json` 记录每个平台的一条主要案例或证据缺口，含获客、收费、成交、成本和首步。构建生成精简索引 `/income-case-index.json` 与单平台 JSON。引用经营者自述、公开平台订单或平台汇总时分别标记，到账凭证单独说明。
 - GitHub 的现有中转任务每六小时采集可访问的一手规则与定价，`direction=income` 可手动刷新。受限渠道显示人工核查，失败时保留上次成功和来源。自动抓到规则或报价不会被标成已成交。
 - 经授权的 `/api/sync/income-monitor` 接收新快照，沿用已有同步凭证。`/income-monitor.json` 供页面和 AI 读取，也作为根目录 JSON 进入 `desk-sync/site-export.json`，现有 ECS 镜像可直接接收。游戏定时监测独立保留为专题。
 

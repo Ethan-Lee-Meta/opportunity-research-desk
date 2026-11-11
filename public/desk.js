@@ -338,10 +338,11 @@ const coverageFiles = {
   catalog: ['/income-sources.json', 'platforms'],
   monitor: ['/income-monitor.json', 'sources'],
   evidence: ['/income-evidence.json', 'records'],
+  cases: ['/income-case-index.json', 'cases'],
 };
 const coverageData = {};
 const coverageErrors = new Set();
-const coverageFilters = {market:'', mode:'', status:''};
+const coverageFilters = {market:'', mode:'', status:'', cases:''};
 let coverageRequested = false;
 let coverageLoading = false;
 const coverageStatuses = {
@@ -360,6 +361,48 @@ const coverageEvidenceKinds = {
   'transaction-verified': ['可核验的披露','violet'],
   verification: ['核验记录','violet'],
 };
+const caseEvidenceLevels = {
+  settlement: ['公开结算凭证','green'],
+  'platform-recorded': ['平台记录的订单或认缴','green'],
+  'self-reported': ['经营者成交或收入自述','violet'],
+  aggregate: ['平台汇总','warm'],
+  unverified: ['个案成交待补证','gray'],
+};
+const caseEvidenceLabel = level => caseEvidenceLevels[level] ?? caseEvidenceLevels.unverified;
+const isLowCostCase = item => item?.costTier === '低' && ['个人','小团队'].includes(item.audience) &&
+  ['settlement','platform-recorded','self-reported'].includes(item.level);
+const caseFiles = new Map();
+
+function readCoverageCase(id) {
+  if (!/^[a-z0-9-]+$/.test(id)) return Promise.reject(new Error('Invalid platform ID'));
+  if (!caseFiles.has(id)) {
+    caseFiles.set(id, fetch(`/income-case-${id}.json`, {signal:AbortSignal.timeout(6000)}).then(async response => {
+      if (!response.ok) throw new Error('Case unavailable');
+      const item = await response.json();
+      if (item?.version !== 1 || item.platformId !== id) throw new Error('Invalid case');
+      return item;
+    }).catch(error => { caseFiles.delete(id); throw error; }));
+  }
+  return caseFiles.get(id);
+}
+
+async function showCoverageCase(mount) {
+  if (mount.dataset.loaded || mount.getAttribute('aria-busy') === 'true') return;
+  const id = mount.dataset.platformCase;
+  mount.setAttribute('aria-busy','true');
+  mount.textContent = '正在读取案例…';
+  try {
+    const item = await readCoverageCase(id);
+    if (!mount.isConnected) return;
+    const fields = [['怎么获客',item.acquisition],['怎么收费',item.charging],['实际成交或到账',item.transaction],['成本与工时',item.costs],['第一步',item.firstStep]];
+    mount.innerHTML = `<p class="platform-case-meta">${esc(item.period)}${item.sourceDate?` · 原文 ${esc(item.sourceDate)}`:''} · 核对 ${esc(item.reviewedOn)}</p>
+      <dl>${fields.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
+      <div class="dialog-links">${item.sources.map(source=>ext(source.url,source.label)).join('')}${ext(new URL(`/income-case-${id}.json`,location.origin).href,'案例 JSON')}</div>`;
+    mount.dataset.loaded = 'true';
+  } catch {
+    if (mount.isConnected) mount.innerHTML = '<p role="status">案例暂时无法读取。<button type="button" class="text-link" data-case-retry>重试</button></p>';
+  } finally { mount.setAttribute('aria-busy','false'); }
+}
 const coverageStatus = (platform,result) => {
   if (result && Object.hasOwn(coverageStatuses,result.status)) return result.status;
   if (platform.access==='manual') return 'manual';
@@ -372,12 +415,17 @@ const coverageEvidenceRow = ({kind,title,summary,url,observedOn}) => {
   return `<li><div class="coverage-evidence-meta">${pill(name,tone)}${observedOn?`<time>${esc(observedOn)}</time>`:''}</div>
     ${title?`<strong>${esc(title)}</strong>`:''}${paragraph(summary)}${ext(url,'查看出处')}</li>`;
 };
-const coverageCard = (platform,result,records) => {
+const coverageCard = (platform,result,records,caseSummary) => {
   const [status,tone] = coverageStatuses[coverageStatus(platform,result)];
   const observations = (result?.evidence ?? []).map(item=>({kind:item.type,summary:item.text,url:item.url}));
   return `<details class="coverage-card">
-    <summary><span><strong>${esc(platform.name)}</strong><small>${esc([platform.market,...platform.modes].join(' · '))}</small></span>${pill(status,tone)}</summary>
+    <summary><span><strong>${esc(platform.name)}</strong><small>${esc([platform.market,...platform.modes].join(' · '))}</small></span><span class="coverage-badges">${caseSummary?pill(...caseEvidenceLabel(caseSummary.level)):''}${pill(status,tone)}</span></summary>
     <div class="coverage-card-body">
+      ${caseSummary?`<section class="platform-case" aria-label="成交案例与试单">
+        <h4>${esc(caseSummary.title)}</h4>
+        <p class="platform-case-meta">${esc(caseSummary.audience)} · 试单门槛 ${esc(caseSummary.costTier)}</p>
+        <div data-platform-case="${esc(platform.id)}" aria-live="polite"></div>
+      </section>`:''}
       ${paragraph(platform.note)}
       <div class="dialog-links">${ext(platform.url,'平台入口')}${ext(platform.evidenceUrl,'查官方出处')}</div>
       ${result?.checkedAt||result?.lastSuccessAt||result?.publishedAt||result?.sourceUpdatedAt?`<dl class="coverage-times">
@@ -388,14 +436,14 @@ const coverageCard = (platform,result,records) => {
       </dl>`:''}
       ${result?.message?paragraph(result.message):''}
       ${observations.length?`<h4>自动采集的页面摘要</h4><ul class="coverage-evidence">${observations.map(coverageEvidenceRow).join('')}</ul>`:''}
-      <h4>入库证据</h4>
+      <h4>平台规则与披露</h4>
       ${records.length?`<ul class="coverage-evidence">${records.map(coverageEvidenceRow).join('')}</ul>`:paragraph(coverageLoading&&!coverageData.evidence
         ? '正在读取入库证据…' : coverageErrors.has('evidence') ? '证据暂时无法读取。' : '待补证。可先从官方入口核对规则。')}
     </div>
   </details>`;
 };
 const coverage = () => {
-  const intro = heading('PLATFORMS','平台覆盖与自动采集','按国内、海外和跨境市场比较平台，查看变现方式、可用入口和最近采集结果。');
+  const intro = heading('PLATFORMS','平台覆盖与成交案例','先比较个人和小团队可低成本试单的案例，再按市场查看规则、收费、成交证据与最近采集。');
   const retry = coverageLoading ? '<span role="status">正在重新读取…</span>' : '<button type="button" class="button quiet" data-action="retry-coverage">重新读取</button>';
   if (!coverageData.catalog) {
     return intro+(coverageErrors.has('catalog')
@@ -405,10 +453,13 @@ const coverage = () => {
   const platforms = coverageData.catalog.platforms;
   const results = new Map((coverageData.monitor?.sources??[]).map(item=>[item.id,item]));
   const evidence = Map.groupBy(coverageData.evidence?.records??[],item=>item.platformId);
+  const cases = new Map((coverageData.cases?.cases??[]).map(item=>[item.platformId,item]));
   const visible = platforms.filter(platform =>
     (!coverageFilters.market||platform.market===coverageFilters.market) &&
     (!coverageFilters.mode||platform.modes.includes(coverageFilters.mode)) &&
-    (!coverageFilters.status||coverageStatus(platform,results.get(platform.id))===coverageFilters.status));
+    (!coverageFilters.status||coverageStatus(platform,results.get(platform.id))===coverageFilters.status) &&
+    (!coverageFilters.cases || (coverageFilters.cases==='low' ? isLowCostCase(cases.get(platform.id)) : cases.get(platform.id)?.level===coverageFilters.cases)))
+    .sort((a,b)=>Number(isLowCostCase(cases.get(b.id)))-Number(isLowCostCase(cases.get(a.id))));
   const latest = coverageData.monitor?.checkedAt;
   return intro+
     `<section class="coverage-summary" aria-label="平台数量与更新时间">
@@ -422,9 +473,10 @@ const coverage = () => {
       ${coverageField('market','地区',['国内','海外','跨境'].map(name=>[name,name]))}
       ${coverageField('mode','变现方式',incomeModes.map(([name])=>[name,name]))}
       ${coverageField('status','采集状态',Object.entries(coverageStatuses).map(([id,[name]])=>[id,name]))}
+      ${coverageField('cases','案例证据',[['low','低成本个人／小团队案例'],...Object.entries(caseEvidenceLevels).map(([id,[name]])=>[id,name])])}
     </section>
     <p class="coverage-count" role="status">显示 ${visible.length} / ${platforms.length} 个平台。官网发布与更新时间仅在原站明确标注时显示。</p>`+
-    (visible.length?`<div class="coverage-grid">${visible.map(platform=>coverageCard(platform,results.get(platform.id),evidence.get(platform.id)??[])).join('')}</div>`
+    (visible.length?`<div class="coverage-grid">${visible.map(platform=>coverageCard(platform,results.get(platform.id),evidence.get(platform.id)??[],cases.get(platform.id))).join('')}</div>`
       : empty('当前筛选没有匹配的平台。可切换地区、变现方式或采集状态。'))+
     section('证据怎么读','',rows([
       {title:'官方规则',desc:'说明准入、费率或结算条件。按地区和账号类型核对适用范围。',mark:'flag'},
@@ -818,6 +870,8 @@ document.addEventListener('error',event=>{
   cover.remove();
 },true);
 document.addEventListener('click',event=>{
+  const retryCase = event.target.closest('[data-case-retry]');
+  if (retryCase) { void showCoverageCase(retryCase.closest('[data-platform-case]')); return; }
   const close = event.target.closest('[data-close]');
   if(close){close.closest('dialog').close();return;}
   const filter = event.target.closest('[data-filter]');
@@ -833,6 +887,12 @@ document.addEventListener('click',event=>{
   const action = event.target.closest('[data-action]');
   if(action) actions[action.dataset.action]?.(action.dataset.id);
 });
+document.addEventListener('toggle',event=>{
+  const card = event.target;
+  if (!card.matches?.('details.coverage-card[open]')) return;
+  const mount = card.querySelector('[data-platform-case]');
+  if (mount) void showCoverageCase(mount);
+},true);
 document.addEventListener('input',event=>{if(event.target.id==='asset-query'){assetQuery=event.target.value;assetPage=0;$('#asset-results').innerHTML=assetResults();}});
 document.addEventListener('change',event=>{
   const coverageFilter = event.target.closest('[data-coverage-filter]');

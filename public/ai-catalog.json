@@ -3,7 +3,7 @@
   "title": "探索台 · 网络收入机会研究",
   "purpose": "比较国内、海外和跨境的网络收入机会。以付费客户、收费方式、成本和成交证据为主线，覆盖服务、数字产品、内容、软件、电商、联盟推广和游戏等方向。",
   "readOrder": ["先按变现目标选择一个 tracks 条目。", "只读取该条目的 path，用 items 的 id 引用方案。", "要查渠道、更新时间或收费与成交证据时，再按需读取 platformData 对应文件。"],
-  "platformData": {"directory":"/income-sources.json","latestChecks":"/income-monitor.json","documentedEvidence":"/income-evidence.json","evidenceRule":"分别核对规则、标价、作者自述和平台披露的成交。采集时间、官方更新时间、成交期间分别保留。"},
+  "platformData": {"directory":"/income-sources.json","latestChecks":"/income-monitor.json","documentedEvidence":"/income-evidence.json","caseIndex":"/income-case-index.json","casePath":"/income-case-{platformId}.json","evidenceRule":"按平台读取单个案例，区分订单、成交自述、平台汇总和到账。采集时间、官方更新时间、成交期间分别保留。"},
   "statuses": {
     "source-reviewed": "工作台已记录公开来源。当前可用性、商业成效及本机运行仍需按条核实。",
     "example": "已有演示或样稿，未证明商业成效。",

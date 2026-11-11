@@ -1,0 +1,1025 @@
+{
+  "reviewedOn": "2026-11-11",
+  "cases": [
+    {
+      "platformId": "wechat-official",
+      "title": "梁某银的公众号流量主与赞赏",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "持续写原创文章，靠读者关注与公众号推荐获得阅读。",
+      "charging": "主要由流量主广告产生收入，另有少量读者赞赏。",
+      "transaction": "梁某银自述约一年累计获得人民币 3,900 元，并把到账的流量主及赞赏转存。两类收入未逐笔拆分，未独立核验账单。",
+      "costs": "作者未披露现金成本。记录原创写作和排版工时，按账号页面核对广告资格与结算。",
+      "firstStep": "写三篇面向同一读者问题的原创文章，记录阅读和关注。达到资格后，再用首笔结算单核对实际收款。",
+      "period": "中国大陆，约 2025 年 6 月至 2026 年 6 月",
+      "sourceDate": "2026-06-04",
+      "sources": [
+        {
+          "label": "梁某银本人复盘",
+          "url": "https://liangmouyin.com/blog/two-years-of-wechat-earnings/"
+        },
+        {
+          "label": "腾讯广告流量主说明",
+          "url": "https://tencentads.com/faqlist/detail?id=374"
+        }
+      ]
+    },
+    {
+      "platformId": "wechat-minigames",
+      "title": "张晓衡公开微信小游戏半月收入",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "中",
+      "acquisition": "用原创轻量小游戏获客，作者在自己已有的小游戏之间增加跳转入口。",
+      "charging": "腾讯流量主广告收益。作者同期另有公众号与微店源码销售，按来源分别记账。",
+      "transaction": "作者晒腾讯结算资料并自述 2020 年 2 月下半月小游戏收入人民币 1,882.85 元。上半月账单混有公众号收入，未计入此数字。未独立核验银行到账。",
+      "costs": "作者称其中一款开发近一个月，未披露完整开发与获客成本。先核对当前主体、上架、广告资格及分成。",
+      "firstStep": "先用一关原型做五人试玩并记录重玩率。达到平台准入后再试一个合规广告位，用结算单和到账分别对账。",
+      "period": "中国大陆，2020 年 2 月下半月",
+      "sourceDate": "2020-03-25",
+      "sources": [
+        {
+          "label": "张晓衡本人复盘与结算截图",
+          "url": "https://www.cnblogs.com/creator-star/p/12571656.html"
+        },
+        {
+          "label": "微信小游戏官方开发入口",
+          "url": "https://developers.weixin.qq.com/minigame/"
+        }
+      ]
+    },
+    {
+      "platformId": "douyin-minigames",
+      "title": "抖音小游戏联合白皮书的流水变化",
+      "level": "aggregate",
+      "audience": "平台",
+      "costTier": "中",
+      "acquisition": "用原创短视频呈现可玩的核心动作，结合站内社交入口验证实际进入游戏的人数。",
+      "charging": "平台区分小游戏广告现金、虚拟支付以及有使用条件的投放金和任务金。",
+      "transaction": "抖音小游戏与极光月狐联合白皮书披露，抖音小游戏 2025 年平台流水规模增长接近 100%。该数是平台汇总，未披露个人结算金额。",
+      "costs": "开发、美术、审核、服务器和买量分别记账。分成与激励按获客渠道和当期政策核对。",
+      "firstStep": "先做一个可重复的短关与一条自然流量演示，记进入、完成和重玩。确认资格后再测广告，保存首期结算单。",
+      "period": "中国大陆，2025 年平台数据",
+      "sourceDate": "2026-03-07",
+      "sources": [
+        {
+          "label": "抖音小游戏与月狐联合白皮书",
+          "url": "https://www.moonfox.cn/insight/report/1998"
+        },
+        {
+          "label": "抖音小游戏官方结算政策",
+          "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/business-guide/revenue/sharingclause/game-settlement-guide"
+        }
+      ]
+    },
+    {
+      "platformId": "douyin-affiliate",
+      "title": "精选联盟达人样本的结算订单指标",
+      "level": "aggregate",
+      "audience": "平台",
+      "costTier": "低",
+      "acquisition": "手册中的胡子球手用精选联盟选品，经短视频和直播引流，并重视售后。",
+      "charging": "可归因且符合规则的订单由商家支付推广费，按退款、异常订单与适用费用结算。",
+      "transaction": "抖音电商手册案例披露，胡子球手的结算率提升超过 12%，结算订单均价增长约 19%。这是平台公开的样本汇总，比较区间、绝对佣金与到账金额未披露。",
+      "costs": "先记录样品、内容制作与售后工时。佣金率按商品合作页核对，退款或异常订单单独记。",
+      "firstStep": "挑一件已经实测的合规商品，用一条原创对比视频测试真实兴趣。开通权限后分别记支付、退货、有效佣金与实际结算。",
+      "period": "中国大陆，手册于 2026 年 6 月披露，观察区间未公开",
+      "sourceDate": "2026-06-03",
+      "sources": [
+        {
+          "label": "抖音电商手册发布稿及达人案例",
+          "url": "https://www.wabei.cn/Home/News/355007"
+        },
+        {
+          "label": "精选联盟官方推广费结算规则",
+          "url": "https://school.jinritemai.com/doudian/web/articlev0/112620"
+        }
+      ]
+    },
+    {
+      "platformId": "xiaohongshu",
+      "title": "冬青的单商品小红书店铺复盘",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "用与商品需求一致的原创笔记吸引读者，通过小红书站内商品页承接。",
+      "charging": "对符合现行类目和资质要求的数字资料按份收费。",
+      "transaction": "冬青自述该店 2026 年 4 月开始有收入，仅售一个商品，累计提现人民币 113,198 元。作者自报，未独立核验退款、成本或净利润。",
+      "costs": "原帖未完整披露成本。单独记录素材制作、客服、退款和平台实际扣费，并核对数字类目是否开放。",
+      "firstStep": "先向五位目标用户展示自己制作的样例和交付清单，验证使用需求。确认店铺有相应类目资格后，用一份原创商品测试首笔实付。",
+      "period": "中国大陆，2026 年 4 月起至 11 月披露",
+      "sourceDate": "2026-11-03",
+      "sources": [
+        {
+          "label": "冬青公开复盘原帖",
+          "url": "https://x.com/DongQingAsk/status/2117527351605207182"
+        },
+        {
+          "label": "小红书商家类目资质说明",
+          "url": "https://school.xiaohongshu.com/rule/detail/26/807"
+        }
+      ]
+    },
+    {
+      "platformId": "bilibili",
+      "title": "B 站 2025 年创作者收入与充电披露",
+      "level": "aggregate",
+      "audience": "平台",
+      "costTier": "低",
+      "acquisition": "围绕同一垂直题材连续发布原创内容，先验证观众愿意回访和支持。",
+      "charging": "可用渠道包括创作激励、广告和付费充电，分别按各自准入与结算规则。",
+      "transaction": "B 站向 SEC 提交的 2025 年业绩公告披露，近 300 万创作者通过多种渠道获得收入，超过 1,000 万用户通过充电直接支持创作者。平台汇总未给个体到账。",
+      "costs": "先记脚本、拍摄、剪辑和版权成本。开通前在创作中心核对激励或充电的适用条件与结算。",
+      "firstStep": "用三条同主题原创视频测试完播、收藏和回访。具备资格后，选一种变现方式记录首笔付费或结算。",
+      "period": "B 站平台，2025 自然年",
+      "sourceDate": "2026-03-06",
+      "sources": [
+        {
+          "label": "Bilibili 2025 年业绩公告原件",
+          "url": "https://www.sec.gov/Archives/edgar/data/1723690/000119312526094863/d119863dex992.htm"
+        },
+        {
+          "label": "B 站创作激励官方指引",
+          "url": "https://www.bilibili.com/opus/1198858284376784900"
+        }
+      ]
+    },
+    {
+      "platformId": "taobao-alliance",
+      "title": "老胡复盘兔子优选早期淘宝客佣金",
+      "level": "self-reported",
+      "audience": "待确认",
+      "costTier": "低",
+      "acquisition": "老胡在公开分享中回顾项目先从已有社群种子用户起步，围绕选购需求推广。",
+      "charging": "淘宝联盟按符合规则且可归因的有效成交核算商家支付的推广佣金。",
+      "transaction": "老胡自述兔子优选从 2017 年底启动，约两个月后项目月度佣金收益超过人民币 20 万元。此为项目经营自述，未见分账、退款或到款凭证，也未披露团队规模。",
+      "costs": "原分享未披露完整推广与运营成本。试单可从自己熟悉的一个商品开始，不预付买量或招募费用。",
+      "firstStep": "在淘宝联盟后台确认自己的渠道资质、合规推广位和归因，用一个自测商品记录点击、有效结算订单和扣回后的实际佣金。",
+      "period": "中国大陆，约 2017 年末至 2018 年初；2019 年公开分享",
+      "sourceDate": "2019-11-22",
+      "sources": [
+        {
+          "label": "老胡第一人称分享实录",
+          "url": "https://www.36dianping.com/info/72555.html"
+        },
+        {
+          "label": "淘宝联盟推广者后台",
+          "url": "https://pub.alimama.com/"
+        }
+      ]
+    },
+    {
+      "platformId": "xianyu",
+      "title": "个人卖家复盘一台闲置笔记本成交",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "挂售自用闲置，说明实际成色和缺陷。该笔交易由买家要求走验货宝。",
+      "charging": "站内担保交易按单定价，确认收货后查看卖出订单及收款记录。",
+      "transaction": "作者称笔记本以人民币 6,400 元成交，确认收货后款项到支付宝，另扣约 38 元服务费。此为个人二手成交自述，未披露原购价与净收益。",
+      "costs": "该案例称运费和验货费由买家承担。新试单按类目及订单页面分别核对服务费、运费、验货和退货。",
+      "firstStep": "用一件自有闲置测试，拍清细节并写明缺陷。保留站内成交、确认收货及收款凭证，对照扣费。",
+      "period": "中国大陆，2024 年 10 月披露的单笔交易",
+      "sourceDate": "2024-10-08",
+      "sources": [
+        {
+          "label": "个人卖家第一人称成交复盘",
+          "url": "https://post.smzdm.com/p/awozq9kg/"
+        },
+        {
+          "label": "闲鱼社区卖家服务协议",
+          "url": "https://terms.alicdn.com/legal-agreement/terms/platform_service/20220929192826912/20220929192826912.html"
+        }
+      ]
+    },
+    {
+      "platformId": "zhubajie",
+      "title": "猪八戒服务商学习中心的兼职接单口述",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "待核",
+      "acquisition": "匹配站内需求，拿与任务类似的作品样稿说明可交付范围。",
+      "charging": "按明确的范围、修改次数与验收条件报价，款项通过站内担保结算。",
+      "transaction": "平台发布的李茂兼职口述摘要称已获得收入超过人民币 5,000 元并取得长期订单，标题写 6,000 元以上。口径有差异，未见公开到账单。",
+      "costs": "类目、保证金、投标费用与服务费可能不同。核对自己账号的明细与回款条件再报价。",
+      "firstStep": "先用一页样稿和一份明确修改次数的报价，试一个符合准入且无需预付推广费的任务。保存站内验收和实际打款记录。",
+      "period": "中国大陆河南，平台发布的 2022 年兼职案例，回顾约五个月",
+      "sourceDate": null,
+      "sources": [
+        {
+          "label": "猪八戒官方服务商学习中心的李茂案例",
+          "url": "https://zt.zbj.com/dist/20211208-5005031/indexyuG.html"
+        },
+        {
+          "label": "猪八戒官方担保交易问答",
+          "url": "https://task.zbj.com/faq/"
+        }
+      ]
+    },
+    {
+      "platformId": "afdian",
+      "title": "翠鸟计划公开两笔爱发电提现",
+      "level": "self-reported",
+      "audience": "小团队",
+      "costTier": "低",
+      "acquisition": "面向已有的服务器社区公开建设计划、致谢和资金用途。",
+      "charging": "支持者通过爱发电自愿赞助，赞助进入平台余额后由团队申请提现。",
+      "transaction": "翠鸟计划 2021 年 1 月公开记录，2020 年 11 月及 12 月申请的两笔提现实际到账分别为人民币 1,151.50 元和 112.80 元。此为项目自记账，未独立核验支付凭证。",
+      "costs": "团队称提现用于分担 SSD 采购，未披露项目总成本。赞助总额、平台扣费、实际到账和支出分栏。",
+      "firstStep": "给一个已有的原创项目做一档自愿支持方案，说明交付或用途。先向现有受众验证意愿，收到首笔真实支持后记录提现和净额。",
+      "period": "人民币，2020 年 11–12 月两笔提现，2021 年 1 月披露",
+      "sourceDate": "2021-01-14",
+      "sources": [
+        {
+          "label": "翠鸟计划公开账本的款项公开章节",
+          "url": "https://wiki.pha.pub/books/%E7%BE%A4%E7%BB%84%E4%B9%A6/page/%E7%88%B1%E5%8F%91%E7%94%B5%E6%84%9F%E8%B0%A2%E8%A1%A8"
+        },
+        {
+          "label": "爱发电官方创作者提现说明",
+          "url": "https://guide.afdian.com/faq/faq-for-creators"
+        }
+      ]
+    },
+    {
+      "platformId": "xiaoe-tech",
+      "title": "一人公司用短视频获客、小鹅通交付课程",
+      "level": "unverified",
+      "audience": "个人",
+      "costTier": "高",
+      "acquisition": "作者先做短视频，再由公众号和微信沟通把对具体资料或课程有需求的人引到产品页。",
+      "charging": "通过小鹅通收课程费用并在同一系统交付。原文未披露单价或退款。",
+      "transaction": "小鹅通官网刊载的一人公司复盘称，2024 年 8 月开始交付，9 月所述收益突破 10 万元，2025 年达到 20 万元。作者早期也曾使用微信、支付宝个人收款；小鹅通渠道的独立订单数、成交额和到账均未拆分，平台成交待补证。",
+      "costs": "作者称购买小鹅通花费 12,800 元。课程制作、人工、渠道、支付和退款成本未完整公开，历史购买价不代表现行套餐。",
+      "firstStep": "先用一份原创样章和 30 分钟试讲收集 5 位目标用户的反馈。通过官方试用建一个商品页，确认经营资质、套餐、退款及支付费用，再验证 1 笔真实课程单。",
+      "period": "2024 年启动和交付，原文追述到 2025 年",
+      "sourceDate": "2026-01-08",
+      "sources": [
+        {
+          "label": "小鹅通刊载的一人公司本人复盘",
+          "url": "https://sem.xiaoe-tech.com/moreNews/articleDetail-6214.html"
+        },
+        {
+          "label": "小鹅通官方定价与功能",
+          "url": "https://www.xiaoe-tech.com/server_price"
+        }
+      ]
+    },
+    {
+      "platformId": "jd",
+      "title": "向超的京东地方特产店与一次活动订单",
+      "level": "self-reported",
+      "audience": "小团队",
+      "costTier": "待核",
+      "acquisition": "京东官方商家报道写明当地商家扶持活动给商品曝光，店铺随后结合自播、促销与广告。",
+      "charging": "销售实物特产，按商品订单收款。活动折扣、订单扣费和到款口径未披露。",
+      "transaction": "京东署名报道点名向超的单一京东店，披露 2020 年春季活动逾一个月带来约 140 万元销售，前九个月京东店销售超过 1,000 万元。这是京东发布的个案销售口径，缺少退款和结算明细。",
+      "costs": "商家在采访中称用于京东广告的开支约占销售额 2%–3%。原文还提到当时每天自播六小时，库存、物流、让利和利润未披露。",
+      "firstStep": "有合规主体与稳定货源时，在京东商家入口查单一类目的资格、费用和售后要求。选一个能实际发货的商品，以三件以内备货测首个真实订单，记录履约、退款和到款。",
+      "period": "2020 年春季活动及 2020 年前九个月",
+      "sourceDate": "2020-10-20",
+      "sources": [
+        {
+          "label": "京东官方署名商家报道 · 向超",
+          "url": "https://jdcorporateblog.com/young-merchant-weathers-covid-19-crisis-with-the-help-of-jd/"
+        },
+        {
+          "label": "京东官方商家帮助与招商入驻",
+          "url": "https://helpcenter.jd.com/"
+        }
+      ]
+    },
+    {
+      "platformId": "pinduoduo",
+      "title": "应莹亮在拼多多用售后反馈改进工具商品",
+      "level": "self-reported",
+      "audience": "小团队",
+      "costTier": "高",
+      "acquisition": "商家主要做货架电商，把反复出现的售前问题变成新套餐，再通过改进出厂装配降低售后。",
+      "charging": "原文以一款工具为例，普通款当时标价 169 元，加配件套餐当时标价 189 元或 199 元。标价与下单量分开记录。",
+      "transaction": "应莹亮在署名采访中把拼多多店和其他渠道分开，说拼多多旺季单店能卖到五六百单，但未提供对应日期、统计周期或对账单。报道里的全团队销售额不归入单一平台。",
+      "costs": "原文称预装配改动令每台产品成本增加 3.50 元，并披露过大批量备货。各时期实际采购、退款、平台费与履约成本未完整公开。",
+      "firstStep": "先选一个已获授权、无需重库存的普通配件，向三位可能购买的人核对用途，再用小批量现货实测一个订单。把退货运费、售后时间和实际结算记进同一表。",
+      "period": "商家回顾 2022 年开始的拼多多经营；旺季单量的具体周期未披露",
+      "sourceDate": "2026-10-02",
+      "sources": [
+        {
+          "label": "《中国企业家》对应莹亮的直接采访",
+          "url": "https://www.cyzone.cn/article/848072.html"
+        },
+        {
+          "label": "拼多多商家后台",
+          "url": "https://mms.pinduoduo.com/"
+        }
+      ]
+    },
+    {
+      "platformId": "taobao-seller",
+      "title": "老木曾雪菜的夫妻副业淘宝店一周年账",
+      "level": "self-reported",
+      "audience": "小团队",
+      "costTier": "中",
+      "acquisition": "夫妻分工维护商品、供货、客服和物流。作者称该阶段未参加淘宝大促，也未做付费流量投放。",
+      "charging": "以淘宝实物商品订单收款。案例把当期支付额和扣除直接退款、售后后的估算销售额分开。",
+      "transaction": "作者称 2025 年截至复盘时淘宝支付额约 20 万元，实际销售额估计约 18 万元，经营一年约 1,000 个订单。约 2 万元净收入是其粗估，并非财务对账或银行到账。",
+      "costs": "首篇复盘记载开公司相关初期净支出约 3,500 元。一周年作者估计综合毛利率约 12%–15%，未完整核算人工和最终利润。",
+      "firstStep": "先核对淘宝准入和本类目费用。用一个来源合法、供货稳定的 SKU 做小批试卖，给首单留存支付额、退款、进货、运费、服务费和到款日期。",
+      "period": "2024 年 9 月底至 2025 年 10 月一周年；所述支付额仅为 2025 年截至发文",
+      "sourceDate": "2025-10-13",
+      "sources": [
+        {
+          "label": "老木曾雪菜本人一周年复盘",
+          "url": "https://sspai.com/post/102929"
+        },
+        {
+          "label": "作者开店初期复盘",
+          "url": "https://sspai.com/post/95152"
+        },
+        {
+          "label": "淘宝千牛商家后台",
+          "url": "https://seller.taobao.com/"
+        }
+      ]
+    },
+    {
+      "platformId": "wechat-shop",
+      "title": "微信小店小批量测款 · 阿骏女装账号",
+      "level": "self-reported",
+      "audience": "小团队",
+      "costTier": "待核",
+      "acquisition": "受访商家与外部供应商合作，先小批量测款，再通过视频号销售。用供应商补货减少库存压力。",
+      "charging": "视频号连接微信小店，按实物商品订单收款。新账号成交单价与退款率未披露。",
+      "transaction": "受访商家阿骏在新莓 daybreak 的直接采访中称，新开的微信小店女装账号月流水约 10 万元。原文没有注明对应月份、扣退款净额或到账。该数值属于受访者自述。",
+      "costs": "受访者称按销售量向供应商取货；未公开货款、运费、投放、人员和退货成本。",
+      "firstStep": "已有合规供货时选 1 个规格明确的商品，先用 1 条原创演示和现有受众验证。用微信小店后台确认 1 笔真实支付、发货与退款窗口结束后的实收。",
+      "period": "2024 年开设新账号后；月流水的具体月份未披露",
+      "sourceDate": "2025-05-15",
+      "sources": [
+        {
+          "label": "新莓 daybreak 对三位微信小店商家的原始采访",
+          "url": "https://m.jiemian.com/article/12783822.html"
+        },
+        {
+          "label": "微信小店商家入口",
+          "url": "https://channels.weixin.qq.com/shop/"
+        }
+      ]
+    },
+    {
+      "platformId": "kuaishou-shop",
+      "title": "鲁千国用快手小店直播卖熟食的单日数据",
+      "level": "self-reported",
+      "audience": "小团队",
+      "costTier": "待核",
+      "acquisition": "采访中，鲁千国介绍通过香宇食品官方号直播，把同城观众带到快手小店下单。",
+      "charging": "售卖实物熟食并处理配送。原文没有公开商品级结算、退款或平台费用。",
+      "transaction": "人民网采访的香宇食品运营个案称，快手小店直播卖货最高的一天销售额达 5,000 元。单日最高表现来自报道中的经营案例，没有公开银行到账，也不是常态均值。",
+      "costs": "品牌提供了供货和协助，原文未给食材、仓配、直播人工、退货和投放的明细。食品另需满足对应资质与履约要求。",
+      "firstStep": "核对快手小店主体、类目和资金要求。优先用已经合规且容易履约的 1 个 SKU，做一场短演示或一条短视频，检查首次真实付款能否完成交付、售后与结算。",
+      "period": "2020 年报道时的直播期，数字为该案例单日最高销售",
+      "sourceDate": "2020-03-26",
+      "sources": [
+        {
+          "label": "人民网原始采访 · 鲁千国与香宇食品",
+          "url": "https://capital.people.com.cn/n1/2020/0326/c405954-31649660.html"
+        },
+        {
+          "label": "同期同题采访的可读版本",
+          "url": "https://www.ccidnet.com/2020/0326/10518244.shtml"
+        },
+        {
+          "label": "快手官方小店说明",
+          "url": "https://www.kuaishou.com/help/feedback/2767"
+        },
+        {
+          "label": "快手商家与达人合作入口",
+          "url": "https://www.kwaixiaodian.com/cps"
+        }
+      ]
+    },
+    {
+      "platformId": "douyin-shop",
+      "title": "瀚星百货先用短视频测款再投流",
+      "level": "self-reported",
+      "audience": "小团队",
+      "costTier": "待核",
+      "acquisition": "刘云伍在采访中称，团队先用商机中心找需求，做商品卡和带货短视频验证自然流量，出现转化后才加投。",
+      "charging": "以抖店商品订单收款。复古游戏机当时报价 189 元，不能按标价乘销量推定净收。",
+      "transaction": "2025 年报道引述瀚星百货经营案例称，春节前一款游戏机卖出约 3,000 台。没有公开最终结算、退款和单位成本，报道所称投放 ROI 不能当净利润。",
+      "costs": "团队有投流与货源成本，金额没有完整披露。新商家活动、保证金、运费险和平台费需要按当前类目核实。",
+      "firstStep": "有合法商品和履约能力时，选一个库存与单件损失可控的 SKU，做一条原创演示和一张商品卡，先以自然流量验证首个真实支付单和实际扣费。",
+      "period": "2025 年春节前，报道回顾单款产品的销售",
+      "sourceDate": "2025-03-19",
+      "sources": [
+        {
+          "label": "瀚星百货刘云伍的直接采访",
+          "url": "https://news.sina.cn/sx/2025-03-19/detail-ineqetkr8681696.d.html"
+        },
+        {
+          "label": "抖音电商官方商家说明",
+          "url": "https://fxg.jinritemai.com/question"
+        }
+      ]
+    },
+    {
+      "platformId": "steam",
+      "title": "《Only Way Is Down》独立开发者披露 Steam 销量",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "高",
+      "acquisition": "作者复盘公开了愿望单、折扣与游戏被内容作者试玩后的波动。不同来源的增量没有独立核算。",
+      "charging": "Steam 付费下载，作者公布当时本体标价 9.99 美元。地区价、折扣和退款影响销售口径。",
+      "transaction": "作者披露上线约 10 个月售出 8,656 份（排除退回），扣 Steam 分成后约 41,000 美元净营收。原文基于作者 Steam 数据，未披露银行回单，净营收也没有扣除全部开发、营销和税费。",
+      "costs": "游戏制作和维护耗时、营销与收入不能只用平台分成代表。Steam Direct 官方说明每款应用需交 100 美元等值费用，达规定调整后营收门槛才可收回。",
+      "firstStep": "先做一个能完成核心循环的低成本试玩。找 5 位目标玩家记录完成和购买意愿，通过后再支付 Steam Direct 费用。发布后单列销量、退款和到款。",
+      "period": "2025 年 4 月 1 日上线后约 10 个月",
+      "sourceDate": null,
+      "sources": [
+        {
+          "label": "开发者本人完整复盘",
+          "url": "https://onlywayisdown.com/post-mortem/"
+        },
+        {
+          "label": "开发者本人发布复盘的原帖",
+          "url": "https://www.reddit.com/r/gamedev/comments/1qnekte/solo_dev_post_mortem_of_first_commercial_release/"
+        },
+        {
+          "label": "Steam Direct 官方费用",
+          "url": "https://partner.steamgames.com/doc/gettingstarted/appfee"
+        }
+      ]
+    },
+    {
+      "platformId": "itch-io",
+      "title": "Skydome Entertainment 披露《The Hive》在 itch.io 的销量",
+      "level": "self-reported",
+      "audience": "小团队",
+      "costTier": "待核",
+      "acquisition": "作者认为 itch.io 的自然发现较小，建议带入现有内容和社区流量；原文没有把实际订单按来源归因。",
+      "charging": "在 itch.io 销售独立游戏完整版，并提供试玩。发文未披露期内单价、折扣分布和付款费。",
+      "transaction": "Skydome Entertainment 的 itch.io 开发日志披露《The Hive》在该平台有 17,000 页面访问、414 笔销售、706.73 美元总收入。起算日、扣费口径、退款和实际到账未披露。",
+      "costs": "未公开开发、推广和运行成本。收款方式、支付处理费、开放分成及税务以 itch.io 官方规则核对。",
+      "firstStep": "发布一个已有原创小作品的试玩或最小素材包，开通低价完整版。用一个可识别的外部渠道引流，观察是否产生首笔真实付款并留存后台明细。",
+      "period": "截至 2025 年 12 月 14 日发文的累计记录；起算日未披露",
+      "sourceDate": "2025-12-14",
+      "sources": [
+        {
+          "label": "Skydome Entertainment 本人开发日志",
+          "url": "https://itch.io/devlog/1142956/itchio-sales-reality-check-and-why-it-doesnt-mean-your-game-is-bad.amp"
+        },
+        {
+          "label": "itch.io 官方支付、分成与收款",
+          "url": "https://itch.io/docs/creators/payments"
+        }
+      ]
+    },
+    {
+      "platformId": "fab",
+      "title": "3DForge 在 Fab 披露首月销售并称收到首笔款",
+      "level": "self-reported",
+      "audience": "待确认",
+      "costTier": "待核",
+      "acquisition": "3DForge 可在 Fab 卖家页关联。原帖未披露具体是平台搜索、站外内容或老客户带来的订单。",
+      "charging": "在 Fab 以付费数字资产获得销售收入。现行官方分成与提现门槛需独立核对，首发期特殊分成不能套用。",
+      "transaction": "卖家 3DForge 在 Epic 官方论坛自述，2024 年 11 月销售 272.46 美元，并于 12 月 31 日收到当时的首笔付款。帖子没有可公开复核的付款回单，故按自述标注。其 12 月及后续月份的付款争议不计入已收。",
+      "costs": "资产制作、兼容测试、客服与退款成本未披露。Fab 文档列出常规卖家分成 88% 和约 100 美元支付门槛，历史首发优惠不同。",
+      "firstStep": "用一个自己拥有发行权的小型资产包，先确认可提交的格式、授权和收款地区，验证一个引擎的导入。发布后先等真实购买，再分别导出销售报告和付款报告。",
+      "period": "2024 年 11 月销售，作者自述 2024 年 12 月 31 日收到首笔款",
+      "sourceDate": "2025-02-10",
+      "sources": [
+        {
+          "label": "3DForge 本人发在 Epic 官方论坛的记录",
+          "url": "https://forums.unrealengine.com/t/no-payment-and-also-strange-requests-from-fab/2325682"
+        },
+        {
+          "label": "同名 Fab 卖家页",
+          "url": "https://www.fab.com/sellers/3DForge"
+        },
+        {
+          "label": "Fab 官方发布与分成说明",
+          "url": "https://dev.epicgames.com/documentation/en-us/fab/publisher-get-started-in-fab"
+        }
+      ]
+    },
+    {
+      "platformId": "apple-app-store",
+      "title": "FocusKit 独立开发者发布首日收入",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "中",
+      "acquisition": "先小范围测试内购，再向多年公开开发积累的社交受众发布。",
+      "charging": "通过 App Store 内购和订阅收费。",
+      "transaction": "作者报告首日收入 111 美元，另有 6 美元月度经常性收入。首日收入未披露费用、税及银行到账。",
+      "costs": "Apple Developer Program 通常每年 99 美元，另需兼容开发设备及开发时间。案例未披露实际投入。",
+      "firstStep": "用现有设备做一个只解决单一场景的计时器原型，先测试内购流程和用户反馈。",
+      "period": "2025 年 11 月 29 日发布首日",
+      "sourceDate": "2025-11-30",
+      "sources": [
+        {
+          "label": "Sebastian Röhl 发布复盘",
+          "url": "https://sebastianroehl.substack.com/p/building-an-indie-app-business-83"
+        },
+        {
+          "label": "Apple 开发者计划费用",
+          "url": "https://developer.apple.com/programs/enroll/"
+        },
+        {
+          "label": "Apple 付款和所得报表",
+          "url": "https://developer.apple.com/help/app-store-connect/getting-paid/view-payments-and-proceeds/"
+        }
+      ]
+    },
+    {
+      "platformId": "google-play",
+      "title": "DumbPhone 付费 Android 应用四个月销售",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "在 Google Play 上架，获得多个国家的用户。作者未确认各渠道贡献。",
+      "charging": "用户在 Google Play 一次性购买 Android 应用。",
+      "transaction": "作者报告 Play Console 含税销售额约 11,530 日元。平台费用、净收益及银行到账未披露。",
+      "costs": "Google Play 开发者账号一次性注册费为 25 美元。作者未披露开发时间和现金支出。",
+      "firstStep": "用现有 Android 设备做最小版本，先请少量目标用户试用并测试一次性购买流程。",
+      "period": "2026 年 6 月 29 日首发至 10 月 27 日收入统计",
+      "sourceDate": "2026-10-29",
+      "sources": [
+        {
+          "label": "SANGE Studio 四个月复盘",
+          "url": "https://sange-studio.com/en/blog/dumbphone-four-month-review/"
+        },
+        {
+          "label": "Google Play 开发者注册费",
+          "url": "https://support.google.com/googleplay/android-developer/answer/6112435?hl=en&rd=2"
+        },
+        {
+          "label": "Google Play 月度财务报告",
+          "url": "https://support.google.com/googleplay/android-developer/answer/6135870/download-and-export-monthly-reports?hl=en-GB"
+        }
+      ]
+    },
+    {
+      "platformId": "youtube",
+      "title": "Nardvillain 小型游戏与娱乐频道的首笔款项",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "频道先做 Shorts，之后每周发布一到两条长视频。作者观察到同期广告收入增长。",
+      "charging": "加入 YouTube 合作伙伴计划后获得广告分成。",
+      "transaction": "作者报告约 243.61 美元广告收益，并称首笔 YouTube 付款约 117 美元。公开文章未附付款凭证。",
+      "costs": "案例未披露设备和现金成本。持续录制与剪辑占用时间。",
+      "firstStep": "用现有设备做三条同题材原创视频，观察观看留存并核对合作伙伴计划资格。",
+      "period": "2022 年 8 月至 2023 年 1 月",
+      "sourceDate": "2023-02-09",
+      "sources": [
+        {
+          "label": "Jarnard Sutton 收入复盘",
+          "url": "https://www.thenardcast.com/post/have-you-ever-wondered-how-much-a-small-entertainment-content-creator-makes-on-youtube-and-tiktok"
+        },
+        {
+          "label": "YouTube 合作伙伴计划资格",
+          "url": "https://support.google.com/youtube/answer/72851?hl=en"
+        },
+        {
+          "label": "AdSense 付款时间",
+          "url": "https://support.google.com/adsense/answer/7164703?hl=en"
+        }
+      ]
+    },
+    {
+      "platformId": "gumroad",
+      "title": "Anfernee 的零底价数字指南首单",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "早期每周发布数字指南或 Notion 模板。首单的具体流量来源未披露。",
+      "charging": "数字指南最低价设为零，由买家自愿支付。",
+      "transaction": "作者报告首单向其 Gumroad 账户记入 4.90 美元。费用和银行提款未披露。",
+      "costs": "案例未披露平台实际扣费及制作成本。平台现行费用可查官网。",
+      "firstStep": "做一份原创短清单，以自愿支付上线，分别记录订单金额、扣费和实收。",
+      "period": "2023 年 8 月 3 日首单",
+      "sourceDate": "2026-06-02",
+      "sources": [
+        {
+          "label": "Anfernee 本人首单复盘",
+          "url": "https://solopreneurcode.substack.com/p/first-digital-dollar-anfernee"
+        },
+        {
+          "label": "Gumroad 费用",
+          "url": "https://gumroad.com/pricing"
+        }
+      ]
+    },
+    {
+      "platformId": "patreon",
+      "title": "Kameron Hurley 首月按短篇小说获得赞助",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "先向自己的邮件订阅者和既有读者介绍 Patreon。",
+      "charging": "按发布的短篇作品接受分档赞助。",
+      "transaction": "首篇有 191 人承诺 1,207 美元。作者称实收 1,108 美元，扣除开支后剩 933 美元。公开文章未附银行凭证。",
+      "costs": "作者报告投入约 35 小时，支出含 Vimeo 59 美元。现行平台费用见官方定价。",
+      "firstStep": "向五位现有读者测试一篇可按时交付的原创作品和一个赞助档位。",
+      "period": "2015 年首月和首篇作品",
+      "sourceDate": "2015-05-04",
+      "sources": [
+        {
+          "label": "Kameron Hurley 首月复盘",
+          "url": "https://www.kameronhurley.com/whats-it-like-to-be-a-creator-on-patreon-my-first-month/"
+        },
+        {
+          "label": "Patreon 当前费用",
+          "url": "https://www.patreon.com/pricing"
+        },
+        {
+          "label": "Patreon 收益数据口径",
+          "url": "https://support.patreon.com/hc/en-us/articles/47114923757197-Earnings-Insights"
+        }
+      ]
+    },
+    {
+      "platformId": "substack",
+      "title": "Jenna Redfield 用付费邮件与工作坊创收",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "通过相近主题邮件互荐、口碑和线下活动积累读者，已有超过一万名订阅者。",
+      "charging": "每月 5 美元的付费订阅包含工作坊，也提供单次付费参与。",
+      "transaction": "作者报告两个刊物合计约 40 名付费订阅者和约 2,000 美元收入。总额是否扣费、Stripe 及银行到账均未披露。",
+      "costs": "Substack 现行收费为订阅收入的 10%，另有 Stripe 费用。案例另有每周写作和工作坊准备时间。",
+      "firstStep": "先发布一篇解决具体问题的免费教程，再向有回应的读者测试 5 美元工作坊。",
+      "period": "2026 年开通付费至 9 月发文",
+      "sourceDate": "2026-09-22",
+      "sources": [
+        {
+          "label": "Jenna Redfield 收入复盘",
+          "url": "https://jennaredfield.substack.com/p/how-i-made-my-first-2000-on-substack"
+        },
+        {
+          "label": "Substack 费用说明",
+          "url": "https://support.substack.com/hc/en-us/articles/360037607131-How-much-does-Substack-cost"
+        }
+      ]
+    },
+    {
+      "platformId": "github-sponsors",
+      "title": "开源维护者 Ludovic Rousseau 的第一笔赞助款",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "通过已被使用的 pcsc-lite、libccid 开源项目和个人赞助页面获得支持。",
+      "charging": "三位赞助者各按月支持 9 美元，历史配捐计划同时提供补助。",
+      "transaction": "作者称首笔实收 66.25 欧元，约一半来自当时 GitHub 的配捐。公开文章未附银行凭证。",
+      "costs": "作者用于项目服务器开支，未披露服务器账单和维护工时。",
+      "firstStep": "为已有用户的开源项目写清资金用途，配置一个月度赞助档位。",
+      "period": "2020 年 1 月加入至 5 月首笔付款",
+      "sourceDate": "2020-05-25",
+      "sources": [
+        {
+          "label": "Ludovic Rousseau 首笔付款记录",
+          "url": "https://blog.apdu.fr/posts/2020/05/github-sponsors-first-payment/"
+        },
+        {
+          "label": "GitHub Sponsors 资格和费用",
+          "url": "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors"
+        }
+      ]
+    },
+    {
+      "platformId": "upwork",
+      "title": "Morgan Overholt 首个 10 美元标志设计订单",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "已有设计经验，在 Upwork 连续投递提案，报告第 13 次投递接到首单。",
+      "charging": "与客户约定 10 美元固定价，交付一次标志矢量调整。",
+      "transaction": "作者称客户支付了 10 美元并留下评价。订单扣费和作者提款未披露。",
+      "costs": "作者为寻找首单投递了将近两周。现行自由职业者服务费按合同为 0% 至 15%。",
+      "firstStep": "整理一份现有作品样例，向三条范围清楚的小需求发针对性提案，确认固定价里程碑已注资后开工。",
+      "period": "2017 年首单，2024 年回顾",
+      "sourceDate": "2024-02-17",
+      "sources": [
+        {
+          "label": "Morgan Overholt 首单复盘",
+          "url": "https://morganoverholt.com/editorials/get-first-job-on-upwork/"
+        },
+        {
+          "label": "Upwork 自由职业者服务费",
+          "url": "https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee"
+        }
+      ]
+    },
+    {
+      "platformId": "fiverr",
+      "title": "Kausar Salley 的 PowerPoint 与虚拟助理接单",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "早期主要通过平台需求区接单，2022 年更换部分服务后，订单主要来自自然搜索。",
+      "charging": "早期出售虚拟助理及 PowerPoint 服务，有 5 美元复购和 20 至 50 美元单次订单。",
+      "transaction": "作者估算 2020 年首单之后七个月赚约 260 美元，2022 年回归后至发文报告超过 350 美元。附 Fiverr 收益后台截图，银行提款未披露。",
+      "costs": "作者曾用 10 美元推广抵用额，工时未披露。现行规则按完成订单金额的 80% 记入卖家收益。",
+      "firstStep": "做三页演示稿的前后对比样例，明确交付页数和修改次数，先用自然曝光测试。",
+      "period": "2020 年 5 月至 12 月，及 2022 年 5 月回归至发文",
+      "sourceDate": "2022-12-13",
+      "sources": [
+        {
+          "label": "Kausar Salley 接单与收益截图",
+          "url": "https://medium.com/practice-in-public/my-journey-to-becoming-a-level-one-seller-on-fiverr-c828dacecaa7"
+        },
+        {
+          "label": "Fiverr 收益与提款说明",
+          "url": "https://help.fiverr.com/hc/en-us/articles/9234443621137-Your-earnings-page"
+        }
+      ]
+    },
+    {
+      "platformId": "etsy",
+      "title": "Type & Ivory Co. 摄影师 Canva 模板首月 29 单",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "中",
+      "acquisition": "上架七款摄影师模板，使用 Etsy 搜索流量和站内广告，广告归因 14 单。作者未向已有受众推广。",
+      "charging": "向摄影师一次性出售可编辑的 Canva 定价及拍摄指南，首月先后按原价的 25% 和 50% 出售。",
+      "transaction": "作者展示首月 29 单、33 件和 378.50 美元销售额，称扣平台费用和营销后剩 226.77 美元。人工、税及银行到账未披露。",
+      "costs": "作者报告站内广告支出 101.81 美元，另有平台费用和模板制作时间。",
+      "firstStep": "先上架一到两款原创 Canva 模板，测试自然搜索，逐单记录费用和制作工时。",
+      "period": "2026 年 8 月 20 日至 9 月 21 日",
+      "sourceDate": null,
+      "sources": [
+        {
+          "label": "Superhero Design 首月订单和广告复盘",
+          "url": "https://superherodesign.co/etsy-digital-products-30-day-experiment/"
+        },
+        {
+          "label": "Etsy 费用规则",
+          "url": "https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics"
+        }
+      ]
+    },
+    {
+      "platformId": "amazon-associates",
+      "title": "Spencer Haws 的内容站 · 一个月佣金可见，整体仍亏损",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "作者用 Google 搜索与 Pinterest 把读者带到选购内容，再通过带披露的 Amazon 联盟链接转化。",
+      "charging": "读者在 Amazon 购买，作者按当时符合条件的购买获得佣金。佣金按地区和品类核对当前费率。",
+      "transaction": "2019 年 4 月作者自述 Amazon Associates 佣金 494.46 美元，另有展示广告 70.98 美元。文章披露运营口径，未公开可独立验证的到账流水。",
+      "costs": "作者当月总投入超过 1,600 美元，算上全部渠道后仍亏约 1,100 美元。不能把内容生产和获客工时算作免费。",
+      "firstStep": "选一件熟悉的产品做一篇原创对照说明，按规则披露联盟关系。先记自然点击、有效购买和确认佣金，再决定是否外包内容。",
+      "period": "2019 年 4 月，美国联盟样本",
+      "sourceDate": null,
+      "sources": [
+        {
+          "label": "Spencer Haws 自述和月度收支",
+          "url": "https://www.nichepursuits.com/april-2019-report/"
+        },
+        {
+          "label": "Amazon 联盟费率说明",
+          "url": "https://affiliate-program.amazon.com/help/operating/schedule"
+        }
+      ]
+    },
+    {
+      "platformId": "lemon-squeezy",
+      "title": "Jay Clouse 的 CreatorHQ · 数字产品上线与首批打款",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "作者先向 Creator Science 的现有受众介绍产品，以限时首发附赠和邮件推动购买。他也单列了弃购邮件带来的订单。",
+      "charging": "CreatorHQ 是一次性购买的创作者工作系统，通过 Lemon Squeezy 结账。收费档位与结算费率以对应时间和地区为准。",
+      "transaction": "作者复盘称 2024 年 4 月 11–15 日发布窗口产生 60,723 美元销售，4 月 27 日收到首笔结算。首笔到账金额、银行凭证和净利未披露。",
+      "costs": "作者说明支付平台费和结算等待会影响现金流。制作、客服、退款和税费不能从毛销售额倒推。",
+      "firstStep": "先做一个可演示的原创模板，邀请三位潜在用户使用。只追踪一个标价、首笔实际购买、费用和实际打款日。",
+      "period": "2024 年 4 月 11–15 日，首发窗口",
+      "sourceDate": "2024-04-30",
+      "sources": [
+        {
+          "label": "Jay Clouse 本人复盘",
+          "url": "https://podcast.creatorscience.com/creatorhq-recap/"
+        },
+        {
+          "label": "Lemon Squeezy 官方定价",
+          "url": "https://www.lemonsqueezy.com/pricing"
+        }
+      ]
+    },
+    {
+      "platformId": "shopify",
+      "title": "Shari Gail · 先向已有受众预热，再用独立站成交",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "中",
+      "acquisition": "创办人在上线前数月与受众建立联系。Shopify 刊载其叙述，发布时由既有受众进入自营店。",
+      "charging": "自营商品按件定价，通过 Shopify 店铺结账。准备上线时要确认已退出测试支付模式。",
+      "transaction": "官方刊载的创办人案例称首批库存上线第一周售罄。件数、售价、净实收和退款未公开。",
+      "costs": "库存、打样和履约成本未公开。自建店试单需计算订阅、支付、运费、包装、退货和备货。",
+      "firstStep": "先用一个已有样品和一页商品说明收集意向，确认本地支付资格。把备货限制为可负担的一小批，完整核对首单结算。",
+      "period": "Shopify 报道的上线首周",
+      "sourceDate": null,
+      "sources": [
+        {
+          "label": "Shopify 刊载的创办人访谈",
+          "url": "https://www.shopify.com/news/journey-to-first-sale"
+        },
+        {
+          "label": "中国商家支付设置",
+          "url": "https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/sell-in-china/set_up_payments"
+        }
+      ]
+    },
+    {
+      "platformId": "stripe",
+      "title": "Pieter Levels · 独立开发者为在线工具接入收费",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "创办人先把自己需要的工具公开上线，让互联网用户试用，再围绕出现实际需求的产品持续改进。访谈未给各获客渠道的转化比例。",
+      "charging": "Stripe 用于在线结账。Nomad List 面向用户提供收费服务，定价应从经营者页面核对。Stripe 是支付通道，获客需由经营者完成。",
+      "transaction": "Stripe 联合创始人与 Pieter 的公开访谈提及 Nomad List 达 70 万美元 ARR。ARR 是订阅年化运行口径，访谈未披露对应期间银行到账或净利。",
+      "costs": "作者本人维护多个独立产品。该访谈未给 Nomad List 单项成本。首单需计入支付、托管、退款和人工支持。",
+      "firstStep": "为一个反复被提到的问题做手工交付样品，向熟悉该问题的三位用户报价。确认地区及账户资格后，再测试真实支付链接和到账。",
+      "period": "访谈回顾的历史产品表现，未披露 ARR 统计截止日",
+      "sourceDate": null,
+      "sources": [
+        {
+          "label": "Pieter 本人刊载的 Stripe 对话",
+          "url": "https://levels.io/stripe-cheeky-pint-john-collison"
+        },
+        {
+          "label": "Stripe Payment Links 官方文档",
+          "url": "https://docs.stripe.com/payment-links"
+        }
+      ]
+    },
+    {
+      "platformId": "ghost",
+      "title": "404 Media · 免费报道引流，读者会员支持运营",
+      "level": "self-reported",
+      "audience": "小团队",
+      "costTier": "低",
+      "acquisition": "四位记者依靠免费报道、邮件订阅和原有读者口碑吸引读者。原有受众是这个案例的启动条件。",
+      "charging": "提供免费订阅和付费会员，付费权益与赞助、播客等收入来源分别经营。以其当前支持页核对价格。",
+      "transaction": "编辑团队在第一年复盘中自述有数千名个人付费订户，订阅是主要收入。未公开完整收费流水、到账或净利。",
+      "costs": "编辑与报道工时、托管、支付和持续更新都需计入。创办团队未披露首年完整成本。",
+      "firstStep": "先选一个持续有人问的细分主题，用免费邮件发一期样稿。跟踪首个付费订户、次月续订和每期制作时间。",
+      "period": "2023—2024 年，404 Media 创办首年",
+      "sourceDate": "2024-08-22",
+      "sources": [
+        {
+          "label": "404 Media 团队首年复盘",
+          "url": "https://www.404media.co/what-we-learned-in-our-first-year-of-404-media/"
+        },
+        {
+          "label": "Ghost 付费订阅与托管定价",
+          "url": "https://ghost.org/pricing/"
+        }
+      ]
+    },
+    {
+      "platformId": "amazon-seller",
+      "title": "Chris Guthrie · 单品首 30 天销售复盘",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "中",
+      "acquisition": "作者选一个实体商品，准备商品页、图片和差异点，利用 Amazon 站内搜索，并逐步学习推广和库存补货。",
+      "charging": "Amazon.com 自有品牌单品销售。作者在评论称售价低于 20 美元，未公布具体商品和单件售价。",
+      "transaction": "经营者自述开卖首 30 天销售 2,981.10 美元。属于销售额，未提供可独立核对的到账、逐单退款或利润。",
+      "costs": "备货、跨境运输、FBA 费用和设计要预付。作者提到简易标志约 10 美元，完整单品启动成本待核。",
+      "firstStep": "挑一个有合法来源、低重量的商品，先做商品页和三档销量的费用试算。核查产品合规、退货和费用后再决定小批量试卖。",
+      "period": "历史美国站案例，开卖首 30 天",
+      "sourceDate": null,
+      "sources": [
+        {
+          "label": "Chris Guthrie 的首月复盘",
+          "url": "https://upfuel.com/first-30-amazon/"
+        },
+        {
+          "label": "Amazon US 费用计算入口",
+          "url": "https://sell.amazon.com/pricing"
+        }
+      ]
+    },
+    {
+      "platformId": "ebay",
+      "title": "Jude Lugo · 一本 1 美元的二手书售出 8 美元",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "Jude 从折扣店和周边渠道选二手物品，上架给 eBay 的搜索用户。平台访谈介绍他从小额出售开始逐步调整选品。",
+      "charging": "该本书成交价 8 美元。其他商品按同款已售品、成色和运费估价。",
+      "transaction": "eBay 刊载的卖家故事称第一本进价 1 美元的书售出 8 美元。未公开这笔单的最终到账。作者称早期一些单子利润仅 0.30–0.40 美元。",
+      "costs": "该书进价 1 美元。运费、包装、平台费和退货额未逐单披露。",
+      "firstStep": "先卖一件自己合法持有的小件。查相同状态商品的已售记录、计算净额，记录真实费用和付款日期。",
+      "period": "美国卖家早期试卖，原文未给首单具体日期",
+      "sourceDate": null,
+      "sources": [
+        {
+          "label": "eBay 的 Jude Lugo 卖家访谈",
+          "url": "https://www.ebayinc.com/stories/news/this-gen-z-seller-turned-a-1-book-into-a-thriving-ebay-business/"
+        },
+        {
+          "label": "eBay 卖家费用",
+          "url": "https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees"
+        }
+      ]
+    },
+    {
+      "platformId": "aliexpress",
+      "title": "Zeuslap · 借 Choice 在韩国活动中获得订单",
+      "level": "self-reported",
+      "audience": "待确认",
+      "costTier": "中",
+      "acquisition": "官方商家案例披露，Zeuslap 通过速卖通 Choice 和双 11 活动触达韩国市场。该场活动的流量条件与日常新店不同。",
+      "charging": "消费电子商品按件销售。Choice 模式涉及选品、价格、物流与售后，费率和结算按商家协议逐项核对。",
+      "transaction": "阿里巴巴案例称该商家活动首日销售超过上年整场双 11，并称达到人民币七位数。实际净实收、退款与利润没有披露。",
+      "costs": "备货、商品合规、物流、退货和活动成本未披露。该案例可参考渠道，普通个人试单仍需独立核算。",
+      "firstStep": "选一款自有供应且合规的轻小商品，只算一个国家的最低可接受价格。检查退运成本和单笔结算，先做小批量试单。",
+      "period": "2023 年双 11，韩国市场首日",
+      "sourceDate": null,
+      "sources": [
+        {
+          "label": "阿里巴巴披露的 Zeuslap 商家案例",
+          "url": "https://www.alibabagroup.com/en-US/document-1696296090350911488"
+        },
+        {
+          "label": "速卖通商户服务协议",
+          "url": "https://terms.alicdn.com/legal-agreement/terms/product/20230330141336272/20230330141336272_1_1_17517.html"
+        }
+      ]
+    },
+    {
+      "platformId": "product-hunt",
+      "title": "FocusMap · 发布后六小时首两单",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "开发者把可演示的路线图工具发布到 Product Hunt，页面导向自营站。发布前后有自然讨论，公开复盘未提供逐单渠道归因。",
+      "charging": "买家在产品站购买一次性终身方案。Product Hunt 提供发现入口，付款在产品站完成。",
+      "transaction": "开发者称首六小时卖出两份终身方案，共 67.05 美元，另有八个待转化试用。未披露净实收、退款或银行入账。",
+      "costs": "未披露开发与运营成本。终身方案仍需承担持续托管、维护和客服。",
+      "firstStep": "先用一页演示和一个购买按钮验证单一需求。发布链接加渠道标记，记录第一笔付款、来源、费用和退款。",
+      "period": "FocusMap 发布后六小时",
+      "sourceDate": null,
+      "sources": [
+        {
+          "label": "开发者首日复盘",
+          "url": "https://www.reddit.com/r/ProductHunters/comments/1p7b4fp/6_hours_after_launching_my_1st_app_on_product/"
+        },
+        {
+          "label": "Product Hunt 原发布页",
+          "url": "https://www.producthunt.com/products/focusmap"
+        }
+      ]
+    },
+    {
+      "platformId": "tiktok-shop",
+      "title": "Mississippi Candle Co. · TikTok Shop 黑五销售复盘",
+      "level": "self-reported",
+      "audience": "小团队",
+      "costTier": "中",
+      "acquisition": "店主 Jessica Simon 通过品牌 TikTok 账号分享蜡烛和小店内容，结合 TikTok Shop 黑五活动销售。报道未公布具体内容归因。",
+      "charging": "按件销售实体蜡烛，通过店铺结账。不同站点的费用、发货和退货规则需要分别核对。",
+      "transaction": "平台刊载的创办人陈述明确提到黑五销售，以及将其中资金用于当地托儿机构。未公布订单量、总销售额、到账或净利。",
+      "costs": "原案例未披露样品、蜡烛原料、运费与内容制作工时。试单需记录实际结算费、包装和退货。",
+      "firstStep": "先确认站点与品类准入。用同一个原创商品录三条短演示，小批量上架，观察有效订单、履约和扣费后结算。",
+      "period": "平台刊载的美国小店黑五活动案例",
+      "sourceDate": null,
+      "sources": [
+        {
+          "label": "TikTok 刊载的 Jessica Simon 陈述",
+          "url": "https://newsroom.tiktok.com/built-on-tiktok-celebrating-the-thriving-small-business-community?lang=en"
+        },
+        {
+          "label": "美国站卖家指南",
+          "url": "https://seller-us.tiktok.com/university/essay?knowledge_id=2065391502559031"
+        }
+      ]
+    },
+    {
+      "platformId": "kickstarter",
+      "title": "Philip Reed · 小册子用 250 美元目标测试认缴",
+      "level": "platform-recorded",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "创作者在 Kickstarter 发布一份桌面角色扮演用原创小册子。平台项目页展示样品、奖励和进度，成熟作者已有关注人群。",
+      "charging": "通过奖励档收集认缴，项目目标 250 美元。各奖励档和是否含邮费按项目页核对。",
+      "transaction": "Kickstarter 项目页显示 621 名支持者认缴 6,364 美元，超过目标。该数是平台记录的承诺金额，实际扣款、退款与打款另核。",
+      "costs": "需要创作、排版、平台与处理费用。实体档还需印刷与邮寄，原项目完整成本未公开。",
+      "firstStep": "先做一页原创数字样品和两个奖励档，计算达到目标仍能履约的最低金额。向五位相关读者确认需求，开募后分别记认缴、扣款、实收和履约。",
+      "period": "Notices & Quests 众筹结项页",
+      "sourceDate": null,
+      "sources": [
+        {
+          "label": "Kickstarter 原项目与认缴记录",
+          "url": "https://www.kickstarter.com/projects/philipreed/notices-and-quests-systemless-fantasy-rpg-support/"
+        },
+        {
+          "label": "Kickstarter 平台与支付费用",
+          "url": "https://www.kickstarter.com/help/fees"
+        }
+      ]
+    }
+  ]
+}

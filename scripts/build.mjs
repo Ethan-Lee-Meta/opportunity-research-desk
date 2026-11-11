@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { incomeCaseAssets } from './income-case-assets.mjs';
 
 const mime = {
   '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
@@ -20,7 +21,7 @@ function assetsFrom(directory, prefix = '') {
   });
 }
 
-const assets = Object.fromEntries(assetsFrom('public').sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
+const assets = Object.fromEntries([...assetsFrom('public'), ...incomeCaseAssets()].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
 const fingerprint = createHash('sha256');
 for (const [path, asset] of Object.entries(assets)) fingerprint.update(path + '\0').update(asset.data);
 const revision = fingerprint.digest('hex').slice(0,12);

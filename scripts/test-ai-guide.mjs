@@ -68,10 +68,22 @@ for (const track of catalog.tracks) {
 
 const directory = JSON.parse(assets['/income-sources.json'].data);
 const documented = JSON.parse(assets['/income-evidence.json'].data);
+const cases = JSON.parse(assets['/income-case-index.json'].data);
 const platformIds = new Set(directory.platforms.map(platform => platform.id));
 assert.equal(platformIds.size, directory.platforms.length);
 assert(platformIds.size >= 25);
 assert(new Set(directory.platforms.flatMap(platform => platform.modes)).size >= 7);
+assert.equal(cases.cases.length, directory.platforms.length);
+assert.deepEqual(new Set(cases.cases.map(item => item.platformId)), platformIds);
+for (const item of cases.cases) {
+  assert.equal(item.path, `/income-case-${item.platformId}.json`);
+  const text = await (await fetchPath(item.path)).text();
+  assert.equal(text, assets[item.path].data);
+  assert(Buffer.byteLength(text) <= 4096, `Case exceeds 4 KiB: ${item.platformId}`);
+  const record = JSON.parse(text);
+  assert.equal(record.level, item.level);
+  assert(record.acquisition && record.charging && record.transaction && record.costs && record.firstStep);
+}
 for (const record of documented.records) {
   assert(platformIds.has(record.platformId), `Unknown platform: ${record.platformId}`);
   assert.match(record.observedOn, /^\d{4}-\d\d-\d\d$/);

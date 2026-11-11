@@ -190,7 +190,7 @@ button.text-link{border:0;background:none;padding:0;text-align:left}.quick>.icon
 .coverage-summary strong{color:var(--green);font-size:26px;line-height:1.12;font-variant-numeric:tabular-nums}
 .coverage-summary span,.coverage-summary small{color:var(--muted);font-size:11px}
 .coverage-summary>p{margin:0;background:var(--paper);border-color:var(--line);color:var(--ink);font-size:12px}
-.coverage-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:13px 15px}
+.coverage-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:13px 15px}
 .coverage-controls label{display:grid;gap:5px;font-size:12px;font-weight:700}
 .coverage-controls select{
   width:100%;min-height:36px;padding:5px 8px;border:1px solid #cbd9cb;border-radius:8px;
@@ -211,8 +211,16 @@ button.text-link{border:0;background:none;padding:0;text-align:left}.quick>.icon
 .coverage-card>summary strong,.coverage-card>summary small{display:block;overflow-wrap:anywhere}
 .coverage-card>summary strong{font-size:16px}
 .coverage-card>summary small{margin-top:4px;color:var(--muted);font-size:11px}
-.coverage-card>summary>.pill{flex:none;margin-top:1px}
+.coverage-badges{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:47%}
+.coverage-badges .pill{white-space:normal;text-align:center}
 .coverage-card-body{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.platform-case{border:1px solid var(--line);border-radius:10px;background:#f4f7f1;padding:10px 12px;margin-bottom:12px}
+.coverage-card-body .platform-case h4{margin:0;font-size:15px}
+.platform-case-meta{margin:4px 0 8px}
+.platform-case dl{display:grid;gap:8px;margin:10px 0;font-size:12px}
+.platform-case dl>div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px}
+.platform-case dt{font-weight:700}
+.platform-case dd{margin:0;overflow-wrap:anywhere}
 .coverage-card-body p,.coverage-times{font-size:12px;color:var(--muted)}
 .coverage-card-body>.dialog-links{margin-top:7px}
 .coverage-times{display:flex;flex-wrap:wrap;gap:8px 15px;margin:11px 0}
@@ -230,6 +238,6 @@ button.text-link{border:0;background:none;padding:0;text-align:left}.quick>.icon
   .coverage-summary>div,.coverage-summary>p{padding:9px}
   .coverage-summary strong{font-size:21px}
   .coverage-grid{grid-template-columns:1fr}
-  .coverage-controls{gap:7px;padding:9px}
+  .coverage-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px}
   .coverage-controls select{min-width:0}
 }
