@@ -394,9 +394,15 @@ async function showCoverageCase(mount) {
   try {
     const item = await readCoverageCase(id);
     if (!mount.isConnected) return;
-    const fields = [['怎么获客',item.acquisition],['怎么收费',item.charging],['实际成交或到账',item.transaction],['成本与工时',item.costs],['第一步',item.firstStep]];
+    const fields = [
+      ['怎么获客', item.acquisition],
+      ['怎么收费', item.charging],
+      ['实际成交或到账', item.transaction, 'case-result'],
+      ['成本与工时', item.costs],
+      ['第一步', item.firstStep, 'case-next'],
+    ];
     mount.innerHTML = `<p class="platform-case-meta">${esc(item.period)}${item.sourceDate?` · 原文 ${esc(item.sourceDate)}`:''} · 核对 ${esc(item.reviewedOn)}</p>
-      <dl>${fields.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
+      <dl>${fields.map(([label, value, tone = '']) => `<div class="${tone}"><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
       <div class="dialog-links">${item.sources.map(source=>ext(source.url,source.label)).join('')}${ext(new URL(`/income-case-${id}.json`,location.origin).href,'案例 JSON')}</div>`;
     mount.dataset.loaded = 'true';
   } catch {
@@ -639,6 +645,7 @@ function render(reset=false) {
   }
   active = Object.hasOwn(views,target) ? target : 'overview';
   const navActive = gameSections.includes(active) ? 'games' : active;
+  document.body.dataset.section = navActive;
   $('#nav').innerHTML = groups.map(([caption,keys])=>`<div class="nav-group"><div class="nav-caption">${caption}</div>${keys.map(name=>`<a class="nav-link" href="#${name}" ${name===navActive?'aria-current="page"':''}>${icon(links[name][1])}${links[name][0]}</a>`).join('')}</div>`).join('');
   $('#breadcrumb').textContent = links[active][0];
   $('#date-status').textContent = navActive==='games'&&monitor.checkedAt
