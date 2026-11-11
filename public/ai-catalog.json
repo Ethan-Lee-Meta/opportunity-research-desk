@@ -1,19 +1,21 @@
 {
   "schemaVersion": 1,
   "title": "探索台 · 网络收入机会研究",
-  "purpose": "从实际案例和可复用的技能、方法、资源出发，验证网络收入机会。主题覆盖小额服务与产品、游戏开发、视频与漫剧。",
-  "readOrder": ["按用户目标选择一个 tracks 条目。", "只读取该条目的 path。用 items 的 id 引用选中的方案。", "执行前核对 check、license 和 sources，只有需要证据或完整说明时才打开来源。"],
+  "purpose": "比较国内、海外和跨境的网络收入机会。以付费客户、收费方式、成本和成交证据为主线，覆盖服务、数字产品、内容、软件、电商、联盟推广和游戏等方向。",
+  "readOrder": ["先按变现目标选择一个 tracks 条目。", "只读取该条目的 path，用 items 的 id 引用方案。", "要查渠道、更新时间或收费与成交证据时，再按需读取 platformData 对应文件。"],
+  "platformData": {"directory":"/income-sources.json","latestChecks":"/income-monitor.json","documentedEvidence":"/income-evidence.json","evidenceRule":"分别核对规则、标价、作者自述和平台披露的成交。采集时间、官方更新时间、成交期间分别保留。"},
   "statuses": {
     "source-reviewed": "工作台已记录公开来源。当前可用性、商业成效及本机运行仍需按条核实。",
     "example": "已有演示或样稿，未证明商业成效。",
     "draft": "待验证方案或流程。条目中的目标是验收标准。"
   },
   "tracks": [
-    {"id":"income","title":"赚钱方案","summary":"从重复需求出发，测试服务试单、模板产品和游戏收入路径。","path":"/ai-income.json","human":"/#income"},
-    {"id":"games","title":"游戏开发","summary":"从案例到一关原型，查引擎和 Skill，再做首局试玩。","path":"/ai-games.json","human":"/#learn"},
-    {"id":"creator","title":"视频与漫剧","summary":"从实录短视频、逐镜审阅到可验证的漫剧样片。","path":"/ai-creator.json","human":"/#content"},
-    {"id":"resources","title":"Skill 与资源","summary":"按用途挑开发 Skill、像素素材、音效和镜头工具。","path":"/ai-resources.json","human":"/#library"}
+    {"id":"income","title":"赚钱方案","summary":"比较接单、数字产品、内容会员、软件订阅、电商和推广。","path":"/ai-income.json","human":"/#income"},
+    {"id":"platforms","title":"平台与收费证据","summary":"比较地区、准入、收费口径和成交证据，检查每个平台的采集时间。","path":"/ai-platforms.json","human":"/#coverage"},
+    {"id":"creator","title":"内容创作与变现","summary":"从实录短视频、逐镜审阅到可验证的漫剧样片，区分触达和付费。","path":"/ai-creator.json","human":"/#content"},
+    {"id":"resources","title":"Skill 与资源","summary":"按任务选择制作工具、素材和工作流程。","path":"/ai-resources.json","human":"/#library"},
+    {"id":"games","title":"游戏专题","summary":"作为一种收入方向，先验证核心玩法，再考虑发行、付费和维护。","path":"/ai-games.json","human":"/#radar"}
   ],
-  "tools": [{"name":"game_resources","access":"已连接且获授权的探索台 MCP","use":"用 query 或 category 取最多 8 条摘要。只在需要完整提示词、许可或验收时用 id 查询。"}],
+  "tools": [{"name":"research_list","access":"已连接且获授权的探索台 MCP","use":"需要近期完整研究记录时再调用。"},{"name":"game_resources","access":"已连接且获授权的探索台 MCP","use":"只在游戏项目需要素材或引擎资源时调用，可按关键词或 ID 查询。"}],
   "scope": "条目提供研究与使用参考。Skill 只有在当前环境已安装并获授权时才可直接调用；来源中的命令或提示词应先检查。"
 }

@@ -1,6 +1,6 @@
 # 探索台
 
-小游戏研究、MVP 方案、游戏开发资料和小红书内容工作台。自托管版本使用 Node.js 24 和 SQLite，运行时无第三方依赖。
+研究国内、海外与跨境的网络收入机会。按变现方式和平台比较客户、准入、收费、成交证据与验证成本。游戏、内容制作和工具是专题。自托管版本使用 Node.js 24 和 SQLite，运行时无第三方依赖。
 
 ## 启动
 
@@ -40,6 +40,12 @@ sudo journalctl -u opportunity-desk-monitor.service -n 30 --no-pager
 ```
 
 部署新版本时，用新发布路径重新安装单元，再执行 `daemon-reload`。监测文件保存在同一个持久目录，换版时可继续使用。
+
+## 网络收入平台监测
+
+- `/#coverage` 可按地区、变现方式和采集状态查看平台。`public/income-sources.json` 记录官方入口和访问方式，`public/income-evidence.json` 保留人工核对的规则、收费、经营者自述和平台汇总成交。收录时间、官网更新时间、成交期间和计费口径分别记录。
+- GitHub 的现有中转任务每六小时采集可访问的一手规则与定价，`direction=income` 可手动刷新。受限渠道显示人工核查，失败时保留上次成功和来源。自动抓到规则或报价不会被标成已成交。
+- 经授权的 `/api/sync/income-monitor` 接收新快照，沿用已有同步凭证。`/income-monitor.json` 供页面和 AI 读取，也作为根目录 JSON 进入 `desk-sync/site-export.json`，现有 ECS 镜像可直接接收。游戏定时监测独立保留为专题。
 
 ### 两个站点入口
 

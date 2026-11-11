@@ -4,7 +4,8 @@ const deskTopLevelAssets = new Set([
   '/research-games.json', '/research-creator.json', '/followup-forge.json', '/followup-git.json',
   '/followup-kit.json', '/followup-meow.json', '/game-learning.json', '/transfer-methods.json',
   '/game-ideas.json', '/resources-3d.json', '/ai-catalog.json', '/ai-income.json',
-  '/ai-games.json', '/ai-creator.json', '/ai-resources.json',
+  '/ai-games.json', '/ai-creator.json', '/ai-resources.json', '/ai-platforms.json',
+  '/income-sources.json', '/income-evidence.json',
 ]);
 const syncMediaPath = /^\/(?:visuals|creator-media)\/(?:[a-z0-9][a-z0-9_-]*\/)*[a-z0-9][a-z0-9_-]*\.(?:png|svg)$/;
 const sensitiveQuery = /^(?:x-(?:amz|goog)-.*|.*(?:password|credential|signature|session|secret|token|cookie|authorization)|auth|key|api[_-]?key|sig|otp|email|phone|mobile)$/i;
@@ -90,11 +91,13 @@ async function exportForDesk(env) {
   const research = await readResearch(env.DB, true);
   const rows = new Map([...research.entries, ...research.incomeEntries].map(row => [row.id, row]));
   const entries = Array.from(rows.values(), publicResearchEntry).filter(Boolean);
+  const frontend = Object.fromEntries(Object.entries(assets).filter(([path]) => isDeskFrontendAsset(path)));
+  frontend['/income-monitor.json'] = { type: 'application/json; charset=utf-8', binary: false, data: await incomeMonitorJson(env) };
   return {
     version: 1,
     revision: assetRevision,
     research: { entries, lastRun: null },
-    assets: Object.fromEntries(Object.entries(assets).filter(([path]) => isDeskFrontendAsset(path))),
+    assets: frontend,
   };
 }
 
@@ -231,14 +234,88 @@ async function readSyncedMonitor(env) {
   }
 }
 
+// The existing snapshot table keeps the game monitor at id 1 and income coverage at id 2.
+async function incomeMonitorJson(env) {
+  if (env.DB) {
+    const [result] = await env.DB.batch([env.DB.prepare('SELECT payload FROM research_monitor_sync WHERE id = 2')]);
+    if (result.results[0]?.payload) return result.results[0].payload;
+  }
+  return JSON.stringify({ version: 1, checkedAt: null, sources: [] });
+}
+
+function parseIncomeMonitor(value) {
+  const checkedAt = syncIso(value?.checkedAt);
+  if (!plainObject(value) || value.version !== 1 || !checkedAt ||
+      Date.parse(checkedAt) > Date.now() + 10 * 60_000 || !Array.isArray(value.sources)) return null;
+  const directory = JSON.parse(assets['/income-sources.json'].data).platforms;
+  if (!value.sources.length || value.sources.length > directory.length) return null;
+  const byId = new Map(directory.map(source => [source.id, source]));
+  const seen = new Set();
+  const sources = [];
+  for (const source of value.sources) {
+    const config = byId.get(source?.id);
+    if (!config || seen.has(source.id) || !syncSourceStates.has(source.status) || !Array.isArray(source.evidence) ||
+        source.evidence.length > 8 || (config.access === 'manual') !== (source.status === 'manual')) return null;
+    const allowedHosts = new Set([config.url, config.evidenceUrl].filter(Boolean).map(url => new URL(url).hostname));
+    const evidence = [];
+    for (const item of source.evidence) {
+      const url = syncPublicUrl(item?.url);
+      const text = syncPublicText(item?.text, 260);
+      if (!url || !text || !allowedHosts.has(new URL(url).hostname) || !['rules', 'pricing'].includes(item.type)) return null;
+      evidence.push({ type: item.type, text, url });
+    }
+    const sourceCheckedAt = syncIso(source.checkedAt);
+    const lastSuccessAt = syncIso(source.lastSuccessAt);
+    const publishedAt = syncIso(source.publishedAt);
+    const sourceUpdatedAt = syncIso(source.sourceUpdatedAt);
+    if ([['checkedAt', sourceCheckedAt], ['lastSuccessAt', lastSuccessAt], ['publishedAt', publishedAt], ['sourceUpdatedAt', sourceUpdatedAt]]
+      .some(([key, date]) => source[key] != null && !date)) return null;
+    if ((source.status === 'manual' || source.status === 'error') && (lastSuccessAt || evidence.length)) return null;
+    if ((source.status === 'ok' || source.status === 'stale') && (!lastSuccessAt || !evidence.length)) return null;
+    if (lastSuccessAt && (!sourceCheckedAt || lastSuccessAt > sourceCheckedAt)) return null;
+    seen.add(source.id);
+    sources.push({ id: source.id, status: source.status, checkedAt: sourceCheckedAt, lastSuccessAt, publishedAt, sourceUpdatedAt,
+      evidence, message: syncPublicText(source.message, 240) });
+  }
+  return { version: 1, checkedAt, sources };
+}
+
+async function acceptIncomeMonitor(request, env) {
+  if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
+    return json({ error: '需要 JSON 请求。' }, 415);
+  }
+  let snapshot;
+  try {
+    const body = await readSyncBody(request);
+    if (body === null) return json({ error: '监测快照过大。' }, 413);
+    snapshot = parseIncomeMonitor(JSON.parse(body));
+  } catch {
+    return json({ error: '收入平台快照格式无效。' }, 400);
+  }
+  if (!snapshot) return json({ error: '收入平台快照格式无效。' }, 400);
+  const payload = JSON.stringify(snapshot);
+  const [write, read] = await env.DB.batch([
+    env.DB.prepare(`
+      INSERT INTO research_monitor_sync (id, checked_at, payload) VALUES (2, ?, ?)
+      ON CONFLICT (id) DO UPDATE SET checked_at = excluded.checked_at, payload = excluded.payload
+      WHERE research_monitor_sync.checked_at < excluded.checked_at
+      RETURNING checked_at
+    `).bind(snapshot.checkedAt, payload),
+    env.DB.prepare('SELECT payload FROM research_monitor_sync WHERE id = 2'),
+  ]);
+  if (read.results[0]?.payload !== payload) return json({ error: '已有更新或不同的收入平台快照。' }, 409);
+  return json({ version: 1, checkedAt: snapshot.checkedAt, applied: write.results.length === 1 });
+}
+
 async function handleDeskSync(request, env) {
   const path = new URL(request.url).pathname;
-  if (path !== '/api/sync/export' && path !== '/api/sync/monitor') return null;
+  if (!['/api/sync/export', '/api/sync/monitor', '/api/sync/income-monitor'].includes(path)) return null;
   if (!(await authorizedSync(request, env))) return json({ error: '需要有效的同步授权。' }, 403);
   const method = path === '/api/sync/export' ? 'GET' : 'POST';
   if (request.method !== method) return new Response(null, { status: 405, headers: { allow: method, 'cache-control': 'no-store' } });
   try {
     if (method === 'GET') return json(await exportForDesk(env));
+    if (path === '/api/sync/income-monitor') return await acceptIncomeMonitor(request, env);
     return await acceptDeskMonitor(request, env);
   } catch {
     return json({ error: '同步服务暂不可用。' }, 503);

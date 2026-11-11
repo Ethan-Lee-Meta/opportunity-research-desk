@@ -1,48 +1,49 @@
 {
-  "schemaVersion": 1,
-  "id": "income",
-  "title": "赚钱方案",
-  "items": [
+  "schemaVersion":1,
+  "id":"income",
+  "title":"赚钱方案",
+  "items":[
     {
-      "id": "demand-radar", "type": "method", "status": "source-reviewed", "title": "用重复出现的问题选题",
-      "summary": "把热度、实际任务、报价意愿和实收分开记录。",
-      "useWhen": "还没决定卖服务、模板还是工具。",
-      "next": "跨两个渠道收集原始问题，按独立用户、时间和要完成的任务去重。先给目标用户一个手工样例。",
-      "check": "至少三个相互独立且跨两个日期的同类问题。试用后记录能否完成和是否愿按报价继续。",
-      "sources": [{"label":"探索台方法案例 demand-radar","url":"/transfer-methods.json"},{"label":"Agent Use Cases 的来源索引说明","url":"https://agentusecases.ai/about"}],
-      "human": "/#methods"
+      "id":"demand-radar","type":"method","status":"source-reviewed","title":"用重复出现的付费问题选题",
+      "summary":"先确定客户、任务和收费方式。把热度、询价、订单与实收分开。",
+      "useWhen":"比较服务、模板和工具等不同方向。","next":"跨两个渠道找原始问题，给目标用户一个可试用样例。","check":"至少三个独立需求，记录报价后是否愿继续。",
+      "sources":[{"label":"探索台方法库","url":"/transfer-methods.json"}],"human":"/#methods"
     },
     {
-      "id": "spreadsheet-cleanup", "type": "plan", "status": "draft", "title": "小店商品表清洗",
-      "summary": "按次收费。交付清洗表、异常明细和复用说明。",
-      "useWhen": "客户反复遇到重复 SKU、空值或列格式不一致。",
-      "next": "先做 100 行虚构样例，访谈 3 位相关用户，再用获授权的脱敏数据试单。",
-      "check": "争取 1 个付费试单并抽查 20 行关键字段；三次有效沟通无试单就缩小服务范围。",
-      "sources": [{"label":"探索台收入实验 spreadsheet-cleanup","url":"/research-creator.json"}], "human": "/#income"
+      "id":"reusable-templates","type":"plan","status":"draft","title":"数字模板 · 先卖一个可用样品",
+      "summary":"按份收费，交付原文件、填写示例和必要支持。",
+      "useWhen":"模板能为反复出现的任务节省时间。","next":"查 Gumroad 或国内渠道的费率、收款与退款，做一个原创模板。","check":"两人独立填完，争取一笔订单，记录实收和支持工时。",
+      "sources":[{"label":"Gumroad 官方费用","url":"https://gumroad.com/pricing"}],"human":"/#income"
     },
     {
-      "id": "game-qa", "type": "plan", "status": "draft", "title": "小游戏首局体验测试",
-      "summary": "按测试包收费。交付实录、可复现问题和一次复测。",
-      "useWhen": "独立开发者已经有可运行的 Demo。",
-      "next": "获开发者许可后，拿一个 Demo 做示例，记录版本、设备、步骤和严重度。",
-      "check": "优先问题可被开发者独立复现，并验证至少一个付费试单。",
-      "sources": [{"label":"探索台收入实验 game-qa","url":"/research-creator.json"}], "human": "/#income"
+      "id":"fixed-scope-service","type":"case","status":"source-reviewed","title":"接单服务 · 按明确范围报价",
+      "summary":"Designjoy 展示订阅式设计服务，也可先测一个固定范围的服务包。",
+      "useWhen":"客户需求可拆成可验收的交付件。","next":"写清交付、时限和修改次数，试报一次价。","check":"记录有效询盘、实收和每单人时，核算退款和复购。",
+      "sources":[{"label":"Designjoy 服务与标价","url":"https://www.designjoy.co/"}],"human":"/#income"
     },
     {
-      "id": "reusable-templates", "type": "plan", "status": "draft", "title": "把已验证的流程做成模板",
-      "summary": "按份收费。候选产品包括 MVP 一页纸、试玩记录表和填写示例。",
-      "useWhen": "同一流程已反复使用，且交付内容可以复用。",
-      "next": "请 3 人用同一模板完成一页，按卡点改示例，再验证一次付费购买。",
-      "check": "至少 2 人独立填完、1 个真实付费订单；记录成本、退款和实收。",
-      "sources": [{"label":"探索台收入实验 reusable-templates","url":"/research-creator.json"}], "human": "/#income"
+      "id":"paid-membership","type":"case","status":"source-reviewed","title":"内容与会员 · 测试读者是否续订",
+      "summary":"404 Media 以读者订阅支持报道，并保留赞助、播客等渠道。",
+      "useWhen":"能持续提供读者会反复使用的内容。","next":"提供一期免费内容和一项可解释的付费权益。","check":"分开统计阅读、注册、付款和第二期留存。",
+      "sources":[{"label":"404 Media 作者复盘","url":"https://www.404media.co/what-we-learned-in-our-first-year-of-404-media/"}],"human":"/#income"
     },
     {
-      "id": "bistro", "type": "plan", "status": "draft", "title": "午休便当铺的收入实验",
-      "summary": "先做一局订单排序，再评估章节包或可选激励广告。",
-      "useWhen": "希望从小游戏原型验证收入路径。",
-      "next": "做一张订单板与三轮订单。录一段能看清接单、制作和交付的实机片段。",
-      "check": "先观察首次漏单、改进与主动重玩，再单独测试付费意愿并核对平台规则。",
-      "sources": [{"label":"探索台概念 bistro 与参考案例","url":"/research-games.json"}], "human": "/#ideas"
+      "id":"paid-api","type":"case","status":"source-reviewed","title":"软件与 API · 先验证一个重复任务",
+      "summary":"ScreenshotOne 提供按额度收费的截图 API。开源项目也可测试托管或技术支持。",
+      "useWhen":"自动化能为客户节省重复工时。","next":"选一项固定输入和可验收输出，比较按量、订阅与人工交付。","check":"核算调用费和维护时间，记录首个付费使用者。",
+      "sources":[{"label":"ScreenshotOne 定价","url":"https://screenshotone.com/pricing/"}],"human":"/#income"
+    },
+    {
+      "id":"commerce-unit-economics","type":"method","status":"source-reviewed","title":"电商与跨境 · 先算单件实收",
+      "summary":"比较货架平台、内容电商和独立站的费用与支付资格。",
+      "useWhen":"评估国内或跨境实物商品。","next":"选一个 SKU 核对平台费、支付、物流、税费、退货和获客。","check":"保留官方规则与订单证据。平台总成交和单店利润分开。",
+      "sources":[{"label":"平台覆盖与成交证据","url":"/#coverage"}],"human":"/#coverage"
+    },
+    {
+      "id":"affiliate-settlement","type":"method","status":"source-reviewed","title":"联盟推广 · 从点击追到有效结算",
+      "summary":"按合格购买或其他有效动作结算，地区、类目和归因条件不同。",
+      "useWhen":"已有能解释商品用途的原创内容。","next":"查佣金、归因、退货、披露和结算。","check":"分开记点击、有效订单、取消与到账。",
+      "sources":[{"label":"Amazon Associates 官方费率说明","url":"https://affiliate-program.amazon.com/help/operating/schedule"}],"human":"/#coverage"
     }
   ]
 }

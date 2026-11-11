@@ -24,6 +24,10 @@ export default {
     if (research) return research;
     if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{allow:'GET, HEAD'}});
     const pathname = new URL(request.url).pathname;
+    if (pathname === '/income-monitor.json') {
+      const body = request.method === 'HEAD' ? null : await incomeMonitorJson(env);
+      return new Response(body, {headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-cache','x-content-type-options':'nosniff'}});
+    }
     if (pathname === '/api/monitor') {
       const body = request.method === 'HEAD' ? null : JSON.stringify(await readSyncedMonitor(env) ?? monitorSnapshot());
       return new Response(body,{headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});

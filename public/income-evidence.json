@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "records": [
+    {"platformId":"shopify","kind":"rules","observedOn":"2026-11-11","title":"中国商家的收款设置","summary":"中国商家可按官方说明核对 Shopify Payments 或第三方收款方案、适用条件及交易费用。收款资格随商户和经营地而变。","url":"https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/sell-in-china/set_up_payments"},
+    {"platformId":"shopify","kind":"transaction-verified","observedOn":"2026-11-11","title":"2025 财年平台交易额披露","summary":"Shopify 年度披露包含平台 GMV，按通过平台及特定渠道促成的订单计算，扣除退款并含运费和部分税费。属于平台汇总口径，单店经营另看。","url":"https://www.shopify.com/investors/press-releases/shopify-s-standout-2025-the-launchpad-for-a-new-era-of-commerce-in-07m967h23cgt.html"},
+    {"platformId":"etsy","kind":"transaction-verified","observedOn":"2026-11-11","title":"2025 年 Etsy 主站 GMS","summary":"2026-02-19 Form 10-K 披露，Etsy 主站 2025 年 GMS 约 105 亿美元。这是公司披露的未经审计平台指标，扣除退款并排除运费，范围限 Etsy 主站。","url":"https://investors.etsy.com/sec-filings/all-sec-filings/content/0001370637-26-000019/etsy-20251231.htm"},
+    {"platformId":"upwork","kind":"transaction-verified","observedOn":"2026-11-11","title":"2025 年平台 GSV 披露","summary":"Upwork 披露全年 GSV 约 40.28 亿美元。它衡量平台服务交易额，个体自由职业者的收入、费用和到账另行核对。","url":"https://investors.upwork.com/news-releases/news-release-details/upwork-reports-fourth-quarter-and-full-year-2025-financial"},
+    {"platformId":"gumroad","kind":"pricing","observedOn":"2026-11-11","title":"直接销售与 Discover 两套费用","summary":"官网列直接销售每笔 10% 加 0.50 美元，Discover 带来的新客户成交按 30%。需另查该类商品、税费、退款和付款地区。","url":"https://gumroad.com/pricing"},
+    {"platformId":"patreon","kind":"pricing","observedOn":"2026-11-11","title":"新创作者的标准平台费","summary":"2026-11-09 更新的官方说明列新创作者标准平台费 10%，另有支付、提现、换汇或适用税费。早期创作者可能适用旧方案。","url":"https://support.patreon.com/hc/en-us/articles/36426991446797-A-standard-platform-fee-for-new-creators-effective-after-August-4-2025"},
+    {"platformId":"ghost","kind":"pricing","observedOn":"2026-11-11","title":"托管费与支付处理费分开","summary":"Ghost(Pro) 对支持付费订阅的方案列 0% Ghost 额外交易费。托管订阅费和支付处理费仍需计入。","url":"https://ghost.org/pricing/"},
+    {"platformId":"ghost","kind":"transaction-reported","observedOn":"2026-11-11","title":"404 Media 的付费会员复盘","summary":"运营团队自述第一年已有数千名个人订户，订阅构成主要收入。作者未公布完整结算单和利润。","url":"https://www.404media.co/what-we-learned-in-our-first-year-of-404-media/"},
+    {"platformId":"youtube","kind":"rules","observedOn":"2026-11-11","title":"频道创收与原创内容规则","summary":"官方创收规则要求内容原创、有价值，并按频道审核。会员、广告等产品资格及地区条件分别核对。","url":"https://support.google.com/youtube/answer/1311392"},
+    {"platformId":"wechat-official","kind":"rules","observedOn":"2026-11-11","title":"公众号流量主官方入口","summary":"腾讯广告提供公众号广告与流量主常见问题。广告权限、开通条件和结算资料以官方后台为准。","url":"https://tencentads.com/Faqlist/Detail/372"},
+    {"platformId":"bilibili","kind":"rules","observedOn":"2026-11-11","title":"悬赏带货协议","summary":"B 站公布悬赏带货用户协议。推广前核对账号资格、有效成交、退款扣回和结算口径。","url":"https://www.bilibili.com/blackboard/activity-TghDYFyM2p.html"},
+    {"platformId":"kuaishou-shop","kind":"transaction-verified","observedOn":"2026-11-11","title":"快手披露付费直播活动销售额","summary":"快手在 2026 年二季度业务披露中称，4 月一次付费直播演唱会销售超过 1,000 万元。范围为平台披露的单次活动，未披露主播结算和净利润。","url":"https://ir.kuaishou.com/news-releases/news-release-details/kuaishou-technology-announces-second-quarter-and-interim-2026"},
+    {"platformId":"apple-app-store","kind":"pricing","observedOn":"2026-11-11","title":"小型开发者计划的佣金条件","summary":"Apple Developer 列符合条件的小型开发者计划佣金为 15%，适用于计划范围内的付费应用及应用内购买。地区协议、收入门槛和其他条款单独核对。","url":"https://developer.apple.com/app-store/small-business-program/"},
+    {"platformId":"amazon-associates","kind":"pricing","observedOn":"2026-11-11","title":"联盟佣金按品类与合格动作计算","summary":"Amazon Associates 的官方收费表按商品分类与有效动作列费率。下单、合格购买和实际结算分别核对。","url":"https://affiliate-program.amazon.com/help/operating/schedule"},
+    {"platformId":"steam","kind":"transaction-reported","observedOn":"2026-11-11","title":"《无为修仙传》作者的销量和营收口径","summary":"9 月 25 日署名复盘称卖出 2,700 余份，称净营收 3,693 美元。来自作者自述，结算单和制作成本待核。","url":"https://www.sohu.com/a/1080793640_120089814"},
+    {"platformId":"jd","kind":"rules","observedOn":"2026-11-11","title":"京东 2026 年第二季度业务披露","summary":"京东区分商品净收入、平台及营销收入与物流收入。平台及营销收入是公司经营口径，不能用于推算商家成交或结算。","url":"https://ir.jd.com/news-releases/news-release-details/jdcom-announces-second-quarter-and-interim-2026-results"},
+    {"platformId":"taobao-seller","kind":"transaction-verified","observedOn":"2026-11-11","title":"淘天 2025 年双 11 品牌销售披露","summary":"阿里巴巴披露 2025 年双 11 期间近 600 个品牌销售额超过 1 亿元。是平台披露的活动期间门槛统计，涵盖淘宝与天猫，未提供一般新商家销售和结算。","url":"https://www.alibabagroup.com/en-US/document-1926184987447525376"}
+  ]
+}

@@ -1,11 +1,17 @@
+import { execFile } from 'node:child_process';
 import { createHash, createPublicKey, randomUUID, verify } from 'node:crypto';
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 
 const publicMonitorUrl = 'http://47.120.61.170/api/monitor';
 const maxSiteBytes = 16 * 1024 * 1024;
 const maxMonitorBytes = 2 * 1024 * 1024;
+const maxIncomeBytes = 1024 * 1024;
+const incomeIntervalMs = 6 * 60 * 60 * 1000;
+const incomeFile = 'income-monitor.json';
+const execute = promisify(execFile);
 const digest = body => createHash('sha256').update(body).digest('hex');
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const shortText = (value, length) => typeof value === 'string' && value.length > 0 && value.length <= length;
@@ -170,17 +176,41 @@ async function replace(path, body) {
   } finally { await rm(temp, { force: true }); }
 }
 
-export async function relay({ out, mode = 'both', env = process.env, fetchImpl = fetch, now = Date.now() }) {
-  assert(out && ['both', 'site', 'monitor'].includes(mode), 'Choose both, site, or monitor and specify an output directory');
+async function runIncomeCollector(directory) {
+  const script = fileURLToPath(new URL('./income-monitor.mjs', import.meta.url));
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => /^(path|systemroot|ssl_cert_file|ssl_cert_dir|node_extra_ca_certs)$/i.test(key)));
+  await execute(process.execPath, [script, directory], { env, timeout: 130_000, maxBuffer: 64 * 1024, windowsHide: true });
+}
+
+function incomeTime(snapshot, now, label) {
+  const size = Buffer.byteLength(snapshot);
+  assert(size > 0 && size <= maxIncomeBytes, `${label}: missing or oversized snapshot`);
+  const value = parse(snapshot, label);
+  const checkedAt = value?.checkedAt;
+  const time = Date.parse(checkedAt);
+  assert(value?.version === 1 && Number.isFinite(time) && new Date(time).toISOString() === checkedAt &&
+    time <= now + 10 * 60 * 1000 && Array.isArray(value.sources) && value.sources.length > 0,
+  `${label}: invalid income snapshot`);
+  return { checkedAt, time };
+}
+
+export async function relay({ out, mode = 'both', env = process.env, fetchImpl = fetch, now = Date.now(), collectIncome = runIncomeCollector }) {
+  assert(out && ['both', 'site', 'monitor', 'income'].includes(mode), 'Choose both, site, monitor, or income and specify an output directory');
   const origin = siteOrigin(env.DESK_SITES_ORIGIN);
   const headers = { ...credentialHeaders(env), accept: 'application/json' };
   await mkdir(out, { recursive: true });
 
-  async function syncSite() {
+  async function syncSite(expectedIncomeAt) {
     const path = join(out, 'site-export.json');
     const response = await request(fetchImpl, `${origin}/api/sync/export`, { headers }, 'Site export');
     const raw = await bytes(response, maxSiteBytes, 'Site export');
-    const snapshot = Buffer.from(JSON.stringify(siteExport(parse(raw, 'Site export'))) + '\n');
+    const data = siteExport(parse(raw, 'Site export'));
+    if (expectedIncomeAt) {
+      const asset = data.assets['/income-monitor.json'];
+      assert(asset && incomeTime(asset.data, now, 'Site export income snapshot').checkedAt === expectedIncomeAt,
+        'Site export: acknowledged income snapshot was not exported');
+    }
+    const snapshot = Buffer.from(JSON.stringify(data) + '\n');
     assertNoCredentials(snapshot, env);
     const old = await previous(path);
     if (old && digest(old) === digest(snapshot)) return 'unchanged';
@@ -213,9 +243,51 @@ export async function relay({ out, mode = 'both', env = process.env, fetchImpl =
     return confirmed.applied ? 'updated' : 'already delivered';
   }
 
+  async function syncIncome() {
+    const path = join(out, incomeFile);
+    const old = await previous(path);
+    const prior = old && incomeTime(old, now, 'Previous income snapshot');
+    let snapshot = old;
+    if (!prior || mode === 'income' || now - prior.time >= incomeIntervalMs) {
+      // The collector can read the last acknowledged cache, but it cannot replace it.
+      const staging = await mkdtemp(join(resolve(out), '.income-'));
+      try {
+        const stagingFile = join(staging, incomeFile);
+        if (old) await writeFile(stagingFile, old, { flag: 'wx', mode: 0o600 });
+        try { await collectIncome(staging); }
+        catch { throw new RelayError('Income sources: collection failed; previous snapshot retained'); }
+        snapshot = await previous(stagingFile);
+        assert(snapshot, 'Income sources: collector did not produce a snapshot');
+      } finally { await rm(staging, { recursive: true, force: true }); }
+    }
+
+    const { checkedAt, time } = incomeTime(snapshot, now, 'Income sources');
+    const unchanged = old?.equals(snapshot);
+    assert(!prior || time > prior.time || unchanged, 'Income sources: snapshot is older than or conflicts with the last delivered one');
+    assertNoCredentials(snapshot, env);
+
+    // Replaying the same acknowledged snapshot also repairs a lost publication.
+    const acknowledgement = await request(fetchImpl, `${origin}/api/sync/income-monitor`, {
+      method: 'POST', headers: { ...headers, 'content-type': 'application/json' }, body: snapshot,
+    }, 'Site income monitor');
+    const confirmed = parse(await bytes(acknowledgement, 16384, 'Site income monitor'), 'Site income monitor');
+    assert(confirmed?.version === 1 && confirmed.checkedAt === checkedAt && typeof confirmed.applied === 'boolean',
+      'Site income monitor: response did not acknowledge this snapshot');
+    if (!unchanged) await replace(path, snapshot);
+    const status = confirmed.applied ? 'updated' : unchanged ? 'unchanged' : 'already delivered';
+    return { status, checkedAt };
+  }
+
+  const income = mode === 'both' || mode === 'income' ? syncIncome() : null;
   const jobs = [];
-  if (mode !== 'monitor') jobs.push(['Site → GitHub', syncSite]);
-  if (mode !== 'site') jobs.push(['ECS → Site → GitHub', syncMonitor]);
+  if (mode !== 'monitor') jobs.push(['Site → GitHub', async () => {
+    // Export after the income attempt so the ECS mirror sees the acknowledged snapshot.
+    // A failed collection or delivery should still allow the original site export.
+    const confirmedIncome = await income?.catch(() => null);
+    return syncSite(confirmedIncome?.checkedAt);
+  }]);
+  if (mode === 'both' || mode === 'monitor') jobs.push(['ECS → Site → GitHub', syncMonitor]);
+  if (income) jobs.push(['Income sources → Site → GitHub', async () => (await income).status]);
   const results = await Promise.allSettled(jobs.map(([, sync]) => sync()));
   return results.map((result, index) => ({ label: jobs[index][0],
     ...(result.status === 'fulfilled' ? { status: result.value } : {

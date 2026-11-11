@@ -36,12 +36,18 @@ const icons = {
 };
 const icon = (key) => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${icons[key] ?? icons.spark}</svg>`;
 const links = {
-  overview:['概览','grid'], plans:['方案手册','book'], radar:['游戏雷达','radar'], signals:['开发者灵感','bulb'],
-  platforms:['发行平台','flag'], ideas:['方向与 MVP','layers'], library:['游戏开发资料库','book'],
+  overview:['概览','grid'], income:['变现方式','coin'], coverage:['平台与采集','radar'], sources:['证据与更新','link'],
+  plans:['方案手册','book'], games:['游戏与互动','game'], radar:['游戏雷达','radar'], signals:['开发者灵感','bulb'],
+  platforms:['游戏发行','flag'], ideas:['方向与 MVP','layers'], library:['游戏开发资料库','book'],
   learn:['新手做游戏','book'], assets:['3D 资源库','layers'], codex:['Codex 调用','spark'],
-  content:['小红书内容','film'], income:['收入机会库','coin'], methods:['方法实验室','bulb'], sources:['来源与更新','link'], tasks:['工作笔记','book'],
+  content:['内容创作与变现','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'],
 };
-const groups = [['开始',['overview','plans','income','methods','codex']],['游戏专题',['radar','signals','platforms','ideas','learn','assets','library']],['内容创作',['content']],['研究管理',['sources','tasks']]];
+const groups = [
+  ['网络收入研究',['overview','income','coverage','sources']],
+  ['实践专题',['plans','content','games']],
+  ['工作台',['methods','codex','tasks']],
+];
+const gameSections = ['games','radar','signals','platforms','ideas','learn','assets','library'];
 const aliases = {inspiration:'signals'};
 const key = 'opportunity-desk-v1';
 let local = {notes:'',states:{},settings:{},shortlist:{},resourceBookmarks:{}};
@@ -196,22 +202,24 @@ const platformBrowser = (view,kind,manual,renderManual) => {
     }).join('')+recentHistory(view,kind);
 };
 const overview = () => {
+  return section('按变现方式找机会','选择一种收入模式，查看客户、收费方式、平台准入和验证方法。',
+    `<div class="opportunity-tracks">${incomeModes.map(([name,desc,mark])=>`<a class="panel opportunity-track" href="#income/${encodeURIComponent(name)}"><span class="quick-icon">${icon(mark)}</span><span><strong>${esc(name)}</strong><small>${esc(desc)}</small></span>${icon('arrow')}</a>`).join('')}</div>`,
+    jump('income','浏览全部案例'))+
+  section('近期收入案例','打开记录核对出处、收费方式、证据口径和可做的小实验。',
+    fresh.incomeEntries.length?feedRows(fresh.incomeEntries.slice(0,4),'incomeRecord'):incomeEmpty(),jump('income','全部机会'))+
+  section('按平台查证','先看平台规则，再看该平台已有的商业案例。',
+    rows([
+      {title:'国内、海外和跨境平台',desc:'按市场、变现方式和采集状态查看目录。',mark:'flag',action:jump('coverage','打开平台目录')},
+      {title:'来源与观察口径',desc:'核对官方规则、公开标价、成交自述和可复核数据的边界。',mark:'link',action:jump('sources','查看证据口径')},
+    ]));
+};
+const gameHub = () => {
   const gameItems = newMonitorEntries('game');
   const devItems = newMonitorEntries('developer');
   const highlights = (entries) => [...new Map([...entries].reverse().map(item=>[item.sourceId,item])).values()].reverse().slice(0,3);
-  return section('机会地图','研究方向随公开案例扩展，地区和模式都可以筛选。',
-    `<div class="opportunity-tracks">${incomeModes.map(([name,desc,mark])=>`<a class="panel opportunity-track" href="#income/${encodeURIComponent(name)}"><span class="quick-icon">${icon(mark)}</span><span><strong>${esc(name)}</strong><small>${esc(desc)}</small></span>${icon('arrow')}</a>`).join('')}</div>`,
-    jump('income','查看案例'))+
-  section('近期收入线索','原文、观察日期、收费方式和验证思路都可回查。',
-    fresh.incomeEntries.length?feedRows(fresh.incomeEntries.slice(0,4),'incomeRecord'):incomeEmpty(),jump('income','全部机会'))+
-  section('近期游戏发现','按平台查看来源图片、玩法线索和验证建议。',gameItems.length?discoveryCards(highlights(gameItems)):cards(examples.slice(0,3).map(gameCard)),jump('radar','按平台浏览'))+
-  section('开发者在聊什么','查看公开开发日志、开源项目和社区讨论。',devItems.length?discoveryCards(highlights(devItems)):cards(signals.slice(0,3).map(signalCard)),jump('signals','查看开发者动态'))+
-  section('游戏专题','把游戏作为一类收入机会，观察各题材、玩法和平台的发行与商业模式。',
-    rows([
-      {title:'游戏雷达与开发复盘',desc:'浏览海外和国内的独立作品、榜单、试玩和作者经验。',mark:'game',action:jump('radar','看作品样本')},
-      {title:'发行平台',desc:'核对网页试玩、移动小游戏和 PC 商店的不同准入条件。',mark:'flag',action:jump('platforms','比较渠道')},
-      {title:'新手路线与资料库',desc:'从玩法测试到发布验收，可继续按阶段找工具、源码和素材。',mark:'book',action:jump('learn','打开路线')},
-    ]),jump('ideas','看 MVP 候选'));
+  return heading('GAMES','游戏与互动','研究玩法、开发和发行。把买断、广告、内购、授权等收入方式放回具体平台与作品核对。')+
+    section('近期游戏发现','按平台查看来源图片、玩法线索和验证建议。',gameItems.length?discoveryCards(highlights(gameItems)):cards(examples.slice(0,3).map(gameCard)),jump('radar','打开游戏雷达'))+
+    section('近期开发者动态','查看公开开发日志、开源项目和社区讨论。',devItems.length?discoveryCards(highlights(devItems)):cards(signals.slice(0,3).map(signalCard)),jump('signals','查看开发者灵感'));
 };
 const radar = () => {
   const current = fresh.entries.filter(x=>x.category==='game');
@@ -227,7 +235,7 @@ const inspiration = () => {
 };
 const platforms = () => {
   const list = games.platforms.filter(x=>filters.platforms==='全部'||x.category===filters.platforms);
-  return heading('01 / DISTRIBUTION','发行平台','按国内即玩、厂商、内容与 PC 渠道比较，查看各自入口和待核对条件。')+
+  return heading('01 / DISTRIBUTION','游戏发行','按国内即玩、厂商、内容与 PC 渠道比较，查看各自入口和待核对条件。')+
     banner('flag','<strong>建议的验证路径</strong>　先做一个网页试玩，再根据试玩结果、账号资格和目标人群选择首发渠道。')+
     filterButtons('platforms',games.platforms.map(x=>x.category))+
     cards(list.map(x=>card({type:'platform',id:x.id,title:x.name,desc:x.description,badge:x.category,tags:[x.status],image:file('visuals/platform-'+x.id+'.svg'),alt:`${x.name}渠道示意图`,mark:'flag',tone:x.category==='PC 独立游戏'?'blue':'',cta:'接入条件'})))+
@@ -277,13 +285,17 @@ const library = () => {
       (lessons.length?`<details class="panel learning-library" ${selected==='全部'?'':'open'}><summary>新手路线资料（${lessons.length} 项）</summary>${rows(lessons.map(learningRow))}</details>`:'')+
       (items.length?'':empty('还没有收藏的资料。打开资料详情即可收藏。')));
 };
-const content = () => heading('02 / CREATOR STUDIO','小红书 AI 内容','两套可以直接审阅的稿件。用可复现操作、原创素材和清楚的 AI 声明说明做法。')+
-  banner('film',`<strong>做视频或漫剧？</strong> ${jump('plans/creator','从分镜、实录和样片验收开始。')}`)+
-  cards(creator.notes.map(draftCard),'two')+
-  section('笔记优化工作流','对照同一个时间窗口，分开看曝光、点击和收藏。',rows(kit.creator.guide.map(x=>({title:x.title,desc:x.summary,mark:'book'}))),ext('https://creator.xiaohongshu.com/','创作服务平台'))+
-  section('同类笔记观察','2026-11-07 小红书站内搜索样本，点赞数为当时页面展示。',rows(kit.creator.sources.map(x=>({title:x.title,desc:x.summary,mark:'film',badge:x.tag}))),ext(kit.creator.sampleSearch,'打开站内搜索'))+
-  section('发布前检查',`规则来源核对于 ${esc(creator.checkedAt)}。站内细则与发布界面按账号实际情况复核。`,
-    rows(creator.rules.map(x=>({title:x.title,desc:x.detail,mark:'book',action:ext(x.url,x.source?'查看依据':'打开入口')}))));
+const content = () => {
+  const latest = fresh.entries.filter(item=>item.category==='creator');
+  return heading('CREATOR STUDIO','内容创作与变现','比较短视频、图文、漫剧和订阅的制作与分发方式，分开看观看、询盘和成交。')+
+    banner('film',`<strong>做视频或漫剧？</strong> ${jump('plans/creator','从分镜、实录和样片验收开始。')} ${jump('coverage','查各平台规则与标价')}`)+
+    (latest.length?section('近期创作研究','打开记录查看出处、工具和可以试验的用法。',feedRows(latest.slice(0,8)),jump('methods','查看研究方法')):'')+
+    section('小红书专题 · 原创样稿','用可复现的操作、原创素材和清楚的 AI 声明说明做法。',cards(creator.notes.map(draftCard),'two'))+
+    section('小红书笔记优化','对照同一个时间窗口，分开看曝光、点击和收藏。',rows(kit.creator.guide.map(x=>({title:x.title,desc:x.summary,mark:'book'}))),ext('https://creator.xiaohongshu.com/','创作服务平台'))+
+    section('小红书笔记观察','2026-11-07 小红书站内搜索样本，点赞数为当时页面展示。',rows(kit.creator.sources.map(x=>({title:x.title,desc:x.summary,mark:'film',badge:x.tag}))),ext(kit.creator.sampleSearch,'打开站内搜索'))+
+    section('小红书发布前检查',`规则来源核对于 ${esc(creator.checkedAt)}。站内细则与发布界面按账号实际情况复核。`,
+      rows(creator.rules.map(x=>({title:x.title,desc:x.detail,mark:'book',action:ext(x.url,x.source?'查看依据':'打开入口')}))));
+};
 const methods = () => {
   const inputCount = methodStudy.sources.filter(item=>item.group==='原始输入').length;
   const selected = methodStudy.sources.filter(item=>filters.methodSource==='全部'||item.group===filters.methodSource);
@@ -322,6 +334,128 @@ const dateText = (value) => {
   const date = new Date(value);
   return Number.isNaN(+date) ? String(value??'') : new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',dateStyle:'medium',timeStyle:'short'}).format(date);
 };
+const coverageFiles = {
+  catalog: ['/income-sources.json', 'platforms'],
+  monitor: ['/income-monitor.json', 'sources'],
+  evidence: ['/income-evidence.json', 'records'],
+};
+const coverageData = {};
+const coverageErrors = new Set();
+const coverageFilters = {market:'', mode:'', status:''};
+let coverageRequested = false;
+let coverageLoading = false;
+const coverageStatuses = {
+  ok: ['本轮采集成功','green'],
+  stale: ['沿用上次结果','warm'],
+  error: ['本轮采集失败','rose'],
+  manual: ['人工核对入口','gray'],
+  pending: ['待首次自动采集','gray'],
+  unavailable: ['采集状态暂不可读','warm'],
+};
+const coverageEvidenceKinds = {
+  rules: ['官方规则','green'],
+  pricing: ['公开标价','gray'],
+  transaction: ['成交自述','warm'],
+  'transaction-reported': ['成交自述','warm'],
+  'transaction-verified': ['可核验的披露','violet'],
+  verification: ['核验记录','violet'],
+};
+const coverageStatus = (platform,result) => {
+  if (result && Object.hasOwn(coverageStatuses,result.status)) return result.status;
+  if (platform.access==='manual') return 'manual';
+  return coverageErrors.has('monitor') ? 'unavailable' : 'pending';
+};
+const coverageField = (key,label,options) => `<label for="coverage-${key}"><span>${label}</span>
+  <select id="coverage-${key}" data-coverage-filter="${key}"><option value="">全部</option>${options.map(([value,name])=>`<option value="${esc(value)}"${coverageFilters[key]===value?' selected':''}>${esc(name)}</option>`).join('')}</select></label>`;
+const coverageEvidenceRow = ({kind,title,summary,url,observedOn}) => {
+  const [name,tone] = Object.hasOwn(coverageEvidenceKinds,kind) ? coverageEvidenceKinds[kind] : ['待核对','gray'];
+  return `<li><div class="coverage-evidence-meta">${pill(name,tone)}${observedOn?`<time>${esc(observedOn)}</time>`:''}</div>
+    ${title?`<strong>${esc(title)}</strong>`:''}${paragraph(summary)}${ext(url,'查看出处')}</li>`;
+};
+const coverageCard = (platform,result,records) => {
+  const [status,tone] = coverageStatuses[coverageStatus(platform,result)];
+  const observations = (result?.evidence ?? []).map(item=>({kind:item.type,summary:item.text,url:item.url}));
+  return `<details class="coverage-card">
+    <summary><span><strong>${esc(platform.name)}</strong><small>${esc([platform.market,...platform.modes].join(' · '))}</small></span>${pill(status,tone)}</summary>
+    <div class="coverage-card-body">
+      ${paragraph(platform.note)}
+      <div class="dialog-links">${ext(platform.url,'平台入口')}${ext(platform.evidenceUrl,'查官方出处')}</div>
+      ${result?.checkedAt||result?.lastSuccessAt||result?.publishedAt||result?.sourceUpdatedAt?`<dl class="coverage-times">
+        ${result.checkedAt?`<div><dt>本轮检查</dt><dd>${esc(dateText(result.checkedAt))}</dd></div>`:''}
+        ${result.lastSuccessAt?`<div><dt>最近成功</dt><dd>${esc(dateText(result.lastSuccessAt))}</dd></div>`:''}
+        ${result.publishedAt?`<div><dt>官网发布</dt><dd>${esc(dateText(result.publishedAt))}</dd></div>`:''}
+        ${result.sourceUpdatedAt?`<div><dt>官网更新</dt><dd>${esc(dateText(result.sourceUpdatedAt))}</dd></div>`:''}
+      </dl>`:''}
+      ${result?.message?paragraph(result.message):''}
+      ${observations.length?`<h4>自动采集的页面摘要</h4><ul class="coverage-evidence">${observations.map(coverageEvidenceRow).join('')}</ul>`:''}
+      <h4>入库证据</h4>
+      ${records.length?`<ul class="coverage-evidence">${records.map(coverageEvidenceRow).join('')}</ul>`:paragraph(coverageLoading&&!coverageData.evidence
+        ? '正在读取入库证据…' : coverageErrors.has('evidence') ? '证据暂时无法读取。' : '待补证。可先从官方入口核对规则。')}
+    </div>
+  </details>`;
+};
+const coverage = () => {
+  const intro = heading('PLATFORMS','平台覆盖与自动采集','按国内、海外和跨境市场比较平台，查看变现方式、可用入口和最近采集结果。');
+  const retry = coverageLoading ? '<span role="status">正在重新读取…</span>' : '<button type="button" class="button quiet" data-action="retry-coverage">重新读取</button>';
+  if (!coverageData.catalog) {
+    return intro+(coverageErrors.has('catalog')
+      ? empty('平台目录暂时无法读取。 '+retry)
+      : '<p class="loading" role="status">正在读取平台目录…</p>');
+  }
+  const platforms = coverageData.catalog.platforms;
+  const results = new Map((coverageData.monitor?.sources??[]).map(item=>[item.id,item]));
+  const evidence = Map.groupBy(coverageData.evidence?.records??[],item=>item.platformId);
+  const visible = platforms.filter(platform =>
+    (!coverageFilters.market||platform.market===coverageFilters.market) &&
+    (!coverageFilters.mode||platform.modes.includes(coverageFilters.mode)) &&
+    (!coverageFilters.status||coverageStatus(platform,results.get(platform.id))===coverageFilters.status));
+  const latest = coverageData.monitor?.checkedAt;
+  return intro+
+    `<section class="coverage-summary" aria-label="平台数量与更新时间">
+      <div><strong>${platforms.length}</strong><span>目录平台</span></div>
+      <div><strong>${coverageData.monitor?platforms.filter(item=>results.get(item.id)?.status==='ok').length:'—'}</strong><span>本轮自动采集成功</span></div>
+      <div><strong>${platforms.filter(item=>item.access==='manual').length}</strong><span>人工核对入口</span></div>
+      <p>${latest?'最近采集 · '+esc(dateText(latest)):coverageErrors.has('monitor')?'采集结果暂不可读':'等待采集快照'}<br><small>北京时间</small></p>
+    </section>`+
+    (coverageErrors.size?banner('radar',`<strong>部分资料暂不可读。</strong> ${retry}`,'warm'):'')+
+    `<section class="coverage-controls panel" aria-label="筛选平台">
+      ${coverageField('market','地区',['国内','海外','跨境'].map(name=>[name,name]))}
+      ${coverageField('mode','变现方式',incomeModes.map(([name])=>[name,name]))}
+      ${coverageField('status','采集状态',Object.entries(coverageStatuses).map(([id,[name]])=>[id,name]))}
+    </section>
+    <p class="coverage-count" role="status">显示 ${visible.length} / ${platforms.length} 个平台。官网发布与更新时间仅在原站明确标注时显示。</p>`+
+    (visible.length?`<div class="coverage-grid">${visible.map(platform=>coverageCard(platform,results.get(platform.id),evidence.get(platform.id)??[])).join('')}</div>`
+      : empty('当前筛选没有匹配的平台。可切换地区、变现方式或采集状态。'))+
+    section('证据怎么读','',rows([
+      {title:'官方规则',desc:'说明准入、费率或结算条件。按地区和账号类型核对适用范围。',mark:'flag'},
+      {title:'公开标价',desc:'商品、订阅或服务的报价。记录币种与观察日期，成交另行取证。',mark:'coin'},
+      {title:'成交自述',desc:'作者或商家披露的销量、收入或成本。记录其原始口径与无法复核的部分。',mark:'book'},
+      {title:'可核验的披露',desc:'能回查的公告或报告。标明是平台总量、公司汇总还是个案，并按对应范围解读。',mark:'search'},
+    ]),jump('sources','看来源与更新'));
+};
+async function loadCoverage() {
+  if (coverageLoading) return;
+  coverageRequested = true;
+  coverageLoading = true;
+  const requests = Object.entries(coverageFiles).filter(([key])=>!coverageData[key]);
+  if (active==='coverage') renderView();
+  await Promise.all(requests.map(async ([key,[path,collection]])=>{
+    try {
+      const response = await fetch(path,{signal:AbortSignal.timeout(6000)});
+      if (!response.ok) throw new Error('Coverage data unavailable');
+      const data = await response.json();
+      if (data?.version!==1||!Array.isArray(data[collection])) throw new Error('Invalid coverage data');
+      coverageData[key] = data;
+      coverageErrors.delete(key);
+    } catch { coverageErrors.add(key); }
+  }));
+  coverageLoading = false;
+  if (active==='coverage') {
+    const focusedId = document.activeElement?.id;
+    renderView();
+    if (focusedId) document.getElementById(focusedId)?.focus({preventScroll:true});
+  }
+}
 const feedRows = (items,type='feed') => rows(items.map(item=>{
   const tags = item.category==='income' ? incomeTags(item) : null;
   return {title:item.title,desc:`${item.platform} · ${item.observedOn} · ${item.summary}`,mark:tags?'coin':item.category==='game'?'game':'bulb',
@@ -351,8 +485,8 @@ const monitorRows = () => {
     badge:states[source.status]??'待接入',action:ext(source.url,'打开来源'),
   })));
 };
-const sources = () => heading('04 / EVIDENCE LOG','来源与更新','查每个渠道能看到的数据、是否需要授权，以及最近的研究写入状态。')+
-  section(isMonitorSnapshot()?'ECS 采集发布快照':'自动监测状态',isMonitorSnapshot()?`采集于 ${esc(dateStamp(monitor.checkedAt))}（北京时间）。此处展示已发布的采集结果。`:monitor.mode==='synced'?'ECS 每 6 小时采集，结果通过同步任务更新到此处。':monitorState==='ready'?'每 6 小时检查一次。失败时会标明状态并保留上次成功结果。':'查看各来源的采集状态。',monitorRows())+
+const sources = () => heading('EVIDENCE LOG','证据与更新','看最近的研究写入、商业平台采集状态和游戏监测范围。')+
+  banner('link',`<strong>商业平台证据与采集</strong> ${jump('coverage','查平台状态、官方规则、标价和成交证据')}`)+
   banner('radar',fresh.lastRun?`<strong>最近研究 ${esc(dateText(fresh.lastRun.finishedAt))} · ${esc(runStatus[fresh.lastRun.status]??fresh.lastRun.status)}</strong>　${esc(fresh.lastRun.note)}`:
     feedState==='loading'?'<strong>正在读取持续研究记录…</strong>':feedState==='ready'&&fresh.mode==='site-sync'?'<strong>公开研究已从私有站同步。</strong> 各条记录显示来源和观察日期。':feedState==='ready'?'<strong>研究记录可接收更新。</strong> 等待首条持续研究记录。': '<strong>持续研究记录暂不可读取。</strong> 当前可浏览已核验的研究快照。')+
   section('研究范围与口径','每天轮换收入模式，优先找海外作者和平台的一手证据。',rows([
@@ -361,6 +495,7 @@ const sources = () => heading('04 / EVIDENCE LOG','来源与更新','查每个�
     {title:'跨市场对照',desc:'区分标价、成交、毛收入和净收入，比较支付与资格、语言获客、成本和交付工时。',mark:'book'},
   ]),jump('methods','看方法研究和出处'))+
   (fresh.entries.length?section('近期研究记录','打开记录查看日期、证据口径、实验假设和原始出处。',feedRows(fresh.entries)):'')+
+  section(isMonitorSnapshot()?'游戏采集发布快照':'游戏自动监测',isMonitorSnapshot()?`采集于 ${esc(dateStamp(monitor.checkedAt))}（北京时间）。此处展示已发布的采集结果。`:monitor.mode==='synced'?'ECS 每 6 小时采集，结果通过同步任务更新到此处。':monitorState==='ready'?'每 6 小时检查一次。失败时会标明状态并保留上次成功结果。':'查看各来源的采集状态。',monitorRows())+
   section('游戏专题监测渠道','应用内、授权来源和公开网页分开记录。',rows([
     ...games.platforms.map(x=>({title:x.name,desc:x.monitor,badge:x.status,mark:'radar',action:ext(x.source.url,'来源入口')})),
     {title:'X',desc:'开发者帖子。手动检索或具备相应访问权限后接入搜索 API。',badge:'待授权',action:ext('https://docs.x.com/x-api/posts/search/introduction','API 文档')},
@@ -405,7 +540,7 @@ const plans = () => heading('START / FIELD GUIDE','方案手册','按目标挑�
   '<div id="plan-content" aria-busy="true"><p class="loading" role="status">正在读取方案目录…</p></div>';
 const planFiles = new Map();
 function readPlanFile(path) {
-  if (!/^\/ai-(?:catalog|income|games|creator|resources)\.json$/.test(path)) return Promise.reject(new Error('Invalid catalog path'));
+  if (!/^\/ai-(?:catalog|income|platforms|games|creator|resources)\.json$/.test(path)) return Promise.reject(new Error('Invalid catalog path'));
   if (!planFiles.has(path)) planFiles.set(path,fetch(path,{signal:AbortSignal.timeout(6000)}).then(response=>{
     if(!response.ok) throw new Error('Unavailable');
     return response.json();
@@ -434,8 +569,14 @@ async function loadPlans(mode) {
     mount.querySelector('#retry-plans')?.addEventListener('click',()=>loadPlans(mode),{once:true});
   } finally { mount.setAttribute('aria-busy','false'); }
 }
-const views = {overview,plans,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,income,sources,tasks};
+const views = {overview,plans,games:gameHub,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,income,coverage,sources,tasks};
 let active = 'overview';
+function renderView() {
+  const gameNav = gameSections.includes(active) ? `<nav class="game-nav" aria-label="游戏专题">
+    ${gameSections.map(name=>`<a href="#${name}" ${name===active?'aria-current="page"':''}>${name==='games'?'专题概览':links[name][0]}</a>`).join('')}
+  </nav>` : '';
+  $('#desk-view').innerHTML = gameNav+views[active]();
+}
 function render(reset=false) {
   const [route,mode] = location.hash.slice(1).split('/');
   if (route==='main' && $('#desk-view').hasChildNodes()) return;
@@ -445,14 +586,20 @@ function render(reset=false) {
     filters.incomeMarket = '全部';
   }
   active = Object.hasOwn(views,target) ? target : 'overview';
-  $('#nav').innerHTML = groups.map(([caption,keys])=>`<div class="nav-group"><div class="nav-caption">${caption}</div>${keys.map(name=>`<a class="nav-link" href="#${name}" ${name===active?'aria-current="page"':''}>${icon(links[name][1])}${links[name][0]}</a>`).join('')}</div>`).join('');
+  const navActive = gameSections.includes(active) ? 'games' : active;
+  $('#nav').innerHTML = groups.map(([caption,keys])=>`<div class="nav-group"><div class="nav-caption">${caption}</div>${keys.map(name=>`<a class="nav-link" href="#${name}" ${name===navActive?'aria-current="page"':''}>${icon(links[name][1])}${links[name][0]}</a>`).join('')}</div>`).join('');
   $('#breadcrumb').textContent = links[active][0];
-  $('#date-status').textContent = monitor.checkedAt ? monitorLabel()+' · '+dateStamp(monitor.checkedAt) : '研究快照 · '+games.reviewedAt.slice(5).replace('-','/');
+  $('#date-status').textContent = navActive==='games'&&monitor.checkedAt
+    ? monitorLabel()+' · '+dateStamp(monitor.checkedAt)
+    : fresh.lastRun?.finishedAt ? '最近研究 · '+dateStamp(fresh.lastRun.finishedAt)
+      : fresh.entries[0]?.observedOn ? '最近记录 · '+fresh.entries[0].observedOn : '证据与更新';
   document.title = active==='overview'?'探索台 · 网络收入机会研究':links[active][0]+' · 探索台';
   $('#start-here').hidden = active!=='overview';
-  $('#desk-view').innerHTML = views[active]();
+  $('#ai-start').hidden = active!=='overview';
+  renderView();
   if(active==='plans')void loadPlans(mode);
   if(active==='assets')void loadAssetIndex();
+  if(active==='coverage'&&!coverageRequested)void loadCoverage();
   if (reset) {
     window.scrollTo(0,0);
     $('#main').focus({preventScroll:true});
@@ -607,6 +754,7 @@ const actions = {
   'assets-prev':()=>{assetPage=Math.max(0,assetPage-1);$('#asset-results').innerHTML=assetResults();$('#asset-results').scrollIntoView({block:'start'});},
   'assets-next':()=>{assetPage++;$('#asset-results').innerHTML=assetResults();$('#asset-results').scrollIntoView({block:'start'});},
   'reset-assets':()=>{assetPage=0;filters.assetProvider=filters.assetKind=filters.assetFormat='全部';assetQuery='';render();},
+  'retry-coverage':()=>{void loadCoverage();},
   'copy-codex':()=>copyText(codexPrompt),
   'copy-asset':id=>{const item=assetCatalog.find(x=>x.id===id);if(item)copyText(JSON.stringify(item,null,2));},
   'save-note':() => { local.notes = $('#notes').value; if(persist())notify('笔记已保存到此浏览器'); },
@@ -638,7 +786,7 @@ const actions = {
   'bookmark-resource':id => {
     local.resourceBookmarks[id] = !local.resourceBookmarks[id];
     const saved = persist();
-    if(active==='library'||active==='learn')$('#desk-view').innerHTML=views[active]();
+    if(active==='library'||active==='learn')renderView();
     display('resource',id,false);
     detail.querySelector('[data-action=bookmark-resource]').focus();
     if(saved)notify(local.resourceBookmarks[id]?'已收藏到本机':'已取消收藏');
@@ -676,7 +824,7 @@ document.addEventListener('click',event=>{
   if(filter){
     filters[filter.dataset.filter]=filter.dataset.value;
     if(filter.dataset.filter.startsWith('asset'))assetPage=0;
-    $('#desk-view').innerHTML = views[active]();
+    renderView();
     $(`#main [data-filter="${CSS.escape(filter.dataset.filter)}"][aria-pressed="true"]`)?.focus({preventScroll:true});
     return;
   }
@@ -687,6 +835,13 @@ document.addEventListener('click',event=>{
 });
 document.addEventListener('input',event=>{if(event.target.id==='asset-query'){assetQuery=event.target.value;assetPage=0;$('#asset-results').innerHTML=assetResults();}});
 document.addEventListener('change',event=>{
+  const coverageFilter = event.target.closest('[data-coverage-filter]');
+  if (coverageFilter) {
+    coverageFilters[coverageFilter.dataset.coverageFilter] = coverageFilter.value;
+    renderView();
+    document.getElementById(coverageFilter.id)?.focus({preventScroll:true});
+    return;
+  }
   const select = event.target.closest('[data-task]');
   if(select){local.states ??= {};local.states[select.dataset.task]=select.value;if(persist())notify('任务进度已保存');}
 });
@@ -705,7 +860,7 @@ const refreshFeedView = () => {
   const main = $('#main');
   const focused = document.activeElement;
   const filter = focused?.dataset?.filter;
-  if (!['overview','radar','signals','methods','income','sources'].includes(active) ||
+  if (!['overview','games','radar','signals','methods','income','sources','content'].includes(active) ||
       detail.open || search.open || (!filter && focused!==main && main.contains(focused))) return;
   render();
   if (filter) main.querySelector('[data-filter="'+CSS.escape(filter)+'"][aria-pressed="true"]')?.focus({preventScroll:true});

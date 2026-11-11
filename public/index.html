@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f6ef">
-  <meta name="description" content="从真实案例找赚钱机会。探索台为人和 AI 提供赚钱方案、游戏开发、视频与漫剧的案例、Skill、素材和验证方法。">
+  <meta name="description" content="按变现方式与国内外平台研究网络收入。对照官方规则、公开标价和成交证据，找到可以小规模验证的赚钱方案。">
   <link rel="alternate" type="application/json" href="/ai-catalog.json" title="探索台 AI 精简目录">
   <title>探索台 · 网络收入机会研究</title>
   <link rel="icon" href="/desk-icon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   <aside class="sidebar" aria-label="工作台导航">
     <a class="brand" href="#overview"><img src="/desk-icon.svg" width="42" height="42" alt=""><span><strong>探索台</strong><small>OPPORTUNITY DESK</small></span></a>
     <nav id="nav" aria-label="主导航"></nav>
-    <div class="side-footer"><span class="footer-mark">✦</span><div><strong>个人研究工作台</strong><span>从原始案例到可验证假设</span></div></div>
+    <div class="side-footer"><span class="footer-mark">✦</span><div><strong>网络收入研究</strong><span>从平台规则到可验证的方案</span></div></div>
   </aside>
   <div class="workspace">
     <header class="topbar"><div class="crumb"><span>工作台</span><span aria-hidden="true">/</span><strong id="breadcrumb">概览</strong></div><div class="top-actions"><a class="data-status" href="#sources"><i></i><span id="date-status">研究快照</span></a><button type="button" id="search-open" class="icon-btn" aria-label="搜索工作台" title="搜索工作台"></button></div></header>
@@ -26,29 +26,29 @@
           <div class="hero-content">
             <div class="eyebrow">探索台 / OPPORTUNITY DESK</div>
             <h1 id="desk-title">从案例找到赚钱方案</h1>
-            <p>研究谁愿意付钱、为什么付钱，再用小实验验证。这里积累赚钱案例、游戏开发 Skill、视频与漫剧流程，以及可复用的工具和素材。</p>
-            <div class="hero-actions"><a class="button lime" href="#plans/income">挑一个方案</a><a class="button quiet" href="/ai-catalog.json">AI 精简目录 ↗</a></div>
+            <p>按变现方式和国内外平台找机会。先核对谁付钱、按什么规则付、公开证据到哪一步，再决定要不要做一次小试单。</p>
+            <div class="hero-actions"><a class="button lime" href="#income">查看收入案例</a><a class="button quiet" href="#coverage">比较平台与来源</a></div>
           </div>
-          <ol class="desk-process" aria-label="机会验证顺序">
-            <li><span>01</span><div><strong>查案例</strong><small>看原始证据，分清标价和实收</small></div></li>
-            <li><span>02</span><div><strong>挑方法和资源</strong><small>核对适用场景、许可和运行条件</small></div></li>
-            <li><span>03</span><div><strong>做最小验证</strong><small>先收集反馈，再决定是否投入</small></div></li>
-          </ol>
+          <ul class="desk-process" aria-label="判断证据">
+            <li><div><strong>规则</strong><small>用官方说明核对资格、抽成和结算条件</small></div></li>
+            <li><div><strong>标价</strong><small>记录标价、币种、观察时间和适用市场</small></div></li>
+            <li><div><strong>成交与核验</strong><small>把作者自述、可复核证据和实收分开</small></div></li>
+          </ul>
         </section>
         <nav class="desk-tracks" aria-label="按目标开始">
-          <a href="#plans/income"><span>01 / 收益</span><strong>赚钱方案 <b aria-hidden="true">↗</b></strong><small>需求验证、试单、模板产品</small></a>
-          <a href="#plans/games"><span>02 / 游戏</span><strong>游戏开发 <b aria-hidden="true">↗</b></strong><small>竞品拆解、一关原型、首局试玩</small></a>
-          <a href="#plans/creator"><span>03 / 内容</span><strong>视频与漫剧 <b aria-hidden="true">↗</b></strong><small>短视频、分镜和漫剧样片</small></a>
-          <a href="#plans/resources"><span>04 / 工具</span><strong>Skill 与资源 <b aria-hidden="true">↗</b></strong><small>找适用工具、素材与许可</small></a>
+          <a href="#income"><strong>变现方式 <b aria-hidden="true">↗</b></strong><small>数字产品、软件、接单、电商等收入案例</small></a>
+          <a href="#coverage"><strong>国内外平台 <b aria-hidden="true">↗</b></strong><small>按市场、模式和采集状态筛选</small></a>
+          <a href="#sources"><strong>证据与更新 <b aria-hidden="true">↗</b></strong><small>核对来源、日期和研究范围</small></a>
+          <a href="#plans/income"><strong>赚钱方案手册 <b aria-hidden="true">↗</b></strong><small>把需求、交付和试单写成一次验证</small></a>
         </nav>
-        <section class="desk-agent" aria-labelledby="desk-agent-title">
-          <div><h2 id="desk-agent-title">给 Codex 和其他 AI</h2><p>先读精简目录，按目标只取一个主题包。用条目 ID 引用，按需打开原始来源。站内 Skill 的调用以当前环境已安装、获授权为准。</p></div>
-          <a class="button quiet" href="/ai-catalog.json">打开机器可读目录</a>
-        </section>
       </div>
       <div id="desk-view"></div>
+      <section class="desk-agent" id="ai-start" aria-labelledby="desk-agent-title">
+        <div><h2 id="desk-agent-title">给 Codex 和其他 AI</h2><p>先读精简目录，按目标只取一个主题包。用条目 ID 引用，按需打开原始来源。</p></div>
+        <a class="button quiet" href="/ai-catalog.json">打开机器可读目录</a>
+      </section>
     </main>
-    <footer class="page-footer"><span>探索台 / OPPORTUNITY DESK</span><a href="#sources">来源与更新记录 ↗</a></footer>
+    <footer class="page-footer"><span>探索台 / OPPORTUNITY DESK</span><a href="/ai-catalog.json">AI 目录 ↗</a><a href="#sources">来源与更新 ↗</a></footer>
   </div>
   <dialog id="detail" class="dialog" aria-labelledby="dialog-title"><div id="detail-body"></div></dialog>
   <dialog id="search-dialog" class="dialog search-dialog" aria-label="搜索工作台"><div class="search-box"><label class="sr-only" for="search-input">搜索标题、平台或关键词</label><input id="search-input" type="search" placeholder="搜索标题、平台或关键词" autocomplete="off"><button class="icon-btn" data-close aria-label="关闭搜索">×</button></div><div id="search-results" class="search-results"></div></dialog>

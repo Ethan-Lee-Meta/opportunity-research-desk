@@ -1,0 +1,31 @@
+{
+  "schemaVersion":1,
+  "id":"platforms",
+  "title":"平台与收费证据",
+  "items":[
+    {
+      "id":"platform-first-pass","type":"method","status":"source-reviewed","title":"按客户、市场和收入方式选择平台",
+      "summary":"先缩到一个市场和一种收费方式，再比较三个平台。","useWhen":"研究国内、海外或跨境渠道。",
+      "next":"看目录的 market、modes 和 evidenceUrl，按准入、收款地区和交付难度排序。","check":"记录官网来源、适用地区和查询日期。",
+      "sources":[{"label":"平台目录","url":"/income-sources.json"}],"human":"/#coverage"
+    },
+    {
+      "id":"platform-fees","type":"method","status":"source-reviewed","title":"把标价、平台收费和结算分开",
+      "summary":"平台费、支付、税费、退款和到账各有口径。","useWhen":"比较上架、订阅、抽成或联盟结算。",
+      "next":"标注币种、地区、套餐和适用条件。","check":"官方更新时间和最近检查时间分别记录，缺资料标待补证。",
+      "sources":[{"label":"自动核查快照","url":"/income-monitor.json"},{"label":"案例与披露证据","url":"/income-evidence.json"}],"human":"/#coverage"
+    },
+    {
+      "id":"platform-transactions","type":"method","status":"source-reviewed","title":"成交证据按来源和范围解读",
+      "summary":"作者自述、结算凭证和公司披露的平台合计分别记录。","useWhen":"原文有销量、GMV、GSV、佣金或收入。",
+      "next":"记录指标、期间、发布者及口径，核对原始披露。","check":"单店与平台汇总分别比较，标明成本和净收入的证据缺口。",
+      "sources":[{"label":"已核对的公开证据","url":"/income-evidence.json"}],"human":"/#coverage"
+    },
+    {
+      "id":"platform-freshness","type":"method","status":"source-reviewed","title":"区分本轮成功、沿用缓存和人工核查",
+      "summary":"访问页面后仍要看到可核对的规则、收费或披露。","useWhen":"平台有登录、地区、动态加载或失败限制。",
+      "next":"先看最近成功时间与本轮结果，再按需回查官方入口。","check":"保留上次可靠证据日期，失败时明确状态。",
+      "sources":[{"label":"平台覆盖与更新时间","url":"/#coverage"}],"human":"/#coverage"
+    }
+  ]
+}
