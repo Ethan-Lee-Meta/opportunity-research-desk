@@ -646,7 +646,14 @@ function render(reset=false) {
   active = Object.hasOwn(views,target) ? target : 'overview';
   const navActive = gameSections.includes(active) ? 'games' : active;
   document.body.dataset.section = navActive;
-  $('#nav').innerHTML = groups.map(([caption,keys])=>`<div class="nav-group"><div class="nav-caption">${caption}</div>${keys.map(name=>`<a class="nav-link" href="#${name}" ${name===navActive?'aria-current="page"':''}>${icon(links[name][1])}${links[name][0]}</a>`).join('')}</div>`).join('');
+  const nav = $('#nav');
+  nav.innerHTML = groups.map(([caption,keys])=>`<div class="nav-group"><div class="nav-caption">${caption}</div>${keys.map(name=>`<a class="nav-link" href="#${name}" ${name===navActive?'aria-current="page"':''}>${icon(links[name][1])}${links[name][0]}</a>`).join('')}</div>`).join('');
+  if (nav.scrollWidth > nav.clientWidth) {
+    const bounds = nav.getBoundingClientRect();
+    const current = nav.querySelector('[aria-current="page"]').getBoundingClientRect();
+    if (current.left < bounds.left) nav.scrollLeft += current.left - bounds.left;
+    else if (current.right > bounds.right) nav.scrollLeft += current.right - bounds.right;
+  }
   $('#breadcrumb').textContent = links[active][0];
   $('#date-status').textContent = navActive==='games'&&monitor.checkedAt
     ? monitorLabel()+' · '+dateStamp(monitor.checkedAt)
@@ -662,7 +669,6 @@ function render(reset=false) {
   if (reset) {
     window.scrollTo(0,0);
     $('#main').focus({preventScroll:true});
-    $('#nav [aria-current="page"]')?.scrollIntoView({block:'nearest',inline:'nearest'});
   }
 }
 const detailViews = {
