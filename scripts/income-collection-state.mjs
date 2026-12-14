@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { link, mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { link, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { isIP } from 'node:net';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 
@@ -82,7 +82,7 @@ export function recordIncomeFailure(previous, failure, now, random) {
   delete source.blockedUntil;
   if (failure.code === 'host-pause') return { ...source, nextAttemptAt: cappedResumeAt(failure.resumeAt, now) };
 
-  if (failure.code === 'temporary' || failure.code === 'rate-limited') {
+  if (['temporary', 'rate-limited', 'unreadable', 'request'].includes(failure.code)) {
     const continuing = previous.firstFailureAt != null && now - previous.firstFailureAt < day;
     const firstFailureAt = continuing ? previous.firstFailureAt : now;
     const attempts = continuing ? (previous.attempts ?? 0) + 1 : 1;
@@ -102,6 +102,9 @@ export function recordIncomeFailure(previous, failure, now, random) {
     const blockedUntil = now + blockedRecheckMs(failure.code, previous.code);
     return { ...source, blockedUntil, nextAttemptAt: blockedUntil };
   }
+  // The page loaded but no evidence matched. Retry on the full-scan cadence
+  // instead of waiting for a full scan to notice the page changed.
+  if (failure.code === 'evidence-gap') return { ...source, nextAttemptAt: now + 6 * hour };
   return source;
 }
 
@@ -190,7 +193,32 @@ async function writeMissingSnapshot(path, data) {
   }
 }
 
-export async function observeIncomePage(directory, previous, body, now) {
+export const defaultIncomeHistoryKeep = 20;
+
+async function pruneIncomeHistory(directory, sourceKey, keep) {
+  const sourceDir = join(directory, 'source', sourceKey);
+  const revisions = (await readdir(sourceDir).catch(() => []))
+    .filter(name => /^\d+-[a-f0-9]{64}\.json$/.test(name))
+    .sort((a, b) => Number(a.split('-')[0]) - Number(b.split('-')[0]) || a.localeCompare(b));
+  const pruned = revisions.slice(0, Math.max(0, revisions.length - keep));
+  if (!pruned.length) return;
+  for (const name of pruned) await rm(join(sourceDir, name), { force: true });
+  // Body snapshots are shared by content hash across sources; only delete a
+  // pruned body when no remaining revision anywhere still references it.
+  const referenced = new Set();
+  for (const key of await readdir(join(directory, 'source')).catch(() => [])) {
+    for (const name of await readdir(join(directory, 'source', key)).catch(() => [])) {
+      const match = name.match(/^\d+-([a-f0-9]{64})\.json$/);
+      if (match) referenced.add(match[1]);
+    }
+  }
+  for (const name of pruned) {
+    const hash = name.match(/^\d+-([a-f0-9]{64})\.json$/)[1];
+    if (!referenced.has(hash)) await rm(join(directory, 'body', hash + '.html'), { force: true });
+  }
+}
+
+export async function observeIncomePage(directory, previous, body, now, keep = defaultIncomeHistoryKeep) {
   const hash = createHash('sha256').update(body).digest('hex');
   const revision = { hash, observedAt: now, changedAt: previous.hash === hash ? previous.changedAt ?? now : now };
   if (!directory) return revision;
@@ -200,5 +228,8 @@ export async function observeIncomePage(directory, previous, body, now) {
   const sourceKey = createHash('sha256').update(previous.url).digest('hex');
   const revisionPath = join(directory, 'source', sourceKey, `${revision.changedAt}-${hash}.json`);
   await writeMissingSnapshot(revisionPath, JSON.stringify({ url: previous.url, hash, capturedAt: revision.changedAt }) + '\n');
+  // Self-hosted private history otherwise grows without bound.
+  await pruneIncomeHistory(directory, sourceKey,
+    Number.isSafeInteger(keep) && keep > 0 ? keep : defaultIncomeHistoryKeep);
   return revision;
 }
