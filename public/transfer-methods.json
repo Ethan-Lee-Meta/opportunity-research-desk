@@ -2935,6 +2935,143 @@
       "refs": [
         "trustmrr"
       ]
+    },
+    {
+      "id": "rachidsettas-github-top8-20261214",
+      "title": "RachidSettas · GitHub 一周涨星 TOP8 AI 项目",
+      "by": "MX狗哥 @RachidSettas",
+      "url": "https://x.com/RachidSettas/status/2132448015126606217",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "2026-12-14 帖：盘点一周内 GitHub 涨星较快的 8 个 AI 项目，合计新增约 3.2 万 Stars，组合思路是把岗位工作方法拆成 AI 可调用的 Skill，拼一人公司工具链。Star 数为帖中口径，未逐项核验。",
+      "limit": "涨星榜单有时效性，Star 不等于可用性与收入；评论区未登录只可见 1 条，作者补充回复未确认。",
+      "next": "8 个仓库已逐个挂入技能做法组，按组合思路做方法卡。",
+      "refs": [
+        "marketing-skills",
+        "icm-architect"
+      ]
+    },
+    {
+      "id": "marketing-skills",
+      "title": "Marketing Skills · 营销技能库",
+      "by": "coreyhaines31",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "50+ 营销技能：SEO/GEO、文案、竞品分析、落地页与转化优化、邮件、广告、定价、留存。帖中口径约 65.9K Stars、MIT。把增长团队经验拆成 Agent 可调用技能。",
+      "limit": "技能质量参差，需逐项审脚本与提示词再用。",
+      "next": "挑定价与落地页技能试跑一个真实页面。",
+      "refs": [
+        "rachidsettas-github-top8-20261214"
+      ]
+    },
+    {
+      "id": "opencli",
+      "title": "OpenCLI · 浏览器自动化",
+      "by": "jackwener",
+      "url": "https://github.com/jackwener/OpenCLI",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "170+ 网站适配器，复用已登录 Chrome 会话让 AI 读页面、抓数据、发内容。帖中口径约 33.2K Stars、Apache-2.0。覆盖需要登录态的网站是其卖点。",
+      "limit": "复用登录态有账号与隐私风险，自动化操作可能触发平台风控。",
+      "next": "只在自有账号、低频只读场景试用，写操作先人工确认。",
+      "refs": [
+        "rachidsettas-github-top8-20261214"
+      ]
+    },
+    {
+      "id": "obsidian-skills",
+      "title": "Obsidian Skills · 知识库技能",
+      "by": "obsidianmd",
+      "url": "https://github.com/obsidianmd/obsidian-skills",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "Obsidian 官方 Agent Skills：AI 读写 Markdown 笔记、整理资料、知识库检索，支持 Bases、YAML 属性、JSON Canvas。帖中口径约 58.3K Stars、MIT。",
+      "limit": "需自建笔记库结构，效果取决于笔记质量。",
+      "next": "把探索台研究笔记同步一份进 Obsidian 试检索。",
+      "refs": [
+        "rachidsettas-github-top8-20261214"
+      ]
+    },
+    {
+      "id": "sellbird",
+      "title": "Sellbird · 外贸 AI 获客",
+      "by": "ethanplusai",
+      "url": "https://github.com/ethanplusai/sellbird",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "外贸/B2B AI 获客：找海外客户、分析公司、补联系方式、生成开发信、多渠道跟进，可结合 1688 与 LinkedIn。帖中口径约 10.7K Stars、AGPL-3.0。",
+      "limit": "获客数据来源与合规（邮件/WhatsApp 触达）需自查；AGPL 商用注意传染性。",
+      "next": "先看数据来源与触达合规说明再决定试用。",
+      "refs": [
+        "rachidsettas-github-top8-20261214",
+        "hunter-io"
+      ]
+    },
+    {
+      "id": "archify",
+      "title": "Archify · 图解生成 Skill",
+      "by": "tt-a1i",
+      "url": "https://github.com/tt-a1i/archify",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "把商业模式、技术架构、产品逻辑转成可交互图解：流程图、关系图、思维导图，可导出图片/PDF 与分享链接。帖中口径约 108.5K Stars、Apache-2.0。",
+      "limit": "图解准确性需人工校对，复杂逻辑易简化过度。",
+      "next": "拿探索台赛道分析试生成一版图解。",
+      "refs": [
+        "rachidsettas-github-top8-20261214"
+      ]
+    },
+    {
+      "id": "ecc",
+      "title": "ECC · AI 编程增强系统",
+      "by": "affaan-m",
+      "url": "https://github.com/affaan-m/ECC",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "60+ 专业 Agent、230+ 技能、75 条命令：代码审查、安全检查、测试、架构、性能，含跨会话记忆与工作流自动化。帖中口径约 321.6K Stars、MIT，原名 Everything Claude Code。",
+      "limit": "体量大、与现有工具链重叠，模型路由等说法为帖中口径未核验。",
+      "next": "只挑代码审查与安全检查子集评估，不整包引入。",
+      "refs": [
+        "rachidsettas-github-top8-20261214"
+      ]
+    },
+    {
+      "id": "hindsight",
+      "title": "Hindsight · AI 长期记忆",
+      "by": "hindsightai",
+      "url": "https://github.com/hindsightai/hindsight",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "AI 长期记忆系统：自动提取偏好、项目背景、历史决策与习惯，跨对话保留并按任务召回。帖中口径约 71.4K Stars，许可证帖中未写。",
+      "limit": "记忆提取的准确性与隐私边界需实测；许可证待确认。",
+      "next": "先确认许可证与数据存储方式，再小范围试。",
+      "refs": [
+        "rachidsettas-github-top8-20261214"
+      ]
+    },
+    {
+      "id": "icm-architect",
+      "title": "ICM Architect · AI 工作流搭建",
+      "by": "RinDig",
+      "url": "https://github.com/RinDig/icm-architect",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "描述工作流程后生成多层文件夹结构，并为每环节生成 Agent、Skill、工具与规则，拼销售/营销/运营/客服/开发等岗位。帖中口径约 11.5K Stars、一周新增约 8,817 为榜首、MIT。",
+      "limit": "生成的是结构与规则骨架，真实业务流程仍需人工填充与验证。",
+      "next": "用一个真实流程（如每周发现）试生成并对照现有流水线。",
+      "refs": [
+        "rachidsettas-github-top8-20261214"
+      ]
     }
   ],
   "cases": [
@@ -3972,6 +4109,54 @@
       ],
       "test": "从四个未饱和方向各选一个最小切口，写清目标人群、免费卡点、定价档与获客渠道，用一周做落地页加等待名单测真实点击与留资，再决定是否开发。",
       "boundary": "样本为工作台主动挑选的在营产品，存在幸存者偏差；收入多为创始人自述或第三方估算，赛道饱和判断基于样本内竞争密度与价格带，不是市场规模测算。"
+    },
+    {
+      "id": "one-person-ai-stack",
+      "title": "一人公司 AI 工具组合：收集→知识→记忆→流程",
+      "area": "技能做法",
+      "mark": "radar",
+      "summary": "消化 RachidSettas 的 GitHub 涨星 TOP8 帖：核心不是单个工具，而是四层组合——OpenCLI 收集信息、Obsidian Skills 管知识、Hindsight 积累长期记忆、ICM Architect 设计工作流程，再叠营销、销售、图解、编程技能。岗位方法拆成可调用 Skill，是一人公司可复制的组织方式。",
+      "evidence": [
+        {
+          "text": "收集层 OpenCLI 用 170+ 网站适配器复用登录态抓取，解决需要登录的网站数据入口；风险是账号风控与隐私，只适合自有账号低频只读。",
+          "refs": [
+            "opencli"
+          ]
+        },
+        {
+          "text": "知识层 Obsidian Skills 与记忆层 Hindsight 分工不同：前者是人可读的笔记库，后者是自动提取的偏好与决策记忆；两者都强调跨会话积累而非单次上下文。",
+          "refs": [
+            "obsidian-skills",
+            "hindsight"
+          ]
+        },
+        {
+          "text": "流程层 ICM Architect 把岗位拆成文件夹加 Agent/Skill/规则骨架；营销（Marketing Skills）、外贸获客（Sellbird）、图解（Archify）、编程（ECC）是可插拔的岗位技能包。",
+          "refs": [
+            "icm-architect",
+            "marketing-skills",
+            "sellbird",
+            "archify",
+            "ecc"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "先搭四层再加技能",
+          "detail": "顺序是收集、知识、记忆、流程，最后才叠岗位技能；反过来先装一堆技能会变成无组织工具堆。"
+        },
+        {
+          "title": "每个技能先审再用",
+          "detail": "开源技能包安装前审脚本与提示词，登录态与触达类工具先看合规说明，AGPL 等许可证注意商用边界。"
+        },
+        {
+          "title": "用真实流程验收",
+          "detail": "拿一个每周重复的真实流程试跑整条链，比较产出质量与人工耗时，再决定保留哪几层。"
+        }
+      ],
+      "test": "选一个你每周重复的流程，依次接上收集、知识、记忆、流程四层各一个工具，跑一轮并记录耗时与产出差异。",
+      "boundary": "Star 数与功能描述为原帖口径，仓库存在已核验、功能未逐项实测；涨星不等于收入，组合效果需真实流程验证。"
     }
   ]
 }
