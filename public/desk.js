@@ -308,7 +308,7 @@ const methods = () => {
     section('来源、追读与对照',esc(methodStudy.coverage),
       filterButtons('methodSource',methodSourceGroups,'来源类型')+
       rows(selected.map(item=>({title:item.title,desc:`${item.by} · ${item.note}`,mark:item.group==='原始输入'?'link':'book',
-        badge:item.access,action:open('methodSource',item.id,'出处与启发')}))))+
+        badge:item.tier||item.access,action:open('methodSource',item.id,'出处与启发')}))))+
     (latest.length?section('持续方法记录','后续研究中有出处的方法与验证线索。',feedRows(latest)):'');
 };
 const incomeEmpty = () => empty(feedState==='loading'?'正在读取机会记录…':feedState==='unavailable'?'机会记录暂不可读取，稍后刷新页面可重试。':'机会库会持续收录有原始出处的案例。');
