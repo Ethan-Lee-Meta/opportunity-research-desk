@@ -291,7 +291,7 @@ async function collectSource(platform, old, context) {
     id: platform.id, status: 'manual', checkedAt: null, lastSuccessAt: null,
     publishedAt: null, sourceUpdatedAt: null, evidence: [], message: platform.note,
   };
-  const { now, checkedAt, state, readPage, retryOnly, random, snapshotDir, captures } = context;
+  const { now, checkedAt, state, readPage, retryOnly, random, snapshotDir, captures, historyKeep } = context;
   const currentTime = now.getTime();
   let target;
   try {
@@ -301,13 +301,14 @@ async function collectSource(platform, old, context) {
   }
   const source = incomeSourceState(state, platform.id, target);
   const retryAt = incomeRetryAt(state, source, currentTime);
-  if (source.blocked || retryAt > currentTime || (retryOnly && source.nextAttemptAt == null)) {
-    if (retryAt > currentTime && source.nextAttemptAt == null && !source.blocked && !retryOnly) {
+  const blocked = (source.blockedUntil ?? 0) > currentTime;
+  if (blocked || retryAt > currentTime || (retryOnly && source.nextAttemptAt == null)) {
+    if (retryAt > currentTime && source.nextAttemptAt == null && !blocked && !retryOnly) {
       state.sources[platform.id] = recordIncomeFailure(source,
         new IncomeCollectionError('host-pause', '同站点暂缓采集', retryAt), currentTime, random);
       return failedSource(platform, old, checkedAt, '同站点暂缓采集');
     }
-    if (source.reason && (source.blocked || source.nextAttemptAt != null) && old?.status === 'ok' &&
+    if (source.reason && (blocked || source.nextAttemptAt != null) && old?.status === 'ok' &&
       source.failedAt >= Date.parse(old.checkedAt)) {
       return failedSource(platform, old, new Date(source.failedAt).toISOString(), source.reason);
     }
@@ -322,14 +323,21 @@ async function collectSource(platform, old, context) {
     return failedSource(platform, old, checkedAt, error.message);
   }
 
-  const observation = await observeIncomePage(snapshotDir, source, page.body, currentTime);
+  const observation = await observeIncomePage(snapshotDir, source, page.body, currentTime, historyKeep);
   const observed = { url: source.url, ...observation };
   const html = new TextDecoder().decode(page.body);
   if (captures && !captures.has(page.target.href)) {
     const visibleText = plainText(html);
-    if (visibleText && Buffer.byteLength(visibleText) <= maxIncomeCaptureBytes) {
+    const visibleBytes = Buffer.byteLength(visibleText);
+    if (visibleText && visibleBytes <= maxIncomeCaptureBytes) {
       captures.set(page.target.href, { url: page.target.href, channel: 'income-platform-monitor',
         language: platform.market === '国内' ? 'zh' : 'en', capturedAt: checkedAt, body: visibleText, kind: 'reference' });
+    } else {
+      // Never drop a capture silently: the pipeline side cannot tell a
+      // missing page from an oversized one without this warning.
+      console.warn(`Income capture omitted for ${page.target.href}: ` +
+        (visibleText ? `visible text is ${visibleBytes} bytes, over the ${maxIncomeCaptureBytes}-byte limit`
+          : 'page has no visible text'));
     }
   }
   const { evidence, publishedAt, sourceUpdatedAt } = extractIncomeEvidence(platform, html, now);
@@ -343,7 +351,7 @@ async function collectSource(platform, old, context) {
 }
 
 export async function collectIncomeMonitor({ previous = {}, now = new Date(), fetchImpl = fetch, catalog,
-  state = newIncomeState(), snapshotDir, retryOnly = false, random = Math.random, captures } = {}) {
+  state = newIncomeState(), snapshotDir, retryOnly = false, random = Math.random, captures, historyKeep } = {}) {
   const { platforms, version } = catalog ?? JSON.parse(await readFile(catalogPath, 'utf8'));
   if (version !== 1 || !Array.isArray(platforms) || !platforms.length ||
     new Set(platforms.map(platform => platform.id)).size !== platforms.length ||
@@ -358,7 +366,7 @@ export async function collectIncomeMonitor({ previous = {}, now = new Date(), fe
   for (const id of Object.keys(state.sources)) if (!automaticIds.has(id)) delete state.sources[id];
   for (const [host, retryAt] of Object.entries(state.hosts)) if (retryAt <= now.getTime()) delete state.hosts[host];
   const previousById = new Map((previous.sources ?? []).map(source => [source.id, source]));
-  const context = { now, checkedAt, state, readPage, retryOnly, random, snapshotDir, captures };
+  const context = { now, checkedAt, state, readPage, retryOnly, random, snapshotDir, captures, historyKeep };
   const sources = [];
   for (let offset = 0; offset < platforms.length; offset += parallelRequests) {
     const batch = platforms.slice(offset, offset + parallelRequests);
@@ -410,8 +418,9 @@ async function main() {
   }
   const state = await readIncomeState(stateDir);
   const captures = intakeDir ? new Map() : undefined;
+  const historyKeep = Number(process.env.DESK_INCOME_HISTORY_KEEP) || undefined;
   const snapshot = await collectIncomeMonitor({ previous: await readIncomeMonitorCache(path), state, snapshotDir,
-    retryOnly: process.env.DESK_INCOME_RETRY_ONLY === '1', captures });
+    retryOnly: process.env.DESK_INCOME_RETRY_ONLY === '1', captures, historyKeep });
   await writeIncomeMonitorCache(path, snapshot);
   if (captures) await writeIncomeIntake(intakeDir, [...captures.values()]);
   if (stateDir) await saveIncomeState(stateDir, state);

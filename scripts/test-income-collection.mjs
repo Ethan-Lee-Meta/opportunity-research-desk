@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import {
-  canonicalIncomeUrl, hasDueIncomeRetry, IncomeCollectionError, newIncomeState, pendingIncomeFile,
-  readIncomeState, recordIncomeFailure, saveIncomeState, writeIncomeIntake,
+  canonicalIncomeUrl, hasDueIncomeRetry, incomeStateFile, IncomeCollectionError, newIncomeState,
+  observeIncomePage, pendingIncomeFile, readIncomeState, recordIncomeFailure, retryAfterAt,
+  saveIncomeState, writeIncomeIntake,
 } from './income-collection-state.mjs';
 import { collectIncomeMonitor, writeIncomeMonitorCache } from './income-monitor.mjs';
 import { relay } from './relay-sync.mjs';
@@ -131,11 +132,21 @@ test('bounded transient retries and distinct missing, access and evidence states
   };
   const first = await collectIncomeMonitor({ catalog: platforms, state, fetchImpl, now: new Date(baseTime) });
   assert.deepEqual(Object.values(state.sources).map(row => row.code), ['auth', 'forbidden', 'missing', 'gone', 'evidence-gap']);
-  assert.equal(state.sources.ghost.nextAttemptAt, undefined);
+  assert.equal(state.sources.ghost.nextAttemptAt, baseTime + 6 * hour);
+  // Access failures get a recheck time instead of a permanent block:
+  // 403 after 24h, 401 after 7d, 410 after 30d.
+  assert.equal(state.sources.fab.blockedUntil, baseTime + 24 * hour);
+  assert.equal(state.sources.gumroad.blockedUntil, baseTime + 7 * 24 * hour);
+  assert.equal(state.sources.steam.blockedUntil, baseTime + 30 * 24 * hour);
   await collectIncomeMonitor({ catalog: platforms, state, fetchImpl, previous: first,
     now: new Date(baseTime + 24 * hour), retryOnly: true });
-  assert.deepEqual(calls, ['401', '403', '404', '410', 'gap', '404']);
-  assert.equal(state.sources.youtube.blocked, true);
+  // The due 403, the missing-confirmation 404 and the evidence-gap page are
+  // retried; the rest wait for their recheck times.
+  assert.deepEqual(calls, ['401', '403', '404', '410', 'gap', '403', '404', 'gap']);
+  // A repeated 403 backs off to a 7-day recheck; a second 404 to 30 days.
+  assert.equal(state.sources.fab.blockedUntil, baseTime + 24 * hour + 7 * 24 * hour);
+  assert.equal(state.sources.youtube.blockedUntil, baseTime + 24 * hour + 30 * 24 * hour);
+  assert.equal(state.sources.youtube.blocked, undefined);
 });
 
 test('relay replays until publication reaches the branch and keeps capture text off its public files', async t => {
@@ -186,7 +197,9 @@ test('relay replays until publication reaches the branch and keeps capture text 
   const first = await relay(options);
   assert.equal(first.find(row => row.label === 'Income sources → Site → GitHub').status, 'failed');
   assert.deepEqual(JSON.parse(await readFile(join(stateDir, pendingIncomeFile), 'utf8')), snapshot);
-  assert.deepEqual(intake, [capture]);
+  assert.equal(intake.length, 1);
+  assert.deepEqual({ ...intake[0], idempotencyKey: undefined }, { ...capture, idempotencyKey: undefined });
+  assert.match(intake[0].idempotencyKey, /^[a-f0-9]{64}$/);
 
   const resumed = await relay(options);
   assert(resumed.every(row => row.status !== 'failed'));
@@ -267,5 +280,119 @@ test('scheduled retry is independent of full scans and failed intake is retried 
   assert.deepEqual(collects, [true, false]);
   assert.equal(intake[0][0].body, intake[1][0].body);
   assert.notEqual(intake[0][0].capturedAt, intake[1][0].capturedAt);
+  // Same page content resubmitted after a failed intake keeps the same
+  // idempotency key, so the Site pipeline can deduplicate it.
+  assert.equal(intake[0][0].idempotencyKey, intake[1][0].idempotencyKey);
+  assert.match(intake[0][0].idempotencyKey, /^[a-f0-9]{64}$/);
   assert.equal(ticks, 3);
+});
+
+test('Retry-After pauses are capped at seven days', () => {
+  assert.equal(retryAfterAt('300', baseTime), baseTime + 300_000);
+  assert.equal(retryAfterAt('999999999999', baseTime), baseTime + 7 * 24 * hour);
+  assert.equal(retryAfterAt(new Date(baseTime + 365 * 24 * hour).toUTCString(), baseTime),
+    baseTime + 7 * 24 * hour);
+  assert.equal(retryAfterAt(new Date(baseTime - hour).toUTCString(), baseTime), 0);
+  assert.equal(retryAfterAt('not-a-date', baseTime), 0);
+  const paused = recordIncomeFailure({ url: 'https://public.example.test/a' },
+    new IncomeCollectionError('host-pause', 'pause', baseTime + 365 * 24 * hour), baseTime, () => 0);
+  assert.equal(paused.nextAttemptAt, baseTime + 7 * 24 * hour);
+});
+
+test('corrupt state is quarantined and legacy blocked flags migrate to rechecks', async t => {
+  const dir = await directory(t);
+  await writeFile(join(dir, incomeStateFile), '{not json');
+  const recovered = await readIncomeState(dir);
+  assert.deepEqual(recovered, newIncomeState());
+  const names = await readdir(dir);
+  assert.equal(names.some(name => name.startsWith(incomeStateFile + '.corrupt-')), true);
+  assert.equal(names.includes(incomeStateFile), false);
+
+  const legacy = newIncomeState();
+  legacy.sources.fab = { url: 'https://public.example.test/403', code: 'forbidden',
+    reason: '官方页面限制访问（HTTP 403）', failedAt: baseTime, blocked: true };
+  await saveIncomeState(dir, legacy);
+  const migrated = await readIncomeState(dir);
+  assert.equal(migrated.sources.fab.blocked, undefined);
+  assert.equal(migrated.sources.fab.blockedUntil, baseTime + 7 * 24 * hour);
+  assert.equal(migrated.sources.fab.nextAttemptAt, baseTime + 7 * 24 * hour);
+});
+
+test('corrupt pending snapshot is quarantined and collection proceeds', async t => {
+  const root = await directory(t);
+  const out = join(root, 'relay');
+  const stateDir = join(root, 'state');
+  await mkdir(stateDir, { recursive: true });
+  await writeFile(join(stateDir, pendingIncomeFile), '{corrupt pending');
+  const checkedAt = new Date(baseTime).toISOString();
+  const snapshot = { version: 1, checkedAt, sources: [{ id: 'gumroad', status: 'ok' }] };
+  const env = { DESK_SITES_ORIGIN: 'https://stub.chatgpt.site', DESK_SITES_SERVICE_TOKEN: 'fake-svc',
+    DESK_SYNC_KEY: 'fake-sync', DESK_INCOME_STATE_DIR: stateDir };
+  const fetchImpl = async url => {
+    assert.equal(new URL(url).pathname, '/api/sync/income-monitor');
+    return Response.json({ version: 1, checkedAt, applied: true });
+  };
+  const collectIncome = async staging => {
+    await writeIncomeMonitorCache(join(staging, 'income-monitor.json'), snapshot);
+  };
+  const results = await relay({ out, env, mode: 'income', now: baseTime, fetchImpl, collectIncome });
+  assert.equal(results.find(row => row.label === 'Income sources → Site → GitHub').status, 'updated');
+  const names = await readdir(stateDir);
+  assert.equal(names.some(name => name.startsWith(pendingIncomeFile + '.corrupt-')), true);
+});
+
+test('unreadable and request failures back off like temporary failures', () => {
+  for (const code of ['unreadable', 'request']) {
+    const next = recordIncomeFailure({ url: 'https://public.example.test/a' },
+      new IncomeCollectionError(code, code), baseTime, () => 0);
+    assert.equal(next.nextAttemptAt - baseTime, 5 * minute);
+  }
+  const gap = recordIncomeFailure({ url: 'https://public.example.test/a' },
+    new IncomeCollectionError('evidence-gap', 'gap'), baseTime, () => 0);
+  assert.equal(gap.nextAttemptAt - baseTime, 6 * hour);
+});
+
+test('oversized capture is omitted with a warning, not silently', async () => {
+  const platforms = catalog([source('gumroad', 'https://public.example.test/fees')]);
+  const captures = new Map();
+  const warnings = [];
+  const originalWarn = console.warn;
+  console.warn = (...args) => warnings.push(args.join(' '));
+  try {
+    await collectIncomeMonitor({ catalog: platforms, captures, now: new Date(baseTime),
+      fetchImpl: async () => page(html + '<p>' + 'x'.repeat(300 * 1024) + '</p>') });
+  } finally {
+    console.warn = originalWarn;
+  }
+  assert.equal(captures.size, 0);
+  assert.equal(warnings.some(line => line.includes('Income capture omitted')), true);
+});
+
+test('private history keeps only the newest revisions per source', async t => {
+  const dir = await directory(t);
+  let previous = { url: 'https://public.example.test/fees' };
+  for (let index = 0; index < 25; index++) {
+    const revision = await observeIncomePage(dir, previous,
+      Buffer.from(`<html><body>version ${index}</body></html>`), baseTime + index * minute, 20);
+    previous = { url: previous.url, ...revision };
+  }
+  const sourceDirs = await readdir(join(dir, 'source'));
+  assert.equal(sourceDirs.length, 1);
+  assert.equal((await readdir(join(dir, 'source', sourceDirs[0]))).length, 20);
+  assert.equal((await readdir(join(dir, 'body'))).length, 20);
+});
+
+test('monitor URL can be overridden and rejects embedded credentials', async t => {
+  const root = await directory(t);
+  const seen = [];
+  const env = { DESK_SITES_ORIGIN: 'https://stub.chatgpt.site', DESK_SITES_SERVICE_TOKEN: 'fake-svc',
+    DESK_SYNC_KEY: 'fake-sync', DESK_MONITOR_URL: 'https://monitor.example.test/api/monitor' };
+  const fetchImpl = async url => { seen.push(url); return new Response(null, { status: 503 }); };
+  const results = await relay({ out: join(root, 'relay'), env, mode: 'monitor', now: baseTime, fetchImpl });
+  assert.deepEqual(seen, ['https://monitor.example.test/api/monitor']);
+  assert.equal(results[0].status, 'failed');
+
+  const bad = await relay({ out: join(root, 'relay2'), mode: 'monitor', now: baseTime, fetchImpl,
+    env: { ...env, DESK_MONITOR_URL: 'https://user:pass@monitor.example.test/api/monitor' } });
+  assert.match(bad[0].error, /DESK_MONITOR_URL/);
 });

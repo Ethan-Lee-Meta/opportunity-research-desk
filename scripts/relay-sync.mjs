@@ -1,16 +1,16 @@
 import { execFile } from 'node:child_process';
 import { createHash, createPublicKey, randomUUID, verify } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import {
-  assertPrivateIncomeDir, hasDueIncomeRetry, incomeIntakeFile, maxIncomeCaptureBytes,
-  pendingIncomeFile, readIncomeState,
+  assertPrivateIncomeDir, hasDueIncomeRetry, incomeIntakeFile, incomeStateFile,
+  maxIncomeCaptureBytes, pendingIncomeFile, readIncomeState,
 } from './income-collection-state.mjs';
 
-const publicMonitorUrl = 'http://47.120.61.170/api/monitor';
+const defaultMonitorUrl = 'http://47.120.61.170/api/monitor';
 const maxSiteBytes = 16 * 1024 * 1024;
 const maxMonitorBytes = 2 * 1024 * 1024;
 const maxIncomeBytes = 1024 * 1024;
@@ -42,6 +42,22 @@ function siteOrigin(value) {
   assert(url.protocol === 'https:' && url.hostname.endsWith('.chatgpt.site') && !url.username && !url.password &&
     !url.port && url.pathname === '/' && !url.search && !url.hash, 'DESK_SITES_ORIGIN must be a bare HTTPS *.chatgpt.site origin');
   return url.origin;
+}
+
+function monitorUrl(env) {
+  // The ECS monitor endpoint is public and its snapshot is signature-checked,
+  // so plain HTTP to the current IP-only host is tolerable for now. Allow
+  // DESK_MONITOR_URL to point at an HTTPS domain once one exists, without a
+  // code change; credentials in the URL are never accepted.
+  const value = env.DESK_MONITOR_URL || defaultMonitorUrl;
+  let url;
+  try { url = new URL(value); } catch { throw new RelayError('DESK_MONITOR_URL is not a valid URL'); }
+  assert(['http:', 'https:'].includes(url.protocol) && !url.username && !url.password,
+    'DESK_MONITOR_URL must be an http(s) URL without credentials');
+  if (url.protocol === 'http:' && value !== defaultMonitorUrl) {
+    console.warn(`DESK_MONITOR_URL uses plain HTTP (${url.origin}); prefer HTTPS once a domain is available`);
+  }
+  return url.href;
 }
 
 function publicUrl(value) {
@@ -188,7 +204,11 @@ async function runIncomeCollector(directory, { stateDir, snapshotDir, intakeDir,
   if (snapshotDir) env.DESK_INCOME_SNAPSHOT_DIR = resolve(snapshotDir);
   if (retryOnly) env.DESK_INCOME_RETRY_ONLY = '1';
   if (intakeDir) env.DESK_INCOME_INTAKE_DIR = resolve(intakeDir);
-  await execute(process.execPath, [script, directory], { env, timeout: 130_000, maxBuffer: 64 * 1024, windowsHide: true });
+  const { stderr } = await execute(process.execPath, [script, directory],
+    { env, timeout: 130_000, maxBuffer: 64 * 1024, windowsHide: true });
+  // Surface collector warnings (quarantined state, omitted captures) in the
+  // relay log instead of discarding the subprocess stderr.
+  if (stderr.trim()) console.warn(stderr.trim());
 }
 
 async function readIncomeCaptures(directory) {
@@ -204,6 +224,11 @@ async function readIncomeCaptures(directory) {
 }
 
 function incomeCaptureRequests(captures) {
+  // Deterministic idempotency key per capture: URL + channel + body, with
+  // capturedAt excluded so a retry of the same page content after a failed
+  // intake carries the same key and the Site pipeline can deduplicate it.
+  captures = captures.map(capture => ({ ...capture,
+    idempotencyKey: digest(`${capture.url}\n${capture.channel}\n${capture.body}`) }));
   const bodies = [];
   let current = [];
   for (const capture of captures) {
@@ -262,7 +287,7 @@ export async function relay({ out, mode = 'both', env = process.env, fetchImpl =
   async function syncMonitor() {
     const path = join(out, 'monitor.json');
     // This is a public HTTP endpoint. No credentials or authenticated headers go to ECS.
-    const response = await request(fetchImpl, publicMonitorUrl, { headers: { accept: 'application/json' } }, 'ECS monitor');
+    const response = await request(fetchImpl, monitorUrl(env), { headers: { accept: 'application/json' } }, 'ECS monitor');
     const snapshot = await bytes(response, maxMonitorBytes, 'ECS monitor');
     const signature = response.headers.get('X-Desk-Monitor-Signature');
     monitorSignature(snapshot, signature, env.DESK_MONITOR_PUBLIC_KEY);
@@ -293,12 +318,29 @@ export async function relay({ out, mode = 'both', env = process.env, fetchImpl =
     const old = await previous(path);
     const prior = old && incomeTime(old, now, 'Previous income snapshot');
     const pendingPath = stateDir && join(stateDir, pendingIncomeFile);
-    const pending = pendingPath ? await previous(pendingPath) : null;
-    const pendingDate = pending && incomeTime(pending, now, 'Pending income snapshot');
+    let pending = pendingPath ? await previous(pendingPath) : null;
+    let pendingDate = null;
+    if (pending) {
+      try {
+        pendingDate = incomeTime(pending, now, 'Pending income snapshot');
+      } catch {
+        // A corrupt pending snapshot restored from cache must not fail every
+        // run. Quarantine it and fall through to a fresh collection.
+        const quarantine = `${pendingPath}.corrupt-${now}`;
+        await rename(pendingPath, quarantine).catch(() => rm(pendingPath, { force: true }));
+        console.warn(`Pending income snapshot quarantined: ${quarantine}`);
+        pending = null;
+      }
+    }
     // Acknowledgement can precede a failed branch push. Clear pending only once
     // the next relay checkout already contains this publication or a newer one.
     const canReplay = pendingDate && (!prior || pendingDate.time > prior.time);
     if (pending && !canReplay) await rm(pendingPath, { force: true });
+    if (stateDir && !await stat(join(stateDir, incomeStateFile)).catch(() => null)) {
+      // Cache restore is best-effort in the workflow; make a lost retry
+      // state visible instead of silently restarting backoff from zero.
+      console.warn('Income retry state not found (first run or cache miss); starting with fresh state');
+    }
     const state = await readIncomeState(stateDir);
     const fullDue = !prior || mode === 'income' || now - (state.lastFullScanAt ?? prior.time) >= incomeIntervalMs;
     const retryDue = hasDueIncomeRetry(state, now);
@@ -361,6 +403,12 @@ export async function relay({ out, mode = 'both', env = process.env, fetchImpl =
   if (income) jobs.push(['Income sources → Site → GitHub', async () => (await income).status]);
   if (income && pipelineEnabled) jobs.push(['Income references → Site pipeline', async () => {
     await income.catch(() => null);
+    // The tick in `finally` is intentional: the weekly batch advances on
+    // schedule even when intake fails, and failed captures are re-collected
+    // and resubmitted on the next full scan. That is only safe because each
+    // capture carries a deterministic idempotencyKey (see
+    // incomeCaptureRequests); the Site pipeline must deduplicate on it
+    // before DESK_INCOME_PIPELINE_INTAKE is enabled.
     try {
       if (captureFailure) throw captureFailure;
       for (const body of incomeCaptureRequests(captures)) {
