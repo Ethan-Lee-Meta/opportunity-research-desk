@@ -1,6 +1,6 @@
 {
-  "observedOn": "2026-11-09",
-  "coverage": "31 条给定 X 原帖中 26 条正文可读、5 条仅核对公开摘要。AnliBili 入口不可用，开发者原帖可读。Kenney 的许可用官方支持与单包索引对照。新增两条原帖正文可读，微信表情投稿官方入口未能打开。",
+  "observedOn": "2026-12-14",
+  "coverage": "31 条给定 X 原帖中 26 条正文可读、5 条仅核对公开摘要。AnliBili 入口不可用，开发者原帖可读。Kenney 的许可用官方支持与单包索引对照。新增两条原帖正文可读，微信表情投稿官方入口未能打开。 2026-12-14 新增三条原帖正文可读：海外获客网站清单、台式青春文艺电影提示词包、AI 视频爆款选题数据拆解；帖中资源链接已逐个挂入来源，价格与额度为作者口径，待独立复核。",
   "sources": [
     {
       "id": "ohmygame-original",
@@ -1300,6 +1300,365 @@
       "access": "正文可读",
       "note": "作者说项目受 HackerTube 启发，以不同人、不同月份的重复推荐筛选，并把整理、筛选与分类做成周期流程。",
       "limit": "来源量、筛选结果与自动更新是作者口径。原站返回不可用页，当前目录未核对。"
+    },
+    {
+      "id": "rachid-overseas-20",
+      "title": "MX狗哥的 20 个海外获客及运营网站",
+      "by": "RachidSettas · X",
+      "url": "https://x.com/RachidSettas/status/2132367483793248257",
+      "group": "作者追读",
+      "access": "正文可读",
+      "note": "2026-12-14 原帖把 20 个站点分三组：九国黄页加 Europages、Kompass、ImportYeti 做客户开发，Keepa、Ahrefs、Semrush、Similarweb、Google Trends 做竞品与市场分析，WeTransfer 与 SwissTransfer 做大文件传输。",
+      "limit": "清单为作者整理，未逐站核对注册门槛、付费墙与数据新鲜度；黄页联系方式的使用要遵守当地隐私与反垃圾规则。",
+      "next": "先按目标国家选一个黄页和一个 B2B 名录，核对能否查到目标行业企业与公开联系方式。",
+      "refs": [
+        "hitta-se",
+        "europages",
+        "kompass",
+        "importyeti"
+      ]
+    },
+    {
+      "id": "alex-taiwan-film-prompts",
+      "title": "Alex · Selin 的 20 套台式青春文艺电影提示词",
+      "by": "Alexvhyn · X",
+      "url": "https://x.com/Alexvhyn/status/2131715052642185562",
+      "group": "作者追读",
+      "access": "正文可读",
+      "note": "2026-12-12 长文给出 20 组 90 年代台湾街头场景的英文人像提示词，豆浆店、天台晾衣、机车后座、夜市、平交道等，每组带镜头焦段与胶片规格；换脸需正面参考照加锁脸指令。作者评论补充例图由 Seedream 5.0 Pro 生成，通用提示词本地部署也可出图。",
+      "limit": "提示词原文在原帖，工作台只记录场景结构与规格，不转载全文；不同模型的锁脸与胶片质感需逐个实测。",
+      "next": "挑一个场景在自己的模型上复现，对照例图检查服装、光线与胶片颗粒是否到位。",
+      "refs": []
+    },
+    {
+      "id": "lonely-viral-topic-distill",
+      "title": "Lonely 的 AI 视频爆款选题数据拆解",
+      "by": "Lonely__MH · X",
+      "url": "https://x.com/Lonely__MH/status/2131235730576060745",
+      "group": "作者追读",
+      "access": "正文可读",
+      "note": "2026-12-11 长文用 Monid 数据接口拆 YouTube、TikTok、Reddit、X、小红书、抖音的 AI 视频爆款：对标频道短片播放中位数约 35.7 万、长视频约 6.1 万，TikTok 最高单条 2023 万播放；并开源选题工作台与 Agent skill。作者实测 63 次调用总花费不到 0.3 元。",
+      "limit": "播放量、费用与免费额度均为作者 2026-12 口径，未独立复核；接口价格与额度会变，接入前查官方页。",
+      "next": "先用免费三平台拆一个自己的对标账号，核对中位数与评论需求再决定是否付费扩平台。",
+      "refs": [
+        "monid",
+        "freeapi-so",
+        "topic-aigce",
+        "viral-topic-distill-repo"
+      ]
+    },
+    {
+      "id": "hitta-se",
+      "title": "Hitta.se · 瑞典企业与个人查询",
+      "by": "海外获客清单收录",
+      "url": "https://hitta.se/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "瑞典黄页，免费查企业、个人、地点、电话与地址。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "ja-is",
+      "title": "Já.is · 冰岛黄页",
+      "by": "海外获客清单收录",
+      "url": "https://en.ja.is/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "冰岛企业与个人名录，有英文版入口。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "gulesider-no",
+      "title": "Gule Sider · 挪威黄页",
+      "by": "海外获客清单收录",
+      "url": "https://gulesider.no/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "挪威企业名录与联系方式查询。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "degulesider-dk",
+      "title": "De Gule Sider · 丹麦黄页",
+      "by": "海外获客清单收录",
+      "url": "https://degulesider.dk/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "丹麦企业名录与联系方式查询。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "pagesjaunes-fr",
+      "title": "PagesJaunes · 法国黄页",
+      "by": "海外获客清单收录",
+      "url": "https://pagesjaunes.fr/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "法国企业名录，按行业与城市筛选。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "gelbeseiten-de",
+      "title": "Gelbe Seiten · 德国黄页",
+      "by": "海外获客清单收录",
+      "url": "https://gelbeseiten.de/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "德国企业名录与联系方式查询。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "telefoonboek-nl",
+      "title": "Telefoonboek · 荷兰黄页",
+      "by": "海外获客清单收录",
+      "url": "https://telefoonboek.nl/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "荷兰企业与个人电话名录。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "goudengids-be",
+      "title": "Gouden Gids · 比利时黄页",
+      "by": "海外获客清单收录",
+      "url": "https://goudengids.be/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "比利时企业名录与联系方式查询。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "editus-lu",
+      "title": "Editus · 卢森堡黄页",
+      "by": "海外获客清单收录",
+      "url": "https://editus.lu/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "卢森堡企业名录与联系方式查询。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "paginasamarillas-es",
+      "title": "Páginas Amarillas · 西班牙黄页",
+      "by": "海外获客清单收录",
+      "url": "https://paginasamarillas.es/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "西班牙企业名录，按行业与地区筛选。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "europages",
+      "title": "Europages · 欧洲 B2B 企业名录",
+      "by": "海外获客清单收录",
+      "url": "https://europages.com/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "欧洲 B2B 企业目录，可按产品与国家找采购商和供应商。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "kompass",
+      "title": "Kompass · 全球 B2B 企业数据库",
+      "by": "海外获客清单收录",
+      "url": "https://kompass.com/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "全球企业数据库，深度筛选与联系人信息多为付费功能。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "importyeti",
+      "title": "ImportYeti · 美国进口商采购记录",
+      "by": "海外获客清单收录",
+      "url": "https://importyeti.com/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "查美国进口商的海运提单记录，反推真实采购商与供应商关系。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "keepa",
+      "title": "Keepa · 亚马逊历史价格",
+      "by": "海外获客清单收录",
+      "url": "https://keepa.com/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "亚马逊商品历史价格与销量排名曲线，选品和竞品定价参考。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "ahrefs",
+      "title": "Ahrefs · 关键词与 SEO 分析",
+      "by": "海外获客清单收录",
+      "url": "https://ahrefs.com/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "同行关键词、外链与搜索流量分析，付费工具。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "semrush",
+      "title": "Semrush · 竞品广告与搜索分析",
+      "by": "海外获客清单收录",
+      "url": "https://semrush.com/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "竞品广告投放与搜索词分析，付费工具。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "similarweb",
+      "title": "Similarweb · 网站流量分析",
+      "by": "海外获客清单收录",
+      "url": "https://similarweb.com/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "估算同行网站流量来源与规模，免费版数据有限。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "google-trends",
+      "title": "Google Trends · 全球需求趋势",
+      "by": "海外获客清单收录",
+      "url": "https://trends.google.com/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "免费看产品与关键词在各国的需求趋势和季节性。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "wetransfer",
+      "title": "WeTransfer · 大文件传输",
+      "by": "海外获客清单收录",
+      "url": "https://wetransfer.com/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "免注册传大文件，免费版有单次大小与保存期限限制。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "swisstransfer",
+      "title": "SwissTransfer · 大文件传输",
+      "by": "海外获客清单收录",
+      "url": "https://swisstransfer.com/",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "单次最高 50GB 的免费大文件传输，适合交付素材包。",
+      "limit": "收录自 2026-12-14 原帖清单，功能与付费墙以站点当前页面为准。",
+      "refs": [
+        "rachid-overseas-20"
+      ]
+    },
+    {
+      "id": "monid",
+      "title": "Monid · 按量付费的数据接口聚合",
+      "by": "Lonely 原帖收录",
+      "url": "https://monid.ai",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "一个 Key 调多平台数据接口，Agent 可自动找接口、看价格、执行；原帖称另有 4200 多个接口按量付费、免月订阅。安装说明在 https://monid.ai/SKILL.md 。",
+      "limit": "价格、免费额度与接口可用性为作者 2026-12 口径；Key 只经官方渠道使用，不写入公开仓库。",
+      "refs": [
+        "lonely-viral-topic-distill"
+      ]
+    },
+    {
+      "id": "freeapi-so",
+      "title": "freeapi.so · 免费社交数据接口入口",
+      "by": "Lonely 原帖收录",
+      "url": "https://freeapi.so",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "原帖称 YouTube、TikTok、Reddit 三平台搜索、字幕、评论等接口免费，额度每小时 50 次、每天 200 次合计。",
+      "limit": "免费范围与额度为作者口径，接入前在官方页复核。",
+      "refs": [
+        "lonely-viral-topic-distill"
+      ]
+    },
+    {
+      "id": "topic-aigce",
+      "title": "爆款选题工作台（网页版）",
+      "by": "Lonely 开源项目",
+      "url": "https://topic.aigce.com",
+      "group": "独立对照",
+      "access": "站点可达",
+      "note": "填赛道关键词、对标频道与社区后自动搜集各平台爆款，生成 10 个带数据依据的选题，可下载原始数据；无 Key 可先看示例。",
+      "limit": "需自备 Monid Key；作者称 Key 只转发不保存，敏感场景可下载代码本地运行。",
+      "refs": [
+        "lonely-viral-topic-distill",
+        "viral-topic-distill-repo"
+      ]
+    },
+    {
+      "id": "viral-topic-distill-repo",
+      "title": "viral-topic-distill · 开源代码与 Agent skill",
+      "by": "lonely-dance-lab · GitHub",
+      "url": "https://github.com/lonely-dance-lab/viral-topic-distill",
+      "group": "原始输入",
+      "access": "仓库可读",
+      "note": "选题工作台与「爆款选题蒸馏」skill 的开源仓库，skill 安装命令为 npx skills add lonely-dance-lab/viral-topic-distill -g，跑一整套约消耗 50–60 次免费额度。",
+      "limit": "仓库持续更新，安装前看 README 的当前命令与许可。",
+      "refs": [
+        "lonely-viral-topic-distill"
+      ]
     }
   ],
   "cases": [
@@ -1838,6 +2197,135 @@
       ],
       "test": "用一个自有样品、两个模拟订单和 5 位目标用户核对能否完成、交付文件是否匹配及愿付价格。至少 4 人完成，至少 2 人需要付费版的明确增量再继续。另做一张模拟推广漏斗，按有效行为口径估算每百次交付的成本。",
       "boundary": "资料许可和分享范围先核对。渠道活动只按当时规则处理，不把阅读、点击、转存和净收入混为一个数字。"
+    },
+    {
+      "id": "overseas-directory-outreach",
+      "title": "海外获客先查企业名录与进口记录，再写开发信",
+      "area": "跨境获客与客户开发",
+      "mark": "compass",
+      "summary": "按目标国家用黄页找本地企业，用 Europages、Kompass 扩 B2B 名单，用 ImportYeti 的提单记录核对谁在真实采购；名单先验证再触达，不买来路不明的邮箱包。",
+      "evidence": [
+        {
+          "text": "原帖清单把九国黄页与 Europages、Kompass、ImportYeti 分为客户开发组，竞品分析与文件传输另列一组，说明名录查询是获客的起点而非全部。",
+          "refs": [
+            "rachid-overseas-20",
+            "europages",
+            "importyeti"
+          ]
+        },
+        {
+          "text": "ImportYeti 提供美国进口商采购记录，可反推采购商现有供应商与采购频次，比只看企业自述更接近真实需求。",
+          "refs": [
+            "importyeti"
+          ]
+        },
+        {
+          "text": "Google Trends 免费看各国需求趋势，Keepa、Similarweb 等补竞品价格与流量，决定先打哪个国家和品类。",
+          "refs": [
+            "google-trends",
+            "keepa",
+            "similarweb"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "外贸与跨境服务获客",
+          "detail": "选一个国家和行业，用黄页加 Europages 拉 50 家企业，逐家核对官网与公开邮箱，再用 ImportYeti 查其中美国买家的采购记录，按采购频次排序触达。"
+        },
+        {
+          "title": "独立开发与 SaaS 出海",
+          "detail": "用 Kompass 与黄页找目标行业的真实公司名单，配合 Similarweb 看同行流量来源，先验证市场里有没有付费客户再做本地化。"
+        },
+        {
+          "title": "交付与协作",
+          "detail": "样品图、视频和素材包用 SwissTransfer 或 WeTransfer 交付，链接有效期写进交付说明，避免客户过期打不开。"
+        }
+      ],
+      "test": "选一个国家、一个行业，拉 30 家企业并核对联系方式有效率；发 10 封针对性开发信，记录回复率，再决定是否扩名单或买付费数据库。",
+      "boundary": "黄页与名录的联系方式使用要遵守当地隐私、反垃圾与平台规则；名单数量不等于客户，成交证据仍以回复、询价和订单为准。"
+    },
+    {
+      "id": "taiwan-film-prompt-pack",
+      "title": "一组场景配方，做成可复用的青春电影提示词包",
+      "area": "AI 影像与提示词产品",
+      "mark": "film",
+      "summary": "20 个 90 年代台湾街头场景共用同一套配方：具体地点加人物动作、服装细节、镜头焦段、胶片型号与光线；换脸靠正面参考照加锁脸指令，整包可迁移到其他年代与城市。",
+      "evidence": [
+        {
+          "text": "原帖 20 组场景从豆浆店、天台晾衣到夜市捞金鱼、机车后座，每组都标注 35/50/65/85mm 焦段与 Kodak、Fuji 等胶片规格，例图与说明一一对应。",
+          "refs": [
+            "alex-taiwan-film-prompts"
+          ]
+        },
+        {
+          "text": "作者说明例图由 Seedream 5.0 Pro 生成且为通用提示词，本地部署也可出图，说明配方不绑单一模型。",
+          "refs": [
+            "alex-taiwan-film-prompts"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "提示词包与素材产品",
+          "detail": "把场景、服装、焦段、胶片拆成可替换字段，做成按年代或城市分册的提示词包，附例图与参数说明出售或引流。"
+        },
+        {
+          "title": "短视频与漫剧视觉基调",
+          "detail": "先用一组场景定下人物与胶片质感，再把同一配方扩到分镜，保证整集画面风格统一。"
+        },
+        {
+          "title": "写真与头像定制服务",
+          "detail": "客户提供正面参考照，套用锁脸指令加场景配方批量出图，交付前逐张核对面部一致性。"
+        }
+      ],
+      "test": "挑 3 个场景在自己的模型上复现，与原帖例图对照服装、光线和颗粒；锁脸成功率与出图成本记录后再决定是否做成产品。",
+      "boundary": "提示词原文版权归作者，工作台只记录结构与规格；商用前用自己的配方重写并实测，不直接转售原帖全文与例图。"
+    },
+    {
+      "id": "viral-topic-data",
+      "title": "用平台数据拆爆款选题，先看中位数和评论需求",
+      "area": "内容选题与数据验证",
+      "mark": "chart",
+      "summary": "拆赛道、拆对标、读评论三步都用数据接口完成：先看对标账号播放中位数而非最高值，再从高赞评论里找可直接改成标题的需求，最后让 Agent 给出每条带数据依据的选题。",
+      "evidence": [
+        {
+          "text": "原帖拆对标频道 33 条视频：2–5 分钟短片播放中位数约 35.7 万，约 15 分钟长视频约 6.1 万，短片第一秒进对白是共同点。",
+          "refs": [
+            "lonely-viral-topic-distill"
+          ]
+        },
+        {
+          "text": "五平台对照显示打法分化：TikTok 首句给冲突，X 对比类易转发、提示词合集吃收藏，小红书标题写明附教程，抖音长篇保姆级教程占优。",
+          "refs": [
+            "lonely-viral-topic-distill"
+          ]
+        },
+        {
+          "text": "作者实测 YouTube、TikTok、Reddit 三个免费平台调用 0 元，加 X、小红书、抖音总计不到 0.3 元，工作台与 skill 已开源。",
+          "refs": [
+            "freeapi-so",
+            "topic-aigce",
+            "viral-topic-distill-repo"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "AI 视频与工具类账号",
+          "detail": "每周用免费三平台拆一次对标账号，记录短片与长视频中位数、新模型首发时效和评论区四类需求，选题从数据里出。"
+        },
+        {
+          "title": "跨平台分发",
+          "detail": "同一选题按平台改标题与开头：TikTok 首句冲突，X 做对比或合集，小红书附教程，抖音做长篇保姆级。"
+        },
+        {
+          "title": "其他赛道迁移",
+          "detail": "美妆、健身、跨境等赛道换关键词与对标账号即可复用同一流程，先免费平台验证再扩付费平台。"
+        }
+      ],
+      "test": "用免费额度拆一个自己的对标账号，核对播放中位数与 20 条高赞评论的需求分类，产出 10 个带依据的选题并实际发布 3 条看数据。",
+      "boundary": "播放量与费用为作者 2026-12 口径，接口额度与价格会变；数据只能提高选题命中率，不保证播放，仍要以自己账号的发布结果复盘。"
     }
   ]
 }

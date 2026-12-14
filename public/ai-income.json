@@ -44,6 +44,8 @@
       "summary":"按合格购买或其他有效动作结算，地区、类目和归因条件不同。",
       "useWhen":"已有能解释商品用途的原创内容。","next":"查佣金、归因、退货、披露和结算。","check":"分开记点击、有效订单、取消与到账。",
       "sources":[{"label":"Amazon Associates 官方费率说明","url":"https://affiliate-program.amazon.com/help/operating/schedule"}],"human":"/#coverage"
-    }
+    },
+    {"id":"overseas-directory-outreach","type":"method","status":"source-reviewed","title":"海外获客先查名录与进口记录","summary":"黄页加 B2B 名录拉名单，提单核对真实采购，再写开发信。","useWhen":"外贸、跨境服务或 SaaS 出海找客户。","next":"选一国一行业拉 30 家核对联系方式。","check":"10 封开发信回复率，非名单数量。","sources":[{"label":"方法拆解","url":"/transfer-methods.json"}],"human":"/#methods"},
+    {"id":"viral-topic-data-check","type":"method","status":"source-reviewed","title":"用数据拆爆款选题","summary":"免费接口拆对标中位数与评论需求，选题带数据依据。","useWhen":"AI 视频、工具教程账号定选题。","next":"免费三平台拆一个对标账号出 10 个选题。","check":"发布 3 条与对标中位数对照。","sources":[{"label":"方法拆解","url":"/transfer-methods.json"}],"human":"/#methods"}
   ]
 }

@@ -41,6 +41,10 @@
     {"id":"aliexpress","name":"AliExpress 速卖通","market":"跨境","modes":["电商与交易"],"url":"https://sell.aliexpress.com/zh/__pc/newsellerlanding.htm","evidenceUrl":"https://helpcenter.aliexpress.com/s/SellerHelp","access":"manual","note":"在对应市场的卖家后台核对商家准入、佣金、履约和结算。"},
     {"id":"product-hunt","name":"Product Hunt","market":"海外","modes":["软件与 API","联盟与推广","其他新模式"],"url":"https://www.producthunt.com/","evidenceUrl":"https://help.producthunt.com/en/collections/19793093-launch-guide","access":"manual","note":"作为产品发布和获客入口，平台互动不等于成交或收入。"},
     {"id":"tiktok-shop","name":"TikTok Shop","market":"跨境","modes":["联盟与推广","电商与交易","内容与会员"],"url":"https://seller.tiktok.com/","evidenceUrl":"https://seller.tiktok.com/","access":"manual","note":"先选目标市场，再查卖家准入、交易费与达人推广结算。"},
-    {"id":"kickstarter","name":"Kickstarter","market":"海外","modes":["其他新模式","数字产品与素材","游戏与互动"],"url":"https://www.kickstarter.com/","evidenceUrl":"https://www.kickstarter.com/help/fees","access":"manual","note":"众筹费用按地区查看，立项需另核对发起资格、税费和履约。"}
+    {"id":"kickstarter","name":"Kickstarter","market":"海外","modes":["其他新模式","数字产品与素材","游戏与互动"],"url":"https://www.kickstarter.com/","evidenceUrl":"https://www.kickstarter.com/help/fees","access":"manual","note":"众筹费用按地区查看，立项需另核对发起资格、税费和履约。"},
+    {"id":"europages","name":"Europages","market":"海外","modes":["服务与接单","电商与交易"],"url":"https://europages.com/","evidenceUrl":"https://europages.com/","access":"manual","note":"欧洲 B2B 企业名录，按产品与国家找采购商；名单逐家核对官网与联系方式。"},
+    {"id":"kompass","name":"Kompass","market":"海外","modes":["服务与接单","软件与 API"],"url":"https://kompass.com/","evidenceUrl":"https://kompass.com/","access":"manual","note":"全球 B2B 企业数据库，深度筛选与联系人多为付费，先用免费层验证覆盖。"},
+    {"id":"importyeti","name":"ImportYeti","market":"海外","modes":["电商与交易","服务与接单"],"url":"https://importyeti.com/","evidenceUrl":"https://importyeti.com/","access":"manual","note":"美国进口商海运提单记录，反推真实采购商与现有供应商关系。"},
+    {"id":"monid","name":"Monid","market":"跨境","modes":["软件与 API","内容与会员"],"url":"https://monid.ai","evidenceUrl":"https://freeapi.so","access":"automatic","note":"按量付费数据接口聚合；原帖称三平台免费额度，价格与额度接入前复核。"}
   ]
 }
