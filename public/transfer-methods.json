@@ -2473,6 +2473,468 @@
         "plausible",
         "fathom-analytics"
       ]
+    },
+    {
+      "id": "stan-store",
+      "title": "Stan Store · 创作者店铺",
+      "by": "Stan",
+      "url": "https://stan.store/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "链接页加店铺：29 美元/月起、平台抽成 0%，卖数字产品/课程/咨询/会员。无免费档、14 天试用，靠固定月费而非抽成赚钱。",
+      "limit": "公司收入未公开；没销量也要付月费，营销功能多在 99 美元档。",
+      "next": "与 Beacons 对照：固定月费 vs 抽成的盈亏平衡点约月销 330 美元。",
+      "refs": [
+        "beacons",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "beacons",
+      "title": "Beacons · 创作者链接页",
+      "by": "Beacons",
+      "url": "https://beacons.ai/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "免费起步抽 9%，30 美元/月档抽成降为 0%。链接页、媒体包、邮件、店铺打包，靠免费层获客再升级。",
+      "limit": "公司收入未公开；免费层 9% 抽成叠加支付费后实际约 13%。",
+      "next": "拆免费抽成到付费免抽成的升级阶梯设计。",
+      "refs": [
+        "stan-store"
+      ]
+    },
+    {
+      "id": "fourthwall",
+      "title": "Fourthwall · 创作者商店",
+      "by": "Fourthwall",
+      "url": "https://fourthwall.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "周边按需印刷 0% 抽成、数字产品免费档抽 5%（Pro 19 美元/月免抽）、会员抽 5%，自带 YouTube 购物集成。",
+      "limit": "公司收入未公开；周边利润取决于定价与履约成本。",
+      "next": "拆实物加数字加会员三合一店铺结构。",
+      "refs": [
+        "stan-store",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "lemon-squeezy",
+      "title": "Lemon Squeezy · 数字产品收款（已宣布关闭）",
+      "by": "Stripe 旗下",
+      "url": "https://www.lemonsqueezy.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方报道",
+      "note": "5%+0.5 美元全包抽成、代缴全球税费，曾是 Gumroad 最强替代；2024 年被 Stripe 收购，2026-11 关闭新注册、2027-03-31 停支付，迁移至 Stripe Managed Payments。",
+      "limit": "产品将关闭，新卖家不可用；存量卖家需迁移。",
+      "next": "记录平台被收购后关闭的迁移风险，选收款方要看退出路径。",
+      "refs": [
+        "polar",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "polar",
+      "title": "Polar · 开源收款平台",
+      "by": "Polar",
+      "url": "https://polar.sh/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方报道",
+      "note": "面向开发者的开源 MoR：免费档抽 5%+0.5 美元，付费档降至约 3.4%+0.3 美元，含授权码、订阅、赞助。2025 年完成 1000 万美元种子轮。",
+      "limit": "种子期公司、支持较薄；新用户费率已与同类持平。",
+      "next": "拆开源加 MoR 定位如何承接 Lemon Squeezy 迁移用户。",
+      "refs": [
+        "lemon-squeezy"
+      ]
+    },
+    {
+      "id": "podia",
+      "title": "Podia · 课程与社区平台",
+      "by": "Podia",
+      "url": "https://www.podia.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "课程、社区、邮件、网站打包：42 美元/月起另抽 5%，84 美元/月档免抽成。无免费档。",
+      "limit": "公司收入未公开；税务需卖家自理，产品与订阅者有上限。",
+      "next": "与 Payhip 对照打包型 vs 轻量型的定价差。",
+      "refs": [
+        "payhip"
+      ]
+    },
+    {
+      "id": "payhip",
+      "title": "Payhip · 数字产品店铺",
+      "by": "Payhip",
+      "url": "https://payhip.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "免费档抽 5%、29 美元/月抽 2%、99 美元/月免抽，功能全档一致只差费率，代缴欧盟/英国 VAT。",
+      "limit": "公司收入未公开；免费档抽成加支付费仍可观。",
+      "next": "拆只差费率的三档定价，升级理由极清晰。",
+      "refs": [
+        "podia",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "smallpdf",
+      "title": "Smallpdf · PDF 工具站",
+      "by": "Smallpdf",
+      "url": "https://smallpdf.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "免费每天限量任务，Pro 约 10–15 美元/月。靠品牌搜索与工具矩阵获客，与 iLovePDF 正面竞争。",
+      "limit": "收入未公开；免费额度收紧后口碑与转化需平衡。",
+      "next": "与 iLovePDF 对照免费额度宽严对转化的影响。",
+      "refs": [
+        "ilovepdf"
+      ]
+    },
+    {
+      "id": "cloudconvert",
+      "title": "CloudConvert · 文件转换 API",
+      "by": "CloudConvert",
+      "url": "https://cloudconvert.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "200+ 格式转换，免费每天 10 额度，订阅 9 美元/月或一次性额度包 17 美元（不过期），API 同价。",
+      "limit": "收入未公开；转换成本随文件大小与格式波动。",
+      "next": "拆一次性额度包：匹配低频用户的付费心理。",
+      "refs": [
+        "tinypng",
+        "ilovepdf"
+      ]
+    },
+    {
+      "id": "remove-bg",
+      "title": "remove.bg · AI 抠图工具",
+      "by": "Kaleido AI",
+      "url": "https://www.remove.bg/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "免费低清预览、高清下载按额度收费：9 美元/月起或按量包，API 同步售卖。单功能做到极致再扩 API。",
+      "limit": "收入未公开；抠图能力被大模型与设计工具内建化挤压。",
+      "next": "拆单功能工具的免费预览卡点设计。",
+      "refs": [
+        "photopea"
+      ]
+    },
+    {
+      "id": "kapwing",
+      "title": "Kapwing · 在线视频编辑器",
+      "by": "Kapwing",
+      "url": "https://www.kapwing.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "浏览器视频编辑加 AI 字幕/配音，Pro 16 美元/人/月（年付）。CEO 自述 2026 年约 1000 万美元 ARR、3500 万创作者用户。",
+      "limit": "曾融资 1100 万美元 A 轮，非自筹样本；按席位收费。",
+      "next": "拆水印免费层加 AI 额度双卡点。",
+      "refs": [
+        "photopea"
+      ]
+    },
+    {
+      "id": "crisp",
+      "title": "Crisp · 客服聊天工具",
+      "by": "Crisp",
+      "url": "https://crisp.chat/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "按工作区一口价 45 美元/月起（含席位），自筹盈利、创始人全资，第三方估算 ARR 约 500–1000 万美元。",
+      "limit": "收入为第三方估算；合规与文档深度弱于大厂。",
+      "next": "拆反按席位收费：一口价打大厂定价痛点。",
+      "refs": [
+        "help-scout"
+      ]
+    },
+    {
+      "id": "help-scout",
+      "title": "Help Scout · 共享收件箱",
+      "by": "Help Scout",
+      "url": "https://www.helpscout.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "邮件式客服，25 美元/人/月起，AI 按解决量另收费。2011 年起独立运营，第三方估算 ARR 约 2500–5000 万美元。",
+      "limit": "收入为估算；2025 年定价变动曾引发用户反弹。",
+      "next": "拆简单定位长期守住小团队市场。",
+      "refs": [
+        "crisp"
+      ]
+    },
+    {
+      "id": "umami",
+      "title": "Umami · 开源隐私统计",
+      "by": "Umami Software",
+      "url": "https://umami.is/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "MIT 开源免费自托管，云版免费 10 万事件/月，Pro 20 美元/月 100 万事件。GitHub 约 4 万星，靠开源传播获客。",
+      "limit": "收入未公开；免费自托管分流付费转化。",
+      "next": "拆开源免费加云托管收费的转化漏斗。",
+      "refs": [
+        "plausible",
+        "pirsch"
+      ]
+    },
+    {
+      "id": "pirsch",
+      "title": "Pirsch · 隐私统计",
+      "by": "Emvi Software",
+      "url": "https://pirsch.io/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "德国托管、无 cookie，6 美元/月起（1 万浏览量）、含 50 站点，自筹无投资人。低价打 Plausible/Fathom。",
+      "limit": "收入未公开；自托管仅企业档。",
+      "next": "拆低价加多站点打法切分统计市场。",
+      "refs": [
+        "umami",
+        "plausible"
+      ]
+    },
+    {
+      "id": "fillout",
+      "title": "Fillout · 表单工具",
+      "by": "Fillout",
+      "url": "https://www.fillout.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "免费 1000 回复/月、席位不限，15 美元/月起按回复量收费，深度同步 Notion/Airtable 等数据库。",
+      "limit": "2022 年创立、有种子融资；历史短。",
+      "next": "拆按回复量不按席位收费的团队定价。",
+      "refs": [
+        "tally",
+        "paperform"
+      ]
+    },
+    {
+      "id": "paperform",
+      "title": "Paperform · 表单与收款",
+      "by": "Paperform",
+      "url": "https://paperform.co/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "表单即落地页，带计算、收款、电子签、自动化，Pro 49 美元/月（年付）。2016 年起自筹盈利。",
+      "limit": "收入未公开；同量级价格偏高，靠交易链 justify。",
+      "next": "拆表单往交易链延伸提高客单价。",
+      "refs": [
+        "fillout",
+        "tally"
+      ]
+    },
+    {
+      "id": "mailerlite",
+      "title": "MailerLite · 邮件营销",
+      "by": "Vercom 旗下",
+      "url": "https://www.mailerlite.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "低价邮件营销，免费 250 订阅者，Comfort 12 美元/月起。立陶宛团队自筹起家，2022 年被上市公司收购后独立运营。",
+      "limit": "免费额度已大幅收紧；收入未公开。",
+      "next": "记录免费额度收紧的时点与用户迁移机会。",
+      "refs": [
+        "emailoctopus",
+        "kit"
+      ]
+    },
+    {
+      "id": "emailoctopus",
+      "title": "EmailOctopus · 低价邮件工具",
+      "by": "Three Hearts Digital",
+      "url": "https://emailoctopus.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "免费 2500 订阅者，Pro 9 美元/月起，自筹无投资人、团队约 16 人，官网称 10 万+ 用户发送超 150 亿封。极简功能换低价。",
+      "limit": "收入未公开；功能刻意做减法。",
+      "next": "拆极简加低价加 SES 成本结构的组合。",
+      "refs": [
+        "mailerlite"
+      ]
+    },
+    {
+      "id": "buttondown",
+      "title": "Buttondown · 简报工具",
+      "by": "Justin Duke",
+      "url": "https://buttondown.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "免费 100 订阅者，9 美元/月起按名单收费，付费订阅抽成 0%（功能加购 9 美元/月）。小团队极简定位。",
+      "limit": "收入未公开；免费额度小、功能靠加购。",
+      "next": "拆功能加购式定价与极简品牌。",
+      "refs": [
+        "ghost",
+        "substack"
+      ]
+    },
+    {
+      "id": "framer",
+      "title": "Framer · 网站搭建工具",
+      "by": "Framer",
+      "url": "https://www.framer.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "设计工具式建站，免费档加 Basic 10 美元/月、Pro 30 美元/月（年付），按站点收费、编辑席位另计。AI 生成融入画布。",
+      "limit": "收入未公开；附加项叠加后总价上升快。",
+      "next": "拆免费档带品牌域名到付费绑域名的卡点。",
+      "refs": [
+        "dorik",
+        "carrd"
+      ]
+    },
+    {
+      "id": "dorik",
+      "title": "Dorik · AI 建站工具",
+      "by": "Dorik",
+      "url": "https://dorik.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "AI 生成网站加 CMS 与白标，20.75 美元/月起（年付），另售终身版 249 美元起，面向自由职业者与小代理。",
+      "limit": "收入未公开；终身版对长期收入是双刃剑。",
+      "next": "拆终身版定价对现金流与续费的影响。",
+      "refs": [
+        "framer"
+      ]
+    },
+    {
+      "id": "softr",
+      "title": "Softr · 无代码应用搭建",
+      "by": "Softr",
+      "url": "https://www.softr.io/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "表格变业务应用/客户门户，19 美元/月起（年付）。CEO 自述八位数年收入、盈利、约 50 人、100 万+ 搭建者，无销售团队起家。",
+      "limit": "数字为 CEO 自述未审计；AI 建站竞品挤压。",
+      "next": "拆用量墙（记录/用户/AI 额度）推动升级。",
+      "refs": [
+        "framer"
+      ]
+    },
+    {
+      "id": "resend",
+      "title": "Resend · 邮件 API",
+      "by": "Resend",
+      "url": "https://resend.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "事务邮件 API，免费 3000 封/月，Pro 20 美元/月 5 万封。开发者体验定位切入 SendGrid 市场。",
+      "limit": "收入未公开；邮件送达基础设施成本与信誉门槛高。",
+      "next": "拆开发者体验加免费额度切入成熟市场。",
+      "refs": [
+        "bento"
+      ]
+    },
+    {
+      "id": "screenshotone",
+      "title": "ScreenshotOne · 截图 API",
+      "by": "Dmytro Krasun",
+      "url": "https://screenshotone.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "网页截图 API，免费 100 张/月，17 美元/月起。创始人公开：2025 年过 20 万美元 ARR、400+ 付费客户，单人起步慢复利。",
+      "limit": "数字为创始人自述；单功能 API 易被复制。",
+      "next": "拆小 API 三年慢增长的真实曲线。",
+      "refs": [
+        "bannerbear"
+      ]
+    },
+    {
+      "id": "cal-com",
+      "title": "Cal.com · 预约排期平台",
+      "by": "Cal.com",
+      "url": "https://cal.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "开源起家（约 5 万 GitHub 星），团队版 12 美元/人/月，平台 API 按预约量收费。第三方估算 2026 年 ARR 约 1100 万美元；2026 年商业版转闭源。",
+      "limit": "收入为第三方估算；开源转闭源损耗社区信任。",
+      "next": "拆开源获客到企业收费再到闭源的生命周期。",
+      "refs": [
+        "savvycal"
+      ]
+    },
+    {
+      "id": "savvycal",
+      "title": "SavvyCal · 预约排期工具",
+      "by": "Derrick Reimer",
+      "url": "https://savvycal.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "Calendly 替代，12 美元/人/月起，靠接收方体验差异化。创始人自述 2021 年过 2 万美元 MRR 后未再公开，团队约 4 人。",
+      "limit": "最新收入未公开；有 TinySeed 与天使 backing。",
+      "next": "拆先选市场再写代码、第一天收费的打法。",
+      "refs": [
+        "cal-com"
+      ]
+    },
+    {
+      "id": "typefully",
+      "title": "Typefully · 社交发帖工具",
+      "by": "Typefully",
+      "url": "https://typefully.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "X/LinkedIn 等文本平台写作排期，免费档加 Creator 99 美元/年。创始人自述 2025 年底达 200 万美元 ARR、团队 5 人。",
+      "limit": "数字为创始人自述；依赖平台 API 政策。",
+      "next": "拆单平台工具扩到多文本平台的续命路径。",
+      "refs": [
+        "hypefury"
+      ]
+    },
+    {
+      "id": "hypefury",
+      "title": "Hypefury · 社交增长工具",
+      "by": "Hypefury",
+      "url": "https://hypefury.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "发帖排期加自动引流（autoplug/自动私信），19 美元/月全平台。第三方估算约 72 万美元 ARR；2026 年因 X API 变化调整平台与价格。",
+      "limit": "收入为第三方估算；平台政策风险已实际发生。",
+      "next": "记录平台 API 涨价对工具类产品的冲击样本。",
+      "refs": [
+        "typefully"
+      ]
+    },
+    {
+      "id": "starter-story",
+      "title": "Starter Story · 创业案例站",
+      "by": "Pat Walls",
+      "url": "https://www.starterstory.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "访谈创始人拆小生意收入，靠赞助与广告变现。第三方记录 2022 年约 50 万美元年收入，后被收购。",
+      "limit": "数字为第三方记录且较旧；内容站流量依赖搜索与社区。",
+      "next": "拆案例内容站的赞助变现与被收购退出。",
+      "refs": [
+        "trustmrr"
+      ]
     }
   ],
   "cases": [
@@ -3416,6 +3878,100 @@
       ],
       "test": "把你手头的产品或想法按资产型/信息差型分类，写出预期窗口与第二曲线触发条件。",
       "boundary": "案例均为海外独立开发者样本，国内平台规则与渠道不同，迁移时重新核对。"
+    },
+    {
+      "id": "trend-saturation-analysis",
+      "title": "主动分析：55 个在营产品趋势与未饱和方向",
+      "area": "主动分析",
+      "mark": "radar",
+      "summary": "工作台累计拆解 55 个在营独立站/产品（实站拆解组）后按赛道归类：创作者平台、邮件/简报、隐私统计、免费工具站、表单、建站/无代码、开发者 API、排期、社交工具、收款。结论：通用型赛道已饱和，仍有流量与付费空间的是垂直切口、合规/税务代办、嵌入式传播与 AI 额度型工具。",
+      "evidence": [
+        {
+          "text": "创作者平台最拥挤：Gumroad、Stan、Beacons、Fourthwall、Podia、Payhip、Ko-fi、Buy Me a Coffee 八家同抢一页店铺，竞争点已从功能转到抽成结构（0% 月费 vs 5–10% 抽成），新入局者只能靠垂直人群或分发渠道切入。",
+          "refs": [
+            "gumroad",
+            "stan-store",
+            "beacons",
+            "payhip"
+          ]
+        },
+        {
+          "text": "邮件/简报仍在扩容但分层明显：Kit、beehiiv、Substack、Ghost、Buttondown、MailerLite、EmailOctopus、Bento 八家并存，靠免费额度上限与抽成 0% 互相卡位；名单资产可迁移，平台靠分发（Substack 推荐、beehiiv 广告网络）留人。",
+          "refs": [
+            "kit",
+            "beehiiv",
+            "substack",
+            "buttondown"
+          ]
+        },
+        {
+          "text": "隐私统计是小而稳的红海：Plausible、Fathom、Simple Analytics、Umami、Pirsch、DataFast 六家，价格被压到 6–20 美元/月，开源免费自托管封顶定价；差异化只剩收入归因（DataFast）与透明品牌（Simple Analytics）。",
+          "refs": [
+            "plausible",
+            "umami",
+            "pirsch",
+            "datafast"
+          ]
+        },
+        {
+          "text": "免费工具站流量最大但最难复制：iLovePDF、Smallpdf、TinyPNG、Photopea、CloudConvert、remove.bg 靠多年 SEO 积累与工具矩阵，单工具新站很难拿到搜索流量；API 化（TinyPNG、CloudConvert、remove.bg）是第二收入线。",
+          "refs": [
+            "ilovepdf",
+            "smallpdf",
+            "tinypng",
+            "cloudconvert"
+          ]
+        },
+        {
+          "text": "收款/MoR 出现窗口：Lemon Squeezy 被 Stripe 收购后宣布 2027 年关闭，存量卖家被迫迁移，Polar 等开源 MoR 承接；代缴全球 VAT/销售税是明确付费点，费率带 3.4–5%+固定费。",
+          "refs": [
+            "lemon-squeezy",
+            "polar"
+          ]
+        },
+        {
+          "text": "嵌入式传播类仍有空间：Senja、Testimonial.to、Tally、Typefully、Hypefury 的产物出现在客户页面/表单/帖子里自带获客，获客成本低；但依赖宿主平台政策（Hypefury 因 X API 变化被迫改版）。",
+          "refs": [
+            "senja",
+            "testimonial-to",
+            "tally",
+            "hypefury"
+          ]
+        },
+        {
+          "text": "开发者小 API 慢复利：ScreenshotOne、Bannerbear、ScrapingBee、Resend、DataFast 都从单功能 API 起步，靠文档与 SEO 教程获客，2–4 年到 20 万–500 万美元 ARR；用量计价加免费额度是标准结构。",
+          "refs": [
+            "screenshotone",
+            "bannerbear",
+            "scrapingbee",
+            "resend"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "未饱和方向一：垂直人群的创作者工具",
+          "detail": "通用链接页/店铺已饱和，但某一类创作者（如播客、教练、独立开发者）的专用店铺加分发仍可切入，参考 Stan 打课程咨询、Polar 打开发者。"
+        },
+        {
+          "title": "未饱和方向二：合规与税务代办",
+          "detail": "MoR 代缴 VAT、隐私合规、发票与授权码这类脏活有明确付费意愿，Lemon Squeezy 关闭留下的迁移用户是现成需求。"
+        },
+        {
+          "title": "未饱和方向三：嵌入客户产物的组件",
+          "detail": "评价墙、表单、徽章、预约链接等嵌入式组件自带传播，获客成本最低；选宿主时避开单一平台政策风险。"
+        },
+        {
+          "title": "未饱和方向四：AI 额度型单功能工具",
+          "detail": "抠图、字幕、截图、生成类单功能加额度包仍在增长，关键是免费预览卡点与单位成本控制，参考 remove.bg 与 Kapwing。"
+        },
+        {
+          "title": "避开的饱和区",
+          "detail": "通用建站、通用表单、通用隐私统计、通用 PDF 工具已被低价与开源封顶，新入局需有分发渠道或垂直场景，否则获客成本过高。"
+        }
+      ],
+      "test": "从四个未饱和方向各选一个最小切口，写清目标人群、免费卡点、定价档与获客渠道，用一周做落地页加等待名单测真实点击与留资，再决定是否开发。",
+      "boundary": "样本为工作台主动挑选的在营产品，存在幸存者偏差；收入多为创始人自述或第三方估算，赛道饱和判断基于样本内竞争密度与价格带，不是市场规模测算。"
     }
   ]
 }
