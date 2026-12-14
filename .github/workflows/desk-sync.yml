@@ -57,6 +57,16 @@ jobs:
             if [ "$status" -ne 2 ]; then exit "$status"; fi
           fi
 
+      - name: Restore income retry state
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ${{ runner.temp }}/desk-income-state/income-collection-state.json
+            ${{ runner.temp }}/desk-income-state/pending-income-monitor.json
+          key: desk-income-retry-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: desk-income-retry-v1-
+
       - name: Fetch and relay verified public snapshots
         id: relay
         continue-on-error: true
@@ -66,7 +76,19 @@ jobs:
           DESK_SYNC_KEY: ${{ secrets.DESK_SYNC_KEY }}
           DESK_MONITOR_PUBLIC_KEY: ${{ vars.DESK_MONITOR_PUBLIC_KEY }}
           DESK_RELAY_DIRECTION: ${{ inputs.direction || 'both' }}
+          DESK_INCOME_STATE_DIR: ${{ runner.temp }}/desk-income-state
+          DESK_INCOME_PIPELINE_INTAKE: ${{ vars.DESK_INCOME_PIPELINE_INTAKE }}
         run: node scripts/relay-sync.mjs "$DESK_RELAY_DIR" "$DESK_RELAY_DIRECTION"
+
+      - name: Save income retry state
+        if: always() && steps.relay.outcome != 'skipped'
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ${{ runner.temp }}/desk-income-state/income-collection-state.json
+            ${{ runner.temp }}/desk-income-state/pending-income-monitor.json
+          key: desk-income-retry-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Publish successful updates to desk-sync
         env:

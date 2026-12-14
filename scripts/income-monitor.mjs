@@ -1,7 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import {
+  assertPrivateIncomeDir, canonicalIncomeUrl, IncomeCollectionError, incomeHost, incomeRetryAt,
+  incomeSourceState, maxIncomeCaptureBytes, newIncomeState, observeIncomePage, readIncomeState, recordIncomeFailure,
+  retryAfterAt, saveIncomeState, writeIncomeIntake,
+} from './income-collection-state.mjs';
 
 const catalogPath = new URL('../public/income-sources.json', import.meta.url);
 const timeoutMs = 6000;
@@ -149,17 +154,21 @@ export function extractIncomeEvidence(platform, html, now = new Date()) {
   return { evidence, ...(evidence.length ? pageDates(html, now) : { publishedAt: null, sourceUpdatedAt: null }) };
 }
 
-function officialHost(url) {
-  return url.hostname.toLowerCase().replace(/^www\./, '');
+function httpFailure(response, now) {
+  const status = response.status;
+  const retryAt = retryAfterAt(response.headers.get('retry-after'), now);
+  if (status === 429) return new IncomeCollectionError('rate-limited', '官方页面限流（HTTP 429）', retryAt || now + 5 * 60_000);
+  if (status === 408 || status >= 500) return new IncomeCollectionError('temporary', `官方页面暂时不可用（HTTP ${status}）`, retryAt);
+  if (status === 401) return new IncomeCollectionError('auth', '官方页面需要登录（HTTP 401）');
+  if (status === 403) return new IncomeCollectionError('forbidden', '官方页面限制访问（HTTP 403）');
+  if (status === 404) return new IncomeCollectionError('missing', '暂未找到官方页面（HTTP 404）');
+  if (status === 410) return new IncomeCollectionError('gone', '官方页面已移除（HTTP 410）');
+  return new IncomeCollectionError('request', `官方页面返回 HTTP ${status}`);
 }
 
-async function readPublicPage(url, fetchImpl, signal) {
-  let target = new URL(url);
-  const host = officialHost(target);
-  if (target.protocol !== 'https:' || target.username || target.password || target.port) {
-    throw new Error('规则来源不是有效的 HTTPS 页面');
-  }
-  for (let redirectCount = 0; redirectCount <= 2; redirectCount++) {
+async function fetchPublicPage(target, fetchImpl, now, limitHost) {
+  const signal = AbortSignal.timeout(timeoutMs);
+  try {
     const response = await fetchImpl(target.href, {
       signal,
       redirect: 'manual',
@@ -172,26 +181,22 @@ async function readPublicPage(url, fetchImpl, signal) {
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       await response.body?.cancel();
       const location = response.headers.get('location');
-      if (!location) throw new Error('页面重定向缺少目标');
-      target = new URL(location, target);
-      if (target.protocol !== 'https:' || officialHost(target) !== host ||
-        target.username || target.password || target.port) {
-        throw new Error('页面跳转到其他站点，请在官网手动核对');
-      }
-      continue;
+      if (!location) throw new IncomeCollectionError('redirect', '页面重定向缺少目标');
+      return { location };
     }
     if (!response.ok) {
       await response.body?.cancel();
-      throw new Error('官方页面返回 HTTP ' + response.status);
+      const failure = httpFailure(response, now);
+      if (failure.resumeAt) limitHost(failure.resumeAt);
+      throw failure;
     }
     const contentType = response.headers.get('content-type') ?? '';
     if (!/^(text\/html|application\/xhtml\+xml|text\/plain)(?:;|$)/i.test(contentType) ||
       Number(response.headers.get('content-length')) > maxHtmlBytes || !response.body) {
       await response.body?.cancel();
-      throw new Error('页面格式不可读或超出大小限制');
+      throw new IncomeCollectionError('unreadable', '页面格式不可读或超出大小限制');
     }
     const reader = response.body.getReader();
-    const decoder = new TextDecoder('utf-8');
     const chunks = [];
     let bytes = 0;
     try {
@@ -201,24 +206,60 @@ async function readPublicPage(url, fetchImpl, signal) {
         bytes += value.byteLength;
         if (bytes > maxHtmlBytes) {
           await reader.cancel();
-          throw new Error('页面超出大小限制');
+          throw new IncomeCollectionError('unreadable', '页面超出大小限制');
         }
-        chunks.push(decoder.decode(value, { stream: true }));
+        chunks.push(value);
       }
-      chunks.push(decoder.decode());
-      return chunks.join('');
+      return { body: Buffer.concat(chunks, bytes) };
     } finally {
       reader.releaseLock();
     }
+  } catch (error) {
+    if (error instanceof IncomeCollectionError) throw error;
+    if (signal.aborted) throw new IncomeCollectionError('temporary', '官方页面请求超时');
+    throw new IncomeCollectionError('temporary', '连接失败或响应不可读');
   }
-  throw new Error('页面重定向次数过多');
+}
+
+function createPageReader(fetchImpl, state, now) {
+  const requests = new Map();
+  const hosts = new Map();
+  function request(target) {
+    if (requests.has(target.href)) return requests.get(target.href);
+    const host = incomeHost(target);
+    const active = (hosts.get(host) ?? Promise.resolve()).then(() => {
+      const pausedUntil = state.hosts[host] ?? 0;
+      if (pausedUntil > now) throw new IncomeCollectionError('host-pause', '同站点暂缓采集', pausedUntil);
+      const limitHost = until => { state.hosts[host] = Math.max(state.hosts[host] ?? 0, until); };
+      return fetchPublicPage(target, fetchImpl, now, limitHost);
+    });
+    requests.set(target.href, active);
+    hosts.set(host, active.catch(() => {}));
+    return active;
+  }
+
+  return async function readPage(url) {
+    let target = url;
+    const host = incomeHost(target);
+    for (let redirectCount = 0; redirectCount <= 2; redirectCount++) {
+      const page = await request(target);
+      if (!page.location) return { target, body: page.body };
+      try {
+        target = canonicalIncomeUrl(new URL(page.location, target));
+      } catch {
+        throw new IncomeCollectionError('redirect', '页面跳转到不可采集的地址');
+      }
+      if (incomeHost(target) !== host) throw new IncomeCollectionError('redirect', '页面跳转到其他站点');
+    }
+    throw new IncomeCollectionError('redirect', '页面重定向次数过多');
+  };
 }
 
 function previousSuccess(old, platform, checkedAt) {
   const lastSuccessAt = isoDate(old?.lastSuccessAt, Date.parse(checkedAt));
   if (!lastSuccessAt || !Array.isArray(old.evidence)) return null;
   const evidence = old.evidence.filter(item => item && ['rules', 'pricing'].includes(item.type) &&
-    item.url === platform.evidenceUrl && typeof item.text === 'string' &&
+    sameIncomePage(item.url, platform.evidenceUrl) && typeof item.text === 'string' &&
     item.text.trim() && item.text.length <= excerptLimit).slice(0, evidenceLimit)
     .map(({ type, text, url }) => ({ type, text, url }));
   if (!evidence.length) return null;
@@ -230,49 +271,101 @@ function previousSuccess(old, platform, checkedAt) {
   };
 }
 
-async function collectSource(platform, old, now, checkedAt, fetchImpl) {
+function sameIncomePage(first, second) {
+  if (typeof first !== 'string') return false;
+  try { return canonicalIncomeUrl(first).href === canonicalIncomeUrl(second).href; }
+  catch { return false; }
+}
+
+function failedSource(platform, old, checkedAt, reason) {
+  const oldResult = previousSuccess(old, platform, checkedAt);
+  return {
+    id: platform.id, status: oldResult ? 'stale' : 'error', checkedAt,
+    ...(oldResult ?? { lastSuccessAt: null, publishedAt: null, sourceUpdatedAt: null, evidence: [] }),
+    message: reason + (oldResult ? '，保留上次成功证据。' : '，请查看官方入口。'),
+  };
+}
+
+async function collectSource(platform, old, context) {
   if (platform.access === 'manual') return {
     id: platform.id, status: 'manual', checkedAt: null, lastSuccessAt: null,
     publishedAt: null, sourceUpdatedAt: null, evidence: [], message: platform.note,
   };
-  const signal = AbortSignal.timeout(timeoutMs);
+  const { now, checkedAt, state, readPage, retryOnly, random, snapshotDir, captures } = context;
+  const currentTime = now.getTime();
+  let target;
   try {
-    const html = await readPublicPage(platform.evidenceUrl, fetchImpl, signal);
-    const { evidence, publishedAt, sourceUpdatedAt } = extractIncomeEvidence(platform, html, now);
-    if (!evidence.length) throw new Error('未识别到已配置的规则或费用证据');
-    return {
-      id: platform.id, status: 'ok', checkedAt, lastSuccessAt: checkedAt,
-      publishedAt, sourceUpdatedAt, evidence, message: '',
-    };
+    target = canonicalIncomeUrl(platform.evidenceUrl);
   } catch (error) {
-    const oldResult = previousSuccess(old, platform, checkedAt);
-    const reason = signal.aborted ? '官方页面请求超时'
-      : error instanceof TypeError ? '连接失败或响应不可读'
-      : error.message.slice(0, 120);
-    return {
-      id: platform.id, status: oldResult ? 'stale' : 'error', checkedAt,
-      ...(oldResult ?? { lastSuccessAt: null, publishedAt: null, sourceUpdatedAt: null, evidence: [] }),
-      message: reason + (oldResult ? '，保留上次成功证据。' : '，请查看官方入口。'),
-    };
+    return failedSource(platform, old, checkedAt, '规则来源不是可采集的 HTTPS 官网地址');
   }
+  const source = incomeSourceState(state, platform.id, target);
+  const retryAt = incomeRetryAt(state, source, currentTime);
+  if (source.blocked || retryAt > currentTime || (retryOnly && source.nextAttemptAt == null)) {
+    if (retryAt > currentTime && source.nextAttemptAt == null && !source.blocked && !retryOnly) {
+      state.sources[platform.id] = recordIncomeFailure(source,
+        new IncomeCollectionError('host-pause', '同站点暂缓采集', retryAt), currentTime, random);
+      return failedSource(platform, old, checkedAt, '同站点暂缓采集');
+    }
+    if (source.reason && (source.blocked || source.nextAttemptAt != null) && old?.status === 'ok' &&
+      source.failedAt >= Date.parse(old.checkedAt)) {
+      return failedSource(platform, old, new Date(source.failedAt).toISOString(), source.reason);
+    }
+    return old ?? failedSource(platform, old, checkedAt, source.reason ?? '等待下次采集');
+  }
+
+  let page;
+  try {
+    page = await readPage(target);
+  } catch (error) {
+    state.sources[platform.id] = recordIncomeFailure(source, error, currentTime, random);
+    return failedSource(platform, old, checkedAt, error.message);
+  }
+
+  const observation = await observeIncomePage(snapshotDir, source, page.body, currentTime);
+  const observed = { url: source.url, ...observation };
+  const html = new TextDecoder().decode(page.body);
+  if (captures && !captures.has(page.target.href)) {
+    const visibleText = plainText(html);
+    if (visibleText && Buffer.byteLength(visibleText) <= maxIncomeCaptureBytes) {
+      captures.set(page.target.href, { url: page.target.href, channel: 'income-platform-monitor',
+        language: platform.market === '国内' ? 'zh' : 'en', capturedAt: checkedAt, body: visibleText, kind: 'reference' });
+    }
+  }
+  const { evidence, publishedAt, sourceUpdatedAt } = extractIncomeEvidence(platform, html, now);
+  if (!evidence.length) {
+    state.sources[platform.id] = recordIncomeFailure(observed,
+      new IncomeCollectionError('evidence-gap', '页面已抓取，尚未识别到规则或费用证据'), currentTime, random);
+    return failedSource(platform, old, checkedAt, state.sources[platform.id].reason);
+  }
+  state.sources[platform.id] = observed;
+  return { id: platform.id, status: 'ok', checkedAt, lastSuccessAt: checkedAt, publishedAt, sourceUpdatedAt, evidence, message: '' };
 }
 
-export async function collectIncomeMonitor({ previous = {}, now = new Date(), fetchImpl = fetch, catalog } = {}) {
+export async function collectIncomeMonitor({ previous = {}, now = new Date(), fetchImpl = fetch, catalog,
+  state = newIncomeState(), snapshotDir, retryOnly = false, random = Math.random, captures } = {}) {
   const { platforms, version } = catalog ?? JSON.parse(await readFile(catalogPath, 'utf8'));
   if (version !== 1 || !Array.isArray(platforms) || !platforms.length ||
     new Set(platforms.map(platform => platform.id)).size !== platforms.length ||
-    platforms.some(platform => !['automatic', 'manual'].includes(platform.access) ||
+    platforms.some(platform => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(platform.id) ||
+      !['automatic', 'manual'].includes(platform.access) ||
       (platform.access === 'automatic' && !Object.hasOwn(evidencePatterns, platform.id)))) {
     throw new Error('收入平台目录格式不正确或缺少采集规则');
   }
   const checkedAt = now.toISOString();
+  const readPage = createPageReader(fetchImpl, state, now.getTime());
+  const automaticIds = new Set(platforms.filter(platform => platform.access === 'automatic').map(platform => platform.id));
+  for (const id of Object.keys(state.sources)) if (!automaticIds.has(id)) delete state.sources[id];
+  for (const [host, retryAt] of Object.entries(state.hosts)) if (retryAt <= now.getTime()) delete state.hosts[host];
   const previousById = new Map((previous.sources ?? []).map(source => [source.id, source]));
+  const context = { now, checkedAt, state, readPage, retryOnly, random, snapshotDir, captures };
   const sources = [];
   for (let offset = 0; offset < platforms.length; offset += parallelRequests) {
     const batch = platforms.slice(offset, offset + parallelRequests);
     sources.push(...await Promise.all(batch.map(platform =>
-      collectSource(platform, previousById.get(platform.id), now, checkedAt, fetchImpl))));
+      collectSource(platform, previousById.get(platform.id), context))));
   }
+  if (!retryOnly) state.lastFullScanAt = now.getTime();
   return { version: 1, checkedAt, sources };
 }
 
@@ -306,13 +399,26 @@ export async function writeIncomeMonitorCache(path, value) {
 
 async function main() {
   if (process.argv.length !== 3) throw new Error('Usage: node scripts/income-monitor.mjs <relay-dir>');
-  const path = resolve(process.argv[2], 'income-monitor.json');
-  const snapshot = await collectIncomeMonitor({ previous: await readIncomeMonitorCache(path) });
+  const output = resolve(process.argv[2]);
+  const path = resolve(output, 'income-monitor.json');
+  const snapshotDir = process.env.DESK_INCOME_SNAPSHOT_DIR;
+  const stateDir = process.env.DESK_INCOME_STATE_DIR || snapshotDir;
+  const intakeDir = process.env.DESK_INCOME_INTAKE_DIR;
+  for (const directory of [stateDir, snapshotDir, intakeDir]) {
+    assertPrivateIncomeDir(directory, output);
+    assertPrivateIncomeDir(directory, fileURLToPath(new URL('../public/', import.meta.url)));
+  }
+  const state = await readIncomeState(stateDir);
+  const captures = intakeDir ? new Map() : undefined;
+  const snapshot = await collectIncomeMonitor({ previous: await readIncomeMonitorCache(path), state, snapshotDir,
+    retryOnly: process.env.DESK_INCOME_RETRY_ONLY === '1', captures });
   await writeIncomeMonitorCache(path, snapshot);
+  if (captures) await writeIncomeIntake(intakeDir, [...captures.values()]);
+  if (stateDir) await saveIncomeState(stateDir, state);
   const counts = Object.fromEntries(['ok', 'stale', 'error', 'manual'].map(status =>
     [status, snapshot.sources.filter(source => source.status === status).length]));
   console.log('Income monitor:', JSON.stringify(counts));
-  if (!counts.ok) process.exitCode = 1;
+  if (!counts.ok && !counts.stale) process.exitCode = 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) await main();

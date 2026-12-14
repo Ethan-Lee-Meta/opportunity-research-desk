@@ -1,9 +1,14 @@
 import { execFile } from 'node:child_process';
 import { createHash, createPublicKey, randomUUID, verify } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
+import {
+  assertPrivateIncomeDir, hasDueIncomeRetry, incomeIntakeFile, maxIncomeCaptureBytes,
+  pendingIncomeFile, readIncomeState,
+} from './income-collection-state.mjs';
 
 const publicMonitorUrl = 'http://47.120.61.170/api/monitor';
 const maxSiteBytes = 16 * 1024 * 1024;
@@ -176,10 +181,43 @@ async function replace(path, body) {
   } finally { await rm(temp, { force: true }); }
 }
 
-async function runIncomeCollector(directory) {
+async function runIncomeCollector(directory, { stateDir, snapshotDir, intakeDir, retryOnly = false } = {}) {
   const script = fileURLToPath(new URL('./income-monitor.mjs', import.meta.url));
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => /^(path|systemroot|ssl_cert_file|ssl_cert_dir|node_extra_ca_certs)$/i.test(key)));
+  if (stateDir) env.DESK_INCOME_STATE_DIR = resolve(stateDir);
+  if (snapshotDir) env.DESK_INCOME_SNAPSHOT_DIR = resolve(snapshotDir);
+  if (retryOnly) env.DESK_INCOME_RETRY_ONLY = '1';
+  if (intakeDir) env.DESK_INCOME_INTAKE_DIR = resolve(intakeDir);
   await execute(process.execPath, [script, directory], { env, timeout: 130_000, maxBuffer: 64 * 1024, windowsHide: true });
+}
+
+async function readIncomeCaptures(directory) {
+  const body = await previous(join(directory, incomeIntakeFile));
+  if (!body) return [];
+  assert(body.length <= 8 * 1024 * 1024, 'Income capture: staging file is oversized');
+  const captures = parse(body, 'Income capture');
+  assert(Array.isArray(captures) && captures.length <= 64 && captures.every(capture => object(capture) &&
+    publicUrl(capture.url) && capture.channel === 'income-platform-monitor' && ['en', 'zh'].includes(capture.language) &&
+    capture.kind === 'reference' && date(capture.capturedAt) && typeof capture.body === 'string' &&
+    Buffer.byteLength(capture.body) <= maxIncomeCaptureBytes), 'Income capture: invalid staged records');
+  return captures;
+}
+
+function incomeCaptureRequests(captures) {
+  const bodies = [];
+  let current = [];
+  for (const capture of captures) {
+    const next = [...current, capture];
+    if (Buffer.byteLength(JSON.stringify({ captures: next })) > 1024 * 1024) {
+      assert(current.length > 0, 'Income capture: one record cannot fit the intake request');
+      bodies.push(JSON.stringify({ captures: current }));
+      current = [capture];
+      assert(Buffer.byteLength(JSON.stringify({ captures: current })) <= 1024 * 1024,
+        'Income capture: one record cannot fit the intake request');
+    } else current = next;
+  }
+  if (current.length) bodies.push(JSON.stringify({ captures: current }));
+  return bodies;
 }
 
 function incomeTime(snapshot, now, label) {
@@ -199,6 +237,9 @@ export async function relay({ out, mode = 'both', env = process.env, fetchImpl =
   const origin = siteOrigin(env.DESK_SITES_ORIGIN);
   const headers = { ...credentialHeaders(env), accept: 'application/json' };
   await mkdir(out, { recursive: true });
+  const pipelineEnabled = env.DESK_INCOME_PIPELINE_INTAKE === '1';
+  let captures = [];
+  let captureFailure;
 
   async function syncSite(expectedIncomeAt) {
     const path = join(out, 'site-export.json');
@@ -245,26 +286,56 @@ export async function relay({ out, mode = 'both', env = process.env, fetchImpl =
 
   async function syncIncome() {
     const path = join(out, incomeFile);
+    const snapshotDir = env.DESK_INCOME_SNAPSHOT_DIR;
+    const stateDir = env.DESK_INCOME_STATE_DIR || snapshotDir;
+    assertPrivateIncomeDir(stateDir, out);
+    assertPrivateIncomeDir(snapshotDir, out);
     const old = await previous(path);
     const prior = old && incomeTime(old, now, 'Previous income snapshot');
+    const pendingPath = stateDir && join(stateDir, pendingIncomeFile);
+    const pending = pendingPath ? await previous(pendingPath) : null;
+    const pendingDate = pending && incomeTime(pending, now, 'Pending income snapshot');
+    // Acknowledgement can precede a failed branch push. Clear pending only once
+    // the next relay checkout already contains this publication or a newer one.
+    const canReplay = pendingDate && (!prior || pendingDate.time > prior.time);
+    if (pending && !canReplay) await rm(pendingPath, { force: true });
+    const state = await readIncomeState(stateDir);
+    const fullDue = !prior || mode === 'income' || now - (state.lastFullScanAt ?? prior.time) >= incomeIntervalMs;
+    const retryDue = hasDueIncomeRetry(state, now);
     let snapshot = old;
-    if (!prior || mode === 'income' || now - prior.time >= incomeIntervalMs) {
+    if (canReplay) snapshot = pending;
+    else if (fullDue || retryDue) {
       // The collector can read the last acknowledged cache, but it cannot replace it.
       const staging = await mkdtemp(join(resolve(out), '.income-'));
+      let intakeDir;
       try {
+        if (pipelineEnabled) intakeDir = await mkdtemp(join(tmpdir(), 'desk-income-intake-'));
         const stagingFile = join(staging, incomeFile);
         if (old) await writeFile(stagingFile, old, { flag: 'wx', mode: 0o600 });
-        try { await collectIncome(staging); }
-        catch { throw new RelayError('Income sources: collection failed; previous snapshot retained'); }
+        let collectionFailed = false;
+        try { await collectIncome(staging, { stateDir, snapshotDir, intakeDir, retryOnly: !fullDue }); }
+        catch { collectionFailed = true; }
+        if (intakeDir) {
+          try { captures = await readIncomeCaptures(intakeDir); }
+          catch (error) { captureFailure = error; }
+        }
+        if (collectionFailed) throw new RelayError('Income sources: collection failed; previous snapshot retained');
         snapshot = await previous(stagingFile);
         assert(snapshot, 'Income sources: collector did not produce a snapshot');
-      } finally { await rm(staging, { recursive: true, force: true }); }
+      } finally {
+        await rm(staging, { recursive: true, force: true });
+        if (intakeDir) await rm(intakeDir, { recursive: true, force: true });
+      }
     }
 
     const { checkedAt, time } = incomeTime(snapshot, now, 'Income sources');
     const unchanged = old?.equals(snapshot);
     assert(!prior || time > prior.time || unchanged, 'Income sources: snapshot is older than or conflicts with the last delivered one');
     assertNoCredentials(snapshot, env);
+    if (pendingPath && !unchanged && !canReplay) {
+      await mkdir(stateDir, { recursive: true, mode: 0o700 });
+      await replace(pendingPath, snapshot);
+    }
 
     // Replaying the same acknowledged snapshot also repairs a lost publication.
     const acknowledgement = await request(fetchImpl, `${origin}/api/sync/income-monitor`, {
@@ -288,6 +359,23 @@ export async function relay({ out, mode = 'both', env = process.env, fetchImpl =
   }]);
   if (mode === 'both' || mode === 'monitor') jobs.push(['ECS → Site → GitHub', syncMonitor]);
   if (income) jobs.push(['Income sources → Site → GitHub', async () => (await income).status]);
+  if (income && pipelineEnabled) jobs.push(['Income references → Site pipeline', async () => {
+    await income.catch(() => null);
+    try {
+      if (captureFailure) throw captureFailure;
+      for (const body of incomeCaptureRequests(captures)) {
+        assertNoCredentials(body, env);
+        const response = await request(fetchImpl, `${origin}/api/research-pipeline/intake`, {
+          method: 'POST', headers: { ...headers, 'content-type': 'application/json' }, body,
+        }, 'Site income capture intake');
+        await response.body?.cancel();
+      }
+    } finally {
+      const response = await request(fetchImpl, `${origin}/api/research-pipeline/tick`, { method: 'POST', headers }, 'Site research pipeline tick');
+      await response.body?.cancel();
+    }
+    return captures.length ? 'submitted and ticked' : 'ticked';
+  }]);
   const results = await Promise.allSettled(jobs.map(([, sync]) => sync()));
   return results.map((result, index) => ({ label: jobs[index][0],
     ...(result.status === 'fulfilled' ? { status: result.value } : {
