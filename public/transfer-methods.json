@@ -2105,6 +2105,67 @@
         "anthropics-skills"
       ],
       "tier": "官方规范"
+    },
+    {
+      "id": "carrd",
+      "title": "Carrd · 一页站建站工具",
+      "by": "AJ · 独立站",
+      "url": "https://carrd.co/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "只做一页站：免费 3 站带品牌标，Pro 9–49 美元/年。2016 年单人上线，创始人自述 2021 年过 100 万美元 ARR、团队 2 人、零广告投放；免费站自带 Made with Carrd 链接形成自传播。",
+      "limit": "收入为创始人自述，2021 年后无更新的规模数字；功能刻意受限，多页与电商需求不适用。",
+      "next": "拆它的免费层传播设计：免费产物自带品牌位，是零广告获客的核心。",
+      "refs": [
+        "unicorn-platform"
+      ]
+    },
+    {
+      "id": "plausible",
+      "title": "Plausible · 开源隐私统计 SaaS",
+      "by": "Plausible Insights · 独立站",
+      "url": "https://plausible.io/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "无 cookie 的网站统计，9–19 美元/月按浏览量计价；开源 AGPL 自托管版免费，云托管收费。2019 年收费，2022 年自述过 100 万美元 ARR，无投资人、称从未投广告，靠内容与口碑增长。",
+      "limit": "当前收入未公开，最新确切数字是 2022 年；免费自托管版缺漏斗等云功能。",
+      "next": "拆开源免费版与云收费版的功能切分：信任层免费、便利层收费。",
+      "refs": [
+        "carrd"
+      ]
+    },
+    {
+      "id": "unicorn-platform",
+      "title": "Unicorn Platform · 落地页建站与退出",
+      "by": "Alexander Isora · 产品",
+      "url": "https://unicornplatform.com/",
+      "group": "产品拆解",
+      "access": "公开页面",
+      "tier": "第三方报道",
+      "note": "2018 年约 2000 美元积蓄起步，Product Hunt 冷启动得 500 美元 MRR 加 1 万美元终身版销售；2022 年以约 1.6 万美元 MRR、1000 名付费客户被收购，作价 80 万美元（一半现金一半股票），约 4 倍年收入。现定价 9–250 美元/月按发布站点数计。",
+      "limit": "收购数字为第三方报道；现运营方与定价已变化，历史打法不等于当前状态。",
+      "next": "拆微型 SaaS 退出定价：年收入倍数、现金与股票结构、买家类型。",
+      "refs": [
+        "carrd"
+      ]
+    },
+    {
+      "id": "obra-superpowers",
+      "title": "obra/superpowers · Agent 开发方法论技能库",
+      "by": "Jesse Vincent · GitHub",
+      "url": "https://github.com/obra/superpowers",
+      "group": "技能做法",
+      "access": "仓库可读",
+      "tier": "官方仓库",
+      "note": "把头脑风暴、写计划、TDD、系统化调试、完成前验证做成可组合技能，自动触发；同一套技能可装进 Claude Code、Codex、Cursor 等多个 Agent，MIT 许可证。示范了技能包从单点工具升级为完整工作流的方法。",
+      "limit": "强流程约束会增加 token 与步骤成本，小任务可能过重；各 Agent 支持程度不一。",
+      "next": "拆它的技能触发与编排方式，把自己的业务流程做成成套技能而非单个提示词。",
+      "refs": [
+        "anthropics-skills",
+        "agentskills-io"
+      ]
     }
   ],
   "cases": [
