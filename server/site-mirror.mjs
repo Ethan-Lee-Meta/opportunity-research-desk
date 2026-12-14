@@ -40,11 +40,14 @@ export function serveSiteMirror(req, res, url, mirror) {
     res.end(JSON.stringify(body));
     return true;
   }
-  if (!Object.hasOwn(mirror.assets, path)) {
-    if (path.startsWith('/api/') || path === '/mcp') return false;
-    res.writeHead(404, { 'cache-control': 'no-store' }).end();
-    return true;
-  }
+  // The synchronized Site snapshot only carries a subset of the Site's
+  // assets: its index.html references stylesheets and scripts that are not
+  // in the export, so serving the snapshot's pages breaks the public site.
+  // Serve only the snapshot's data files (which are a superset of the
+  // repository's) and let the built worker serve pages, styles and scripts.
+  const mirrorData = path === '/transfer-methods.json' || path === '/income-evidence.json' ||
+    path === '/income-monitor.json' || /^\/income-case-[a-z0-9-]+\.json$/.test(path);
+  if (!mirrorData || !Object.hasOwn(mirror.assets, path)) return false;
   const asset = mirror.assets[path];
   const body = Buffer.from(asset.data, asset.binary ? 'base64' : 'utf8');
   res.writeHead(200, { 'content-type': asset.type, 'x-content-type-options': 'nosniff',
