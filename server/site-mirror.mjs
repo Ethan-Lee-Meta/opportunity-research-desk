@@ -45,7 +45,7 @@ export function serveSiteMirror(req, res, url, mirror) {
   // in the export, so serving the snapshot's pages breaks the public site.
   // Serve only the snapshot's data files (which are a superset of the
   // repository's) and let the built worker serve pages, styles and scripts.
-  const mirrorData = path === '/transfer-methods.json' || path === '/income-evidence.json' ||
+  const mirrorData = path === '/income-evidence.json' ||
     path === '/income-monitor.json' || /^\/income-case-[a-z0-9-]+\.json$/.test(path);
   if (!mirrorData || !Object.hasOwn(mirror.assets, path)) return false;
   const asset = mirror.assets[path];
