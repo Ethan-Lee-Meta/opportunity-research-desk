@@ -46,6 +46,7 @@
       "sources":[{"label":"Amazon Associates 官方费率说明","url":"https://affiliate-program.amazon.com/help/operating/schedule"}],"human":"/#coverage"
     },
     {"id":"overseas-directory-outreach","type":"method","status":"source-reviewed","title":"海外获客先查名录与进口记录","summary":"黄页加 B2B 名录拉名单，提单核对真实采购，再写开发信。","useWhen":"外贸、跨境服务或 SaaS 出海找客户。","next":"选一国一行业拉 30 家核对联系方式。","check":"10 封开发信回复率，非名单数量。","sources":[{"label":"方法拆解","url":"/transfer-methods.json"}],"human":"/#methods"},
-    {"id":"viral-topic-data-check","type":"method","status":"source-reviewed","title":"用数据拆爆款选题","summary":"免费接口拆对标中位数与评论需求，选题带数据依据。","useWhen":"AI 视频、工具教程账号定选题。","next":"免费三平台拆一个对标账号出 10 个选题。","check":"发布 3 条与对标中位数对照。","sources":[{"label":"方法拆解","url":"/transfer-methods.json"}],"human":"/#methods"}
+    {"id":"viral-topic-data-check","type":"method","status":"source-reviewed","title":"用数据拆爆款选题","summary":"免费接口拆对标中位数与评论需求，选题带数据依据。","useWhen":"AI 视频、工具教程账号定选题。","next":"免费三平台拆一个对标账号出 10 个选题。","check":"发布 3 条与对标中位数对照。","sources":[{"label":"方法拆解","url":"/transfer-methods.json"}],"human":"/#methods"},
+    {"id":"indie-site-teardown","type":"method","status":"source-reviewed","title":"主动拆正在运行的独立站","summary":"查实站定价、成本与收入证据等级，再决定是否跟进。","useWhen":"选方向或定价前做竞品实拆。","next":"拆 3 个同类实站写一页对照表。","check":"证据分自述与支付核验两档。","sources":[{"label":"方法拆解","url":"/transfer-methods.json"}],"human":"/#methods"}
   ]
 }

@@ -91,7 +91,7 @@ let assetQuery = '',assetPage = 0,assetIndexState = 'idle';
 const assetCatalog = [...resource3d.resources];
 const assetPageSize = 24;
 const assetKinds = {collection:'完整资源库',asset:'资产条目',viewer:'浏览与预览',restricted_collection:'受限补充库'};
-const methodSourceGroups = ['原始输入','作者追读','独立对照'];
+const methodSourceGroups = ['原始输入','作者追读','独立对照','实站拆解','技能做法','产品拆解','主动分析'];
 const methodSourceById = Object.fromEntries(methodStudy.sources.map(item=>[item.id,item]));
 const methodSourceLinks = (ids) => ids.map(id=>methodSourceById[id]).map(item=>ext(item.url,item.title)).join('');
 const incomeModes = [
