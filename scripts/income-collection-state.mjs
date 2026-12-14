@@ -4,8 +4,15 @@ import { isIP } from 'node:net';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 
 const hour = 60 * 60 * 1000;
+const day = 24 * hour;
 const maxStateBytes = 128 * 1024;
+const maxRetryAfterMs = 7 * day;
 const backoff = [5 * 60_000, 30 * 60_000, 2 * hour, 12 * hour];
+// Access failures are rechecked instead of blocked forever: a 403 is often a
+// transient anti-bot or rate-limit response, not a permanent refusal.
+const blockedRecheckMs = (code, previousCode) => code === 'forbidden'
+  ? (previousCode === 'forbidden' ? 7 * day : day)
+  : code === 'auth' ? 7 * day : 30 * day;
 
 export const incomeStateFile = 'income-collection-state.json';
 export const pendingIncomeFile = 'pending-income-monitor.json';
@@ -43,9 +50,15 @@ export function incomeHost(url) {
 
 export function retryAfterAt(header, now) {
   if (!header) return 0;
-  const date = /^\d+$/.test(header) ? now + Number(header) * 1000 : Date.parse(header);
-  return Number.isFinite(date) && date >= now && date <= 8.64e15 ? date : 0;
+  // Cap the pause: an upstream returning a far-future date or a huge number
+  // of seconds must not silence the whole host indefinitely.
+  if (/^\d+$/.test(header)) return now + Math.min(Number(header) * 1000, maxRetryAfterMs);
+  const date = Date.parse(header);
+  return Number.isFinite(date) && date >= now ? Math.min(date, now + maxRetryAfterMs) : 0;
 }
+
+const cappedResumeAt = (resumeAt, now) =>
+  Number.isFinite(resumeAt) ? Math.min(Math.max(resumeAt, now), now + maxRetryAfterMs) : now;
 
 export function incomeSourceState(state, id, target) {
   const previous = state.sources[id];
@@ -54,7 +67,7 @@ export function incomeSourceState(state, id, target) {
 
 export function incomeRetryAt(state, source, now) {
   const pause = state.hosts[incomeHost(new URL(source.url))] ?? 0;
-  return Math.max(source.nextAttemptAt ?? 0, pause > now ? pause : 0);
+  return Math.max(source.nextAttemptAt ?? 0, source.blockedUntil ?? 0, pause > now ? pause : 0);
 }
 
 export function hasDueIncomeRetry(state, now) {
@@ -66,25 +79,28 @@ export function recordIncomeFailure(previous, failure, now, random) {
   const source = { ...previous, code: failure.code, reason: failure.message, failedAt: now };
   delete source.nextAttemptAt;
   delete source.blocked;
-  if (failure.code === 'host-pause') return { ...source, nextAttemptAt: failure.resumeAt };
+  delete source.blockedUntil;
+  if (failure.code === 'host-pause') return { ...source, nextAttemptAt: cappedResumeAt(failure.resumeAt, now) };
 
   if (failure.code === 'temporary' || failure.code === 'rate-limited') {
-    const continuing = previous.firstFailureAt != null && now - previous.firstFailureAt < 24 * hour;
+    const continuing = previous.firstFailureAt != null && now - previous.firstFailureAt < day;
     const firstFailureAt = continuing ? previous.firstFailureAt : now;
     const attempts = continuing ? (previous.attempts ?? 0) + 1 : 1;
     const delay = previous.probe ? undefined : backoff[attempts - 1];
-    const retryAt = Math.max(now + Math.ceil((delay ?? 24 * hour) * (1 + random() * 0.1)), failure.resumeAt);
-    const probe = !delay || retryAt > firstFailureAt + 24 * hour;
-    const nextAttemptAt = probe ? Math.max(retryAt, now + 24 * hour) : retryAt;
+    const retryAt = Math.max(now + Math.ceil((delay ?? day) * (1 + random() * 0.1)),
+      cappedResumeAt(failure.resumeAt, now));
+    const probe = !delay || retryAt > firstFailureAt + day;
+    const nextAttemptAt = probe ? Math.max(retryAt, now + day) : retryAt;
     return { ...source, firstFailureAt, attempts, nextAttemptAt, probe };
   }
 
   delete source.firstFailureAt;
   delete source.attempts;
   delete source.probe;
-  if (failure.code === 'missing' && previous.code !== 'missing') return { ...source, nextAttemptAt: now + 24 * hour };
+  if (failure.code === 'missing' && previous.code !== 'missing') return { ...source, nextAttemptAt: now + day };
   if (['missing', 'gone', 'auth', 'forbidden', 'invalid-url', 'redirect'].includes(failure.code)) {
-    return { ...source, blocked: true };
+    const blockedUntil = now + blockedRecheckMs(failure.code, previous.code);
+    return { ...source, blockedUntil, nextAttemptAt: blockedUntil };
   }
   return source;
 }
@@ -99,8 +115,8 @@ export function assertPrivateIncomeDir(directory, publicDirectory) {
 
 export async function readIncomeState(directory) {
   if (!directory) return newIncomeState();
+  const path = join(directory, incomeStateFile);
   try {
-    const path = join(directory, incomeStateFile);
     if ((await stat(path)).size > maxStateBytes) throw new Error('收入采集状态文件过大');
     const state = JSON.parse(await readFile(path, 'utf8'));
     if (state?.version !== 1 || !(state.lastFullScanAt === null || Number.isFinite(state.lastFullScanAt)) ||
@@ -108,16 +124,36 @@ export async function readIncomeState(directory) {
       !state.hosts || Array.isArray(state.hosts) || typeof state.hosts !== 'object' ||
       Object.values(state.sources).some(source => !source || typeof source.url !== 'string' ||
         canonicalIncomeUrl(source.url).href !== source.url ||
-        ['nextAttemptAt', 'firstFailureAt', 'failedAt', 'observedAt', 'changedAt', 'attempts'].some(field =>
+        ['nextAttemptAt', 'blockedUntil', 'firstFailureAt', 'failedAt', 'observedAt', 'changedAt', 'attempts'].some(field =>
           source[field] !== undefined && !Number.isSafeInteger(source[field])) ||
+        (source.blocked !== undefined && typeof source.blocked !== 'boolean') ||
         (source.hash !== undefined && !/^[a-f0-9]{64}$/.test(source.hash))) ||
       Object.values(state.hosts).some(until => !Number.isFinite(until))) {
       throw new Error('收入采集状态文件格式无效');
     }
+    // Migrate the legacy permanent `blocked: true` flag to a recheck time so
+    // sources blocked by older versions are retried instead of stuck forever.
+    for (const source of Object.values(state.sources)) {
+      if (source.blocked) {
+        source.blockedUntil ??= (source.failedAt ?? Date.now()) + blockedRecheckMs(source.code, source.code);
+        source.nextAttemptAt ??= source.blockedUntil;
+      }
+      delete source.blocked;
+    }
     return state;
   } catch (error) {
     if (error.code === 'ENOENT') return newIncomeState();
-    throw error;
+    // A corrupt state file restored from cache would otherwise fail every
+    // run until someone clears it by hand. Quarantine it and start fresh;
+    // the worst case is retrying some sources earlier than planned.
+    const quarantine = `${path}.corrupt-${Date.now()}`;
+    try {
+      await rename(path, quarantine);
+    } catch {
+      throw error;
+    }
+    console.warn(`收入采集状态文件已隔离并重新开始：${quarantine}（${error.message}）`);
+    return newIncomeState();
   }
 }
 

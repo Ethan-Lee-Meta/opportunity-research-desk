@@ -301,13 +301,14 @@ async function collectSource(platform, old, context) {
   }
   const source = incomeSourceState(state, platform.id, target);
   const retryAt = incomeRetryAt(state, source, currentTime);
-  if (source.blocked || retryAt > currentTime || (retryOnly && source.nextAttemptAt == null)) {
-    if (retryAt > currentTime && source.nextAttemptAt == null && !source.blocked && !retryOnly) {
+  const blocked = (source.blockedUntil ?? 0) > currentTime;
+  if (blocked || retryAt > currentTime || (retryOnly && source.nextAttemptAt == null)) {
+    if (retryAt > currentTime && source.nextAttemptAt == null && !blocked && !retryOnly) {
       state.sources[platform.id] = recordIncomeFailure(source,
         new IncomeCollectionError('host-pause', '同站点暂缓采集', retryAt), currentTime, random);
       return failedSource(platform, old, checkedAt, '同站点暂缓采集');
     }
-    if (source.reason && (source.blocked || source.nextAttemptAt != null) && old?.status === 'ok' &&
+    if (source.reason && (blocked || source.nextAttemptAt != null) && old?.status === 'ok' &&
       source.failedAt >= Date.parse(old.checkedAt)) {
       return failedSource(platform, old, new Date(source.failedAt).toISOString(), source.reason);
     }

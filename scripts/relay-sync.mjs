@@ -204,6 +204,11 @@ async function readIncomeCaptures(directory) {
 }
 
 function incomeCaptureRequests(captures) {
+  // Deterministic idempotency key per capture: URL + channel + body, with
+  // capturedAt excluded so a retry of the same page content after a failed
+  // intake carries the same key and the Site pipeline can deduplicate it.
+  captures = captures.map(capture => ({ ...capture,
+    idempotencyKey: digest(`${capture.url}\n${capture.channel}\n${capture.body}`) }));
   const bodies = [];
   let current = [];
   for (const capture of captures) {
@@ -293,8 +298,20 @@ export async function relay({ out, mode = 'both', env = process.env, fetchImpl =
     const old = await previous(path);
     const prior = old && incomeTime(old, now, 'Previous income snapshot');
     const pendingPath = stateDir && join(stateDir, pendingIncomeFile);
-    const pending = pendingPath ? await previous(pendingPath) : null;
-    const pendingDate = pending && incomeTime(pending, now, 'Pending income snapshot');
+    let pending = pendingPath ? await previous(pendingPath) : null;
+    let pendingDate = null;
+    if (pending) {
+      try {
+        pendingDate = incomeTime(pending, now, 'Pending income snapshot');
+      } catch {
+        // A corrupt pending snapshot restored from cache must not fail every
+        // run. Quarantine it and fall through to a fresh collection.
+        const quarantine = `${pendingPath}.corrupt-${now}`;
+        await rename(pendingPath, quarantine).catch(() => rm(pendingPath, { force: true }));
+        console.warn(`Pending income snapshot quarantined: ${quarantine}`);
+        pending = null;
+      }
+    }
     // Acknowledgement can precede a failed branch push. Clear pending only once
     // the next relay checkout already contains this publication or a newer one.
     const canReplay = pendingDate && (!prior || pendingDate.time > prior.time);
@@ -361,6 +378,12 @@ export async function relay({ out, mode = 'both', env = process.env, fetchImpl =
   if (income) jobs.push(['Income sources → Site → GitHub', async () => (await income).status]);
   if (income && pipelineEnabled) jobs.push(['Income references → Site pipeline', async () => {
     await income.catch(() => null);
+    // The tick in `finally` is intentional: the weekly batch advances on
+    // schedule even when intake fails, and failed captures are re-collected
+    // and resubmitted on the next full scan. That is only safe because each
+    // capture carries a deterministic idempotencyKey (see
+    // incomeCaptureRequests); the Site pipeline must deduplicate on it
+    // before DESK_INCOME_PIPELINE_INTAKE is enabled.
     try {
       if (captureFailure) throw captureFailure;
       for (const body of incomeCaptureRequests(captures)) {

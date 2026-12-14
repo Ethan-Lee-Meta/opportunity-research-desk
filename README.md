@@ -46,8 +46,8 @@ sudo journalctl -u opportunity-desk-monitor.service -n 30 --no-pager
 - `/#coverage` 可按地区、变现方式和采集状态查看平台。`public/income-sources.json` 记录官方入口和访问方式，`public/income-evidence.json` 保留人工核对的规则、收费、经营者自述和平台汇总成交。收录时间、官网更新时间、成交期间和计费口径分别记录。
 - `research/income-cases.json` 记录每个平台的一条主要案例或证据缺口，含获客、收费、成交、成本和首步。构建生成精简索引 `/income-case-index.json` 与单平台 JSON。引用经营者自述、公开平台订单或平台汇总时分别标记，到账凭证单独说明。
 - GitHub 的现有中转任务每六小时采集可访问的一手规则与定价，`direction=income` 可手动刷新。受限渠道显示人工核查，失败时保留上次成功和来源。自动抓到规则或报价不会被标成已成交。
-- 自动采集的退避状态由现有中转任务跨运行保留。到期重试在下一次中转调度执行，限流时遵守 `Retry-After`。自托管可用独立的 `DESK_INCOME_STATE_DIR` 保存重试状态，按需配置公开目录之外的 `DESK_INCOME_SNAPSHOT_DIR` 保存原始 HTML。
-- Sites 应用迁移后，可把仓库变量 `DESK_INCOME_PIPELINE_INTAKE` 设为 `1`，用现有中转凭证提交规则页面的可见文本和推进周批次。规则页面属于参考资料。GitHub 中转分支和任务缓存只保存可公开的采集结果及重试状态。
+- 自动采集的退避状态由现有中转任务跨运行保留。到期重试在下一次中转调度执行，限流时遵守 `Retry-After`（暂停封顶 7 天）。403 等访问失败不会永久拉黑：首次 24 小时后复查、再次失败 7 天后复查，401 为 7 天，410、无效地址、重定向和第二次 404 为 30 天。状态文件损坏时会被隔离为 `.corrupt-<时间戳>` 并重新开始，不会卡死后续同步。自托管可用独立的 `DESK_INCOME_STATE_DIR` 保存重试状态，按需配置公开目录之外的 `DESK_INCOME_SNAPSHOT_DIR` 保存原始 HTML。采集重试的回归测试用 `npm run test:income` 运行，改动 `scripts/**` 时 CI 自动执行。
+- Sites 应用迁移后，可把仓库变量 `DESK_INCOME_PIPELINE_INTAKE` 设为 `1`，用现有中转凭证提交规则页面的可见文本和推进周批次。每条 capture 带确定性 `idempotencyKey`（URL、channel 与正文的 SHA-256，不含 `capturedAt`），intake 失败后下一次全量扫描会重提同一内容；启用前 Sites 端必须按 `idempotencyKey` 去重。周批次 tick 无论 intake 成功与否都会执行，失败的资料靠重提补齐。规则页面属于参考资料。GitHub 中转分支和任务缓存只保存可公开的采集结果及重试状态。
 - 经授权的 `/api/sync/income-monitor` 接收新快照，沿用已有同步凭证。`/income-monitor.json` 供页面和 AI 读取，也作为根目录 JSON 进入 `desk-sync/site-export.json`，现有 ECS 镜像可直接接收。游戏定时监测独立保留为专题。
 
 ### 两个站点入口
