@@ -1,5 +1,5 @@
 {
-  "reviewedOn": "2026-11-11",
+  "reviewedOn": "2026-12-14",
   "cases": [
     {
       "platformId": "wechat-official",
@@ -1038,6 +1038,102 @@
         {
           "label": "Kickstarter 平台与支付费用",
           "url": "https://www.kickstarter.com/help/fees"
+        }
+      ]
+    },
+    {
+      "platformId": "europages",
+      "title": "用欧洲 B2B 名录找采购商的获客路径",
+      "level": "self-reported",
+      "audience": "小团队",
+      "costTier": "低",
+      "acquisition": "按产品与国家在 Europages 筛企业，再到企业官网核对业务与公开联系方式，配合九国黄页补本地中小企业。",
+      "charging": "名录查询本身不产生收入，收入来自后续询价、样品与订单；深度筛选功能以站点当前收费为准。",
+      "transaction": "2026-12-14 原帖把 Europages 列入客户开发组，未给出成交数据；本条只记录路径，成交证据待实际开发信回复与订单。",
+      "costs": "主要是筛选与核对工时；付费数据库功能开通前先用免费层验证目标行业覆盖。",
+      "firstStep": "选一个国家和行业拉 30 家企业，核对官网与邮箱有效率，发 10 封针对性开发信记录回复。",
+      "period": "2026-12-14 原帖清单收录",
+      "sourceDate": "2026-12-14",
+      "sources": [
+        {
+          "label": "MX狗哥原帖",
+          "url": "https://x.com/RachidSettas/status/2132367483793248257"
+        },
+        {
+          "label": "Europages",
+          "url": "https://europages.com/"
+        }
+      ]
+    },
+    {
+      "platformId": "kompass",
+      "title": "用全球企业数据库扩 B2B 名单",
+      "level": "self-reported",
+      "audience": "小团队",
+      "costTier": "中",
+      "acquisition": "在 Kompass 按行业、国家与规模筛企业，与黄页和 Europages 名单去重后逐家核对。",
+      "charging": "基础查询与深度联系人信息分层收费，以站点当前价格为准；收入仍来自后续成交。",
+      "transaction": "原帖仅列入清单，无成交数据；是否值得付费取决于免费层对目标行业的覆盖与联系方式有效率。",
+      "costs": "订阅费加筛选工时；先免费验证再决定开通。",
+      "firstStep": "用免费层查目标行业 20 家企业，与现有名单对照覆盖率和信息完整度。",
+      "period": "2026-12-14 原帖清单收录",
+      "sourceDate": "2026-12-14",
+      "sources": [
+        {
+          "label": "MX狗哥原帖",
+          "url": "https://x.com/RachidSettas/status/2132367483793248257"
+        },
+        {
+          "label": "Kompass",
+          "url": "https://kompass.com/"
+        }
+      ]
+    },
+    {
+      "platformId": "importyeti",
+      "title": "用美国进口提单反推真实采购商",
+      "level": "self-reported",
+      "audience": "小团队",
+      "costTier": "低",
+      "acquisition": "在 ImportYeti 查美国进口商的海运提单，看其现有供应商、采购品类与频次，挑正在采购同类产品的买家触达。",
+      "charging": "查询记录不直接产生收入；价值在于把开发信发给有真实采购记录的买家。",
+      "transaction": "原帖列为美国进口商采购记录入口，未附成交案例；提单是采购行为证据，不等于会向新供应商下单。",
+      "costs": "筛选与背调工时；深度功能收费以站点为准。",
+      "firstStep": "查 10 家目标品类进口商的提单频次与现有供应商，选 3 家写针对性开发信。",
+      "period": "2026-12-14 原帖清单收录",
+      "sourceDate": "2026-12-14",
+      "sources": [
+        {
+          "label": "MX狗哥原帖",
+          "url": "https://x.com/RachidSettas/status/2132367483793248257"
+        },
+        {
+          "label": "ImportYeti",
+          "url": "https://importyeti.com/"
+        }
+      ]
+    },
+    {
+      "platformId": "monid",
+      "title": "用按量付费接口拆爆款选题的实测成本",
+      "level": "self-reported",
+      "audience": "个人",
+      "costTier": "低",
+      "acquisition": "用 Monid 接口拉 YouTube、TikTok、Reddit、X、小红书、抖音的爆款数据，拆对标中位数与评论需求后生成选题。",
+      "charging": "三平台免费、其余按次扣余额；作者实测 63 次调用总计不到 0.3 元，选题工作台与 skill 开源。",
+      "transaction": "作者自述对标频道短片播放中位数约 35.7 万、长视频约 6.1 万；这是选题依据，不是收入证据，变现仍看发布与转化。",
+      "costs": "接口按次费用加 Agent 或网页工作台操作时间；免费额度每小时 50 次、每天 200 次为作者口径。",
+      "firstStep": "先用免费三平台拆一个对标账号，核对中位数与评论需求，产出 10 个带依据的选题。",
+      "period": "2026-12-11 原帖实测",
+      "sourceDate": "2026-12-11",
+      "sources": [
+        {
+          "label": "Lonely 原帖",
+          "url": "https://x.com/Lonely__MH/status/2131235730576060745"
+        },
+        {
+          "label": "开源仓库",
+          "url": "https://github.com/lonely-dance-lab/viral-topic-distill"
         }
       ]
     }

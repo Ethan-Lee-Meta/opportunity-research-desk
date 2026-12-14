@@ -42,6 +42,7 @@
       "next": "用自有样片说明时长、交付格式、修改次数、原素材归属与报价。向少量目标客户验证。",
       "check": "把观看数据、真实询价、实付和返工工时分开记录。完成一次付费交付后再扩大。",
       "sources": [{"label":"方法参考 · 需求研究与实录复用","url":"/transfer-methods.json"}], "human": "/#methods"
-    }
+    },
+    {"id":"taiwan-film-prompt-pack","type":"method","status":"source-reviewed","title":"台式青春电影提示词配方","summary":"场景、服装、焦段、胶片四件套，20 组台湾街头场景可迁移。","useWhen":"人像图包、短视频基调或写真定制。","next":"挑 3 个场景在自己的模型复现对照。","check":"锁脸成功率、质感与单图成本。","sources":[{"label":"方法拆解","url":"/transfer-methods.json"}],"human":"/#methods"}
   ]
 }
