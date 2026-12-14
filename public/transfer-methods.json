@@ -2166,6 +2166,313 @@
         "anthropics-skills",
         "agentskills-io"
       ]
+    },
+    {
+      "id": "gumroad",
+      "title": "Gumroad · 数字产品销售平台",
+      "by": "Sahil Lavingia",
+      "url": "https://gumroad.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "公开财报",
+      "note": "无月费、按单抽成：直销 10%+0.5 美元另加支付费，平台发现流量抽 30%。公司公开财报显示 2025 年收入约 1780 万美元、净利润约 379 万美元，创作者累计收入超 10 亿美元。",
+      "limit": "收入近年缓慢下滑；抽成对小额产品不友好，提现门槛已升至 100 美元。",
+      "next": "拆抽成结构：自带流量与平台流量分开定价，自己做平台时照此分层。",
+      "refs": [
+        "kit"
+      ]
+    },
+    {
+      "id": "kit",
+      "title": "Kit（原 ConvertKit）· 创作者邮件平台",
+      "by": "Nathan Barry",
+      "url": "https://kit.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "按订阅者数收费，免费至 1 万订阅者，Creator 39 美元/月起。创始人自述 2026 年 ARR 超 5000 万美元、无风投、约 114 人团队；2014 年低谷时 MRR 仅 1337 美元，靠手工迁移客户翻身。",
+      "limit": "数字为创始人自述未审计；同规模价格高于同类工具。",
+      "next": "拆免费层上限设计：先让创作者长大，再随名单收费。",
+      "refs": [
+        "beehiiv",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "beehiiv",
+      "title": "beehiiv · 新闻简报平台",
+      "by": "Tyler Denk 等",
+      "url": "https://www.beehiiv.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "免费至 2500 订阅者，Lite 49 美元/月起、Pro 95 美元/月起（年付），付费订阅抽成 0%，自带广告网络帮创作者接赞助。",
+      "limit": "公司收入未公开；价格随名单涨得快，免费名单也计入档位。",
+      "next": "拆广告网络：平台帮小创作者卖广告，是订阅费之外的第二收入线。",
+      "refs": [
+        "kit",
+        "ghost"
+      ]
+    },
+    {
+      "id": "buy-me-a-coffee",
+      "title": "Buy Me a Coffee · 打赏与会员页",
+      "by": "Jijo Sunny 等",
+      "url": "https://buymeacoffee.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "无月费、平台抽 5% 另加支付与提现附加费。创作者用一页承接打赏、会员和商店，靠简单定位长期运营。",
+      "limit": "公司收入未公开；附加费叠加后实际抽成高于名义 5%。",
+      "next": "拆极简定位：一个动作（请喝咖啡）降低支持者决策成本。",
+      "refs": [
+        "ko-fi"
+      ]
+    },
+    {
+      "id": "ko-fi",
+      "title": "Ko-fi · 打赏与会员页",
+      "by": "Nigel Pickles 等",
+      "url": "https://ko-fi.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "打赏可 0% 平台费，会员/商店抽 5%，Gold 12 美元/月免平台费；款项直达创作者自己的 PayPal/Stripe，平台不经手资金。",
+      "limit": "公司收入未公开；新账号默认 Standard 模式打赏也抽 5%，需手动切换。",
+      "next": "拆不经手资金的模式：降低合规与信任成本。",
+      "refs": [
+        "buy-me-a-coffee"
+      ]
+    },
+    {
+      "id": "fathom-analytics",
+      "title": "Fathom Analytics · 隐私统计",
+      "by": "Jack Ellis 等",
+      "url": "https://usefathom.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "无 cookie 统计，15 美元/月起按浏览量计价、全档含 50 站点。2018 年起自筹资金、盈利，2024 年底创始人收购合伙人股份成为唯一股东；收入数字未公开核验。",
+      "limit": "网传 ARR 数字无独立审计；闭源，隐私靠政策与声誉。",
+      "next": "与 Plausible 对照：同赛道闭源高价 vs 开源免费自托管。",
+      "refs": [
+        "plausible",
+        "simple-analytics"
+      ]
+    },
+    {
+      "id": "ghost",
+      "title": "Ghost · 开源出版平台",
+      "by": "Ghost Foundation（非营利）",
+      "url": "https://ghost.org/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "公开数据",
+      "note": "非营利基金会运营、永不可售，MIT 开源可自托管；托管版 15 美元/月起，付费订阅抽成 0%。官网公开实时财务：2026 年约 1100 万美元 ARR、约 3 万付费客户，平台上出版者年收入合计超 1 亿美元。",
+      "limit": "托管价格随会员数上涨；自托管需自己维护服务器与邮件。",
+      "next": "拆非营利+开源+托管收费结构，信任即卖点。",
+      "refs": [
+        "beehiiv",
+        "kit"
+      ]
+    },
+    {
+      "id": "tally",
+      "title": "Tally · 表单工具",
+      "by": "Marie Martens 等",
+      "url": "https://tally.so/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "核心功能几乎全免费、无限表单与提交，Pro 29 美元/月卖去品牌与自定义域名。创始人公开里程碑：2026-09 约 50.1 万美元 MRR、250 万用户、团队 10 人、无融资；免费表单本身是传播渠道。",
+      "limit": "数字为创始人自述；付费转化约 2%，靠规模。",
+      "next": "拆免费即渠道：产物被填表人看到，天然获客。",
+      "refs": [
+        "carrd"
+      ]
+    },
+    {
+      "id": "senja",
+      "title": "Senja · 用户评价收集工具",
+      "by": "Wilson Wilson / Olly Meakings",
+      "url": "https://senja.io/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "收集并嵌入文字/视频评价，免费 15 条，Starter 29 美元/月、Pro 59 美元/月。两人远程、无融资，创始人自述 2025 年过 100 万美元 ARR、3000+ 付费客户；嵌入墙自带品牌形成传播。",
+      "limit": "数字为创始人自述；评价工具赛道竞争者多。",
+      "next": "拆嵌入传播：客户网站上的组件就是广告位。",
+      "refs": [
+        "testimonial-to"
+      ]
+    },
+    {
+      "id": "datafast",
+      "title": "DataFast · 收入归因统计",
+      "by": "Marc Lou",
+      "url": "https://datafa.st/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "把流量与 Stripe 收入打通看每渠道赚多少钱，9 美元/月起按事件量计价。TrustMRR 以 Stripe 数据核得 2026-11 约 2.65 万美元 MRR、累计约 35 万美元，单人运营。",
+      "limit": "与创始人其他产品共享受众，冷启动不可复制；数字随月份波动。",
+      "next": "拆收入归因定位：不卖流量报表，卖赚钱渠道答案。",
+      "refs": [
+        "shipfast",
+        "trustmrr"
+      ]
+    },
+    {
+      "id": "photopea",
+      "title": "Photopea · 浏览器图片编辑器",
+      "by": "Ivan Kutskir（单人）",
+      "url": "https://www.photopea.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "完整 Photoshop 式编辑器全免费，靠广告（约九成收入）加去广告通行证（年付 50 欧元）。创始人自述 2024 年收入约 300 万美元、年支出约 1.26 万美元，单人维护至今。",
+      "limit": "收入为创始人访谈口径；单人维护是最大风险。",
+      "next": "拆长停留工具的广告模型：使用时长即广告库存。",
+      "refs": [
+        "tinypng"
+      ]
+    },
+    {
+      "id": "tinypng",
+      "title": "TinyPNG · 图片压缩工具与 API",
+      "by": "Tinify B.V.",
+      "url": "https://tinypng.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "网页免费压缩引流，Pro 39 美元/年；开发者 API 每月前 500 次免费、之后 0.009 美元/次。公开计数累计压缩超 65 亿张图，API 被大量公司接入构建流水线。",
+      "limit": "公司收入未公开；免费工具流量大但转化率低。",
+      "next": "拆双线变现：C 端订阅与开发者 API 同卖一个引擎。",
+      "refs": [
+        "photopea",
+        "ilovepdf"
+      ]
+    },
+    {
+      "id": "ilovepdf",
+      "title": "iLovePDF · PDF 工具站",
+      "by": "ILOVEPDF S.L.",
+      "url": "https://www.ilovepdf.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "31 个 PDF 工具免费、Premium 5 美元/月（年付）。第三方估算月访问约 3 亿量级，官网称日处理 1650 万份文档；靠搜索流量与低价订阅变现。",
+      "limit": "收入无官方数字，访问量为第三方估算；工具站 SEO 竞争激烈。",
+      "next": "拆工具矩阵 SEO：每个工具一个落地页吃长尾搜索。",
+      "refs": [
+        "tinypng"
+      ]
+    },
+    {
+      "id": "bannerbear",
+      "title": "Bannerbear · 图片生成 API",
+      "by": "Jon Yongfook",
+      "url": "https://www.bannerbear.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "模板加 API 批量生成图片/视频/PDF，49 美元/月起按额度计价。创始人公开里程碑：2023-07 达 5 万美元 MRR；从 OG 图小工具转成通用 API 后才起量。",
+      "limit": "2023 年后未再公开完整收入；入门价高、无免费档。",
+      "next": "拆定位转向：从单一用途转通用 API 打开市场。",
+      "refs": [
+        "datafast"
+      ]
+    },
+    {
+      "id": "scrapingbee",
+      "title": "ScrapingBee · 网页抓取 API",
+      "by": "Pierre de Wulf / Kevin Sahin",
+      "url": "https://www.scrapingbee.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方报道",
+      "note": "抓取 API 按额度收费，49 美元/月起。两人自筹做到约 500 万美元 ARR、团队约 6 人，2025 年被 Oxylabs 以八位数收购；靠技术 SEO 文章获客。",
+      "limit": "收购后独立性结束；抓取业务有合规与反爬军备竞赛成本。",
+      "next": "拆技术 SEO 获客：教程文章即销售渠道。",
+      "refs": [
+        "hunter-io"
+      ]
+    },
+    {
+      "id": "hunter-io",
+      "title": "Hunter · 邮箱查找与外联工具",
+      "by": "Antoine Finkelstein 等",
+      "url": "https://hunter.io/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "按额度卖邮箱查找与验证，免费 50 额度/月，Starter 年付 34 美元/月。2015 年起自筹盈利、约 25–37 人，第三方估算年收入约 800 万美元。",
+      "limit": "收入为第三方估算无官方数字；数据类业务有隐私合规风险。",
+      "next": "拆额度定价：不按席位收费，团队共享额度池。",
+      "refs": [
+        "lemlist"
+      ]
+    },
+    {
+      "id": "lemlist",
+      "title": "lemlist · 冷邮件外联平台",
+      "by": "Guillaume Moubeche",
+      "url": "https://www.lemlist.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "冷邮件加多渠道外联，69 美元/月起。2018 年 1000 美元起步、无风投，创始人自述 2026 年约 6500 万美元 ARR、约 190 人；早期用自家产品冷邮件获客。",
+      "limit": "数字为公司自述未审计；冷邮件赛道受平台规则与送达率影响大。",
+      "next": "拆用自家产品获客：狗粮式增长的完整样本。",
+      "refs": [
+        "hunter-io"
+      ]
+    },
+    {
+      "id": "bento",
+      "title": "Bento · 邮件营销平台",
+      "by": "Jesse Hanley",
+      "url": "https://bentonow.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "营销加事务邮件一体，29 美元/月覆盖 5000 活跃用户、无限发送、不活跃联系人免费。创始人近乎单人加外包运营，称月发送量超 10 亿封，故意保持小团队。",
+      "limit": "收入未公开；单人运营的关键人风险明显。",
+      "next": "拆按活跃用户收费：反行业联系人计费的定价叙事。",
+      "refs": [
+        "kit"
+      ]
+    },
+    {
+      "id": "testimonial-to",
+      "title": "Testimonial.to · 评价墙工具",
+      "by": "Damon Chen",
+      "url": "https://testimonial.to/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "收集视频/文字评价并嵌入展示，免费 2 视频 10 文字，Starter 30 美元/月起。创始人公开 Stripe 数据：2025-11 约 10.9 万美元 MRR，累计收入超 200 万美元，无融资。",
+      "limit": "最新数字为 2025 年口径；与 Senja 同赛道正面竞争。",
+      "next": "拆免费额度卡点：超限内容先收下、付费才解锁查看。",
+      "refs": [
+        "senja"
+      ]
+    },
+    {
+      "id": "simple-analytics",
+      "title": "Simple Analytics · 隐私统计",
+      "by": "Adriaan van Rossum 等",
+      "url": "https://www.simpleanalytics.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "无 cookie 统计，20 美元/月起按浏览量计价，收入仪表盘完全公开。TrustMRR 以 Stripe 核得 2026-11 约 3.78 万美元 MRR、累计约 194 万美元，团队 3 人、自筹盈利。",
+      "limit": "公开仪表盘与 Stripe 口径略有差异；增长缓慢靠复利。",
+      "next": "拆透明即品牌：公开收入本身成为获客与信任资产。",
+      "refs": [
+        "plausible",
+        "fathom-analytics"
+      ]
     }
   ],
   "cases": [
