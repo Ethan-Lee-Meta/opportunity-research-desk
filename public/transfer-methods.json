@@ -5621,6 +5621,136 @@
       "limit": "数据自述，变现含付费陪跑引流。",
       "next": "长文加开源工具做信任。",
       "refs": []
+    },
+    {
+      "id": "soldcomps",
+      "title": "SoldComps 市场借流量直站留利润",
+      "by": "探索台核查",
+      "url": "https://alphapengwang.com/blog/soldcomps-trustmrr",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "eBay 成交价 API 单人，MRR $28,533。Apify/RapidAPI 冷启动，直站给 4–10 倍配额迁回自有站，远程 MCP 分发。",
+      "limit": "单样本。",
+      "next": "按证据等级使用。",
+      "refs": []
+    },
+    {
+      "id": "creativeclaw",
+      "title": "CreativeClaw 点数包 MCP",
+      "by": "探索台核查",
+      "url": "https://alphapengwang.com/blog/creativeclaw-trustmrr",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "多模型打包远程 MCP 按点数包收费，近 30 天约 $243k，近九成一次性点数包非订阅，零广告靠目录与 SEO 页。",
+      "limit": "毛收入未扣推理成本。",
+      "next": "按证据等级使用。",
+      "refs": []
+    },
+    {
+      "id": "heyron-decay",
+      "title": "Heyron Agent 托管衰减分母",
+      "by": "探索台核查",
+      "url": "https://theaireceipts.com/case-studies/heyron/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "Agent 托管峰值月收 $62,946 滑至 MRR $14.8k。红利期短流失陡。",
+      "limit": "反面样本。",
+      "next": "按证据等级使用。",
+      "refs": []
+    },
+    {
+      "id": "plugkit",
+      "title": "PlugKit 社交 API MCP",
+      "by": "探索台核查",
+      "url": "https://aiolum.com/story/plugkit/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "社交媒体 API 加托管 MCP，MRR $15,421，四个月爬坡。",
+      "limit": "平台依赖高。",
+      "next": "按证据等级使用。",
+      "refs": []
+    },
+    {
+      "id": "ih-distribution",
+      "title": "Indie Hackers 收入分布分母",
+      "by": "探索台核查",
+      "url": "https://opcreport.cn/opc-report-2026-12-15-1410/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "346 产品中位同比 -24.4%，千元档 69.5% 缩小 14.1% 归零，前十大拿 62.6%。",
+      "limit": "原文未定位，样本只含公开 Stripe。",
+      "next": "按证据等级使用。",
+      "refs": []
+    },
+    {
+      "id": "mirr-dual",
+      "title": "Mirr 双账户实收口径",
+      "by": "探索台核查",
+      "url": "https://clownfish101.com/en/chart/articles/mirr-faceless-solo-founder-korea",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "韩国 AI 营销 Agent 双账户 11 月实收约 $59.4k 非 MRR，Polar MRR 仅 $1,550。",
+      "limit": "合并口径第三方计算。",
+      "next": "按证据等级使用。",
+      "refs": []
+    },
+    {
+      "id": "anymind",
+      "title": "AnyMind 上市 MCN 财报",
+      "by": "探索台核查",
+      "url": "https://post.tokyoipo.com/tdnet/20260213/202602131530/20260213561429/140120260213561429.pdf",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "创作者增长毛利 -22.5%，品牌 EC 靠并购增长。行业结构锚点。",
+      "limit": "非个人到手数据。",
+      "next": "按证据等级使用。",
+      "refs": []
+    },
+    {
+      "id": "adobe-royalty",
+      "title": "Adobe Stock 版税官方费率",
+      "by": "Adobe 官方",
+      "url": "https://helpx.adobe.com/stock/contributor/payments-earnings/royalties-pricing/royalty-rates-assets.html",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "非视频 33% 视频 35%，订阅单次最低 $0.33，库存量决定收入。",
+      "limit": "无税务表预扣 30%。",
+      "next": "按证据等级使用。",
+      "refs": []
+    },
+    {
+      "id": "note-fanbox-fees",
+      "title": "note 与 FANBOX 到手率",
+      "by": "探索台核查",
+      "url": "https://fanbox.pixiv.help/hc/en-us/articles/360003726293-How-much-is-the-handling-fees",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "note 有料文章到手约 85.5%，FANBOX 90%/87.1%。",
+      "limit": "提现费另计。",
+      "next": "按证据等级使用。",
+      "refs": []
+    },
+    {
+      "id": "paid-content-denominator",
+      "title": "付费内容分母：简报与付费文章",
+      "by": "探索台核查",
+      "url": "https://note.com/drlion/n/n6f59be3b8307",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "付费简报 156 订户月 $1,129 转化 1.4%；note 付费文章累计 262 万日元后月销跌至数千。长尾衰减真实曲线。",
+      "limit": "自述。",
+      "next": "按证据等级使用。",
+      "refs": []
     }
   ],
   "cases": [
@@ -8575,6 +8705,41 @@
       ],
       "test": "用增速法筛 3 条对标拆解复刻。",
       "boundary": "自述收入未核验，搬运售卖涉版权。"
+    },
+    {
+      "id": "denominator-anatomy",
+      "title": "分母拆解：中位在跌、头部拿走大半",
+      "area": "实站拆解",
+      "mark": "denominator",
+      "summary": "支付核验新样本与分母同看：SoldComps 市场迁直站、CreativeClaw 点数包、Heyron 衰减；346 产品中位同比 -24.4%、前十大拿 62.6%。做小试先看分母再看头部。",
+      "evidence": [
+        {
+          "text": "市场借流量直站留利润。",
+          "refs": [
+            "soldcomps"
+          ]
+        },
+        {
+          "text": "中位下跌与归零比例。",
+          "refs": [
+            "ih-distribution"
+          ]
+        },
+        {
+          "text": "Agent 托管衰减。",
+          "refs": [
+            "heyron-decay"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "小试门槛",
+          "detail": "用中位而非头部定预期。"
+        }
+      ],
+      "test": "新方向先写分母假设。",
+      "boundary": "分布原文未定位。"
     }
   ]
 }
