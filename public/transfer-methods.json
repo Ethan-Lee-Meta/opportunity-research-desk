@@ -4602,6 +4602,86 @@
         "skillry",
         "apify-store"
       ]
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "title": "UI/UX Pro Max · 设计情报技能库",
+      "by": "nextlevelbuilder",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 16.4 万 stars，MIT。宣称含 80 种风格、194 套配色、74 组字体搭配、25 类图表与 141 条 UX 指南，给编码 Agent 做设计决策参考。",
+      "limit": "数字为仓库自述，另有付费 Premium 推广；风格库质量参差，需人工筛选。",
+      "next": "配色与字体搭配的参考源，探索台 DESIGN.md 的对照。",
+      "refs": [
+        "design-md",
+        "taste-skill"
+      ]
+    },
+    {
+      "id": "taste-skill",
+      "title": "Taste Skill · Agent 艺术指导技能",
+      "by": "Leonxlnx",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 12.9 万 stars，MIT。给编码 Agent 艺术指导、参考图与浏览器检查流程，去 AI 味、提网页质感，无需 API key。",
+      "limit": "需要 Node 22+ 与 Chrome 环境，效果依赖参考图质量。",
+      "next": "去 AI 味检查清单来源。",
+      "refs": [
+        "ui-ux-pro-max",
+        "hallmark"
+      ]
+    },
+    {
+      "id": "hallmark",
+      "title": "Hallmark · Anti-AI-slop 设计技能",
+      "by": "Nutlope",
+      "url": "https://github.com/Nutlope/hallmark",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "面向 Claude Code、Cursor、Codex 的设计技能，目标是避免千篇一律的 AI 网页布局。",
+      "limit": "收入与效果无核验，技能类项目持续性待观察。",
+      "next": "布局多样性约束的参考。",
+      "refs": [
+        "taste-skill",
+        "design-md"
+      ]
+    },
+    {
+      "id": "design-md",
+      "title": "DESIGN.md · 品牌设计规范格式",
+      "by": "Google Labs",
+      "url": "https://github.com/google-labs-code/design.md",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 3 万 stars，Apache-2.0。用 YAML 设计 token 加 Markdown 向编码 Agent 描述视觉系统，带 lint/diff/export CLI，alpha 阶段。探索台已按此格式落 DESIGN.md。",
+      "limit": "alpha 阶段格式可能变，本身是规范不是配色库。",
+      "next": "品牌规范文件化，让 Agent 统一配色字体留白。",
+      "refs": [
+        "ui-ux-pro-max",
+        "modern-web-guidance"
+      ]
+    },
+    {
+      "id": "modern-web-guidance",
+      "title": "Modern Web Guidance · Chrome 官方 Web 最佳实践技能",
+      "by": "Google Chrome",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 3.1 万 stars，Chrome 官方维护，宣称覆盖 284 个特性、212 个用例：性能、无障碍、表单、PWA 与交互动效。",
+      "limit": "需 Node 22，含可关闭遥测；范围大需按需取用。",
+      "next": "无障碍与响应式检查的权威来源。",
+      "refs": [
+        "design-md",
+        "taste-skill"
+      ]
     }
   ],
   "cases": [
@@ -5668,6 +5748,15 @@
             "sellbird",
             "archify",
             "ecc"
+          ]
+        },
+        {
+          "text": "设计技能层补齐：DESIGN.md 规范文件化、UI/UX Pro Max 设计情报、Taste Skill 去 AI 味、Modern Web Guidance 无障碍底线，探索台已落地。",
+          "refs": [
+            "design-md",
+            "ui-ux-pro-max",
+            "taste-skill",
+            "modern-web-guidance"
           ]
         }
       ],
@@ -6780,6 +6869,53 @@
       ],
       "test": "选一个样本拆其定价页与获客路径，复刻到自己的产品页做 A/B。",
       "boundary": "TrustMRR 核验收入与 MRR 非利润非 GMV，只覆盖已连接支付账户，利润率等字段创始人自填未核验；Chatbase 与 Web3Forms 核验已停更。"
+    },
+    {
+      "id": "design-skill-anatomy",
+      "title": "设计技能拆解：规范文件化与去 AI 味",
+      "area": "主动分析",
+      "mark": "palette",
+      "summary": "两条设计技能清单共 19 个资源核查后结论：真正可迁移的是三件事——DESIGN.md 把品牌规范文件化（token 加说明，Agent 统一执行）、设计情报库给配色字体决策参考（UI/UX Pro Max）、去 AI 味约束（Taste Skill、Hallmark）加无障碍响应式底线（Modern Web Guidance）。探索台已落 DESIGN.md 并做排版层级、筛选选中态、响应式断点与减动效优化；清单帖的星数与官方说法需核对，Stitch Skills 与 demolab 均声明非 Google 官方支持产品。",
+      "evidence": [
+        {
+          "text": "DESIGN.md 格式（YAML token 加 Markdown，约 3 万 stars）让品牌规范可被 Agent 直接执行，探索台已按此落文件。",
+          "refs": [
+            "design-md",
+            "ui-ux-pro-max"
+          ]
+        },
+        {
+          "text": "Taste Skill 与 Hallmark 专治千篇一律 AI 布局，Modern Web Guidance 提供无障碍与响应式权威底线。",
+          "refs": [
+            "taste-skill",
+            "hallmark",
+            "modern-web-guidance"
+          ]
+        },
+        {
+          "text": "清单帖需核对：Stitch Skills 与 demolab 声明非 Google 官方支持，Scroll World 生成需付费额度并非全免费。",
+          "refs": [
+            "design-md",
+            "modern-web-guidance"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "规范先行",
+          "detail": "先写 DESIGN.md 再做页面，配色字体留白一次定清。"
+        },
+        {
+          "title": "禁忌清单",
+          "detail": "把不用渐变、不用 emoji 图标等去 AI 味规则写进规范。"
+        },
+        {
+          "title": "无障碍底线",
+          "detail": "对比度、焦点态、触控目标、减动效作为发布门禁。"
+        }
+      ],
+      "test": "用 DESIGN.md 约束重做一个页面，对照无规范版本做盲评。",
+      "boundary": "技能库星数与覆盖数字为仓库自述，设计效果无收入核验；alpha 规范格式可能变化。"
     }
   ]
 }
