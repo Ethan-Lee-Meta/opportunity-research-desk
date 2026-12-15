@@ -4454,6 +4454,137 @@
         "flowith",
         "immersive-translate"
       ]
+    },
+    {
+      "id": "chatbase",
+      "title": "Chatbase · AI 客服 Agent 平台",
+      "by": "Yasser Elsaid",
+      "url": "https://www.chatbase.co/pricing",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "TrustMRR 经 Stripe 核验 $864K MRR、12,400 订阅（2026-07-31 快照，列表已下线），年化约 $10.4M。病毒演示起家转企业客服，credits 计量加无席位费，Hobby $40/月起。",
+      "limit": "核验数据停在 2026-07，26 人公司可复制性低，作天花板对标。",
+      "next": "病毒演示到企业定位的演进拆解。",
+      "refs": [
+        "eesel-ai",
+        "chatwoot",
+        "missive"
+      ]
+    },
+    {
+      "id": "postiz",
+      "title": "Postiz · 开源社交排期工具",
+      "by": "Nevo David",
+      "url": "https://postiz.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "AGPL 开源自托管加云版收费，TrustMRR 核验 $491K MRR、14,464 订阅（2026-11-30），一年约 30 倍。重新定位为 AI Agent 发布管道，全档含 API/CLI/MCP，按渠道数分档 $29–99/月。",
+      "limit": "增长依赖 Agent 热潮与平台 API 政策，护城河在分发不在功能。",
+      "next": "开源分发加 Agent 重新定位打开拥挤品类。",
+      "refs": [
+        "pallyy",
+        "typefully",
+        "chatwoot"
+      ]
+    },
+    {
+      "id": "conductor",
+      "title": "Conductor · QuickBooks Desktop API",
+      "by": "Conductor",
+      "url": "https://docs.conductor.is/faq",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "单人 bootstrapped，把本地 QuickBooks 封装成 API/MCP。TrustMRR 核验 $54,598 MRR、389 订阅（2026-12-09），生产环境 $49/月/账套连接，客户每签终端客户自动扩张。挂牌要价 $2.12M。",
+      "limit": "单一上游 Intuit 政策风险，正在出售，95% 利润率自报未核验。",
+      "next": "旧系统连接器按连接计价的 B2B2B 扩张结构。",
+      "refs": [
+        "ipinfo",
+        "pdfshift",
+        "microns"
+      ]
+    },
+    {
+      "id": "post-bridge",
+      "title": "Post Bridge · 多平台一键发布",
+      "by": "Post Bridge",
+      "url": "https://post-bridge.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "单人 bootstrapped，TrustMRR 核验 $50,042 MRR、1,626 订阅（2026-11-27）。两档定价 $39/$99、无免费版硬付费墙，创始人 X 公开构建获客，曾拒绝 $1M 收购。",
+      "limit": "依赖创始人个人账号分发，平台 API 政策传导成本。",
+      "next": "与 Postiz 同品类对照：闭源硬付费墙极简定价。",
+      "refs": [
+        "postiz",
+        "pallyy"
+      ]
+    },
+    {
+      "id": "stencil-ai",
+      "title": "Stencil AI · 纹身转印稿生成",
+      "by": "Stencil AI",
+      "url": "https://www.stencilai.app/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "前纹身师做的垂直单功能工具，TrustMRR 核验 $48,716 MRR、1,762 订阅（2026-12-11）。无免费版无试用，credits 计量 $14–69/月，短视频演示获客一条 reel 带来 1000+ 纹身师。",
+      "limit": "依赖 Google 图像模型，收入进入平台期，单人叙事与联合创始人不完全一致。",
+      "next": "懂行创始人加硬付费墙加演示获客的垂直样本。",
+      "refs": [
+        "fish-audio",
+        "heygen"
+      ]
+    },
+    {
+      "id": "web3forms",
+      "title": "Web3Forms · 静态站表单后端",
+      "by": "Surjith S M",
+      "url": "https://web3forms.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "印度独立开发者，TrustMRR 经 Paddle 核验 $44,757 MRR、3,249 订阅（2026-11-17）。免费 250 次/月，年付 $49–399，前五年慢第六年陡增，免费模板预装分发。",
+      "limit": "核验停在 2026-11 中旬，免费滥用成本，Formspree 等成熟竞对。",
+      "next": "免费层加搜索流量复利的长尾样本。",
+      "refs": [
+        "chatwoot",
+        "ipinfo"
+      ]
+    },
+    {
+      "id": "laper",
+      "title": "Laper · AI 剧本写作软件",
+      "by": "赵纯想",
+      "url": "https://laper.ai/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "华人团队美元定价卖全球编剧，TrustMRR 核验 $48,945 MRR（2026-11-25），累计 $239K。前五个月月入低于 $1,400，营销合伙人介入后爆发；Plus $20/月起。挂牌要价约 $1.47M。",
+      "limit": "模型成本占比高，正在出售，课程收入不在核验范围。",
+      "next": "营销介入前后核验收入对照，短剧主题相关。",
+      "refs": [
+        "chang-jing-pian-chang",
+        "fish-audio"
+      ]
+    },
+    {
+      "id": "skillry",
+      "title": "Skillry · Agent 技能库订阅",
+      "by": "Yihui",
+      "url": "https://skillry.dev/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "中国独立开发者，TrustMRR 核验 $5,906 MRR、417 订阅（2026-12-07），累计约 $32K。免费技能引流，单卖 $4.99、订阅 $9.90/月起、终身版 $249，联盟 40% 佣金。",
+      "limit": "上线约三个月 MRR 已见顶回落，留存问题，规模小作形态样本。",
+      "next": "技能库混合定价与回落曲线的留存警示。",
+      "refs": [
+        "apify-store",
+        "promptbase"
+      ]
     }
   ],
   "cases": [
@@ -5704,6 +5835,15 @@
             "chatwoot",
             "missive"
           ]
+        },
+        {
+          "text": "证据等级补强：新增 8 个支付核验来源，核验口径与时点逐个标注，TrustMRR 单一账户限制写入边界。",
+          "refs": [
+            "chatbase",
+            "postiz",
+            "laper",
+            "skillry"
+          ]
         }
       ],
       "applications": [
@@ -5794,6 +5934,15 @@
             "keepa",
             "hibp",
             "promptbase"
+          ]
+        },
+        {
+          "text": "支付核验补强 8 个样本：Postiz $491K MRR、Conductor 按连接计价、Stencil AI 垂直单功能、Web3Forms 免费层复利，定价单位与价值对齐是共性。",
+          "refs": [
+            "postiz",
+            "conductor",
+            "stencil-ai",
+            "web3forms"
           ]
         }
       ],
@@ -6551,6 +6700,54 @@
       ],
       "test": "选一个非英语市场做本地化落地页小流量测试，记录转化与获客成本。",
       "boundary": "Fish Audio 与 Felo 数字为公司自述，Flowith ARR 为第三方报道；三者均已融资，非纯自举路径。"
+    },
+    {
+      "id": "payment-verified-anatomy",
+      "title": "支付核验样本拆解：真实 MRR 的形状",
+      "area": "主动分析",
+      "mark": "badge-check",
+      "summary": "8 个 TrustMRR 支付核验样本：Chatbase $864K MRR 天花板、Postiz 开源加 Agent 定位一年 30 倍到 $491K、Conductor 按连接计价 $54.6K、Post Bridge 硬付费墙 $50K、Stencil AI 垂直单功能 $48.7K、Laper 营销介入后爆发 $48.9K、Web3Forms 免费层第六年陡增 $44.8K、Skillry 技能订阅 $5.9K 已回落。核验收入的共性：定位或分发有一次跃迁，定价单位与价值单位对齐。",
+      "evidence": [
+        {
+          "text": "Postiz 与 Post Bridge 同品类两种活法：开源分发 $491K MRR 对闭源硬付费墙 $50K MRR，都靠 Agent 发布定位吃到新需求。",
+          "refs": [
+            "postiz",
+            "post-bridge",
+            "pallyy"
+          ]
+        },
+        {
+          "text": "Conductor 按账套连接 $49 计价，收入随客户业务自动扩张；Stencil AI credits 计量加硬付费墙，垂直懂行是壁垒。",
+          "refs": [
+            "conductor",
+            "stencil-ai"
+          ]
+        },
+        {
+          "text": "Laper 前五个月近乎零收入、营销介入后爆发；Skillry 三个月见顶回落，获客与留存决定核验曲线形状。",
+          "refs": [
+            "laper",
+            "skillry",
+            "web3forms"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "定价单位对齐价值",
+          "detail": "按连接、渠道、credits 计价，让收入随客户用量扩张。"
+        },
+        {
+          "title": "定位跃迁点",
+          "detail": "拥挤品类靠新定位（Agent 管道）或新分发（开源）打开。"
+        },
+        {
+          "title": "核验口径标注",
+          "detail": "TrustMRR 只覆盖单一支付账户，与后台可差约 30%，引用标注时点。"
+        }
+      ],
+      "test": "选一个样本拆其定价页与获客路径，复刻到自己的产品页做 A/B。",
+      "boundary": "TrustMRR 核验收入与 MRR 非利润非 GMV，只覆盖已连接支付账户，利润率等字段创始人自填未核验；Chatbase 与 Web3Forms 核验已停更。"
     }
   ]
 }
