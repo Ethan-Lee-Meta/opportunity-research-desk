@@ -622,3 +622,6 @@ body{letter-spacing:.002em;text-rendering:optimizeLegibility;-webkit-font-smooth
 .nav-sublink:hover{background:rgba(255,255,255,.08);color:#fff}
 .nav-sublink[aria-current="page"]{background:var(--accent);color:#14301f;font-weight:700}
 @media(max-width:800px){.nav-sub{display:none}.nav-group>summary{display:none}}
+
+.search-hit{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.search-hit:hover{background:var(--mint)}
