@@ -9,6 +9,7 @@ import forgeLibrary from '/followup-forge.json' with {type:'json'};
 import kit from '/followup-kit.json' with {type:'json'};
 import learning from '/game-learning.json' with {type:'json'};
 import methodStudy from '/transfer-methods.json' with {type:'json'};
+import deskDocs from '/desk-docs.json' with {type:'json'};
 
 const legacy = window.RESEARCH_DATA;
 const $ = (selector) => document.querySelector(selector);
@@ -40,12 +41,12 @@ const links = {
   plans:['方案手册','book'], games:['游戏与互动','game'], radar:['游戏雷达','radar'], signals:['开发者灵感','bulb'],
   platforms:['游戏发行','flag'], ideas:['方向与 MVP','layers'], library:['游戏开发资料库','book'],
   learn:['新手做游戏','book'], assets:['3D 资源库','layers'], codex:['Codex 调用','spark'],
-  content:['内容创作与变现','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'], theme:['专题聚合','layers'], templates:['全库模板库','layers'],
+  content:['内容创作与变现','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'], theme:['专题聚合','layers'], templates:['全库模板库','layers'], docs:['文档库','book'],
 };
 const groups = [
   ['网络收入研究',['overview','income','coverage','sources']],
   ['实践专题',['plans','content','games']],
-  ['工作台',['methods','templates','codex','tasks']],
+  ['工作台',['methods','templates','docs','codex','tasks']],
 ];
 const gameSections = ['games','radar','signals','platforms','ideas','learn','assets','library'];
 const aliases = {inspiration:'signals'};
@@ -303,7 +304,7 @@ const methods = () => {
   const tiers = tierOrder.filter(tier=>methodStudy.sources.some(item=>item.tier===tier));
   const latest = fresh.entries.filter(item=>item.category==='creator');
   const themeCases = methodStudy.cases.filter(item=>item.title.startsWith('专题：')||item.id==='one-person-ai-stack');
-  return heading('METHODS LAB','方法实验室','五大内容专题领衔：视频选题、探索雷达、独立站变现、海外获客、AI 影像。雷达发现信号，台面深拆核验，小试验证，复盘校准。')+
+  return heading('METHODS LAB','方法实验室','六大内容专题领衔：视频选题、探索雷达、独立站变现、海外获客、AI 影像、带货视频。雷达发现信号，台面深拆核验，小试验证，复盘校准。')+
     banner('book',`<strong>${esc(methodStudy.observedOn)} 更新</strong>　${methodStudy.sources.length} 个来源 · ${methodStudy.cases.length} 张方法卡 · ${themeCases.length} 个专题`)+
     section('六大专题与工具组合','按内容主题进入：每个专题一张领衔卡，下挂来源与方法卡；证据分级、许可证先行、目录与工具分开。',
       cards(themeCases.map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,
@@ -364,6 +365,22 @@ const templates = () => {
     banner('layers','<strong>填空即用</strong>　选品表、剧本公式、提示词结构、获客文章、到手率速查都在这一页。')+
     groupsData.map(([title,desc])=>section(title,'',rows([{title,desc,mark:'layers'}]))).join('')+
     section('回方法实验室','每条模板的出处卡与来源在方法实验室。',`<div class="dialog-links">${jump('methods','回方法实验室','button quiet')}</div>`);
+};
+
+
+const docs = () => {
+  const id = location.hash.slice(1).split('/')[1] ?? '';
+  const doc = deskDocs.docs.find(item=>item.id===id);
+  if (!doc) {
+    return heading('DOCUMENTS','文档库','研究文档与运营文档全文上站，与方法卡互为索引。')+
+      banner('book',`<strong>${deskDocs.docs.length} 份文档</strong>　研究文档与运营文档全部收录。`)+
+      section('全部文档','点击进入全文。',
+        cards(deskDocs.docs.map(item=>card({title:item.title,desc:`${item.category} · ${item.sections.length} 节`,badge:item.category,label:'文档',mark:'book',tone:'violet',cta:'读全文',href:`docs/${item.id}`}))));
+  }
+  return heading('DOCUMENT',esc(doc.title),esc(doc.category))+
+    banner('book',`<strong>${doc.sections.length} 节</strong>　全文上站。`)+
+    doc.sections.map(sec=>section(esc(sec.title),'',`<div class="panel">${sec.body.split(/\n{2,}/).map(block=>paragraph(block.replace(/^[-*]\s/gm,'· ').replace(/\*\*/g,''))).join('')}</div>`)).join('')+
+    section('其他文档','横向切换。',`<div class="dialog-links">${deskDocs.docs.filter(item=>item.id!==doc.id).map(item=>jump(`docs/${item.id}`,item.title,'button quiet')).join('')}${jump('docs','回文档库','button quiet')}</div>`);
 };
 
 const incomeEmpty = () => empty(feedState==='loading'?'正在读取机会记录…':feedState==='unavailable'?'机会记录暂不可读取，稍后刷新页面可重试。':'机会库会持续收录有原始出处的案例。');
@@ -682,7 +699,7 @@ async function loadPlans(mode) {
     mount.querySelector('#retry-plans')?.addEventListener('click',()=>loadPlans(mode),{once:true});
   } finally { mount.setAttribute('aria-busy','false'); }
 }
-const views = {overview,plans,games:gameHub,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,theme,templates,income,coverage,sources,tasks};
+const views = {overview,plans,games:gameHub,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,theme,templates,docs,income,coverage,sources,tasks};
 let active = 'overview';
 function renderView() {
   const gameNav = gameSections.includes(active) ? `<nav class="game-nav" aria-label="游戏专题">
