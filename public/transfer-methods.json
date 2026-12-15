@@ -4125,6 +4125,168 @@
         "chang-jing-pian-chang",
         "openmontage"
       ]
+    },
+    {
+      "id": "missive",
+      "title": "Missive · 协作共享收件箱",
+      "by": "Missive",
+      "url": "https://missiveapp.com/pricing",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "每封客户邮件旁带内部聊天与协作草稿的团队收件箱，完全自举无融资，创始人称约 $8M ARR、4,100+ 企业、约 15 人。定价 $14/用户/月起，AI 不按解决收费：自带模型 Key 按厂商价，或用其 credits 按厂商价加 25%。",
+      "limit": "AI 是起草摘要助手而非自动解决 agent，入门档无规则与 AI，用户数上限跳档，横向产品无垂直深度。",
+      "next": "拆 BYOK 加透明加价的第三种 AI 定价路线。",
+      "refs": [
+        "help-scout",
+        "crisp",
+        "eesel-ai"
+      ]
+    },
+    {
+      "id": "chatwoot",
+      "title": "Chatwoot · 开源全渠道客服台",
+      "by": "Chatwoot",
+      "url": "https://www.chatwoot.com/pricing",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "MIT 开源可自托管的共享收件箱（chat、邮件、WhatsApp、社媒）加 Captain AI，官网自述 15,000+ 组织在用。云版 $19/agent/月起，AI 按 credit 池计费，额外 $20/1,000 credits。",
+      "limit": "免费版无 AI 无多渠道，credit 额度小且不结转，公司小收入证据弱。",
+      "next": "开源引擎加托管收费的客服版样本，与 Plausible 同构对照。",
+      "refs": [
+        "plausible",
+        "crisp",
+        "missive"
+      ]
+    },
+    {
+      "id": "eesel-ai",
+      "title": "eesel AI · 插进现有 helpdesk 的 AI 层",
+      "by": "eesel AI",
+      "url": "https://www.eesel.ai/pricing",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "不换 helpdesk，把 AI agent 插进 Zendesk、Freshdesk、Intercom、Slack 起草与解决工单。单一计划按 credit 包月，$299/月 500 credits 起，1 credit 等于 1 张工单不论轮次，席位不限。官网自述 1,000+ 客服团队在用。",
+      "limit": "起步价对低工单量团队贵且另付原 helpdesk，按触达工单收费含草稿，真实每解决成本高于标价，credit 月清零。",
+      "next": "按工单与按解决两种计费哲学的对照样本。",
+      "refs": [
+        "missive",
+        "featurebase"
+      ]
+    },
+    {
+      "id": "afdian",
+      "title": "爱发电 · 中文会员赞助平台",
+      "by": "爱发电",
+      "url": "https://afdian.com",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "中国版 Patreon，2018 年上线，会员方案、付费内容、商品、众筹。合计抽成 6%（1% 支付渠道加 5% 平台），创作者得 94%，为中文平台最低；按月结算，提现支付宝、微信、PayPal。",
+      "limit": "不支持自动续费，续费流失靠创作者催；不代扣个税需自报；内容审核遵循国内规则。",
+      "next": "低抽成换手动续费的留存取舍拆解，与 Ko-fi 对照。",
+      "refs": [
+        "ko-fi",
+        "buy-me-a-coffee",
+        "xiaobot"
+      ]
+    },
+    {
+      "id": "xiaobot",
+      "title": "小报童 · 中文付费专栏",
+      "by": "flomo 团队",
+      "url": "https://xiaobot.net/home.html",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "轻量付费专栏与小册工具，买断加订阅双模式，微信与邮件投递，明确不做社群、不做广告、不做算法推荐。平台服务费 15%，提现第三方结算另收约 6%，实际到手约 79%；合伙人分销佣金最高可设 60%。",
+      "limit": "无推荐无社群流量全靠自带，提现 6% 是隐藏第二层成本，内容合规受国内平台规则限制。",
+      "next": "微信投递对邮件投递的中文 Newsletter 样本，双层抽成拆解。",
+      "refs": [
+        "beehiiv",
+        "buttondown",
+        "zsxq"
+      ]
+    },
+    {
+      "id": "zsxq",
+      "title": "知识星球 · 付费社群",
+      "by": "知识星球",
+      "url": "https://doc.zsxq.com/zsxq-vs-xiaobot.html",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "长期付费社群工具，加入费 50–6000 元默认按年。阶梯抽成：个人星球年收入 10 万元以内 20%、超出 10%，企业星球 10%/5%，微信通道费另计，iOS 内购 27%。",
+      "limit": "起步抽成最高，年费先收交付跨一年有跑路风险，iOS 渠道叠加后到手约五成，审核严格。",
+      "next": "卖关系对卖内容对照组，阶梯抽成的规模激励定价。",
+      "refs": [
+        "xiaobot",
+        "podia"
+      ]
+    },
+    {
+      "id": "immersive-translate",
+      "title": "沉浸式翻译 · 华人团队出海工具",
+      "by": "Funstory.ai",
+      "url": "https://immersivetranslate.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "双语对照 AI 翻译插件（网页、PDF、视频字幕、漫画），香港团队，官网自述 3000 万+ 用户。免费版普通模型不限量，Pro 69 元/月或 $14.99/月，高级模型 Token 额度做付费墙，联盟佣金 20%。",
+      "limit": "限个人非商用禁批量转售，Token 口径不直观，模型供给依赖上游厂商。",
+      "next": "免费做规模加 Token 付费墙加联盟分发的出海结构拆解。",
+      "refs": [
+        "waffo-pancake"
+      ]
+    },
+    {
+      "id": "microns",
+      "title": "Microns · 微型创业项目交易市场",
+      "by": "Ilya Novohatskyi",
+      "url": "https://www.microns.io/about",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "乌克兰 solo 创始人 2021 年自举的精选微型 M&A 市场，只收有付费客户、运营 5 个月以上的盈利项目，要价 $1k–$1M。卖家成交抽佣 10%/8%/6% 阶梯，买家 Premium $40/月。创始人称 2025 年收入 $71,284，TrustMRR 支付核验累计收入 $209,824。",
+      "limit": "规模小供给有限，指标为卖家提供审核口径不透明，小额交易 10% 抽成不低。",
+      "next": "一人公司双边市场样本：买家会员打底加成交佣金。",
+      "refs": [
+        "acquire-com",
+        "starter-story"
+      ]
+    },
+    {
+      "id": "acquire-com",
+      "title": "Acquire.com · 微型公司交易市场",
+      "by": "Andrew Gazdecki",
+      "url": "https://acquire.com/seller-pricing/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "SaaS、电商、App 买卖市场，官网称 500k+ 买家。卖家上架月费 $25–100 加成交费 8%/7%/6% 按要价分档，买家年费 $390/$780。创始人披露 2025 年收入 $6.1M、利润 $1.6M，累计成交 $500M+。",
+      "limit": "上架月费卖不掉也照付，站外成交仍付成交费，财务靠卖家同步需自做尽调。",
+      "next": "三段收费双边市场拆解，利润倍数报告作估值参照。",
+      "refs": [
+        "microns"
+      ]
+    },
+    {
+      "id": "notion-marketplace",
+      "title": "Notion Marketplace · 模板市场",
+      "by": "Notion",
+      "url": "https://www.notion.com/en-gb/help/selling-on-marketplace",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "Notion 内置模板市场，官网称 2,000+ 模板创作者。经 Notion 收款抽 8% 加 $0.40/笔，Notion 作 MoR 代缴销售税，非美国创作者另付 1% 汇兑；只上架引流自有结账则不抽成。",
+      "limit": "付费销售需 waitlist 审核可能等数月，只能美元定价，14 天退款，卖家自担售后。",
+      "next": "平台内嵌市场对自有结账的借流量对照，中文创作者可进入。",
+      "refs": [
+        "gumroad",
+        "creem"
+      ]
     }
   ],
   "cases": [
@@ -5359,6 +5521,14 @@
             "anatomy-skill",
             "remotion-skills"
           ]
+        },
+        {
+          "text": "AI 客服计费信号：按解决、按工单、BYOK 加价三种单位并存，Chatwoot 开源自托管加 AI credit 池。",
+          "refs": [
+            "eesel-ai",
+            "chatwoot",
+            "missive"
+          ]
         }
       ],
       "applications": [
@@ -5409,6 +5579,18 @@
             "pdfshift",
             "submagic"
           ]
+        },
+        {
+          "text": "第二轮发现：中文平台抽成梯队（爱发电 6%、小报童双层、知识星球阶梯）、微型 M&A 双边市场（Microns 支付核验、Acquire 三段收费）、Notion 模板市场 8% 抽成、自举客服 Missive，计费单位已拆成方法卡。",
+          "refs": [
+            "afdian",
+            "xiaobot",
+            "zsxq",
+            "microns",
+            "acquire-com",
+            "notion-marketplace",
+            "missive"
+          ]
         }
       ],
       "applications": [
@@ -5452,6 +5634,13 @@
           "refs": [
             "waffo-pancake",
             "heygen"
+          ]
+        },
+        {
+          "text": "华人出海样本沉浸式翻译：免费做规模、Token 付费墙、20% 联盟分发；Notion Marketplace 是中文创作者可进入的平台内嵌渠道。",
+          "refs": [
+            "immersive-translate",
+            "notion-marketplace"
           ]
         }
       ],
@@ -5787,6 +5976,55 @@
       ],
       "test": "用同一笔 $100 数字产品订单测算 Creem、Waffo、Polar 的实际到账与到账天数。",
       "boundary": "基于 2026-12-15 官网定价页与公开报道核查；收入多为创始人自述，无支付核验，费率以合同为准。"
+    },
+    {
+      "id": "billing-unit-anatomy",
+      "title": "计费单位拆解：抽成阶梯、按解决与双边收费",
+      "area": "主动分析",
+      "mark": "receipt",
+      "summary": "第二轮自主发现 10 个在营产品后的计费共性：中文平台抽成从爱发电 6% 到知识星球阶梯 20% 降 10%，双层成本（平台加结算）决定到手率；AI 客服出现三种计费单位——按解决（巨头约 $1/次）、按工单（eesel）、BYOK 成本加 25%（Missive）；双边市场用三段收费筛双边严肃度（Acquire 卖家月费加成交费加买家年费，Microns solo 自举年入约 $7 万且有支付核验）。选计费单位就是选激励结构。",
+      "evidence": [
+        {
+          "text": "爱发电 6% 合计最低但无自动续费，小报童 15% 加提现 6% 双层，知识星球阶梯抽成奖励规模，到手率与留存结构互相绑定。",
+          "refs": [
+            "afdian",
+            "xiaobot",
+            "zsxq"
+          ]
+        },
+        {
+          "text": "Missive 自举约 $8M ARR 用 BYOK 加 25% 透明加价，eesel 按工单包月，Chatwoot 开源自托管加 credit 池，三种 AI 计费路线并存。",
+          "refs": [
+            "missive",
+            "eesel-ai",
+            "chatwoot"
+          ]
+        },
+        {
+          "text": "Acquire 三段收费与 Microns 买家会员加成交佣金，Notion Marketplace 8% 抽成带 MoR 与访问锁定，双边平台靠收费结构筛质量。",
+          "refs": [
+            "acquire-com",
+            "microns",
+            "notion-marketplace"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "算到手率",
+          "detail": "平台抽成加结算加通道加渠道四层一起算，再比平台。"
+        },
+        {
+          "title": "计费单位选激励",
+          "detail": "按解决、按工单、BYOK 加价分别把风险放在平台、客户、模型厂商。"
+        },
+        {
+          "title": "双边先筛严肃度",
+          "detail": "卖家月费与买家年费不是收入大头，是质量过滤器。"
+        }
+      ],
+      "test": "同一份付费专栏分别测算爱发电、小报童、知识星球的到手率与续费结构。",
+      "boundary": "基于 2026-12-15 官网与公开报道核查；收入多为创始人自述，Microns 有 TrustMRR 支付核验，其余无审计。"
     }
   ]
 }
