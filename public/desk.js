@@ -300,8 +300,12 @@ const methods = () => {
   const inputCount = methodStudy.sources.filter(item=>item.group==='原始输入').length;
   const selected = methodStudy.sources.filter(item=>filters.methodSource==='全部'||item.group===filters.methodSource);
   const latest = fresh.entries.filter(item=>item.category==='creator');
-  return heading('METHODS LAB','方法实验室','从原文找出真正起作用的步骤，沿作者和独立案例再查一层，然后拿一个不同领域的任务验证。')+
-    banner('book',`<strong>${esc(methodStudy.observedOn)} 专题</strong>　${inputCount} 条给定来源 · ${methodStudy.sources.length-inputCount} 条延伸出处 · ${methodStudy.cases.length} 个待验证的新做法`)+
+  const themeCases = methodStudy.cases.filter(item=>item.title.startsWith('专题：')||item.id==='one-person-ai-stack');
+  return heading('METHODS LAB','方法实验室','五大内容专题领衔：视频选题、探索雷达、独立站变现、海外获客、AI 影像。雷达发现信号，台面深拆核验，小试验证，复盘校准。')+
+    banner('book',`<strong>${esc(methodStudy.observedOn)} 更新</strong>　${methodStudy.sources.length} 个来源 · ${methodStudy.cases.length} 张方法卡 · ${themeCases.length} 个专题`)+
+    section('五大专题','按内容主题进入：每个专题一张领衔卡，下挂来源与方法卡；证据分级、许可证先行、目录与工具分开。',
+      cards(themeCases.map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,
+        label:'专题',mark:item.mark,tone:'violet',cta:'进入专题'}))))+
     section('把方法用到别处','打开每个做法，可对照出处、国内外载体、验收指标和适用条件。',
       cards(methodStudy.cases.map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,
         label:'可测试方案',mark:item.mark,tone:'violet',cta:'看做法与实验'}))))+
