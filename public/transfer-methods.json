@@ -3926,6 +3926,57 @@
         "hodu-muse-25-tools-20261215",
         "real-esrgan"
       ]
+    },
+    {
+      "id": "openmontage",
+      "title": "OpenMontage · Agent 驱动的开源视频生产系统",
+      "by": "OpenMontageInc",
+      "url": "https://github.com/OpenMontageInc/OpenMontage",
+      "group": "技能做法",
+      "access": "仓库可读",
+      "tier": "官方仓库",
+      "note": "约 87.7k Star、12k Fork、AGPL-3.0、Python 为主，更新极活跃（核查当天仍有合并）。三层架构：Tools（Python 工具）加 Skills（Markdown 指令）加 Pipelines（YAML 清单）；12 条生产流水线（动画讲解、数字人播报、电影感预告、长转短切片、纪录片蒙太奇、本地化配音、播客转视频、真人口播等），阶段间有人工审批点与 JSON 产物校验，输出 MP4、字幕、配音、封面。含 Seedance 2.0/2.5 提示词 Skill，可经 fal.ai 等调用 Seedance。无 Key 也能跑：Piper/Edge TTS、Pexels 素材、Remotion/HyperFrames 本地动画、FFmpeg 合成，示例成本 $0；云端生成约 $0.15 到数十美元一条，Agent 本身费用未计。",
+      "limit": "无 Release 无 Tag，只能跟 main，升级不可控；104 个 Open Issue、264 个 Open PR 积压；文档口径不一致，Examples 与 Instagram 链接失效，README 克隆地址还是旧组织名；700+ Skill 多为第三方汇编需逐个甄别；AGPL 强 copyleft，闭源 SaaS 需法务评估或商业授权；不导出剪映草稿，只出成品 MP4；无收入证据，示例播放量数百至约 9.3K。",
+      "next": "先以内部实验定位：克隆后跑一条 $0 本地流水线（口播或动画讲解），验证审批点与产物质量，再决定是否接云端模型。",
+      "refs": [
+        "chang-jing-pian-chang",
+        "remotion-repo",
+        "ffmpeg-repo",
+        "comfyui",
+        "whisperx"
+      ]
+    },
+    {
+      "id": "openmontage-studio",
+      "title": "OpenMontage Studio · 桌面版订阅定价",
+      "by": "OpenMontage",
+      "url": "https://openmontage.video/",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方定价",
+      "note": "官网桌面产品（macOS/Windows），积分制：Starter $20/月、Pro $49/月、Studio $99/月，按生成类型扣积分；开源版为自带 Key（BYOK）。赞助商含 fal.ai、Atlas Cloud、Higgsfield、HeyGen。",
+      "limit": "未公布收入数据；桌面版与开源版功能差异以官网为准，Examples 链接 404，演示在 /showcases/。",
+      "next": "只作定价对照记录，不订阅；要用先跑开源版。",
+      "refs": [
+        "openmontage"
+      ]
+    },
+    {
+      "id": "chang-jing-pian-chang",
+      "title": "长镜片场 · 自建视频工作室（Muse 空间）",
+      "by": "自建资产",
+      "url": "https://muse.ai/",
+      "group": "产品拆解",
+      "access": "Muse 空间内打开",
+      "tier": "自建资产",
+      "note": "从 37 条 X 帖消化重构的完整视频工作室，在 Muse 空间 chang-jing-pian-chang 打开。四种开机方式（小说、剧本、一句话、UGC 广告），九站生产线选题到发布、4 道质检门，每站双通道（拿提示词去外部 AI 跑并贴回，或站内 AI 自动执行），含 Seedance 2.0 导演包、逐镜头五件套核验、批量排队、白模预演、ComfyUI 工作流导出、费用预估、剪映草稿 ZIP 导出，整包可导出 Markdown 生产包。",
+      "limit": "不渲染视频、不能一键生成，真实生成走外部视频模型按秒收费；剪映草稿真实导入未验证；资产库为文本清单，无跨镜头参考图锁定。",
+      "next": "与 OpenMontage 对照分工：片场出企划分镜生产包，执行渲染可评估 OpenMontage 流水线或外部模型。",
+      "refs": [
+        "openmontage",
+        "comfyui",
+        "blender"
+      ]
     }
   ],
   "cases": [
@@ -5283,6 +5334,14 @@
             "practical-rife",
             "blender"
           ]
+        },
+        {
+          "text": "Agent 视频流水线与自建工作室：OpenMontage（87.7k Star、AGPL、12 条流水线、Seedance Skill、本地 $0 可跑、无剪映草稿）与长镜片场（九站双通道生产包、剪映草稿导出、不渲染）对照登记，企划层与执行层互补。",
+          "refs": [
+            "openmontage",
+            "chang-jing-pian-chang",
+            "openmontage-studio"
+          ]
         }
       ],
       "applications": [
@@ -5455,6 +5514,52 @@
       ],
       "test": "用口播组合做一条 60 秒视频，记录安装耗时、许可证核查结果与成片质量。",
       "boundary": "基于单帖清单与 25 个仓库公开页面核查；工具效果未逐个实测，Star 与许可证为打开时页面口径。"
+    },
+    {
+      "id": "agent-video-pipeline-anatomy",
+      "title": "Agent 驱动视频流水线拆解：OpenMontage 与长镜片场对照",
+      "area": "主动分析",
+      "mark": "clapperboard",
+      "summary": "两条互补路线：OpenMontage 是执行层——外部 Agent 按 YAML 流水线加 Skill 指令调用本地工具与云端模型，直接渲染出 MP4，强在自动化与模型覆盖，弱在 AGPL、无版本锁定、无剪映草稿；长镜片场是企划层——站内完成选题、资产、分镜、提示词与生产包，强在人工把控与剪映衔接，弱在不渲染。合理组合是片场出生产包、执行层出片，而不是二选一全盘替换。",
+      "evidence": [
+        {
+          "text": "OpenMontage 三层架构（Tools、Skills、Pipelines）加 12 条流水线与阶段审批点，无 Key 本地 $0 可跑，云端生成按量付费，含 Seedance Skill。",
+          "refs": [
+            "openmontage"
+          ]
+        },
+        {
+          "text": "长镜片场九站双通道出生产包与剪映草稿，不渲染；两者在企划与执行上正好互补，剪映草稿是片场独有、OpenMontage 缺失的一环。",
+          "refs": [
+            "chang-jing-pian-chang",
+            "openmontage"
+          ]
+        },
+        {
+          "text": "商用前置条件不同：OpenMontage 是 AGPL 强 copyleft 加第三方组件各自许可，桌面版订阅 $20 到 $99/月；片场为自建资产，无许可证负担，成本在外部模型按秒计费。",
+          "refs": [
+            "openmontage",
+            "openmontage-studio",
+            "chang-jing-pian-chang"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "企划与执行分层",
+          "detail": "分镜与提示词在片场把控，批量渲染评估 OpenMontage 流水线，接口是生产包。"
+        },
+        {
+          "title": "先跑零成本流水线",
+          "detail": "OpenMontage 先验证 $0 本地口播或动画讲解，再决定接哪些云端模型。"
+        },
+        {
+          "title": "许可证先行",
+          "detail": "AGPL 决定它只能做内部工具或开源分发，闭源产品路线先排除。"
+        }
+      ],
+      "test": "同一条口播选题分别走片场生产包加外部生成、OpenMontage 本地流水线，对比耗时、成本与成片质量。",
+      "boundary": "OpenMontage 基于仓库与官网公开页面核查，未克隆运行；长镜片场为自建资产实测状态，剪映草稿导入未验证。"
     }
   ]
 }
