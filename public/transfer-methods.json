@@ -5374,6 +5374,51 @@
       "refs": [
         "changchuan-ai-commerce"
       ]
+    },
+    {
+      "id": "battlefield-overseas-en",
+      "title": "海外英文带货战场（2026-12）",
+      "by": "探索台核查",
+      "url": "https://x.com/changchuan888/status/2132395916187570434",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "TikTok Shop 唯一同构闭环但主体常驻门槛挡境内身份；Amazon/YouTube 低佣金长尾靠品牌加佣；Meta/Pinterest 放弃站内结账；Whatnot 拍卖不可复制。机会在供货买流量与 AI 素材代做。",
+      "limit": "官方退货率与类目 GMV 查不到，收入样本自述为主。",
+      "next": "供货加买达人流量优先，AI 代做卖判断。",
+      "refs": [
+        "commerce-panorama"
+      ]
+    },
+    {
+      "id": "battlefield-asia",
+      "title": "亚洲多语言带货战场（2026-12）",
+      "by": "探索台核查",
+      "url": "https://x.com/changchuan888/status/2132395916187570434",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "东南亚内容电商占 32%，友好度马来>菲律宾>韩国 Coupang>泰国越南>日本>印尼>印度。Shopee 有条件开放 AI 直播，韩国禁 AI 虚拟专家，AI 配音成本可忽略但转化未证明。",
+      "limit": "GMV 多为机构估算，各站 AIGC 原文未逐站核实。",
+      "next": "马来跨境店加华语达人冷启动。",
+      "refs": [
+        "commerce-panorama"
+      ]
+    },
+    {
+      "id": "battlefield-domestic",
+      "title": "国内带货战场深挖（2026-12）",
+      "by": "探索台核查",
+      "url": "https://x.com/changchuan888/status/2132395916187570434",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "四类战场信任复购、深度种草、货架承接、搜索私域。洼地 B站种草、京东测评、多多真人实测、微信推客；红海淘宝达播、AI 仿真人批量。数字人是商家工具非个人起号工具。",
+      "limit": "多平台 GMV 与佣金表查不到官方原文。",
+      "next": "专家型个人选 B站京东，社群资产选推客。",
+      "refs": [
+        "commerce-panorama"
+      ]
     }
   ],
   "cases": [
@@ -8023,6 +8068,14 @@
             "commerce-panorama",
             "thai-ad-effect"
           ]
+        },
+        {
+          "text": "战场地图入库：海外英文、亚洲多语言、国内四类战场，洼地与红海排序。",
+          "refs": [
+            "battlefield-overseas-en",
+            "battlefield-asia",
+            "battlefield-domestic"
+          ]
         }
       ],
       "applications": [
@@ -8041,6 +8094,49 @@
       ],
       "test": "按整套手册跑 14 天实验：10 条内容测完播点击转化退货。",
       "boundary": "收入样本无支付核验，推广帖占比高；AI 探店与功效演示是禁区。"
+    },
+    {
+      "id": "battlefield-map-anatomy",
+      "title": "战场地图拆解：供货买流量与洼地红海",
+      "area": "主动分析",
+      "mark": "globe",
+      "summary": "中国品牌买海外达人流量容易、中国达人赚海外佣金难，机会在供货与买流量一侧。东南亚马来最友好，国内洼地是 B站种草、京东测评、多多真人实测、微信推客。AI 数字人是商家降本工具不是个人起号工具，素材工业化加系统测款可迁移，直播拍卖不可复制。",
+      "evidence": [
+        {
+          "text": "TikTok Shop 头部带货收入 66.4% 以上来自付费推广，纯自然流爆单非主流（第三方样本）。",
+          "refs": [
+            "battlefield-overseas-en"
+          ]
+        },
+        {
+          "text": "东南亚内容电商占 32%，马来跨境店免佣 120 天加华语达人生态最友好。",
+          "refs": [
+            "battlefield-asia"
+          ]
+        },
+        {
+          "text": "淘宝个人主播抽成 40%，B站广告收入增长证明品牌愿为种草付钱。",
+          "refs": [
+            "battlefield-domestic"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "先选战场再选打法",
+          "detail": "主体常驻语言门槛先过滤，再谈品类内容。"
+        },
+        {
+          "title": "供货侧优先",
+          "detail": "买达人流量与 AI 代做无身份门槛。"
+        },
+        {
+          "title": "洼地切入",
+          "detail": "专家型选 B站京东，社群资产选微信推客。"
+        }
+      ],
+      "test": "选一个战场做最小验证：马来寄样或 B站一条测评。",
+      "boundary": "GMV 多为估算，规则变化快，国籍墙与合规先行。"
     }
   ]
 }
