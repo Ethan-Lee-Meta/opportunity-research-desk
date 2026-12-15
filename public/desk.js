@@ -40,7 +40,7 @@ const links = {
   plans:['方案手册','book'], games:['游戏与互动','game'], radar:['游戏雷达','radar'], signals:['开发者灵感','bulb'],
   platforms:['游戏发行','flag'], ideas:['方向与 MVP','layers'], library:['游戏开发资料库','book'],
   learn:['新手做游戏','book'], assets:['3D 资源库','layers'], codex:['Codex 调用','spark'],
-  content:['内容创作与变现','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'],
+  content:['内容创作与变现','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'], theme:['专题聚合','layers'],
 };
 const groups = [
   ['网络收入研究',['overview','income','coverage','sources']],
@@ -74,12 +74,12 @@ const referenceFigure = (item) => {
   const creditLabel = item.imageCredit?.includes('示意图')?'玩法来源':'图源';
   return `<figure class="reference-figure"><img class="dialog-art" src="${image}" alt="${esc(item.imageAlt??item.title+' 的作品配图')}" loading="lazy" referrerpolicy="no-referrer">${item.imageCredit?`<figcaption>${esc(item.imageCredit)} ${ext(item.imageCreditUrl,creditLabel)}</figcaption>`:''}</figure>`;
 };
-const card = ({type,id,title,desc,label,badge,tags=[],image,alt='',mark='game',tone='',cta='查看详情',hero=false}) => {
+const card = ({type,id,title,desc,label,badge,tags=[],image,alt='',mark='game',tone='',cta='查看详情',hero=false,href=''}) => {
   const cover = image ? `<div class="card-cover"><img src="${image}" alt="${esc(alt)}" ${hero?'fetchpriority="high"':'loading="lazy"'} decoding="async" referrerpolicy="no-referrer">${badge?pill(badge):''}</div>` : '';
   return `<article class="card">${cover}<div class="card-inner">
     <div class="card-identity ${tone}" ${image?'hidden':''}>${icon(mark)}${badge?`<span>${esc(badge)}</span>`:''}</div>
     ${label?`<div class="card-type">${esc(label)}</div>`:''}<h3>${esc(title)}</h3>${paragraph(desc)}
-    <div class="card-meta">${tags.map(tag=>pill(tag,tone)).join('')}${open(type,id,cta)}</div></div></article>`;
+    <div class="card-meta">${tags.map(tag=>pill(tag,tone)).join('')}${href?jump(href,cta):open(type,id,cta)}</div></div></article>`;
 };
 const fresh = {entries:[],incomeEntries:[],lastRun:null,mode:null};
 const monitor = {entries:[],history:[],sources:[],checkedAt:null,mode:null};
@@ -305,7 +305,7 @@ const methods = () => {
     banner('book',`<strong>${esc(methodStudy.observedOn)} 更新</strong>　${methodStudy.sources.length} 个来源 · ${methodStudy.cases.length} 张方法卡 · ${themeCases.length} 个专题`)+
     section('五大专题','按内容主题进入：每个专题一张领衔卡，下挂来源与方法卡；证据分级、许可证先行、目录与工具分开。',
       cards(themeCases.map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,
-        label:'专题',mark:item.mark,tone:'violet',cta:'进入专题'}))))+
+        label:'专题',mark:item.mark,tone:'violet',cta:'进入专题聚合',href:`theme/${item.id}`}))))+
     section('把方法用到别处','打开每个做法，可对照出处、国内外载体、验收指标和适用条件。',
       cards(methodStudy.cases.map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,
         label:'可测试方案',mark:item.mark,tone:'violet',cta:'看做法与实验'}))))+
@@ -314,6 +314,33 @@ const methods = () => {
       rows(selected.map(item=>({title:item.title,desc:`${item.by} · ${item.note}`,mark:item.group==='原始输入'?'link':'book',
         badge:item.tier||item.access,action:open('methodSource',item.id,'出处与启发')}))))+
     (latest.length?section('持续方法记录','后续研究中有出处的方法与验证线索。',feedRows(latest)):'');
+};
+
+const theme = () => {
+  const id = location.hash.slice(1).split('/')[1] ?? '';
+  const item = methodStudy.cases.find(entry=>entry.id===id) ?? methodStudy.cases.find(entry=>entry.title.startsWith('专题：'));
+  const themeCases = methodStudy.cases.filter(entry=>entry.title.startsWith('专题：')||entry.id==='one-person-ai-stack');
+  const refIds = [...new Set(item.evidence.flatMap(proof=>proof.refs))];
+  const refSet = new Set(refIds);
+  const sources = refIds.map(ref=>methodSourceById[ref]).filter(Boolean);
+  const related = methodStudy.cases.filter(entry=>entry.id!==item.id&&!themeCases.includes(entry)&&entry.evidence.some(proof=>proof.refs.some(ref=>refSet.has(ref))));
+  const byGroup = methodSourceGroups.map(group=>[group,sources.filter(source=>source.group===group)]).filter(([,list])=>list.length);
+  return heading('THEME AGGREGATION',esc(item.title.replace(/^专题：/,'')),esc(item.summary))+
+    banner('layers',`<strong>专题聚合</strong>　${item.evidence.length} 条专题证据 · ${sources.length} 个挂载来源 · ${related.length} 张相关方法卡`)+
+    section('专题证据','每条证据挂回原始来源，证据分级与限制在来源详情里。',
+      `<div class="panel"><div class="method-evidence">${item.evidence.map(proof=>`<div>${paragraph(proof.text)}<div class="dialog-links">${methodSourceLinks(proof.refs)}</div></div>`).join('')}</div></div>`)+
+    section('跨平台和跨行业用法','这个专题的做法可以迁移到哪里。',
+      rows(item.applications.map(x=>({title:x.title,desc:x.detail,mark:'spark'}))))+
+    section('最小验证与适用条件','先小试，再放大；边界写在前面。',
+      rows([{title:'最小验证',desc:item.test,mark:'search'},{title:'适用条件',desc:item.boundary,mark:'book'}]))+
+    byGroup.map(([group,list])=>section(`挂载来源 · ${group}`,`${list.length} 个来源，点击看出处、限制与下一步。`,
+      rows(list.map(source=>({title:source.title,desc:`${source.by} · ${source.note}`,mark:'book',
+        badge:source.tier||source.access,action:open('methodSource',source.id,'出处与启发')}))))).join('')+
+    (related.length?section('相关方法卡','与本专题共享证据来源的方法卡。',
+      cards(related.map(entry=>card({type:'methodCase',id:entry.id,title:entry.title,desc:entry.summary,badge:entry.area,
+        label:'可测试方案',mark:entry.mark,tone:'violet',cta:'看做法与实验'})))):'')+
+    section('其他专题','横向切换专题聚合页。',
+      `<div class="dialog-links">${themeCases.filter(entry=>entry.id!==item.id).map(entry=>jump(`theme/${entry.id}`,entry.title.replace(/^专题：/,''),'button quiet')).join('')}${jump('methods','回方法实验室','button quiet')}</div>`);
 };
 const incomeEmpty = () => empty(feedState==='loading'?'正在读取机会记录…':feedState==='unavailable'?'机会记录暂不可读取，稍后刷新页面可重试。':'机会库会持续收录有原始出处的案例。');
 const income = () => {
@@ -631,7 +658,7 @@ async function loadPlans(mode) {
     mount.querySelector('#retry-plans')?.addEventListener('click',()=>loadPlans(mode),{once:true});
   } finally { mount.setAttribute('aria-busy','false'); }
 }
-const views = {overview,plans,games:gameHub,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,income,coverage,sources,tasks};
+const views = {overview,plans,games:gameHub,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,theme,income,coverage,sources,tasks};
 let active = 'overview';
 function renderView() {
   const gameNav = gameSections.includes(active) ? `<nav class="game-nav" aria-label="游戏专题">
