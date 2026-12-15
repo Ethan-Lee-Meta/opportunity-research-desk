@@ -5868,6 +5868,71 @@
       "limit": "自述单站。",
       "next": "按等级使用。",
       "refs": []
+    },
+    {
+      "id": "usage-api-trio",
+      "title": "按量 API 三形态 Apiframe Orshot Capgo",
+      "by": "探索台核查",
+      "url": "https://webhunter.io/en/stories/apiframe",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "MRR 约 $12k–35k，中位约 $12.6k。点数、渲染、热更新三形态。",
+      "limit": "利润自填。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "widget-badge",
+      "title": "Senja 与 Tally 徽章分发",
+      "by": "探索台核查",
+      "url": "https://webhunter.io/en/stories/senja",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "评价墙 $1M ARR，表单 $501k MRR，免费徽章加 AI 推荐获客。",
+      "limit": "自述。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "per-resolution",
+      "title": "客服按解决收费",
+      "by": "探索台核查",
+      "url": "https://www.llms.blog/posts/the-per-resolution-economy-what-ai-customer-support-actually-bills-for",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "Fin $0.99 每次解决，行业平均解决率约 44.8%，人工成本 $13.50 对 AI $1–3。个人机会在垂直托管。",
+      "limit": "企业层已锁死。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "mor-four",
+      "title": "大陆 MoR 四选一",
+      "by": "探索台核查",
+      "url": "https://jasonzhu.ai/en/blog/choose-payment-platform-2026",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "Creem Waffo Dodo Paddle，Polar 大陆不可用。卖 $20 到手约 $18.5–18.8，选型看提现风控。",
+      "limit": "官方原文待核。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "creator-aggregation",
+      "title": "创作者工具聚合形态与 $396 中位",
+      "by": "探索台核查",
+      "url": "https://makergain.com/en/studies/ai-video-pricing-and-acquisition-2026/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "多模型聚合积分分层，Promptwise $68k MRR；851 家非零中位仅 $396。",
+      "limit": "利润流失缺。",
+      "next": "按等级使用。",
+      "refs": []
     }
   ],
   "cases": [
@@ -8921,6 +8986,41 @@
       ],
       "test": "新订阅先设年付档。",
       "boundary": "中文流失数据缺。"
+    },
+    {
+      "id": "billing-unit-2026",
+      "title": "计费单位 2026：按解决、按量与聚合",
+      "area": "实站拆解",
+      "mark": "billing",
+      "summary": "客服从席位变按解决收费，按量 API 中位约 $12.6k，创作者工具收敛为多模型聚合。全库非零中位仅 $396，头部与中位差 30 倍。",
+      "evidence": [
+        {
+          "text": "按解决价目与分母。",
+          "refs": [
+            "per-resolution"
+          ]
+        },
+        {
+          "text": "聚合形态与中位。",
+          "refs": [
+            "creator-aggregation"
+          ]
+        },
+        {
+          "text": "按量三形态。",
+          "refs": [
+            "usage-api-trio"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "选计费单位",
+          "detail": "先定单位再定价。"
+        }
+      ],
+      "test": "新产品写计费单位假设。",
+      "boundary": "中位样本偏差。"
     }
   ]
 }
