@@ -4585,6 +4585,23 @@
         "apify-store",
         "promptbase"
       ]
+    },
+    {
+      "id": "easel",
+      "title": "Easel · 开源社媒运营 Agent",
+      "by": "浙大 REAL / 北大 OpenDCAI",
+      "url": "https://github.com/ZJU-REAL/Easel",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "OpenClaw 之上的开源社媒运营工作台，5.4k stars、Apache-2.0，113 个带脚本的技能覆盖发现、策划、创作、发布、归因五层；账号画像记定位风格受众红线与历史表现，Playwright 浏览器自动化发布到小红书、抖音、知乎、B站、公众号、X 等十个平台。",
+      "limit": "本地安装自备 LLM 与媒体 API Key；官方警告小红书自动发布有验证限流风控风险，建议人工确认；无收入证据，学术实验室项目持续性待观察。",
+      "next": "画像驱动加技能脚本加浏览器发布的运营闭环结构，与 Muse 记忆加浏览器对照。",
+      "refs": [
+        "openmontage",
+        "skillry",
+        "apify-store"
+      ]
     }
   ],
   "cases": [
@@ -5765,6 +5782,13 @@
             "submagic",
             "xiaobot"
           ]
+        },
+        {
+          "text": "Easel 入库：开源社媒运营 Agent，画像驱动加 113 技能加十平台浏览器发布，官方警告小红书自动发布风控风险。",
+          "refs": [
+            "easel",
+            "opus-clip"
+          ]
         }
       ],
       "applications": [
@@ -6017,6 +6041,14 @@
             "fish-audio",
             "flowith",
             "felo"
+          ]
+        },
+        {
+          "text": "Easel 的发现策划创作发布归因五层闭环可迁移到海外账号运营，发布环节人工确认是风控底线。",
+          "refs": [
+            "easel",
+            "postiz",
+            "post-bridge"
           ]
         }
       ],
