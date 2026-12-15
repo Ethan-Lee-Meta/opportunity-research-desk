@@ -37,17 +37,22 @@ const icons = {
 };
 const icon = (key) => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${icons[key] ?? icons.spark}</svg>`;
 const links = {
-  overview:['概览','grid'], income:['变现方式','coin'], coverage:['平台与采集','radar'], sources:['证据与更新','link'],
-  plans:['方案手册','book'], games:['游戏与互动','game'], radar:['游戏雷达','radar'], signals:['开发者灵感','bulb'],
+  overview:['机会总览','grid'], income:['收入案例','coin'], coverage:['平台与规则','radar'], sources:['证据与更新','link'],
+  plans:['方案手册','book'], games:['游戏专题','game'], radar:['游戏雷达','radar'], signals:['开发者灵感','bulb'],
   platforms:['游戏发行','flag'], ideas:['方向与 MVP','layers'], library:['游戏开发资料库','book'],
-  learn:['新手做游戏','book'], assets:['3D 资源库','layers'], codex:['Codex 调用','spark'],
-  content:['内容创作与变现','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'], theme:['专题聚合','layers'], templates:['全库模板库','layers'], docs:['文档库','book'],
+  learn:['新手做游戏','book'], assets:['3D 资源库','layers'], codex:['AI 调用','spark'],
+  content:['内容与带货','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'], theme:['专题聚合','layers'], templates:['模板库','layers'], docs:['文档库','book'],
 };
 const groups = [
-  ['网络收入研究',['overview','income','coverage','sources']],
-  ['实践专题',['plans','content','games']],
-  ['工作台',['methods','templates','docs','codex','tasks']],
+  ['雷达台',['overview','income','coverage','sources']],
+  ['专题拆解',['methods','templates','docs','content']],
+  ['实践手册',['plans','games','tasks','codex']],
 ];
+const subMenus = {
+  methods: () => methodStudy.cases.filter(item=>item.title.startsWith('专题：')).map(item=>[`theme/${item.id}`,item.title.replace(/^专题：/,'')]),
+  docs: () => deskDocs.docs.map(item=>[`docs/${item.id}`,item.title]),
+  templates: () => [['templates','十类模板总览']],
+};
 const gameSections = ['games','radar','signals','platforms','ideas','learn','assets','library'];
 const aliases = {inspiration:'signals'};
 const key = 'opportunity-desk-v1';
@@ -719,7 +724,15 @@ function render(reset=false) {
   const navActive = gameSections.includes(active) ? 'games' : active;
   document.body.dataset.section = navActive;
   const nav = $('#nav');
-  nav.innerHTML = groups.map(([caption,keys])=>`<div class="nav-group"><div class="nav-caption">${caption}</div>${keys.map(name=>`<a class="nav-link" href="#${name}" ${name===navActive?'aria-current="page"':''}>${icon(links[name][1])}${links[name][0]}</a>`).join('')}</div>`).join('');
+  const hashNow = location.hash.slice(1);
+  nav.innerHTML = groups.map(([caption,keys])=>{
+    const groupActive = keys.includes(navActive) || keys.some(name=>subMenus[name]?.().some(([href])=>href===hashNow));
+    return `<details class="nav-group" ${groupActive?'open':''}><summary class="nav-caption">${caption}</summary>${keys.map(name=>{
+      const subs = subMenus[name]?.() ?? [];
+      const subHtml = subs.length?`<div class="nav-sub">${subs.map(([href,label])=>`<a class="nav-sublink" href="#${href}" ${href===hashNow?'aria-current="page"':''}>${label}</a>`).join('')}</div>`:'';
+      return `<a class="nav-link" href="#${name}" ${name===navActive?'aria-current="page"':''}>${icon(links[name][1])}${links[name][0]}</a>${subHtml}`;
+    }).join('')}</details>`;
+  }).join('');
   if (nav.scrollWidth > nav.clientWidth) {
     const bounds = nav.getBoundingClientRect();
     const current = nav.querySelector('[aria-current="page"]').getBoundingClientRect();
