@@ -5449,6 +5449,47 @@
       "refs": [
         "commerce-panorama"
       ]
+    },
+    {
+      "id": "xuliang-realistic15",
+      "title": "AI 人像去假感与 15 个提示词仓库",
+      "by": "良子 @xuliang198241",
+      "url": "https://x.com/xuliang198241/status/2132660665756024952",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "有参考图再文字重描五官会冲突换脸，应写时间动作细节与真实拍摄感。15 仓库逐个核对，lazyreel 标注不符实际为营销 agent。",
+      "limit": "仓库质量参差，需筛选。",
+      "next": "提示词少描外貌多写动作。",
+      "refs": []
+    },
+    {
+      "id": "silas-muse-prompts",
+      "title": "Muse 真人视频提示词合集 90 条",
+      "by": "鸭鸭 @SilasThorne25",
+      "url": "https://x.com/SilasThorne25/status/2132654122268786726",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "awesome-muse-prompts 共 90 条，视频 83 图片 7，MIT，自拍 Vlog 最多。并非 90 条全真人视频。",
+      "limit": "效果未实测。",
+      "next": "套模板前先验一致性。",
+      "refs": []
+    },
+    {
+      "id": "paid-sub-video",
+      "title": "付费订阅视频方向核查",
+      "by": "探索台核查",
+      "url": "https://x.com/xuliang198241/status/2132660665756024952",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "国内平台抽成 20–50%，AI 短剧分成被下调，回本率约 1.3%。海外 Patreon 10%、Whop 约 97% 到手，mainland 可落地 Patreon/Whop/Creem/Waffo。适合垂类教学剧情连载虚拟角色。",
+      "limit": "个人支付核验样本查不到，微短剧资质门槛。",
+      "next": "免费引流付费沉淀，年付优先。",
+      "refs": [
+        "funnel-combo"
+      ]
     }
   ],
   "cases": [
@@ -7042,6 +7083,13 @@
             "fish-audio",
             "heygen"
           ]
+        },
+        {
+          "text": "去假感提示词与 Muse 合集入库：少描外貌多写时间动作细节。",
+          "refs": [
+            "xuliang-realistic15",
+            "silas-muse-prompts"
+          ]
         }
       ],
       "applications": [
@@ -8113,6 +8161,12 @@
             "funnel-combo",
             "hamburgerai-seo10"
           ]
+        },
+        {
+          "text": "付费订阅入库：漏斗收费层，个人避开 AI 短剧投流。",
+          "refs": [
+            "paid-sub-video"
+          ]
         }
       ],
       "applications": [
@@ -8217,6 +8271,49 @@
       ],
       "test": "给一个产品做替代文章加图文测评加视频演示，测三入口转化。",
       "boundary": "个人结合样本无支付核验，导流与税务合规先行。"
+    },
+    {
+      "id": "paid-sub-video-anatomy",
+      "title": "付费订阅视频拆解：收费层与回本率",
+      "area": "主动分析",
+      "mark": "paid-sub",
+      "summary": "付费订阅视频是漏斗收费层，和带货佣金是两条账。国内抽成 20–50% 且 AI 短剧分成被下调、回本率约 1.3%，个人不做投流型付费短剧；海外 Whop 到手约 97%、Patreon 约 84%，mainland 可落地。适合垂类教学、剧情连载、虚拟角色三档订阅，年付优先。",
+      "evidence": [
+        {
+          "text": "2026 上半年 AI 新剧 22.19 万部，以 5000 万播放为回本线仅 1.3% 不亏。",
+          "refs": [
+            "paid-sub-video"
+          ]
+        },
+        {
+          "text": "到手率排序 Whop 约 97% 高于 Patreon 与平台内付费 70%。",
+          "refs": [
+            "paid-sub-video"
+          ]
+        },
+        {
+          "text": "微短剧新规个人不得独立备案分账，需挂靠合规主体。",
+          "refs": [
+            "paid-sub-video"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "垂类教学订阅",
+          "detail": "边际成本低搜索长尾，续费靠体系更新。"
+        },
+        {
+          "title": "剧情连载",
+          "detail": "免费前集加会员全集，避开投流战场。"
+        },
+        {
+          "title": "虚拟角色三档",
+          "detail": "明牌 AI 三层漏斗，SFW 可做。"
+        }
+      ],
+      "test": "免费拆解视频加会员完整版，测付费率与首月流失。",
+      "boundary": "成人内容红线，资质与收款合规先行。"
     }
   ]
 }
