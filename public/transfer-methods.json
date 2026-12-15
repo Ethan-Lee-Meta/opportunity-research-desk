@@ -4355,6 +4355,105 @@
         "chatwoot",
         "plausible"
       ]
+    },
+    {
+      "id": "apify-store",
+      "title": "Apify Store · 按量调用的 Agent 工具市场",
+      "by": "Apify",
+      "url": "https://apify.com/store",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "Agent 工具市场加托管加计费：创作者自定每事件价格，平台抽 20% 且算力成本从创作者份额再扣。公司称 2026-10 Store 超 10 万个 Actors、4500+ 独立开发者、创作者合计每月赚超 $1.7M，经 MCP 让 Agent 成为买家。",
+      "limit": "平台成本扣创作者份额，定价低利润可归零；免费流量不赚钱；依赖平台分发与计费规则。",
+      "next": "卖按量调用托管工具对卖技能文件的形态对照。",
+      "refs": [
+        "openmontage",
+        "whop",
+        "gumroad"
+      ]
+    },
+    {
+      "id": "hibp",
+      "title": "Have I Been Pwned · 数据泄露情报",
+      "by": "Troy Hunt",
+      "url": "https://haveibeenpwned.com/Subscription",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "2013 年起独立运营，1062 起泄露、181 亿地址，个人查询免费，组织订阅 $4.39–5,833/月，按吞吐、域名数与能否为第三方查询切分档位。官方称 20 万+ 组织在用、月 API 请求 180 亿+。",
+      "limit": "敏感个人信息合规是核心风险，团队极小关键人风险，收入结构不透明。",
+      "next": "免费标准层加使用权切分定价，与 IPinfo 对照。",
+      "refs": [
+        "ipinfo",
+        "keepa"
+      ]
+    },
+    {
+      "id": "promptbase",
+      "title": "PromptBase · 提示词与技能市场",
+      "by": "PromptBase",
+      "url": "https://promptbase.com/chatgpt-skill",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "老牌提示词市场扩展到 SKILL.md，分类在售 5200+ 个、$2.99–19.99，市场抽 20%、自带流量 0%、定制 10%。官网自述 35 万+ 提示词、54 万+ 用户。",
+      "limit": "付款即得全文可复制转售，防盗版靠自觉；无公开收入证据，卖家个案多为每月数十至数百美元。",
+      "next": "低客单文件资产的天花板样本，与 Apify 按量形态对照。",
+      "refs": [
+        "apify-store",
+        "gumroad",
+        "notion-marketplace"
+      ]
+    },
+    {
+      "id": "fish-audio",
+      "title": "Fish Audio · AI 配音与声音克隆",
+      "by": "廖师佳",
+      "url": "https://fish.audio/plan/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "源于开源 Fish Speech，Plus $11/月年付含商用，Pro $100/月，API 按量。公司自述一年 ARR 0 到 $21M、800 万+ 用户、22 人，企业与开发者占收入约三分之二。",
+      "limit": "已融资 $52M 非自举，声音权利与滥用审核风险，免费版非商用。",
+      "next": "开源社区获客加企业 API 拿走大头的结构。",
+      "refs": [
+        "heygen",
+        "immersive-translate"
+      ]
+    },
+    {
+      "id": "flowith",
+      "title": "Flowith · 无限画布 AI 创作工作台",
+      "by": "倪正民",
+      "url": "https://flowith.io/pricing/plans/?lang=en",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "上海团队、新加坡主体，画布加多模型聚合加 Agent，Pro $19.90/月、Ultimate $49.90/月。报道称 ARR 超 $1M、团队不足 10 人达成，Stripe 收款。",
+      "limit": "不自研模型，供给依赖上游；credits 月清零，活动价口径多变。",
+      "next": "小团队模型聚合加海外主体收款的出海结构参照。",
+      "refs": [
+        "fish-audio",
+        "felo",
+        "waffo-pancake"
+      ]
+    },
+    {
+      "id": "felo",
+      "title": "Felo · 多语言 AI 搜索",
+      "by": "Felo",
+      "url": "https://felo.ai/en/pricing",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "东京华人团队，跨语言 AI 搜索加资料生成，主攻日本、韩国、台湾避开英语市场。Pro $14.99/月，企业版按席位加 credits 池。公司称全球用户超 300 万。",
+      "limit": "收入无公开证据，只有用户量自述；模型聚合成本结构受制于上游。",
+      "next": "绕开英语市场先打日韩台的选市场样本。",
+      "refs": [
+        "flowith",
+        "immersive-translate"
+      ]
     }
   ],
   "cases": [
@@ -5687,6 +5786,15 @@
             "pallyy",
             "ipinfo"
           ]
+        },
+        {
+          "text": "技能资产与数据产品：Apify 按量卖托管工具创作者月赚超 $1.7M（自述），Keepa/HIBP/IPinfo 卖数据供给，卖访问权不卖文件。",
+          "refs": [
+            "apify-store",
+            "keepa",
+            "hibp",
+            "promptbase"
+          ]
         }
       ],
       "applications": [
@@ -5752,6 +5860,14 @@
             "hunter-io",
             "lemlist",
             "starter-story"
+          ]
+        },
+        {
+          "text": "华人出海新样本：Fish Audio 开源获客企业 API 占三分之二、Flowith 新加坡主体加 Stripe、Felo 绕开英语市场打日韩台。",
+          "refs": [
+            "fish-audio",
+            "flowith",
+            "felo"
           ]
         }
       ],
@@ -5827,6 +5943,13 @@
             "heygen",
             "chang-jing-pian-chang",
             "openmontage"
+          ]
+        },
+        {
+          "text": "Fish Audio 入库：AI 配音开源转商业，自述 ARR $21M，与 HeyGen 上下游呼应，Plus $11 含商用对标 ElevenLabs。",
+          "refs": [
+            "fish-audio",
+            "heygen"
           ]
         }
       ],
@@ -6335,6 +6458,99 @@
       ],
       "test": "给一个现有产品做一张竞对替代页加联盟计划，90 天记录流量、转化与联盟收入占比。",
       "boundary": "样本多为创始人自述与厂商案例，无支付核验级获客数字；头部案例有幸存者偏差，冷邮件与社群数字为自报口径。"
+    },
+    {
+      "id": "skill-asset-anatomy",
+      "title": "技能资产拆解：卖访问权与调用量，不卖文件",
+      "area": "主动分析",
+      "mark": "key",
+      "summary": "技能市场三种形态对照：Apify 按量卖托管工具（抽 20%、创作者合计月赚超 $1.7M 公司自述）、PromptBase 卖 SKILL.md 文件（抽 20%、可复制转售）、Agensi 卖访问权经 MCP 加载（抽 30%、无收入证据）。活得最好的是把供给握在自己手里、按量收费的形态，文件资产客单与防盗版都是天花板。",
+      "evidence": [
+        {
+          "text": "Apify Store 10 万+ Actors、创作者合计月赚超 $1.7M（公司自述），MCP 让 Agent 成为买家，收入随调用复利。",
+          "refs": [
+            "apify-store",
+            "openmontage"
+          ]
+        },
+        {
+          "text": "PromptBase 技能 $2.99–19.99、付款即得全文，卖家个案每月数十至数百美元，是文件资产天花板。",
+          "refs": [
+            "promptbase",
+            "gumroad"
+          ]
+        },
+        {
+          "text": "数据产品同理：Keepa 卖历史序列与 API 速率、HIBP 卖吞吐与使用权、IPinfo 卖企业数据合同。",
+          "refs": [
+            "keepa",
+            "hibp",
+            "ipinfo"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "技能做成托管工具",
+          "detail": "把方法打包成按量调用的服务，不交付源码。"
+        },
+        {
+          "title": "文件只做引流",
+          "detail": "SKILL.md 低价卖曝光，利润放在调用与订阅。"
+        },
+        {
+          "title": "数据供给自建",
+          "detail": "时间序列、核验语料、自扫数据是不可回补的护城河。"
+        }
+      ],
+      "test": "把一个现有技能改造成按量调用的托管工具上架，记录调用量与收入对文件售卖。",
+      "boundary": "Apify 创作者收入为公司自述未支付核验，PromptBase 与 Agensi 无公开收入证据，Keepa/HIBP 收入不透明。"
+    },
+    {
+      "id": "chinese-overseas-anatomy",
+      "title": "华人团队出海拆解：开源获客、模型聚合与选市场",
+      "area": "主动分析",
+      "mark": "globe",
+      "summary": "三个新样本三种打法：Fish Audio 开源社区获客、企业 API 占收入三分之二（自述 ARR $21M）；Flowith 上海团队加新加坡主体加 Stripe 收款、模型聚合卖订阅（报道 ARR 超 $1M）；Felo 绕开英语市场先打日韩台、多语言检索做核心架构。共同点是供给或渠道有一端握在自己手里。",
+      "evidence": [
+        {
+          "text": "Fish Audio 源于开源 Fish Speech，800 万+ 用户，企业与开发者占收入约三分之二。",
+          "refs": [
+            "fish-audio",
+            "heygen"
+          ]
+        },
+        {
+          "text": "Flowith 不自研模型，靠画布形态与 credits 打包，新加坡主体加 Stripe 是现成出海收款结构。",
+          "refs": [
+            "flowith",
+            "waffo-pancake"
+          ]
+        },
+        {
+          "text": "Felo 主攻日韩台避开 Perplexity 正面竞争，企业版按席位加 credits 池与本地部署。",
+          "refs": [
+            "felo",
+            "immersive-translate"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "开源做获客",
+          "detail": "开源项目攒社区，商业版卖企业 API 与商用许可。"
+        },
+        {
+          "title": "主体先行",
+          "detail": "新加坡等主体加 Stripe 先搭好收款，再谈增长。"
+        },
+        {
+          "title": "选市场避强敌",
+          "detail": "非英语市场竞争密度低，多语言做成架构优势。"
+        }
+      ],
+      "test": "选一个非英语市场做本地化落地页小流量测试，记录转化与获客成本。",
+      "boundary": "Fish Audio 与 Felo 数字为公司自述，Flowith ARR 为第三方报道；三者均已融资，非纯自举路径。"
     }
   ]
 }
