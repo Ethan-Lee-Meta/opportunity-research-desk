@@ -3255,6 +3255,269 @@
       "refs": [
         "hgg1668-github-money-20261215"
       ]
+    },
+    {
+      "id": "gelen5-muse-top10-20261215",
+      "title": "Gelen · Muse 教学帖 Top 10 合集",
+      "by": "Gelen @gelen5_young",
+      "url": "https://x.com/gelen5_young/status/2132076422122356895",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "2026-12-13 帖：把 X 上热度较高的 Muse 教学帖做成 Top 10 合集，覆盖爆款视频复刻、新手教程、无限画布、主动学习、女团热舞与直播 PK、配音对嘴、长视频自动化、抖音号流水线、免费 Skill 合集。本质是 Muse 玩法导航，评论区以作者引流自己的变现帖为主。",
+      "limit": "变现收益均为作者宣传、无收入证据；Muse 价格额度为教程帖说法，未在官网核实。",
+      "next": "10 条帖与其中工具已逐个挂入对应专题，按风险分级取用。",
+      "refs": [
+        "eric-viral-video-replica",
+        "shipwithmuse"
+      ]
+    },
+    {
+      "id": "eric-viral-video-replica",
+      "title": "Eric · 用 Muse 1:1 复刻爆款视频四步法",
+      "by": "Eric @LiEvancool",
+      "url": "https://x.com/LiEvancool/status/2129942885785325971",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "拆 10 个案例的复刻方法：扒原片、抽帧拆分镜、生图生视频、剪辑配音，附模板指令；工具链含 Muse 生图/生视频、Nano Banana Pro、ffmpeg、yt-dlp、剪映。",
+      "limit": "作者实测限制：单段约 10 秒、720p/24 帧、中文口播弱、原曲版权、水印与额度。",
+      "next": "挑一条爆款按四步法复刻，记录抽卡次数与总成本。",
+      "refs": [
+        "gelen5-muse-top10-20261215",
+        "eric-girl-group-dance"
+      ]
+    },
+    {
+      "id": "eric-girl-group-dance",
+      "title": "Eric · 1:1 复刻 AI 女团热舞与直播间 PK",
+      "by": "Eric @LiEvancool",
+      "url": "https://x.com/LiEvancool/status/2131729478355210247",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "附 3 套母版指令：人物一致性、舞蹈动作复刻、直播间 PK 构图，并对比 Muse 与 Seedance/Kling 在动作、口型、时长上的取舍。",
+      "limit": "真人肖像与舞蹈版权、动作崩坏、需多抽卡。",
+      "next": "母版指令结构可迁移到长镜片场的 UGC 与舞蹈类镜头。",
+      "refs": [
+        "eric-viral-video-replica"
+      ]
+    },
+    {
+      "id": "harrison-beeftv-canvas",
+      "title": "森叔 · Muse 加无限画布实操",
+      "by": "森叔 @harrisonitsme",
+      "url": "https://x.com/harrisonitsme/status/2119044513155158242",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "无限画布里节点式连接角色图、分镜、视频，Agent 帮改提示词；核心是 BeefTV 画布加 muse2api 把 Muse 封装成 OpenAI 兼容接口供画布调用。",
+      "limit": "需自备 Muse 账号 Cookie 与额度，逆向接口有失效与账号风险。",
+      "next": "先看画布工作流本身，接口层单独评估风险再决定。",
+      "refs": [
+        "beeftv",
+        "muse2api"
+      ]
+    },
+    {
+      "id": "beeftv",
+      "title": "BeefTV · AI 无限画布视频工作台",
+      "by": "glanderness",
+      "url": "https://github.com/glanderness/BeefTV",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 2.9k Stars，Source Available License 1.0：节点连接素材与 Agent 的无限画布，角色图到分镜到视频一条线，桌面端免费下载。",
+      "limit": "非纯开源，商用看许可证；画布本身不含生成额度。",
+      "next": "下载试一条角色到分镜的节点流，评估与长镜片场白模的互补性。",
+      "refs": [
+        "harrison-beeftv-canvas"
+      ]
+    },
+    {
+      "id": "muse2api",
+      "title": "muse2api · Muse 逆向 OpenAI 兼容接口",
+      "by": "czg86389-hub",
+      "url": "https://github.com/czg86389-hub/muse2api",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 2.2k Star、MIT：把 muse.ai 逆向封装为 OpenAI 兼容 API，对话、文生图、文/图生视频、多账号池轮转、48 小时自动续期，Docker 部署，需导入 Muse Cookie。",
+      "limit": "非官方逆向，易失效，可能违反服务条款，Cookie 泄露风险高。",
+      "next": "只作能力认知记录，不建议用主账号尝试。",
+      "refs": [
+        "harrison-beeftv-canvas"
+      ]
+    },
+    {
+      "id": "honeybiu-active-learning",
+      "title": "HoneyBiu · 让 Muse 学会主动性学习",
+      "by": "HoneyBiu @HoneyBiu",
+      "url": "https://x.com/HoneyBiu/status/2129199357215793307",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "让 Muse 主动检索、整理记忆、沉淀 Skill：镜像读 X 帖、找音效、用 skill-creator 写 Skill、定期整理记忆。",
+      "limit": "镜像读帖可能缺媒体与评论，记忆需人工纠错。",
+      "next": "与现有记忆和技能机制对照，补读帖与音效两个环节。",
+      "refs": [
+        "muse-tan",
+        "anthropics-skills"
+      ]
+    },
+    {
+      "id": "muse-tan",
+      "title": "muse-tan · 给 Muse 的 Skill 集与读帖工具",
+      "by": "nyanshiba",
+      "url": "https://github.com/nyanshiba/muse-tan",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 550 Star、MIT：核心 x-thread-fetcher 不用浏览器抓 X 线程全文，按 README 把 Skill 放入 Muse 技能目录。",
+      "limit": "依赖第三方接口可用性，抓取内容完整度需实测。",
+      "next": "装上后拿一条 X 帖实测全文与评论链接完整度。",
+      "refs": [
+        "honeybiu-active-learning",
+        "agent-reach"
+      ]
+    },
+    {
+      "id": "eric-100-muse-skills",
+      "title": "Eric · 100 个免费 Muse Skill 全公开",
+      "by": "Eric @LiEvancool",
+      "url": "https://x.com/LiEvancool/status/2129431557433934043",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "9 大场景直查、写进记忆、10 套模板：按场景挑 Skill 提示词粘贴给 Muse 形成长期能力，免费读。",
+      "limit": "Skill 质量参差，需自己筛选改写。",
+      "next": "挑 3 个与探索台和视频工作流相关的模板试用一周。",
+      "refs": [
+        "honeybiu-active-learning"
+      ]
+    },
+    {
+      "id": "harrison-lip-sync",
+      "title": "森叔 · Muse 配音对不上嘴破解",
+      "by": "森叔 @harrisonitsme",
+      "url": "https://x.com/harrisonitsme/status/2126979521417273759",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "核心方法是顺序反转：先配音定节奏，再按音频时长生成和剪画面，而不是先画面后配音；涉及 TTS、口型与本地流程。",
+      "limit": "中文口型仍易漂移，长句需切分。",
+      "next": "下一条带口播的视频按先配音流程做，对比对嘴效果。",
+      "refs": [
+        "eric-viral-video-replica"
+      ]
+    },
+    {
+      "id": "matheus-long-video",
+      "title": "Matheus Celtic · Muse 长视频免费自动化",
+      "by": "Matheus Celtic @CelticMatheus",
+      "url": "https://x.com/CelticMatheus/status/2129979582165991447",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "葡语帖：分段生成再拼接成长视频、批量脚本，宣称不花钱；外链其课程社群页与 Telegram 频道。",
+      "limit": "免费额度拼接有接缝，葡语内容，课程为付费引流未核实。",
+      "next": "只取分段拼接与批量脚本思路，成本口径自行复算。",
+      "refs": [
+        "eric-viral-video-replica"
+      ]
+    },
+    {
+      "id": "ava-douyin-pipeline",
+      "title": "Lxue · Muse 从 0 到 1 做抖音号流水线",
+      "by": "Lxue @AvaLin88",
+      "url": "https://x.com/AvaLin88/status/2129056667954454837",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "流水线：Agent-Reach 扒爆款选题、Muse 生图生视频、social-auto-upload 自动发布抖音等平台。",
+      "limit": "平台风控与封号、AI 标识、Cookie 登录态安全；收益无证据。",
+      "next": "只借选题采集环节，发布环节人工把关。",
+      "refs": [
+        "agent-reach",
+        "social-auto-upload"
+      ]
+    },
+    {
+      "id": "agent-reach",
+      "title": "Agent-Reach · 给 Agent 装眼睛的多平台抓取 CLI",
+      "by": "Panniantong",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 120.4k Star、MIT：一个 CLI 读搜 X、Reddit、YouTube、GitHub、B站、小红书，宣称零 API 费，pip 或一键脚本安装。探索雷达采集层候选，与 Scrapling、OpenCLI 同层。",
+      "limit": "部分平台需 Cookie，风控与合规风险；零费用为项目宣称。",
+      "next": "只读低频试一个公开来源，与 Scrapling 对照信号质量。",
+      "refs": [
+        "ava-douyin-pipeline",
+        "scrapling",
+        "opencli"
+      ]
+    },
+    {
+      "id": "social-auto-upload",
+      "title": "social-auto-upload · 多平台视频自动发布",
+      "by": "dreammis",
+      "url": "https://github.com/dreammis/social-auto-upload",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 17.5k Star、MIT：自动上传视频到抖音、小红书、视频号、TikTok、YouTube、B站，sau CLI，也可装成 Skill 给 Agent 用。",
+      "limit": "需登录态 Cookie，批量发布有封号风险。",
+      "next": "只作能力记录，真发布前先评估账号风险与平台规则。",
+      "refs": [
+        "ava-douyin-pipeline"
+      ]
+    },
+    {
+      "id": "shipwithmuse",
+      "title": "Ship with Muse · Muse 真实案例库",
+      "by": "AI_DVD6 等",
+      "url": "https://shipwithmuse.live",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "站点可达",
+      "note": "打开时显示 1,108 个 Muse 用例（帖中说 1080），按分类浏览，案例带原帖出处与可复制 Prompt，免费浏览。选题与玩法灵感来源。",
+      "limit": "案例效果为原帖口径，未逐个验证。",
+      "next": "每周扫一遍新案例，挑可迁移到探索台专题的深拆。",
+      "refs": [
+        "gelen5-muse-top10-20261215"
+      ]
+    },
+    {
+      "id": "langeai-muse-tutorial",
+      "title": "蓝哥AI · Muse 上手保姆级教程",
+      "by": "蓝哥AI @0xlangeai",
+      "url": "https://x.com/0xlangeai/status/2103300004966478284",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "注册登录、界面、发任务、上传文件、记忆、Skill、定时自动化入门：自然语言下任务，先小任务验证再放大。",
+      "limit": "邀请、地区、额度以官网为准。",
+      "next": "新手向，已有使用经验可跳过，只留作入门索引。",
+      "refs": [
+        "gelen5-muse-top10-20261215"
+      ]
+    },
+    {
+      "id": "mileson-muse-tutorial",
+      "title": "超级峰 · Muse 新手终极保姆级教程",
+      "by": "超级峰 @Mileson07",
+      "url": "https://x.com/Mileson07/status/2103505159842345374",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "最系统的概念课：Agent、记忆、Skill、连接器、浏览器、生图生视频、自动化，附 muse.ai 等入口清单。",
+      "limit": "价格为作者说法（免费版、Power 约 20 美元/月、Max 约 100 美元/月），未在官网核实；邀请与地区限制。",
+      "next": "入口清单留作索引，价格以官网为准。",
+      "refs": [
+        "gelen5-muse-top10-20261215"
+      ]
     }
   ],
   "cases": [
@@ -4412,6 +4675,14 @@
           "refs": [
             "story-studio"
           ]
+        },
+        {
+          "text": "选题到发布流水线样本：Agent-Reach 扒爆款选题、生图生视频、social-auto-upload 自动发布，风控风险一并标注。",
+          "refs": [
+            "ava-douyin-pipeline",
+            "social-auto-upload",
+            "agent-reach"
+          ]
         }
       ],
       "applications": [
@@ -4455,6 +4726,16 @@
           "text": "沉淀层：雷达筛出的高分条目进入探索台方法库，按内容主题归档成专题卡。",
           "refs": [
             "lonely-viral-topic-distill"
+          ]
+        },
+        {
+          "text": "采集与沉淀新候选：Agent-Reach 多平台抓取、muse-tan 读 X 线程、shipwithmuse 案例库、主动学习与 Skill 合集。",
+          "refs": [
+            "agent-reach",
+            "muse-tan",
+            "shipwithmuse",
+            "honeybiu-active-learning",
+            "eric-100-muse-skills"
           ]
         }
       ],
@@ -4566,6 +4847,15 @@
           "refs": [
             "story-studio"
           ]
+        },
+        {
+          "text": "Muse 视频玩法：爆款复刻四步法、女团热舞母版指令、配音先行对嘴、BeefTV 无限画布编排，方法与限制一并收录。",
+          "refs": [
+            "eric-viral-video-replica",
+            "eric-girl-group-dance",
+            "harrison-lip-sync",
+            "beeftv"
+          ]
         }
       ],
       "applications": [
@@ -4626,6 +4916,64 @@
       ],
       "test": "拿一份清单帖逐项分类并实测其中唯一工具，记录目录条目实际用上的比例。",
       "boundary": "基于单帖结构分析；各仓库二级链接未逐个展开，条目质量需二次筛选。"
+    },
+    {
+      "id": "muse-playbook-navigation-anatomy",
+      "title": "Muse 玩法导航帖拆解：能力组合与风险分级",
+      "area": "主动分析",
+      "mark": "spark",
+      "summary": "研究 Gelen「Muse 教学帖 Top 10」合集的思路：导航帖把分散玩法打包成入口清单，真正可复用的是能力组合——复刻链（扒原片、抽帧、生图生视频、剪辑配音）、画布加接口、抓取加发布、案例库加 Skill 沉淀。关键分辨是风险分级：官方与开源工具可直接用，逆向接口、Cookie 抓取、自动发布涉及账号与条款风险，导航帖通常不提示这一层。",
+      "evidence": [
+        {
+          "text": "复刻链：四步法加配音先行的顺序反转，是视频类玩法里可直接迁移的方法，限制也写得最实（单段时长、分辨率、口播、版权）。",
+          "refs": [
+            "eric-viral-video-replica",
+            "harrison-lip-sync",
+            "eric-girl-group-dance"
+          ]
+        },
+        {
+          "text": "画布加接口：BeefTV 解决节点式编排，muse2api 解决把 Muse 接进外部工具，但后者是逆向加 Cookie，风险与便利同源。",
+          "refs": [
+            "beeftv",
+            "muse2api",
+            "harrison-beeftv-canvas"
+          ]
+        },
+        {
+          "text": "抓取加发布：Agent-Reach 与 muse-tan 补采集，social-auto-upload 补分发，流水线完整但每一步都有平台风控。",
+          "refs": [
+            "agent-reach",
+            "muse-tan",
+            "social-auto-upload",
+            "ava-douyin-pipeline"
+          ]
+        },
+        {
+          "text": "沉淀层：案例库提供选题与 Prompt，主动学习与 Skill 合集把玩法变成长期能力，这是导航帖里复利最高的部分。",
+          "refs": [
+            "shipwithmuse",
+            "honeybiu-active-learning",
+            "eric-100-muse-skills"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "按风险选工具",
+          "detail": "官方与开源先行；逆向、Cookie、自动发布类先评估账号风险，不用主账号试。"
+        },
+        {
+          "title": "案例库做选题",
+          "detail": "每周扫 shipwithmuse 新案例，挑可迁移的深拆进对应专题。"
+        },
+        {
+          "title": "方法先于工具",
+          "detail": "四步法、配音先行这类顺序与结构可跨工具复用，工具会换，方法留存。"
+        }
+      ],
+      "test": "用四步法加配音先行复刻一条爆款，记录抽卡次数、总成本与对嘴效果，与旧流程对照。",
+      "boundary": "基于单帖合集与所链工具的公开页面；变现收益与 Muse 价格均为作者口径未验证，工具效果未逐个实测。"
     }
   ]
 }
