@@ -4287,6 +4287,74 @@
         "gumroad",
         "creem"
       ]
+    },
+    {
+      "id": "whop",
+      "title": "Whop · 数字产品与付费社群市场",
+      "by": "Whop",
+      "url": "https://whop.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "数字产品、付费社群、软件授权的市场加支付栈，无月费无平台佣金，基础费率 2.7% 加 $0.30，代缴税可选层 2%，全开叠加达 6%。公司称累计 GMV $2.67B，第三方估算年化收入约 $142M；独立分析称约 87.8% 产品零收入。提现国家名单含中国。",
+      "limit": "品类偏灰（交易信号群、赚钱课），费率层叠易超预期，账户冻结可扣款 120 天以上，中国提现费未查到。",
+      "next": "低基础抽成加可选层叠加的定价样本，与 Gumroad 对照。",
+      "refs": [
+        "gumroad",
+        "stan-store",
+        "creem"
+      ]
+    },
+    {
+      "id": "mianbaoduo",
+      "title": "面包多 · 中文数字产品交易平台",
+      "by": "王登科",
+      "url": "https://mbd.pub/help",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "中文版 Gumroad，2019 年上线，卖电子书、软件、素材、咨询。第三方记录普通服务费 13%、闪电结算（银行托管实时结算）5.7%，把结算合规做成卖点；创始人 2020 年称上线一年为创作者带来近千万元收入。",
+      "limit": "官方现行费率本次未能直读核实，买家须登录付款转化摩擦大，创始人重心转向 AI 产品，平台存续需观察。",
+      "next": "闪电结算的银行托管结构对独立站收款合规的参考。",
+      "refs": [
+        "gumroad",
+        "afdian",
+        "xiaobot"
+      ]
+    },
+    {
+      "id": "pallyy",
+      "title": "Pallyy · 社交排期工具（替代页获客）",
+      "by": "Tim Bennetto",
+      "url": "https://pallyy.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "solo 自举的社交媒体排期工具，靠 SEO、功能页与竞对替代页获客，创始人称替代页多数排 Google 首页，开始营销后约 10 倍增长达 $74k MRR，后报道约 $85k MRR、24,000+ 用户。",
+      "limit": "替代页单独流量转化未公开，博客流量转化差，数字为创始人自述。",
+      "next": "替代页加收购免费小工具导流的 solo 获客组合拆解。",
+      "refs": [
+        "missive",
+        "typefully",
+        "hypefury"
+      ]
+    },
+    {
+      "id": "ipinfo",
+      "title": "IPinfo · IP 数据 API",
+      "by": "Ben Dowling",
+      "url": "https://ipinfo.io/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "自建探针网络的 IP 地理与隐私检测数据 API，bootstrapped 无融资。免费 API 在 Stack Overflow 引流，企业数据合同变现；创始人称月处理 400 亿次请求、10 万+ 客户、年收入数百万美元、年增约 50%。",
+      "limit": "已非小而美，免费不限量靠企业单补贴，数据准确性与合规投入大，转化率未公开。",
+      "next": "单功能 API 天花板样本：免费引流到企业数据合同的结构。",
+      "refs": [
+        "pdfshift",
+        "chatwoot",
+        "plausible"
+      ]
     }
   ],
   "cases": [
@@ -5459,6 +5527,14 @@
             "opus-clip",
             "submagic"
           ]
+        },
+        {
+          "text": "发帖变现对照与视频收入结构两张卡：国内平台钱在商单带货与流量主，海外分成有地区门槛；视频变现靠产品服务佣金，纯分成覆盖不了成本。",
+          "refs": [
+            "opus-clip",
+            "submagic",
+            "xiaobot"
+          ]
         }
       ],
       "applications": [
@@ -5591,6 +5667,26 @@
             "notion-marketplace",
             "missive"
           ]
+        },
+        {
+          "text": "到手率测算完成：100 美元订单 Creem/Waffo 约 $95.6–95.7、Whop 基础 $97、Gumroad 直销 $86.3；100 元订单爱发电 ¥94、小报童约 ¥79.9。大陆可直接收款的海外平台只有 Creem、Waffo、Whop。",
+          "refs": [
+            "creem",
+            "waffo-pancake",
+            "whop",
+            "afdian",
+            "xiaobot"
+          ]
+        },
+        {
+          "text": "获客渠道数字样本：联盟 30–60% 佣金占收入 12–22%、对比页单页 $9k MRR、免费版规模与转化黑箱、平台流量撤位腰斩，Pallyy 与 IPinfo 入库。",
+          "refs": [
+            "submagic",
+            "beehiiv",
+            "missive",
+            "pallyy",
+            "ipinfo"
+          ]
         }
       ],
       "applications": [
@@ -5641,6 +5737,21 @@
           "refs": [
             "immersive-translate",
             "notion-marketplace"
+          ]
+        },
+        {
+          "text": "发帖平台对照：X、YouTube、TikTok 分成单价与地区收款门槛已核查，中国创作者需海外主体；即刻定位精准引流。",
+          "refs": [
+            "waffo-pancake",
+            "immersive-translate"
+          ]
+        },
+        {
+          "text": "冷邮件与社群获客数字：回复率 3–6% 为常态、名单质量决定结果，社群单帖个位数注册、内容复利以年计。",
+          "refs": [
+            "hunter-io",
+            "lemlist",
+            "starter-story"
           ]
         }
       ],
@@ -5708,6 +5819,14 @@
           "text": "数字人标杆 HeyGen 登记：175+ 语言、积分制每分钟成本、Pro 含 Seedance 2.5，公司自述 ARR 超 $200M，作对标不作复制。",
           "refs": [
             "heygen"
+          ]
+        },
+        {
+          "text": "视频创作者收入结构卡：口播靠卖课程、AI 短剧爆款率 0.16%、UGC 代做单条 300–800 元、数字人只有 GMV 口径。",
+          "refs": [
+            "heygen",
+            "chang-jing-pian-chang",
+            "openmontage"
           ]
         }
       ],
@@ -6025,6 +6144,197 @@
       ],
       "test": "同一份付费专栏分别测算爱发电、小报童、知识星球的到手率与续费结构。",
       "boundary": "基于 2026-12-15 官网与公开报道核查；收入多为创始人自述，Microns 有 TrustMRR 支付核验，其余无审计。"
+    },
+    {
+      "id": "payout-rate-anatomy",
+      "title": "收款到手率测算：100 美元与 100 元订单实测对照",
+      "area": "主动分析",
+      "mark": "calculator",
+      "summary": "13 个平台官方费率核查后测算：100 美元订单到手从 Whop 基础 $97.00 到 Gumroad Discover $70.00，含 MoR 代缴且大陆可收的 Creem 与 Waffo 同为 3.9% 档约 $95.6–95.7；100 元订单爱发电 ¥94 最高但月结最慢，小报童与知识星球个人（10 万内）约 ¥79–80。大陆个人能直接收款的海外平台只有 Creem、Waffo、Whop，选收款方先看资格再看费率。",
+      "evidence": [
+        {
+          "text": "大陆资格是第一过滤器：Polar、Notion 大陆不可收款，Payhip/Podia/Stan 卡在自有 Stripe，Gumroad 只能 PayPal 加 2%，Creem、Waffo、Whop 可直接收。",
+          "refs": [
+            "creem",
+            "waffo-pancake",
+            "whop",
+            "polar",
+            "gumroad"
+          ]
+        },
+        {
+          "text": "提现最低费决定小额摩擦：Creem 单笔提现扣 $7、Waffo 扣 $10，攒批到比例档后到手率才接近表面费率。",
+          "refs": [
+            "creem",
+            "waffo-pancake"
+          ]
+        },
+        {
+          "text": "中文平台到手梯队：爱发电 94%、知识星球超 10 万边际 89.4%、小报童与知识星球 10 万内约 79–80%，结算速度与到手率互相交换。",
+          "refs": [
+            "afdian",
+            "xiaobot",
+            "zsxq",
+            "mianbaoduo"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "先资格后费率",
+          "detail": "大陆个人先筛能收款的平台，再在合格者里比综合到手率。"
+        },
+        {
+          "title": "攒批提现",
+          "detail": "小额订单攒到比例提现档再提，避免最低提现费吃掉利润。"
+        },
+        {
+          "title": "中文订阅选平台",
+          "detail": "要到手率选爱发电，要分销选小报童，要规模阶梯选知识星球。"
+        }
+      ],
+      "test": "用真实小额订单在 Creem 与 Waffo 各走一笔，记录实际到账金额与天数对测算表。",
+      "boundary": "基于 2026-12-15 官方费率页核查与测算假设（售价不含税、不摊月费）；面包多费率未获官方证实，Whop 中国提现费未查到。"
+    },
+    {
+      "id": "posting-platform-anatomy",
+      "title": "发帖变现平台对照：分成、商单、带货与引流",
+      "area": "主动分析",
+      "mark": "megaphone",
+      "summary": "七个平台对照：国内能直接拿平台钱的只有公众号流量主（到手约 70%）和 B站激励（月封顶 2000 元），小红书的钱在商单与带货不在分成且导流零容忍；X、YouTube、TikTok 分成单价更高但有地区与收款门槛，中国创作者需海外主体；即刻不发钱，定位是精准引流渠道。发帖变现先选钱在哪一层，再选内容类型。",
+      "evidence": [
+        {
+          "text": "小红书无播放分成，蒲公英商单扣 10% 加个税预扣，带货佣金 5%–20% 以上，站外导流零容忍封号连带。",
+          "refs": [
+            "xiaobot",
+            "afdian"
+          ]
+        },
+        {
+          "text": "X 已换 Original Content Rewards，自述中位约 $0.89/千次认证曝光；YouTube 长视频分成 55%、TikTok RPM 自述 $0.40–1.00/千次，三者大陆均有收款或地区门槛。",
+          "refs": [
+            "heygen",
+            "opus-clip"
+          ]
+        },
+        {
+          "text": "公众号流量主到手约 70%、付费阅读与赞赏不抽成，B站基础激励月封顶 2000 元，即刻无分成靠圈层引流。",
+          "refs": [
+            "xiaobot",
+            "zsxq"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "钱在哪层选哪层",
+          "detail": "要分成去公众号/B站，要商单带货去小红书，要引流去即刻/X。"
+        },
+        {
+          "title": "海外分成先备主体",
+          "detail": "X、YouTube、TikTok 先解决地区账号与收款，再谈内容。"
+        },
+        {
+          "title": "私域终点设计",
+          "detail": "公域平台只做发现，变现终点放在公众号、小报童、知识星球或自有产品。"
+        }
+      ],
+      "test": "同一选题在小红书、X、公众号各发一版，记录曝光、引流与实际收入路径。",
+      "boundary": "规则口径为 2026-12 官方帮助页转述与创作者自述区间，平台不公布固定单价，样本多为自述或第三方估算。"
+    },
+    {
+      "id": "video-creator-income-anatomy",
+      "title": "视频创作者收入结构：分成覆盖不了成本，产品才是利润",
+      "area": "主动分析",
+      "mark": "film",
+      "summary": "六种视频类型的创作者侧样本结论：口播靠卖自己的课程（Ali Abdaal 广告只占收入 14%），切片搬运风口短且盗剪有司法代价，数字人合规个人样本缺失只有 GMV 口径，AI 短剧爆款率约 0.16%，UGC 代做单条 300–800 元是少数可复制的服务变现，本地化证据最弱。纯平台播放分成普遍覆盖不了成本，变现靠产品、服务与佣金。",
+      "evidence": [
+        {
+          "text": "口播对照：Ali Abdaal 自有课程占收入 38%、广告 14%；三一博士 310 万粉月入十几万仍亏损被迫带货。",
+          "refs": [
+            "heygen",
+            "submagic"
+          ]
+        },
+        {
+          "text": "AI 短剧公司级月营收可达 7000 万元量级，但爆款率约 0.16%、98.7% 半年回不了本，万播收益跌至 5–10 元。",
+          "refs": [
+            "chang-jing-pian-chang",
+            "openmontage"
+          ]
+        },
+        {
+          "text": "UGC 代做是可复制服务：AI 探店单条 300–800 元、算力成本约 9.6 元；数字人省拍摄不省流量，投流占 GMV 六成以上。",
+          "refs": [
+            "heygen",
+            "opus-clip"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "先有产品再做视频",
+          "detail": "视频作引流层，利润放在课程、社群、服务或佣金。"
+        },
+        {
+          "title": "服务变现优先",
+          "detail": "UGC 代做、本地化、切片服务按单收费，不赌分成。"
+        },
+        {
+          "title": "警惕 GMV 口径",
+          "detail": "数字人样本多为销售额非利润，引用时分开标注。"
+        }
+      ],
+      "test": "选一种类型做 10 条最小样本，记录单条成本、工时与实际收入路径。",
+      "boundary": "样本多为本人自述与媒体报道，头部有极端幸存者偏差；数字人与本地化的合规个人样本缺失。"
+    },
+    {
+      "id": "acquisition-channel-anatomy",
+      "title": "获客渠道数字拆解：联盟、对比页、免费版与平台流量",
+      "area": "主动分析",
+      "mark": "magnet",
+      "summary": "七个渠道的带数字样本：联盟佣金 30% 终身到 60% 限 12 个月，头部联盟收入占 12–22% MRR；对比页单页可带来 $9k MRR 级交易，替代页转化率基准约 8.43% 均值；免费版规模好找转化率无人公开，IPinfo 靠免费 API 做到数百万美元自举；平台内流量撤推荐位即腰斩 56%；冷邮件回复率 3–6% 为常态，名单质量比发送量重要；社群单帖个位数注册为常态，内容复利以年计。",
+      "evidence": [
+        {
+          "text": "Submagic 30% 终身佣金、联盟约占 20% 收入，beehiiv 50–60% 佣金联盟贡献 12–14% MRR；但只有 1.28% 联盟者做出过销售，头部样本不代表典型。",
+          "refs": [
+            "submagic",
+            "beehiiv",
+            "xiaobot"
+          ]
+        },
+        {
+          "text": "Missive 对比页次月带来 $9k+ MRR 交易，Pallyy solo 靠替代页加 SEO 做到 $74k MRR；替代页转化率均值 8.43% 被头部拉高。",
+          "refs": [
+            "missive",
+            "pallyy"
+          ]
+        },
+        {
+          "text": "Chatwoot 20 万+ 自托管安装、IPinfo 400 亿月请求，免费转化率均未公开；Notion 模板卖家撤推荐位收入腰斩 56%，平台流量是租的。",
+          "refs": [
+            "chatwoot",
+            "ipinfo",
+            "notion-marketplace"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "联盟先给足佣金",
+          "detail": "30% 起步、终身或 12 个月，给推广者留足动力再谈规模。"
+        },
+        {
+          "title": "对比页打高意图词",
+          "detail": "先打小竞对替代页抢排名，诚实写竞对优点换信任。"
+        },
+        {
+          "title": "免费层卡额度",
+          "detail": "免费做规模，付费墙卡在额度与团队功能，边际成本近零才成立。"
+        }
+      ],
+      "test": "给一个现有产品做一张竞对替代页加联盟计划，90 天记录流量、转化与联盟收入占比。",
+      "boundary": "样本多为创始人自述与厂商案例，无支付核验级获客数字；头部案例有幸存者偏差，冷邮件与社群数字为自报口径。"
     }
   ]
 }
