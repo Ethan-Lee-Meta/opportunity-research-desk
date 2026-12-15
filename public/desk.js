@@ -42,11 +42,11 @@ const links = {
   plans:['方案手册','book'], games:['游戏专题','game'], radar:['游戏雷达','radar'], signals:['开发者灵感','bulb'],
   platforms:['游戏发行','flag'], ideas:['方向与 MVP','layers'], library:['游戏开发资料库','book'],
   learn:['新手做游戏','book'], assets:['3D 资源库','layers'], codex:['AI 调用','spark'],
-  content:['内容与带货','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'], theme:['专题聚合','layers'], templates:['模板库','layers'], docs:['文档库','book'], briefs:['每日简报','radar'],
+  content:['内容与带货','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'], theme:['专题聚合','layers'], templates:['模板库','layers'], docs:['文档库','book'], briefs:['每日简报','radar'], capabilities:['能力中心','spark'],
 };
 const groups = [
   ['雷达台',['overview','briefs','income','coverage','sources']],
-  ['专题拆解',['methods','templates','docs','content']],
+  ['专题拆解',['capabilities','methods','templates','docs','content']],
   ['实践手册',['plans','games','tasks','codex']],
 ];
 const subMenus = {
@@ -401,6 +401,23 @@ const briefs = () => {
       rows(sec.items.map(item=>({title:item.title,desc:item.score?`综合分 ${item.score} · ${item.source}`:item.source,mark:'radar',badge:item.score||undefined,action:item.url?ext(item.url,'打开原文'):''}))))).join('');
 };
 
+
+const capabilities = () => {
+  const caps = [
+    ['带货视频运营','选品五维筛、八环节整套、六段剧本、合规三件套、四层漏斗。给一个产品即可出选品判断、脚本与发布清单。','theme/commerce-video-theme','进带货专题'],
+    ['独立站获客与变现','诚实版替代文章、AI 搜索可见度、到手率测算、定价结构、联盟与订阅层。给一个产品即可出获客页与收款方案。','theme/indie-monetization-theme','进独立站专题'],
+    ['证据分级拆解','读帖先读链接引用评论，收入分支付核验/创始人自述/第三方估算，仓库查许可证与真实形态。给一条帖子即可出拆解卡。','methods','进方法实验室'],
+    ['账号画像运营','六维画像、五层流水线、人工确认发布、7 天数据复盘。给一个定位即可出第一周内容包。','docs/account-workflow','看运营工作流'],
+    ['模板库','十类可填空模板：选品表、剧本公式、提示词结构、获客文章、到手率速查。','templates','打开模板库'],
+    ['每日简报','探索雷达打分简报：关键词排行、竞品动态、值得阅读，安静日如实标注。','briefs','看每日简报'],
+    ['文档库','10 份研究与运营文档全文：带货手册、战场地图、到手率测算、内容包。','docs','打开文档库'],
+  ];
+  return heading('CAPABILITIES','能力中心','探索台 396 个来源 / 53 张方法卡已化作可调用能力：Muse 本身四项技能，网站输出模板、简报与文档。')+
+    banner('spark','<strong>怎么用</strong>　直接对 Muse 说需求，例如「用带货运营帮我筛这个品」「拆这条帖子并分级证据」「给我的产品写替代文章」。')+
+    section('能力清单','每项能力挂回专题与文档，证据分级与边界在来源详情里。',
+      cards(caps.map(([title,desc,href,cta])=>card({title,desc,badge:'能力',label:'可调用',mark:'spark',tone:'violet',cta,href}))));
+};
+
 const incomeEmpty = () => empty(feedState==='loading'?'正在读取机会记录…':feedState==='unavailable'?'机会记录暂不可读取，稍后刷新页面可重试。':'机会库会持续收录有原始出处的案例。');
 const income = () => {
   const selected = fresh.incomeEntries.filter(item=>{
@@ -717,7 +734,7 @@ async function loadPlans(mode) {
     mount.querySelector('#retry-plans')?.addEventListener('click',()=>loadPlans(mode),{once:true});
   } finally { mount.setAttribute('aria-busy','false'); }
 }
-const views = {overview,plans,games:gameHub,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,theme,templates,docs,briefs,income,coverage,sources,tasks};
+const views = {overview,plans,games:gameHub,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,theme,templates,docs,briefs,capabilities,income,coverage,sources,tasks};
 let active = 'overview';
 function renderView() {
   const gameNav = gameSections.includes(active) ? `<nav class="game-nav" aria-label="游戏专题">
@@ -962,7 +979,15 @@ function showSearchResults() {
     const text = (JSON.stringify(item)+' '+(stageTitles[item.stage]??'')).toLowerCase();
     return terms.every(term=>text.includes(term));
   }).map(item=>({type,id:item.id,title:item.title??item.name,label:item.stage?'新手做游戏':label}))).slice(0,12);
-  $('#search-results').innerHTML = hits.length ? hits.map(item=>`<button type="button" data-detail="${item.type}" data-id="${esc(item.id)}"><strong>${esc(item.title)}</strong>${pill(item.label,'gray')}</button>`).join('') : empty('没有匹配结果，试试平台或玩法关键词。');
+  const extra = terms.length ? [
+    ...deskDocs.docs.filter(doc=>terms.every(term=>JSON.stringify(doc).toLowerCase().includes(term))).map(doc=>({href:`docs/${doc.id}`,title:doc.title,label:'文档库'})),
+    ...methodStudy.cases.filter(item=>terms.every(term=>JSON.stringify(item).toLowerCase().includes(term))).map(item=>({href:item.title.startsWith('专题：')?`theme/${item.id}`:'methods',title:item.title,label:'方法卡'})),
+    ...methodStudy.sources.filter(item=>terms.every(term=>JSON.stringify(item).toLowerCase().includes(term))).slice(0,6).map(item=>({href:'methods',title:item.title,label:'来源'})),
+    ...radarBriefs.briefs.filter(item=>terms.every(term=>JSON.stringify(item).toLowerCase().includes(term))).slice(0,4).map(item=>({href:`briefs/${item.date}`,title:`每日简报 ${item.date}`,label:'简报'})),
+  ] : [];
+  const all = [...extra, ...hits].slice(0,16);
+  $('#search-results').innerHTML = all.length ? all.map(item=>item.href?`<a class="search-hit" href="#${item.href}"><strong>${esc(item.title)}</strong>${pill(item.label,'gray')}</a>`:`<button type="button" data-detail="${item.type}" data-id="${esc(item.id)}"><strong>${esc(item.title)}</strong>${pill(item.label,'gray')}</button>`).join('') : empty('没有匹配结果，试试平台或玩法关键词。');
+  document.querySelectorAll('.search-hit').forEach(el=>el.addEventListener('click',()=>search.close()));
 }
 $('#search-open').innerHTML = icon('search');
 $('#search-open').addEventListener('click',()=>{showSearchResults();search.showModal();searchInput.focus();});
