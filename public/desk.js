@@ -10,6 +10,7 @@ import kit from '/followup-kit.json' with {type:'json'};
 import learning from '/game-learning.json' with {type:'json'};
 import methodStudy from '/transfer-methods.json' with {type:'json'};
 import deskDocs from '/desk-docs.json' with {type:'json'};
+import radarBriefs from '/radar-briefs.json' with {type:'json'};
 
 const legacy = window.RESEARCH_DATA;
 const $ = (selector) => document.querySelector(selector);
@@ -41,10 +42,10 @@ const links = {
   plans:['方案手册','book'], games:['游戏专题','game'], radar:['游戏雷达','radar'], signals:['开发者灵感','bulb'],
   platforms:['游戏发行','flag'], ideas:['方向与 MVP','layers'], library:['游戏开发资料库','book'],
   learn:['新手做游戏','book'], assets:['3D 资源库','layers'], codex:['AI 调用','spark'],
-  content:['内容与带货','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'], theme:['专题聚合','layers'], templates:['模板库','layers'], docs:['文档库','book'],
+  content:['内容与带货','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'], theme:['专题聚合','layers'], templates:['模板库','layers'], docs:['文档库','book'], briefs:['每日简报','radar'],
 };
 const groups = [
-  ['雷达台',['overview','income','coverage','sources']],
+  ['雷达台',['overview','briefs','income','coverage','sources']],
   ['专题拆解',['methods','templates','docs','content']],
   ['实践手册',['plans','games','tasks','codex']],
 ];
@@ -52,6 +53,7 @@ const subMenus = {
   methods: () => methodStudy.cases.filter(item=>item.title.startsWith('专题：')).map(item=>[`theme/${item.id}`,item.title.replace(/^专题：/,'')]),
   docs: () => deskDocs.docs.map(item=>[`docs/${item.id}`,item.title]),
   templates: () => [['templates','十类模板总览']],
+  briefs: () => radarBriefs.briefs.slice(0,7).map(item=>[`briefs/${item.date}`,item.date]),
 };
 const gameSections = ['games','radar','signals','platforms','ideas','learn','assets','library'];
 const aliases = {inspiration:'signals'};
@@ -388,6 +390,17 @@ const docs = () => {
     section('其他文档','横向切换。',`<div class="dialog-links">${deskDocs.docs.filter(item=>item.id!==doc.id).map(item=>jump(`docs/${item.id}`,item.title,'button quiet')).join('')}${jump('docs','回文档库','button quiet')}</div>`);
 };
 
+
+const briefs = () => {
+  const date = location.hash.slice(1).split('/')[1] ?? '';
+  const brief = radarBriefs.briefs.find(item=>item.date===date) ?? radarBriefs.briefs[0];
+  return heading('RADAR BRIEF','探索雷达每日简报',`探索汇 InsightFusion 每日打分简报上站，共 ${radarBriefs.briefs.length} 期。安静日如实标注，不注水。`)+
+    banner('radar',`<strong>${esc(brief.date)}</strong>　关键词排行、竞品动态与值得阅读。`)+
+    `<div class="dialog-links">${radarBriefs.briefs.map(item=>jump(`briefs/${item.date}`,item.date,item.date===brief.date?'button lime':'button quiet')).join('')}</div>`+
+    brief.sections.map(sec=>section(esc(sec.title),'',
+      rows(sec.items.map(item=>({title:item.title,desc:item.score?`综合分 ${item.score} · ${item.source}`:item.source,mark:'radar',badge:item.score||undefined,action:item.url?ext(item.url,'打开原文'):''}))))).join('');
+};
+
 const incomeEmpty = () => empty(feedState==='loading'?'正在读取机会记录…':feedState==='unavailable'?'机会记录暂不可读取，稍后刷新页面可重试。':'机会库会持续收录有原始出处的案例。');
 const income = () => {
   const selected = fresh.incomeEntries.filter(item=>{
@@ -704,7 +717,7 @@ async function loadPlans(mode) {
     mount.querySelector('#retry-plans')?.addEventListener('click',()=>loadPlans(mode),{once:true});
   } finally { mount.setAttribute('aria-busy','false'); }
 }
-const views = {overview,plans,games:gameHub,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,theme,templates,docs,income,coverage,sources,tasks};
+const views = {overview,plans,games:gameHub,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,theme,templates,docs,briefs,income,coverage,sources,tasks};
 let active = 'overview';
 function renderView() {
   const gameNav = gameSections.includes(active) ? `<nav class="game-nav" aria-label="游戏专题">
