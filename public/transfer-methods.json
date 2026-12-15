@@ -5790,6 +5790,84 @@
       "limit": "调查均值非核验。",
       "next": "按等级使用。",
       "refs": []
+    },
+    {
+      "id": "community-churn",
+      "title": "付费社群流失分档与年付杠杆",
+      "by": "探索台核查",
+      "url": "https://www.skool.com/taiwan?c=4cfbb8b83e574f129829755cf29b8355",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "平均月流失约 20% 顶尖低于 10%，低客单流失 14–20% 高客单 4–7%，年付流失约月付四分之一。",
+      "limit": "中文社群流失查不到。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "lemon-squeezy-close",
+      "title": "Lemon Squeezy 关闭与迁移",
+      "by": "探索台核查",
+      "url": "https://goodpay.dev/articles/lemon-squeezy-alternatives/",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "2026-11 停新店 2027-03 停处理，迁移 Stripe Managed Payments。Creem 仍最便宜。",
+      "limit": "大陆收款政策待核原文。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "solo-stack-cost",
+      "title": "一人公司工具栈三档成本",
+      "by": "探索台核查",
+      "url": "https://onepersoncompany.com/guides/solo-founder-tech-stack-2026",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "极简 $26 精简 $77 真实样本 $312 每月，无收入先花 0。",
+      "limit": "中文样本缺。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "ai-video-income-real",
+      "title": "AI 影像收入头部与分母",
+      "by": "探索台核查",
+      "url": "https://news.spotlightnews.us/articles/this-22-year-old-college-dropout-makes-700-000-a-year-from-ai-slop-people-sleep-through",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "无脸矩阵月营收 4–6 万美元为头部，漫剧承制营收 800 万利润近零，个人投入 1715 回款 19.64。",
+      "limit": "无支付核验个人样本。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "xhs-buyer-payout",
+      "title": "小红书买手到手公式",
+      "by": "探索台核查",
+      "url": "https://school.xiaohongshu.com/rule/detail/119823",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "到手等于销售额乘佣金率乘 0.8 乘 0.9，佣金 10% 时到手 7.2% GMV 另扣税。",
+      "limit": "官方规则。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "ai-search-signups",
+      "title": "AI 搜索注册占比案例",
+      "by": "探索台核查",
+      "url": "https://webflow.com/blog/inside-aeo-strategy",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "Webflow AI 新注册 2% 到 8%，Ahrefs 访问 0.5% 注册 12.1%，llms.txt 无可测收益。",
+      "limit": "自述单站。",
+      "next": "按等级使用。",
+      "refs": []
     }
   ],
   "cases": [
@@ -8808,6 +8886,41 @@
       ],
       "test": "选题先问可转让性。",
       "boundary": "挂牌非成交。"
+    },
+    {
+      "id": "churn-payout-anatomy",
+      "title": "流失与到手拆解：年付杠杆与 72% 公式",
+      "area": "主动分析",
+      "mark": "churn",
+      "summary": "付费社群流失按客单分档，年付是最大杠杆。小红书买手到手只有佣金的 72%。AI 影像头部与分母同框，普通个人利润远低于宣传。",
+      "evidence": [
+        {
+          "text": "流失分档与年付。",
+          "refs": [
+            "community-churn"
+          ]
+        },
+        {
+          "text": "买手到手公式。",
+          "refs": [
+            "xhs-buyer-payout"
+          ]
+        },
+        {
+          "text": "AI 影像分母。",
+          "refs": [
+            "ai-video-income-real"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "定价先算流失",
+          "detail": "年付占比超四成混合流失大降。"
+        }
+      ],
+      "test": "新订阅先设年付档。",
+      "boundary": "中文流失数据缺。"
     }
   ]
 }
