@@ -3518,6 +3518,414 @@
       "refs": [
         "gelen5-muse-top10-20261215"
       ]
+    },
+    {
+      "id": "hodu-muse-25-tools-20261215",
+      "title": "棈澧 · 25 个 GitHub 项目装给 Muse 覆盖影视后期",
+      "by": "棈澧 @hodu382759",
+      "url": "https://x.com/hodu382759/status/2129585288804717029",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "2026-12-06 帖：宣称把 25 个 GitHub 开源项目装给 Muse 就能一人覆盖影视后期全流程、安装零门槛。清单分动效动画、3D 特效、代码剪辑、音乐配音字幕、画质五组，闭环为生图、动起来、拼视频、配音卡点字幕、超分补帧导出。逐个核查后：真正能装给智能体的技能只有 3 个，其余多为需搭工程的 JS/Python 库。",
+      "limit": "变现与零门槛说法无收入证据；第 10 条链接已失效；多项许可证与全免费说法不符。",
+      "next": "25 项已逐个挂入对应专题，按技能、工程库、许可证三层取用。",
+      "refs": [
+        "remotion-repo",
+        "comfyui",
+        "whisperx"
+      ]
+    },
+    {
+      "id": "motion-design-skill",
+      "title": "motion-design-skill · 智能体动效设计原则技能",
+      "by": "LottieFiles",
+      "url": "https://github.com/LottieFiles/motion-design-skill",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 4.6k Star、MIT：给 AI 智能体的动效设计原则（时机、缓动、编排、迪士尼 12 原则 UI 化），npx skills add 安装；本身不渲染，导出 MP4/GIF/WebM/Lottie 需另接 Creator MCP。",
+      "limit": "导出链路与费用未在页面明示。",
+      "next": "装上后让智能体给一段界面动画提缓动与编排建议，评估质量。",
+      "refs": [
+        "hodu-muse-25-tools-20261215"
+      ]
+    },
+    {
+      "id": "motion-lib",
+      "title": "Motion · React/JS 动画库",
+      "by": "motiondivision",
+      "url": "https://github.com/motiondivision/motion",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 36.6k Star、MIT：手势、弹簧、布局、滚动动画，npm install motion；基础免费，高级组件 Motion+ 付费，另有 AI skill 与 MCP。",
+      "limit": "工程库，需 React/JS 工程基础。",
+      "next": "网页动效需求时与 GSAP 二选一，不叠装。",
+      "refs": [
+        "hodu-muse-25-tools-20261215",
+        "gsap"
+      ]
+    },
+    {
+      "id": "hairline",
+      "title": "hairline · 等距线条 SVG 小人",
+      "by": "lucasmarkes",
+      "url": "https://github.com/lucasmarkes/hairline",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 4.9k Star、MIT：33 个等距线条 SVG 小人随指针互动，React/DOM 均可。",
+      "limit": "不是任意 SVG 变动态线稿的通用工具，素材范围固定。",
+      "next": "落地页趣味元素候选，不作通用能力预期。",
+      "refs": [
+        "hodu-muse-25-tools-20261215"
+      ]
+    },
+    {
+      "id": "gsap",
+      "title": "GSAP · 专业 JS 动画库",
+      "by": "GreenSock",
+      "url": "https://github.com/greensock/GSAP",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 32.3k Star：CSS/SVG/Canvas/WebGL 动画与 ScrollTrigger 等插件，README 称全部插件免费。",
+      "limit": "许可证为 GreenSock 自有标准许可、非 OSI 开源，商用前读条款。",
+      "next": "商用项目先核许可，再决定与 Motion 的取舍。",
+      "refs": [
+        "hodu-muse-25-tools-20261215",
+        "motion-lib"
+      ]
+    },
+    {
+      "id": "lottie-web",
+      "title": "lottie-web · AE 动画网页渲染",
+      "by": "Airbnb",
+      "url": "https://github.com/airbnb/lottie-web",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 33.0k Star、MIT：把 After Effects 经 Bodymovin 导出的 JSON 在 Web/移动端原生渲染。",
+      "limit": "创作端依赖 AE 插件；不支持图片序列、视频、音频等 AE 特性；仓库更新较旧。",
+      "next": "有 AE 素材时用，无 AE 流程可跳过。",
+      "refs": [
+        "hodu-muse-25-tools-20261215"
+      ]
+    },
+    {
+      "id": "manim",
+      "title": "Manim · Python 数学动画引擎",
+      "by": "ManimCommunity",
+      "url": "https://github.com/ManimCommunity/manim",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 44.1k Star、MIT：用 Python 代码做数学与图形动画，依赖 FFmpeg、LaTeX。",
+      "limit": "学习与环境门槛不低，非零门槛。",
+      "next": "知识类视频需要公式动画时再投入。",
+      "refs": [
+        "hodu-muse-25-tools-20261215"
+      ]
+    },
+    {
+      "id": "blender",
+      "title": "Blender · 完整 3D 套件",
+      "by": "Blender Foundation",
+      "url": "https://github.com/blender/blender",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 23.6k Star、GPL-3.0：建模、动画、渲染、剪辑，有 Python 脚本接口；GitHub 为官方镜像，应从 blender.org 装正式版。长镜片场白模升级路线的执行端。",
+      "limit": "本身不是 Muse 插件；硬件与学习成本高。",
+      "next": "按白模工单路线小步验证，不整仓克隆。",
+      "refs": [
+        "hodu-muse-25-tools-20261215"
+      ]
+    },
+    {
+      "id": "three-js",
+      "title": "three.js · Web 3D 库",
+      "by": "mrdoob",
+      "url": "https://github.com/mrdoob/three.js",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 121.2k Star、MIT：WebGL/WebGPU 场景、镜头、材质，npm install three 后 import 使用。",
+      "limit": "整仓克隆约 2GB 级别，别为装上而克隆全仓；需前端工程。",
+      "next": "网页 3D 需求时用包安装，生态件按需加。",
+      "refs": [
+        "hodu-muse-25-tools-20261215",
+        "react-three-rapier",
+        "three-quarks"
+      ]
+    },
+    {
+      "id": "anatomy-skill",
+      "title": "anatomy · 等距剖面插画智能体技能",
+      "by": "wheresryan22",
+      "url": "https://github.com/wheresryan22/anatomy",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 31.5k Star、MIT：生成精细等距剖面与机器系统交互插画（SVG，可选 WebGL/3D），npx skills add 安装，需 Node 20.10+，仍标 beta。",
+      "limit": "生成慢，不适合图表、人物、地图类题材。",
+      "next": "产品结构图解需求时试一张评估速度与质量。",
+      "refs": [
+        "hodu-muse-25-tools-20261215"
+      ]
+    },
+    {
+      "id": "anatomy-reveal-broken",
+      "title": "anatomy-reveal · 产品 3D 拆解（链接失效）",
+      "by": "annnguyentt（帖中标注）",
+      "url": "https://github.com/annnguyentt/an",
+      "group": "技能做法",
+      "access": "链接失效",
+      "tier": "作者自述",
+      "note": "原帖第 10 项称做产品 3D 拆解爆炸视图，但帖内链接已被截断，打开为 GitHub 404，仓库、Star、许可证与安装方式均无法核实。",
+      "limit": "链接失效，不猜测真实地址。",
+      "next": "如作者补链再核查，现只作清单完整性记录。",
+      "refs": [
+        "hodu-muse-25-tools-20261215"
+      ]
+    },
+    {
+      "id": "react-three-rapier",
+      "title": "react-three-rapier · R3F 物理引擎封装",
+      "by": "pmndrs",
+      "url": "https://github.com/pmndrs/react-three-rapier",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 2.3k Star、MIT：Rapier 物理（WASM）的 React Three Fiber 封装，刚体、碰撞体、关节。",
+      "limit": "前提是 React 加 R3F 加 three.js 工程。",
+      "next": "网页 3D 需要物理效果时再加。",
+      "refs": [
+        "hodu-muse-25-tools-20261215",
+        "three-js"
+      ]
+    },
+    {
+      "id": "react-postprocessing",
+      "title": "react-postprocessing · R3F 后期特效",
+      "by": "pmndrs",
+      "url": "https://github.com/pmndrs/react-postprocessing",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 2.0k Star、MIT：Bloom、景深、噪点、暗角等后期特效。",
+      "limit": "README 自承不适合复杂多通道编排。",
+      "next": "网页 3D 氛围层候选。",
+      "refs": [
+        "hodu-muse-25-tools-20261215",
+        "three-js"
+      ]
+    },
+    {
+      "id": "three-quarks",
+      "title": "three.quarks · three.js 粒子特效引擎",
+      "by": "Alchemist0823",
+      "url": "https://github.com/Alchemist0823/three.quarks",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 1.5k Star、MIT：火花、烟雾等粒子 VFX，带可视化编辑器，可导入 Unity 粒子。",
+      "limit": "WebGPU 与移动端有兼容限制。",
+      "next": "网页特效需求时评估。",
+      "refs": [
+        "hodu-muse-25-tools-20261215",
+        "three-js"
+      ]
+    },
+    {
+      "id": "tweakpane",
+      "title": "Tweakpane · 参数微调 GUI 面板",
+      "by": "cocopon",
+      "url": "https://github.com/cocopon/tweakpane",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 4.9k Star、MIT：紧凑参数面板，绑定、插件、JSON 导入导出，是调试工具而非特效本身。",
+      "limit": "v4 仅 ESM。",
+      "next": "做可调参数的演示页时用。",
+      "refs": [
+        "hodu-muse-25-tools-20261215"
+      ]
+    },
+    {
+      "id": "remotion-repo",
+      "title": "Remotion · React 代码批量生成视频",
+      "by": "remotion-dev",
+      "url": "https://github.com/remotion-dev/remotion",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 79.5k Star：用 React 代码生成视频，可上 Lambda 渲染，npx create-video 新建项目。口播与模板化视频的程序化剪辑主力候选。",
+      "limit": "专有许可证，公司或商用规模可能需购买 Company License，与全免费说法不符，变现前必须核对。",
+      "next": "先核商用许可口径，再做一条口播模板实测。",
+      "refs": [
+        "hodu-muse-25-tools-20261215",
+        "remotion",
+        "remotion-skills"
+      ]
+    },
+    {
+      "id": "remotion-skills",
+      "title": "remotion-dev/skills · Remotion 官方智能体技能",
+      "by": "remotion-dev",
+      "url": "https://github.com/remotion-dev/skills",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 9.4k Star：最佳实践、创建、字幕、地图、渲染等智能体技能合集，npx remotion skills add 安装。",
+      "limit": "仓库页未显示许可证，默认保留权利，商用谨慎。",
+      "next": "与 Remotion 一起试，技能质量逐个验。",
+      "refs": [
+        "hodu-muse-25-tools-20261215",
+        "remotion-repo"
+      ]
+    },
+    {
+      "id": "comfyui",
+      "title": "ComfyUI · 节点式扩散模型引擎",
+      "by": "Comfy-Org",
+      "url": "https://github.com/Comfy-Org/ComfyUI",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 151.3k Star、GPL-3.0：图、视频、音频、3D 生成的节点工作流，桌面版、便携包、云端或 pip 安装。FreeVideo 本地线的执行引擎。",
+      "limit": "吃显存、要下载大模型权重，第三方自定义节点有安全与兼容风险，云端节点可能收费。",
+      "next": "本地线先核显存与权重清单，只装可信节点。",
+      "refs": [
+        "hodu-muse-25-tools-20261215"
+      ]
+    },
+    {
+      "id": "ffmpeg-repo",
+      "title": "FFmpeg · 音视频命令行全能工具",
+      "by": "FFmpeg",
+      "url": "https://github.com/FFmpeg/FFmpeg",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 69.5k Star，主许可证 LGPL（部分组件 GPL 视编译选项）：转码、裁切、滤镜、拼接、推流。GitHub 为镜像，实际从 ffmpeg.org 或系统包管理器安装。",
+      "limit": "命令行学习成本不低。",
+      "next": "已是流水线基础件，滤镜命令沉淀成模板。",
+      "refs": [
+        "hodu-muse-25-tools-20261215"
+      ]
+    },
+    {
+      "id": "openverse",
+      "title": "Openverse · 开放许可素材搜索",
+      "by": "WordPress",
+      "url": "https://github.com/WordPress/openverse",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 1.2k Star，代码 MIT：开放许可图片与音频搜索引擎，正常用法是 openverse.org 搜索或 API，不是安装 monorepo。",
+      "limit": "每件素材许可证各异，有的需署名、有的禁商用，免费无版权说法不准确，逐件核对。",
+      "next": "找素材时逐件记录许可证与署名要求。",
+      "refs": [
+        "hodu-muse-25-tools-20261215"
+      ]
+    },
+    {
+      "id": "librosa",
+      "title": "librosa · Python 音频音乐分析库",
+      "by": "librosa",
+      "url": "https://github.com/librosa/librosa",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 10.1k Star、ISC：节拍、起音、频谱等基础算法，pip install librosa，卡点需自己写代码调用。",
+      "limit": "是算法库不是成品卡点工具。",
+      "next": "做卡点剪辑时写最小节拍检测脚本验证。",
+      "refs": [
+        "hodu-muse-25-tools-20261215"
+      ]
+    },
+    {
+      "id": "whisperx",
+      "title": "WhisperX · 语音识别与词级时间戳",
+      "by": "m-bain",
+      "url": "https://github.com/m-bain/whisperX",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 26.8k Star、BSD-2：识别加词级对齐加说话人分离，自动字幕主力，pip install whisperx。",
+      "limit": "大模型需 GPU（约 8GB 内显存可跑）、CUDA 版本要求，说话人分离需 HuggingFace token，重叠语音效果差。",
+      "next": "先用小模型在现有机器试一条口播字幕。",
+      "refs": [
+        "hodu-muse-25-tools-20261215",
+        "edge-tts"
+      ]
+    },
+    {
+      "id": "edge-tts",
+      "title": "edge-tts · 微软 Edge 在线语音合成",
+      "by": "rany2",
+      "url": "https://github.com/rany2/edge-tts",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 12.8k Star，含 GPL-3.0 许可文件：调用微软 Edge 神经语音，无需 API key，输出 MP3 并可生成 SRT，pip install edge-tts。",
+      "limit": "依赖微软在线服务的非官方通道，可用性与条款不受自己控制，商用配音前评估；不支持自定义 SSML。",
+      "next": "口播打样可用，正式商用备替代 TTS。",
+      "refs": [
+        "hodu-muse-25-tools-20261215",
+        "whisperx",
+        "chattts"
+      ]
+    },
+    {
+      "id": "chattts",
+      "title": "ChatTTS · 中英对话语音合成",
+      "by": "2noise",
+      "url": "https://github.com/2noise/ChatTTS",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 40.1k Star：中英对话语音，可加笑声与停顿，pip install ChatTTS，约需 4GB 以上显存。",
+      "limit": "代码 AGPL-3.0，模型权重 CC BY-NC 仅限非商业与学术，与变现叙事直接冲突；输出稳定性一般。",
+      "next": "只作非商用实验，商用配音不用。",
+      "refs": [
+        "hodu-muse-25-tools-20261215",
+        "edge-tts"
+      ]
+    },
+    {
+      "id": "real-esrgan",
+      "title": "Real-ESRGAN · 图片视频超分修复",
+      "by": "xinntao",
+      "url": "https://github.com/xinntao/Real-ESRGAN",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 38.2k Star、BSD-3：x4 超分与动漫模型，克隆加 PyTorch 或 ncnn 便携版。",
+      "limit": "仓库更新较旧，超分可能产生伪影，并非无损变高清。",
+      "next": "低清素材修复时小样对比伪影再决定。",
+      "refs": [
+        "hodu-muse-25-tools-20261215",
+        "practical-rife"
+      ]
+    },
+    {
+      "id": "practical-rife",
+      "title": "Practical-RIFE · 视频插帧补帧",
+      "by": "hzwer",
+      "url": "https://github.com/hzwer/Practical-RIFE",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "约 1.1k Star、MIT：视频插帧，Python 3.11 以下克隆装依赖，模型权重另行下载。24fps 转 25fps 规格问题的候选解法。",
+      "limit": "快速运动与遮挡处易出伪影；权重需从网盘另下。",
+      "next": "拿一条 24fps 样片试补帧，逐帧查伪影。",
+      "refs": [
+        "hodu-muse-25-tools-20261215",
+        "real-esrgan"
+      ]
     }
   ],
   "cases": [
@@ -4737,6 +5145,14 @@
             "honeybiu-active-learning",
             "eric-100-muse-skills"
           ]
+        },
+        {
+          "text": "智能体技能新候选：动效设计原则、剖面插画、Remotion 官方技能，均为 npx skills add 可装，质量与许可证逐个核。",
+          "refs": [
+            "motion-design-skill",
+            "anatomy-skill",
+            "remotion-skills"
+          ]
         }
       ],
       "applications": [
@@ -4856,6 +5272,17 @@
             "harrison-lip-sync",
             "beeftv"
           ]
+        },
+        {
+          "text": "影视后期工具拼盘核查：代码剪辑（Remotion 加技能）、本地生成（ComfyUI）、配音字幕（WhisperX、Edge-TTS、ChatTTS 禁商用）、画质（Real-ESRGAN、RIFE 补帧）、3D（Blender、three.js 生态），许可证与硬件门槛一并标注。",
+          "refs": [
+            "remotion-repo",
+            "comfyui",
+            "whisperx",
+            "edge-tts",
+            "practical-rife",
+            "blender"
+          ]
         }
       ],
       "applications": [
@@ -4974,6 +5401,60 @@
       ],
       "test": "用四步法加配音先行复刻一条爆款，记录抽卡次数、总成本与对嘴效果，与旧流程对照。",
       "boundary": "基于单帖合集与所链工具的公开页面；变现收益与 Muse 价格均为作者口径未验证，工具效果未逐个实测。"
+    },
+    {
+      "id": "tool-pile-list-anatomy",
+      "title": "工具拼盘清单拆解：技能、工程库与许可证核查",
+      "area": "主动分析",
+      "mark": "layers",
+      "summary": "研究棈澧「25 个 GitHub 项目装给 Muse 覆盖影视后期」清单：导航式拼盘把三类东西混排——能装给智能体的技能（动效原则、剖面插画、Remotion 技能）、要搭工程的库（three.js 生态、动画库、音频算法）、要 GPU 与模型权重的引擎（ComfyUI、WhisperX、ChatTTS、超分补帧）。零门槛只对第一类成立。真正的筛选顺序是先分类型，再核许可证，最后按一条具体流水线挑少数几个组合，而不是全装。",
+      "evidence": [
+        {
+          "text": "技能类只有 3 个可直接装给智能体，其余 22 个是工程库或引擎，安装叙事与实际形态不符，第 10 条链接甚至已失效。",
+          "refs": [
+            "motion-design-skill",
+            "anatomy-skill",
+            "remotion-skills",
+            "anatomy-reveal-broken"
+          ]
+        },
+        {
+          "text": "许可证是变现前置条件：Remotion 商用可能付费、ChatTTS 模型禁商用、GSAP 专有许可、Openverse 素材逐件核对，全免费说法多处不成立。",
+          "refs": [
+            "remotion-repo",
+            "chattts",
+            "gsap",
+            "openverse"
+          ]
+        },
+        {
+          "text": "可落地的组合是按流水线挑件：口播视频用 Remotion 加 FFmpeg 加 WhisperX 加 Edge-TTS，网页 3D 用 three.js 生态，本地生成用 ComfyUI，画质用超分补帧收尾。",
+          "refs": [
+            "remotion-repo",
+            "ffmpeg-repo",
+            "whisperx",
+            "edge-tts",
+            "comfyui",
+            "practical-rife"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "清单先分三类",
+          "detail": "技能、工程库、引擎分开登记，安装成本与硬件要求一并标注。"
+        },
+        {
+          "title": "许可证先行",
+          "detail": "任何工具进变现流水线前先核许可证与模型权重条款，禁商用的只作实验。"
+        },
+        {
+          "title": "按流水线挑件",
+          "detail": "一条具体产线只选必需的少数几个，功能重叠的二选一，不全装。"
+        }
+      ],
+      "test": "用口播组合做一条 60 秒视频，记录安装耗时、许可证核查结果与成片质量。",
+      "boundary": "基于单帖清单与 25 个仓库公开页面核查；工具效果未逐个实测，Star 与许可证为打开时页面口径。"
     }
   ]
 }
