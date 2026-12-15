@@ -5933,6 +5933,58 @@
       "limit": "利润流失缺。",
       "next": "按等级使用。",
       "refs": []
+    },
+    {
+      "id": "steam-denominator",
+      "title": "Steam 独立游戏中位分母",
+      "by": "探索台核查",
+      "url": "https://beacondigitalpr.com/indie-game-statistics-2026",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "仅约 1.5% 破百万美元，中位毛收入数百到数千，10–20% 覆盖单人成本。彩票型变现。",
+      "limit": "口径不一。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "mini-game-split",
+      "title": "小游戏双平台分成",
+      "by": "探索台核查",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/guide/business-guide/revenue/sharingclause/game-settlement-guide",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "微信个人纯广告 50%，抖音投广 90%。钱在内购个人碰不到。",
+      "limit": "官方文档。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "course-traffic-tax",
+      "title": "课程平台流量税",
+      "by": "探索台核查",
+      "url": "https://cutluma.com/guides/how-to-create-and-sell-an-online-course",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "Udemy 市场成交讲师 37% 自带链接 97%，知识星球百元到手 79.4。平台带客抽大头。",
+      "limit": "部分转述。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "local-redemption",
+      "title": "探店核销率决定收入",
+      "by": "探索台核查",
+      "url": "https://cymima.com/xmt/367.html",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "抖音核销约 57% 美团 80% 以上，达人收入等于核销额乘佣金率。",
+      "limit": "无核验样本。",
+      "next": "按等级使用。",
+      "refs": []
     }
   ],
   "cases": [
@@ -9021,6 +9073,41 @@
       ],
       "test": "新产品写计费单位假设。",
       "boundary": "中位样本偏差。"
+    },
+    {
+      "id": "distribution-tax-anatomy",
+      "title": "分发税拆解：分成不低，门槛在分发",
+      "area": "主动分析",
+      "mark": "distribution",
+      "summary": "游戏课程探店共同点：分成 37–90% 不低，真正门槛是分发与核销留存。平台带客抽流量税，自带流量只抽个位数。",
+      "evidence": [
+        {
+          "text": "Steam 中位分母。",
+          "refs": [
+            "steam-denominator"
+          ]
+        },
+        {
+          "text": "课程流量税。",
+          "refs": [
+            "course-traffic-tax"
+          ]
+        },
+        {
+          "text": "核销率。",
+          "refs": [
+            "local-redemption"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "自带流量",
+          "detail": "内容获客资产沉淀自有名单。"
+        }
+      ],
+      "test": "先算分发再算分成。",
+      "boundary": "头部中位差百倍。"
     }
   ]
 }
