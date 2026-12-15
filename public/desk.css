@@ -555,3 +555,36 @@ main { padding-block: clamp(24px, 3vw, 40px) 60px; }
 @media (hover: hover) and (pointer: fine) {
   .watch-card:hover, .card:hover { border-color: var(--topic-border); box-shadow: var(--shadow); }
 }
+
+/* 2026-12-15 主题重设计：雷达台美术层 */
+:root{--bg:#f4f6f3;--ink:#14231c;--green:#17604a;--dark:#0e2e24;--accent:#cdea7a;--radius:20px;--side:228px}
+body{background:radial-gradient(1100px 520px at 85% -10%,#e3f0d8 0,transparent 60%),radial-gradient(900px 480px at -10% 0,#e9e4f7 0,transparent 55%),var(--bg)}
+.sidebar{background:linear-gradient(180deg,#0e2e24,#123c2e 55%,#0b241c);border-right:none;color:#e8f2e9}
+.sidebar .brand strong{color:#fff}.sidebar .brand small{color:#a9c6b2}
+.sidebar nav a{color:#cfe3d4;border-radius:12px;transition:background .18s,color .18s,transform .18s}
+.sidebar nav a:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateX(2px)}
+.sidebar nav a[aria-current="page"]{background:var(--accent);color:#14301f;font-weight:700}
+.side-footer{color:#a9c6b2}.side-footer strong{color:#e8f2e9}
+.topbar{backdrop-filter:blur(10px);background:rgba(244,246,243,.82)}
+.hero.desk-welcome{background:linear-gradient(120deg,#0e2e24 0%,#17604a 58%,#2a7a5c 100%);color:#f2f7ee;border-radius:28px;box-shadow:0 24px 60px -24px rgba(14,46,36,.55);overflow:hidden;position:relative}
+.hero.desk-welcome::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(205,234,122,.5),transparent 65%)}
+.hero.desk-welcome h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:.01em}
+.hero.desk-welcome .eyebrow{color:var(--accent);letter-spacing:.22em}
+.hero.desk-welcome p{color:#d8e8d5;max-width:42em}
+.desk-process li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;backdrop-filter:blur(4px)}
+.desk-process strong{color:var(--accent)}
+.desk-process small{color:#cfe3d4}
+.desk-tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.desk-tracks a{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 6px 22px -14px rgba(20,35,28,.35);transition:transform .18s,box-shadow .18s,border-color .18s;position:relative;overflow:hidden}
+.desk-tracks a::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--green)}
+.desk-tracks a:nth-child(1)::before{background:#e4572e}.desk-tracks a:nth-child(2)::before{background:#2a9d8f}
+.desk-tracks a:nth-child(3)::before{background:#17604a}.desk-tracks a:nth-child(4)::before{background:#4361ee}
+.desk-tracks a:nth-child(5)::before{background:#7b2cbf}.desk-tracks a:nth-child(6)::before{background:#e9a03b}
+.desk-tracks a:hover{transform:translateY(-3px);box-shadow:0 18px 34px -18px rgba(20,35,28,.45);border-color:#c9d8c6}
+.desk-tracks strong{font-size:17px}.desk-tracks small{color:var(--muted)}
+.card,.desk-card{background:#fff;border-radius:20px;box-shadow:0 6px 22px -16px rgba(20,35,28,.4);transition:transform .18s,box-shadow .18s}
+.card:hover,.desk-card:hover{transform:translateY(-2px);box-shadow:0 16px 32px -18px rgba(20,35,28,.45)}
+.button.lime{background:var(--accent);color:#14301f;border-radius:999px;font-weight:700}
+.button.quiet{border-radius:999px}
+h2{letter-spacing:.01em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
