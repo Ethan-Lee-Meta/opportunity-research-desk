@@ -3977,6 +3977,154 @@
         "comfyui",
         "blender"
       ]
+    },
+    {
+      "id": "creem",
+      "title": "Creem · AI 原生 MoR 收款",
+      "by": "Creem",
+      "url": "https://www.creem.io/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "为 AI 软件与独立开发者做法律卖家的 Merchant of Record：统一费率 3.9% 加 $0.40/笔，无月费无国际卡附加费，内置联盟与分账，主打让 AI Agent 经 MCP/API 运营账单。公司称 ARR 超 €2M，2026-09 获 €5M 种子轮，团队约 15 人。",
+      "limit": "税务代缴覆盖口径不一（190+ 与 50+ 国家两种说法），提现与附加费抬高实际抽成，新款冻结 7–12 天，公司年轻。",
+      "next": "与 Polar、Waffo 做三方综合费率对照，含提现与冻结期。",
+      "refs": [
+        "polar",
+        "waffo-pancake",
+        "lemon-squeezy"
+      ]
+    },
+    {
+      "id": "waffo-pancake",
+      "title": "Waffo Pancake · 华人友好 MoR",
+      "by": "Waffo",
+      "url": "https://www.waffo.ai/pricing",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方报道",
+      "note": "面向个人开发者与 AI 创业公司的 MoR：3.9% 加 $0.50/笔，无需注册海外公司，结账支持微信支付与支付宝（beta），中文结账。母公司为全球支付基础设施商，累计融资 $30M，HSBC 战略投资，团队来自支付宝/蚂蚁（自述）。",
+      "limit": "提现 1% 是第二层抽成，商户与产品逐案审核，用量计费等功能未上线，产品线新、口碑样本少，无公开收入证据。",
+      "next": "中国独立开发者出海收款的首选核查对象：实际开通门槛与综合费率。",
+      "refs": [
+        "creem",
+        "polar"
+      ]
+    },
+    {
+      "id": "featurebase",
+      "title": "Featurebase · 反馈加客服嵌入套件",
+      "by": "Featurebase",
+      "url": "https://www.featurebase.app/pricing",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "把反馈投票板、路线图、更新日志、帮助中心与 AI 客服收进一个订阅，嵌入客户产品内。爱沙尼亚团队完全自举，创始人称 ARR 破 $1M；定价 $29/席/月起，AI 客服按成功解决 $0.49/次另计。",
+      "limit": "免费版无嵌入 widget，席位费线性上涨加 AI 解决费，综合成本易超预期；小团队支撑 1,700+ 客户。",
+      "next": "拆混合定价（席位加按解决）与单点组件的套件化演进。",
+      "refs": [
+        "senja",
+        "testimonial-to",
+        "crisp"
+      ]
+    },
+    {
+      "id": "pdfshift",
+      "title": "PDFShift · HTML 转 PDF 单功能 API",
+      "by": "Cyril Nicodème",
+      "url": "https://pdfshift.io/pricing/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "法国独立开发者一人运营的 HTML/URL 转 PDF API，2018 年上线。免费 50 credits/月，$9/月 500 起，所有付费档功能全开只按量分档。创始人多次公开 MRR：2020 年约 $3.2k，2023–24 年约 $8.5–9k，约 2025 年称 $12k；曾拒绝 $400k 收购。",
+      "limit": "单人维护每周约 2 小时，增长靠 Google Ads，自托管替代多，credits 按文件大小计成本不可预测。",
+      "next": "单功能 API 方法卡样本：全功能开放加纯按量定价与广告获客路径。",
+      "refs": [
+        "bannerbear",
+        "screenshotone",
+        "urlbox"
+      ]
+    },
+    {
+      "id": "urlbox",
+      "title": "Urlbox · 高精度截图 API",
+      "by": "Chris Roebuck",
+      "url": "https://urlbox.com/pricing",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "2012 年创办的网站截图 API，英国单人公司自述长期盈利。无免费版只给 7 天试用，$19/月 2,000 renders 起，单价 $6.6–9.8/千次为同类最高，靠渲染精度与抗封锁 stealth 分档。",
+      "limit": "价格最高，低端被低价同类挤压；render 计量规则复杂（时长、文件大小、GPU、代理倍数），实际单价易超预期；关键人风险。",
+      "next": "与 ApiFlash 构成同品类两极对照：高价精度路线。",
+      "refs": [
+        "apiflash",
+        "screenshotone",
+        "pdfshift"
+      ]
+    },
+    {
+      "id": "apiflash",
+      "title": "ApiFlash · 低价极简截图 API",
+      "by": "NetCube",
+      "url": "https://apiflash.com/",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "Chrome 加 AWS Lambda 的极简截图 API，法国小团队。免费 100 张/月，$7/月 1,000 起，量大价低至 $1.80/千次，全档功能一致只卖量。官网称 13,000+ 企业使用，第三方估算 2023 年收入约 $79.7k。",
+      "limit": "只出图片无 PDF，档位跳跃大，无超量计费额度用完即停，收入证据弱。",
+      "next": "与 Urlbox 两极对照：靠 serverless 成本结构取胜。",
+      "refs": [
+        "urlbox",
+        "screenshotone"
+      ]
+    },
+    {
+      "id": "submagic",
+      "title": "Submagic · 自动字幕短视频包装",
+      "by": "Submagic",
+      "url": "https://www.submagic.co/pricing",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "给真人口播短视频一键加逐词动画字幕、B-roll、缩放音效，118 种语言。创始人称无融资自举约 $8M ARR、4M+ 用户、13–15 人团队，90 天到 $1M ARR 主要靠联盟推广。定价年付 $12/月起，credits 池多功能共用。",
+      "limit": "附加功能开多了单条成本翻倍，入门档时长上限 2 分钟，中文逐词字幕断句效果未实测。",
+      "next": "一人公司样本拆解：单功能切入加联盟分销的增长结构。",
+      "refs": [
+        "opus-clip",
+        "kapwing"
+      ]
+    },
+    {
+      "id": "opus-clip",
+      "title": "Opus Clip · 长视频自动切片",
+      "by": "Opus",
+      "url": "https://www.opus.pro/pricing",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "把播客、直播、访谈长视频自动切成带字幕竖屏短片并排期发布，含爆点评分与重构图。按源视频分钟计费，Pro $29/月或年付 $14.50/月。公司自述八位数 ARR、10M+ 用户，SoftBank Vision Fund 2 领投。",
+      "limit": "按上传分钟收费废片也耗额度，中文转写与爆点判断未核实，免费版水印加 3 天导出窗。",
+      "next": "长转短工作流参照：中文长内容搬运 Shorts/TikTok 的成本口径。",
+      "refs": [
+        "submagic",
+        "kapwing"
+      ]
+    },
+    {
+      "id": "heygen",
+      "title": "HeyGen · 数字人口播与视频本地化",
+      "by": "HeyGen",
+      "url": "https://www.heygen.com/pricing",
+      "group": "实站拆解",
+      "access": "站点可达",
+      "tier": "创始人自述",
+      "note": "数字分身批量生产多语言口播视频，175+ 语言，Creator $29/月（年付 $24）600 credits，Pro 含 Seedance 2.5 等模型。公司宣布 ARR 超 $200M、30M+ 用户。",
+      "limit": "独角兽级大公司可复制性低，高质量模型积分消耗快，肖像授权与 AI 内容标识需自查。",
+      "next": "作数字人对标而非复制对象：每分钟成本与本地化覆盖拆解。",
+      "refs": [
+        "chang-jing-pian-chang",
+        "openmontage"
+      ]
     }
   ],
   "cases": [
@@ -5142,6 +5290,13 @@
             "social-auto-upload",
             "agent-reach"
           ]
+        },
+        {
+          "text": "长转短与字幕包装在营工具：Opus Clip 按源分钟计费、Submagic 逐词字幕加联盟分销，中文效果待实测。",
+          "refs": [
+            "opus-clip",
+            "submagic"
+          ]
         }
       ],
       "applications": [
@@ -5244,6 +5399,16 @@
             "polar",
             "lemon-squeezy"
           ]
+        },
+        {
+          "text": "自主发现轮：MoR 平费率梯队（Creem、Waffo）、嵌入套件自举（Featurebase）、单功能 API 透明样本（PDFShift）、字幕工具联盟分销（Submagic），定价结构已拆成方法卡。",
+          "refs": [
+            "creem",
+            "waffo-pancake",
+            "featurebase",
+            "pdfshift",
+            "submagic"
+          ]
         }
       ],
       "applications": [
@@ -5280,6 +5445,13 @@
           "refs": [
             "sellbird",
             "hunter-io"
+          ]
+        },
+        {
+          "text": "出海收款与本地化新样本：Waffo 微信支付宝结账免海外公司，HeyGen 多语言口播本地化。",
+          "refs": [
+            "waffo-pancake",
+            "heygen"
           ]
         }
       ],
@@ -5341,6 +5513,12 @@
             "openmontage",
             "chang-jing-pian-chang",
             "openmontage-studio"
+          ]
+        },
+        {
+          "text": "数字人标杆 HeyGen 登记：175+ 语言、积分制每分钟成本、Pro 含 Seedance 2.5，公司自述 ARR 超 $200M，作对标不作复制。",
+          "refs": [
+            "heygen"
           ]
         }
       ],
@@ -5560,6 +5738,55 @@
       ],
       "test": "同一条口播选题分别走片场生产包加外部生成、OpenMontage 本地流水线，对比耗时、成本与成片质量。",
       "boundary": "OpenMontage 基于仓库与官网公开页面核查，未克隆运行；长镜片场为自建资产实测状态，剪映草稿导入未验证。"
+    },
+    {
+      "id": "pricing-structure-anatomy",
+      "title": "定价结构拆解：平费率、按量与两极定位",
+      "area": "主动分析",
+      "mark": "scale",
+      "summary": "自主发现一轮 9 个在营产品后的定价共性：MoR 收款从 5% 全包走向 3.9% 平费率加提现第二层抽成，表面费率不等于综合费率；单功能 API 用全功能开放加纯按量（PDFShift）或两极定位（Urlbox 高价精度对 ApiFlash 低价走量）活下来；创作者工具靠 credits 池把每分钟成本做成可算的账，Submagic 证明单功能加联盟分销能自举到八位数 ARR（创始人自述）。",
+      "evidence": [
+        {
+          "text": "Creem 与 Waffo 同为 3.9% 平费率，但提现费、冻结期、审核门槛决定真实成本，Waffo 的微信支付宝与免海外公司对中国开发者最友好。",
+          "refs": [
+            "creem",
+            "waffo-pancake",
+            "polar"
+          ]
+        },
+        {
+          "text": "PDFShift 全功能开放只按量分档、创始人 MRR 全透明；Urlbox 无免费版高单价与 ApiFlash serverless 低价构成截图 API 两极。",
+          "refs": [
+            "pdfshift",
+            "urlbox",
+            "apiflash"
+          ]
+        },
+        {
+          "text": "Submagic 单功能字幕加联盟分销自举约 $8M ARR，Opus Clip 按源分钟计费，HeyGen 积分制把数字人每分钟成本明码标价。",
+          "refs": [
+            "submagic",
+            "opus-clip",
+            "heygen"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "算综合费率",
+          "detail": "选收款方时把提现、冻结、附加费、审核门槛一起算，不看表面费率。"
+        },
+        {
+          "title": "单功能先定两极",
+          "detail": "做单功能 API 先选高价精度或低价走量，中间定位最难活。"
+        },
+        {
+          "title": "credits 明码标价",
+          "detail": "创作者工具把每分钟或每条成本写进定价页，降低试用决策成本。"
+        }
+      ],
+      "test": "用同一笔 $100 数字产品订单测算 Creem、Waffo、Polar 的实际到账与到账天数。",
+      "boundary": "基于 2026-12-15 官网定价页与公开报道核查；收入多为创始人自述，无支付核验，费率以合同为准。"
     }
   ]
 }
