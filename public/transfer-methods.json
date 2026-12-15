@@ -3133,6 +3133,128 @@
         "0xzouzou-scrapling-20261215",
         "opencli"
       ]
+    },
+    {
+      "id": "hgg1668-github-money-20261215",
+      "title": "陈跑跑 · GitHub 8 条赚钱门路帖",
+      "by": "陈跑跑 @hgg1668",
+      "url": "https://x.com/hgg1668/status/2132560757346722225",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "2026-12-15 帖：列 8 个 GitHub 仓库作赚钱门路，结尾按人群组合（新手看思路、挣美元看远程与海外社区、闲钱捡漏学量化）。多数是目录/手册非直接变现工具，收益为推介口径无收入证据；n8n 一项按用户要求不收。",
+      "limit": "正文结尾句未写完；第 3、6 项未进人群组合；评论 3 条仅 2 条可见。",
+      "next": "7 个仓库已逐个挂入对应专题，按目录与工具分开用。",
+      "refs": [
+        "ai-money-maker-handbook",
+        "awesome-remote-job"
+      ]
+    },
+    {
+      "id": "ai-money-maker-handbook",
+      "title": "AI Money Maker Handbook · AI 副业手册",
+      "by": "XiaomingX",
+      "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "AI 副业赚钱手册合集，中英双版，约 12.9k Stars：副业项目、接单与创业变现案例资料。文档型资源库，适合新手找思路。",
+      "limit": "案例真实性与时效需逐个核实，不是软件工具。",
+      "next": "挑 3 个案例与探索台实站拆解对照验证。",
+      "refs": [
+        "hgg1668-github-money-20261215"
+      ]
+    },
+    {
+      "id": "ai-goofish-monitor",
+      "title": "AI Goofish Monitor · 闲鱼监控",
+      "by": "Usagi-org",
+      "url": "https://github.com/Usagi-org/ai-goofish-monitor",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "Playwright 加 AI 的闲鱼监控：多任务监控上新与价格变化、智能分析、后台 UI，用于低价捡漏转手；另有商业版站点。监控加增量判断与探索雷达同构。",
+      "limit": "自动化抓取有平台规则与账号风险；捡漏收益无证据。",
+      "next": "只读低频试监控一个品类，验证信号质量。",
+      "refs": [
+        "hgg1668-github-money-20261215",
+        "scrapling"
+      ]
+    },
+    {
+      "id": "awesome-meta",
+      "title": "Awesome · 开源资源总目录",
+      "by": "sindresorhus",
+      "url": "https://github.com/sindresorhus/awesome",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "按主题汇集各领域开源清单的元目录，找工具、灵感与产品方向的入口；本身不直接产生收入。",
+      "limit": "目录的目录，条目质量参差，需二次筛选。",
+      "next": "新专题立项时先查对应 Awesome 清单。",
+      "refs": [
+        "hgg1668-github-money-20261215"
+      ]
+    },
+    {
+      "id": "awesome-systematic-trading",
+      "title": "Awesome Systematic Trading · 量化资源清单",
+      "by": "paperswithbacktest",
+      "url": "https://github.com/paperswithbacktest/awesome-systematic-trading",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "系统化交易资源清单：库、策略、书籍、教程合集，适合系统学习量化。",
+      "limit": "学习资源不保证收益，交易有本金风险。",
+      "next": "只作学习路径参考，不作投资依据。",
+      "refs": [
+        "hgg1668-github-money-20261215"
+      ]
+    },
+    {
+      "id": "telegram-group-nav",
+      "title": "TelegramGroup · 电报群导航合集",
+      "by": "AZeC4",
+      "url": "https://github.com/AZeC4/TelegramGroup",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "自称收录 10000+ Telegram 群组/频道/机器人导航，定位摸海外市场找社区渠道。",
+      "limit": "内容杂、广告与加密/VPN 条目多，质量安全参差，勿轻信群内推广。",
+      "next": "只作渠道线索，入群前逐个甄别。",
+      "refs": [
+        "hgg1668-github-money-20261215"
+      ]
+    },
+    {
+      "id": "awesome-public-datasets",
+      "title": "Awesome Public Datasets · 公共数据集清单",
+      "by": "awesomedata",
+      "url": "https://github.com/awesomedata/awesome-public-datasets",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "按主题整理的免费公共数据集清单，做 AI 应用、数据分析、验证产品想法时找数据。探索雷达的数据层补充。",
+      "limit": "数据集许可与更新频率逐个确认。",
+      "next": "雷达新关键词先查有无现成数据集。",
+      "refs": [
+        "hgg1668-github-money-20261215"
+      ]
+    },
+    {
+      "id": "awesome-remote-job",
+      "title": "Awesome Remote Job · 海外远程工作清单",
+      "by": "lukasz-madon",
+      "url": "https://github.com/lukasz-madon/awesome-remote-job",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "海外远程招聘网站与求职渠道合集，挣美元远程工作的投递起点。",
+      "limit": "渠道目录，具体岗位与薪资到各站核实，谨防收费骗局。",
+      "next": "筛 5 个渠道核实岗位真实性与支付方式。",
+      "refs": [
+        "hgg1668-github-money-20261215"
+      ]
     }
   ],
   "cases": [
@@ -4458,6 +4580,52 @@
       ],
       "test": "用一套规格生成 3 张不同场景图，检查风格一致性。",
       "boundary": "例图效果为作者口径，本地出图质量需自测。"
+    },
+    {
+      "id": "resource-list-post-anatomy",
+      "title": "资源清单帖的思路拆解：目录、工具与人群组合",
+      "area": "主动分析",
+      "mark": "radar",
+      "summary": "研究陈跑跑「GitHub 8 条赚钱门路」帖的思路：钩子是现成门路照着做，条目结构是仓库名加一句用途加链接，结尾按人群给组合。关键分辨：8 项里 6 项是目录/手册（思路与渠道），只有闲鱼监控是可直接跑的工具；目录解决知道什么，工具解决做到什么，清单帖把两者混排容易高估可执行性。",
+      "evidence": [
+        {
+          "text": "目录类：副业手册、Awesome 总目录、量化清单、数据集清单、远程工作清单、电报导航——价值在降低搜索成本，不直接产生收入。",
+          "refs": [
+            "ai-money-maker-handbook",
+            "awesome-meta",
+            "awesome-public-datasets",
+            "awesome-remote-job"
+          ]
+        },
+        {
+          "text": "工具类：闲鱼监控是唯一可直接运行的，监控加增量判断的结构与探索雷达、选题增量法同构。",
+          "refs": [
+            "ai-goofish-monitor"
+          ]
+        },
+        {
+          "text": "人群组合是清单帖的转化关键：新手、挣美元、闲钱三类人各给路径，但原帖组合漏了第 3、6 项且结尾未写完，说明清单帖重传播轻严谨。",
+          "refs": [
+            "hgg1668-github-money-20261215"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "收清单先分类",
+          "detail": "每个条目标目录还是工具，目录进专题资源层，工具进实测队列。"
+        },
+        {
+          "title": "借人群组合结构",
+          "detail": "专题页按人群给路径：新手先看什么、挣美元看什么、有闲钱看什么。"
+        },
+        {
+          "title": "收益说法降级",
+          "detail": "清单帖的赚钱说法一律按作者自述标注，无收入证据不升级。"
+        }
+      ],
+      "test": "拿一份清单帖逐项分类并实测其中唯一工具，记录目录条目实际用上的比例。",
+      "boundary": "基于单帖结构分析；各仓库二级链接未逐个展开，条目质量需二次筛选。"
     }
   ]
 }
