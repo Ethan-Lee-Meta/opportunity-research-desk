@@ -5563,6 +5563,64 @@
       "refs": [
         "template-library"
       ]
+    },
+    {
+      "id": "tanghulu-videohot",
+      "title": "VideoHot 视频号爆款对标拆解工作台开源",
+      "by": "夏木 @Tanghulu188",
+      "url": "https://x.com/Tanghulu188/status/2132793421832302981",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "本地优先 Windows 工作台：对标账号、增速雷达筛爆款、本地 ASR 逐字稿、AI 拆解生成脚本、Obsidian 归档。仓库 konlu/VideoHot MIT，仅 Windows，依赖平台接口与自备 API。",
+      "limit": "年费 2988 对比无证据，稳定性未验证。",
+      "next": "增速筛选法可入选题流程，工具先目录不安装。",
+      "refs": [
+        "tanghulu-mediadeck"
+      ]
+    },
+    {
+      "id": "tanghulu-story-studio",
+      "title": "Story Studio 全自动视频号带货 Skill",
+      "by": "夏木 @Tanghulu188",
+      "url": "https://x.com/Tanghulu188/status/2115052176968159627",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "一句话选题文案配音配图剪映草稿，历史人物故事带书。截图自述成交 2066.9 元预估佣金 1039.63。仓库 CC BY-NC-SA 非商用。",
+      "limit": "成交额非利润，许可证禁商用。",
+      "next": "只学流水线不商用代码。",
+      "refs": [
+        "tanghulu-zhiqing"
+      ]
+    },
+    {
+      "id": "tanghulu-xhs-personal-sale",
+      "title": "小红书个人售卖虚拟资料实操",
+      "by": "夏木 @Tanghulu188",
+      "url": "https://x.com/Tanghulu188/status/2120498446557925475",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "个人售卖挂虚拟资料自动发货，12 赛道装修育儿考试职场养生等。截图自述两周净赚 1.3 万。",
+      "limit": "赛道销量多为他人案例，版权与封号风险。",
+      "next": "刚需人群优先于粉丝数。",
+      "refs": [
+        "tanghulu-virtual-goods"
+      ]
+    },
+    {
+      "id": "tanghulu-x-growth",
+      "title": "X 起号 30 天 510 万曝光方法",
+      "by": "夏木 @Tanghulu188",
+      "url": "https://x.com/Tanghulu188/status/2128449689263673346",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "2026-10-25 起号 30 天 510 万曝光涨粉 1.1 万自述。定位搞钱信息差、多帖、长文立人设、引用热点、开源引流。近一年实质内容集中 50 天。",
+      "limit": "数据自述，变现含付费陪跑引流。",
+      "next": "长文加开源工具做信任。",
+      "refs": []
     }
   ],
   "cases": [
@@ -6785,6 +6843,13 @@
           "text": "品类选择拆解入库：五维筛商品垂类平台，食品家居优先、女装避开。",
           "refs": [
             "category-opportunity-202612"
+          ]
+        },
+        {
+          "text": "夏木 VideoHot 与 Story Studio 入库：对标增速加自动出片。",
+          "refs": [
+            "tanghulu-videohot",
+            "tanghulu-story-studio"
           ]
         }
       ],
@@ -8240,6 +8305,13 @@
           "refs": [
             "paid-sub-video"
           ]
+        },
+        {
+          "text": "夏木 VideoHot 与 Story Studio 入库：对标增速加自动出片。",
+          "refs": [
+            "tanghulu-videohot",
+            "tanghulu-story-studio"
+          ]
         }
       ],
       "applications": [
@@ -8468,6 +8540,41 @@
       ],
       "test": "首包预售转化与退款率。",
       "boundary": "无付费用户池时社群履约最重。"
+    },
+    {
+      "id": "tanghulu-year-anatomy",
+      "title": "夏木近一年拆解：对标增速、虚拟资料与开源引流",
+      "area": "原始输入",
+      "mark": "tanghulu",
+      "summary": "夏木实质发帖集中 2026-10-25 至 12-15 约 50 天，6 篇长文构成闭环：Story Studio 出片带书、小红书个人售卖虚拟资料、X 起号、VideoHot 对标拆解。可借鉴增速筛选、本地转写拆解沉淀、长文加开源做信任；金额多截图自述且混口径，大量案例是他人数据。",
+      "evidence": [
+        {
+          "text": "VideoHot 六步流水线增速雷达筛爆款。",
+          "refs": [
+            "tanghulu-videohot"
+          ]
+        },
+        {
+          "text": "虚拟资料个人售卖自动发货，刚需赛道优先。",
+          "refs": [
+            "tanghulu-xhs-personal-sale"
+          ]
+        },
+        {
+          "text": "X 起号长文加开源引流。",
+          "refs": [
+            "tanghulu-x-growth"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "对标增速筛选",
+          "detail": "看近 24 小时与 7 天涨幅找小号爆款。"
+        }
+      ],
+      "test": "用增速法筛 3 条对标拆解复刻。",
+      "boundary": "自述收入未核验，搬运售卖涉版权。"
     }
   ]
 }
