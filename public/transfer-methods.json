@@ -3102,6 +3102,37 @@
       "refs": [
         "tanghulu188-media-workbench-20261214"
       ]
+    },
+    {
+      "id": "0xzouzou-scrapling-20261215",
+      "title": "走走 · Scrapling 推荐帖",
+      "by": "走走 @0xzouzou",
+      "url": "https://x.com/0xzouzou/status/2132530036247044329",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "2026-12-15 帖：推荐 Scrapling 抓取框架，称适合自媒体人采集 X、小红书、抖音、B站、知乎素材，配图展示抓取 8 个 AI 账号帖子的效果。平台可抓为作者主张，仓库未逐一保证。",
+      "limit": "评论区 3 条回复仅 1 条可见，作者无补充；抓取平台内容涉及各平台条款与账号风险。",
+      "next": "作为探索雷达采集层候选，先小范围只读实测。",
+      "refs": [
+        "scrapling"
+      ]
+    },
+    {
+      "id": "scrapling",
+      "title": "Scrapling · 网页抓取框架",
+      "by": "D4Vinci",
+      "url": "https://github.com/D4Vinci/Scrapling",
+      "group": "技能做法",
+      "access": "站点可达",
+      "tier": "官方仓库",
+      "note": "Python 抓取框架，约 109.4k Stars、BSD-3-Clause：快速 HTTP、隐身浏览器、JS 渲染、代理轮换、自适应元素追踪、Markdown 输出、爬虫模板，带 MCP server 与 Agent Skill。探索雷达的采集层候选。",
+      "limit": "README 免责声明仅供教育研究；绕反爬与抓平台内容有条款与法律风险，只抓公开允许内容。",
+      "next": "在探索雷达里以只读、低频、公开页面方式试接入一个来源。",
+      "refs": [
+        "0xzouzou-scrapling-20261215",
+        "opencli"
+      ]
     }
   ],
   "cases": [
@@ -4277,6 +4308,156 @@
       ],
       "test": "连续 7 天记录 20 个同行账号增量榜，选 3 个双高选题试做并复盘表现。",
       "boundary": "专题内数据多为作者自述与第三方口径，信号有效期因平台与垂类而异，需自测校准。"
+    },
+    {
+      "id": "radar-theme",
+      "title": "专题：探索雷达（原探索汇并入）",
+      "area": "主动分析",
+      "mark": "radar",
+      "summary": "探索汇 InsightFusion 合并进探索台，改名「探索雷达」：负责广撒网情报——多源采集、清洗去重、打分推荐、事件聚类、竞品对比、每日简报；探索台负责深拆沉淀。雷达发现信号，台面做拆解与决策，两者合一后不再是两个系统。",
+      "evidence": [
+        {
+          "text": "采集层：Scrapling 与 OpenCLI 是候选抓取引擎，前者框架化带 MCP/Skill，后者复用登录态；都只用于公开允许内容、低频只读。",
+          "refs": [
+            "scrapling",
+            "opencli"
+          ]
+        },
+        {
+          "text": "信号层：增量与倍数判断选题价值的方法同样适用于情报打分，看变化不看总量。",
+          "refs": [
+            "tanghulu188-media-workbench-20261214"
+          ]
+        },
+        {
+          "text": "沉淀层：雷达筛出的高分条目进入探索台方法库，按内容主题归档成专题卡。",
+          "refs": [
+            "lonely-viral-topic-distill"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "每日简报",
+          "detail": "关键词与竞品监控每日出打分简报，安静日如实报安静。"
+        },
+        {
+          "title": "信号转专题",
+          "detail": "高分信号深拆后沉淀为专题卡，来源与证据等级一并挂好。"
+        },
+        {
+          "title": "采集合规",
+          "detail": "只抓公开页面、遵守 robots 与平台条款，不绕付费墙。"
+        }
+      ],
+      "test": "用一个关键词跑一周雷达简报，统计高分条目中真正值得深拆的比例。",
+      "boundary": "探索汇 V0.1 代码与简报仍在本地运行，合并指内容与主题归一，代码迁移另行排期；抓取工具效果未实测。"
+    },
+    {
+      "id": "indie-monetization-theme",
+      "title": "专题：独立站与产品变现",
+      "area": "实站拆解与主动分析",
+      "mark": "radar",
+      "summary": "聚合 55 个在营独立站/产品拆解与趋势饱和分析：离钱越近越好卖——收款合规、邮件基础设施、开发者 API、嵌入式组件、客服 AI 解决量是销售性前五；通用建站、通用隐私统计、免费工具站已饱和。",
+      "evidence": [
+        {
+          "text": "趋势与饱和度基于 55 个样本的竞争密度与价格带判断。",
+          "refs": [
+            "gumroad",
+            "kit",
+            "tally"
+          ]
+        },
+        {
+          "text": "收款层因 Lemon Squeezy 关闭出现迁移窗口，代缴 VAT 是明确付费点。",
+          "refs": [
+            "polar",
+            "lemon-squeezy"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "选方向先看销售性",
+          "detail": "按付费意愿、客单、留存、饱和度排序，不按现有资产。"
+        },
+        {
+          "title": "每月复查",
+          "detail": "已收录实站每月复查定价与状态，关停的及时标注。"
+        }
+      ],
+      "test": "挑一个方向做落地页加等待名单，先测留资再开发。",
+      "boundary": "收入多为创始人自述或第三方估算，幸存者偏差存在。"
+    },
+    {
+      "id": "overseas-sales-theme",
+      "title": "专题：海外获客与销售",
+      "area": "跨境获客与客户开发",
+      "mark": "radar",
+      "summary": "聚合海外获客渠道与工具：20 个海外企业目录与竞品分析站、Sellbird 外贸 AI 获客、Hunter 邮箱查找。目录找客户、工具补联系方式、多渠道跟进成链。",
+      "evidence": [
+        {
+          "text": "目录层：Europages、Kompass、ImportYeti 等按国家与行业找企业。",
+          "refs": [
+            "europages",
+            "kompass",
+            "importyeti",
+            "rachid-overseas-20"
+          ]
+        },
+        {
+          "text": "工具层：Sellbird 串联找客户到跟进，Hunter 补邮箱。",
+          "refs": [
+            "sellbird",
+            "hunter-io"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "先目录后工具",
+          "detail": "先用免费目录验证目标客户密度，再上付费工具。"
+        },
+        {
+          "title": "触达合规",
+          "detail": "邮件与 WhatsApp 触达先查目标国法规。"
+        }
+      ],
+      "test": "选一个国家一个行业，用目录拉 50 家目标企业验证可触达率。",
+      "boundary": "目录数据新鲜度不一，触达合规需自查。"
+    },
+    {
+      "id": "ai-video-theme",
+      "title": "专题：AI 影像与提示词",
+      "area": "AI 影像与提示词产品",
+      "mark": "radar",
+      "summary": "聚合 AI 影像生成方法：台式青春电影提示词包的结构与规格、选题到出片的自动流水线。提示词记录结构与规格，不转载原文。",
+      "evidence": [
+        {
+          "text": "提示词包：20 套场景带焦段与胶片规格，换脸需参考照加锁脸指令。",
+          "refs": [
+            "alex-taiwan-film-prompts"
+          ]
+        },
+        {
+          "text": "出片流水线：Story Studio 六环节把选题做成视频。",
+          "refs": [
+            "story-studio"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "规格先行",
+          "detail": "每组提示词带焦段、光线、胶片规格，效果可复现。"
+        },
+        {
+          "title": "结构复用",
+          "detail": "学结构与规格，内容自己填，不抄原文。"
+        }
+      ],
+      "test": "用一套规格生成 3 张不同场景图，检查风格一致性。",
+      "boundary": "例图效果为作者口径，本地出图质量需自测。"
     }
   ]
 }
