@@ -5751,6 +5751,45 @@
       "limit": "自述。",
       "next": "按证据等级使用。",
       "refs": []
+    },
+    {
+      "id": "platform-rules-2026",
+      "title": "六平台 AI 规则总表 2026",
+      "by": "探索台核查",
+      "url": "https://www.chatpicture.com/zh/blog/%E6%A0%87%E8%AF%86%E4%B8%8D%E6%98%AF%E5%85%8D%E6%AD%BB%E9%87%91%E7%89%8C%E5%B0%8F%E7%BA%A2%E4%B9%A6%E6%8A%8A%E5%88%A4%E6%96%AD%E5%8D%95%E4%BD%8E%E4%BB%8E%E4%B8%80%E6%9D%A2%E7%AC%94%E8%AE%B0%E6%8D%A2%E6%88%90%E4%BA%86%E4%B8%80%E4%B8%AA%E8%B4%A4%E5%8F%B7",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "AI 可用必须标识真人责任禁批量复制虚构体验，治理升级到账号团伙。小红书托管处置超 80 万，抖音禁 AI 虚构排队体验，YouTube 2027 门槛翻倍，X 新奖励计划。",
+      "limit": "多为转述，X 大陆资格待核。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "channel-trade-price",
+      "title": "频道交易定价 22–25 个月利润",
+      "by": "探索台核查",
+      "url": "https://flippa.com/blog/the-economics-of-selling-a-faceless-youtube-asset-on-flippa/",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "YouTube 频道中位 22–25 个月利润倍数下行，Stellar Eureka 无脸加西语镜像 3.5 倍年利润成交。可转让性即流动性。",
+      "limit": "挂牌价非成交价。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "spanish-sea-structure",
+      "title": "西语与东南亚变现结构",
+      "by": "探索台核查",
+      "url": "https://anniechantalk.com/blog/tiktok-shop-affiliate-southeast-asia",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "西语 RPM 中位 $2.30，Hotmart 联盟最高 80%，东南亚 TikTok Shop 合计费率 26–38%。无 A 级个人样本挂账。",
+      "limit": "调查均值非核验。",
+      "next": "按等级使用。",
+      "refs": []
     }
   ],
   "cases": [
@@ -8740,6 +8779,35 @@
       ],
       "test": "新方向先写分母假设。",
       "boundary": "分布原文未定位。"
+    },
+    {
+      "id": "rules-asset-anatomy",
+      "title": "规则与资产拆解：标识底线与频道定价",
+      "area": "主动分析",
+      "mark": "rules",
+      "summary": "六平台共同方向 AI 可用必须标识真人责任禁虚构体验。频道交易中位 22–25 个月利润，无脸可转让溢价。选题到收入到资产闭环补齐。",
+      "evidence": [
+        {
+          "text": "六平台规则总表。",
+          "refs": [
+            "platform-rules-2026"
+          ]
+        },
+        {
+          "text": "频道定价中位与案例。",
+          "refs": [
+            "channel-trade-price"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "资产视角",
+          "detail": "做可转让的无脸资产而非绑人账号。"
+        }
+      ],
+      "test": "选题先问可转让性。",
+      "boundary": "挂牌非成交。"
     }
   ]
 }
