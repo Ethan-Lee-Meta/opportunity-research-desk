@@ -6024,6 +6024,84 @@
       "limit": "收入中位未公布。",
       "next": "按等级使用。",
       "refs": []
+    },
+    {
+      "id": "shopify-app-revshare",
+      "title": "Shopify App Store 分成官方口径",
+      "by": "Shopify 官方",
+      "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share",
+      "group": "实站拆解",
+      "access": "公开页面",
+      "tier": "官方口径",
+      "note": "符合资格开发者终身首个 100 万美元应用收入分成 0%（2025-01-01 起计、非每年重置），超出部分 Shopify 抽 15%；另有支付处理费与一次性注册费（第三方转述 2.9% / $19，以官方页为准）。寄生商店里到手率最高的一档，但分发靠商店搜索转化、非商店造需求。",
+      "limit": "大开发者（上年商店收入≥2000 万或公司收入≥1 亿）无 0% 档、全程 15%；分成按毛额计。",
+      "next": "做插件先算：首个百万几乎全额到手，真正的税是排名与评价积累期。",
+      "refs": []
+    },
+    {
+      "id": "kaching-appz",
+      "title": "Kaching Appz · Shopify 应用组合六位数 MRR",
+      "by": "Erikas Mališauskas · Indie Hackers",
+      "url": "https://www.indiehackers.com/post/getting-out-of-the-freelancing-game-by-building-a-100k-mrr-shopify-app-portfolio-qdReVAgLjz6EpW4OrJSI",
+      "group": "实站拆解",
+      "access": "公开页面",
+      "tier": "创始人自述",
+      "note": "先做小应用到 $6.5k MRR 以 $250k 卖出练完一圈，再做捆绑销售应用组合冲到六位数 MRR；自述利润率约 90%、月装机约 1.5 万、无办公室无全职员工。路径是先小闭环验证再押组合。",
+      "limit": "创始人自述、无支付核验；为头部样本，不代表中位插件。",
+      "next": "借鉴顺序：一个小应用跑通上架→排名→收费→退出，再扩组合。",
+      "refs": []
+    },
+    {
+      "id": "zigpoll-shopify",
+      "title": "Zigpoll · 单人 $125k MRR 与商店分发占比",
+      "by": "Jason Zigelbaum · Indie Hackers",
+      "url": "https://www.indiehackers.com/post/tech/hitting-125k-mrr-as-a-solo-founder-by-doubling-down-on-the-right-segment-c4o2Tfs6mjdpip5yZhaO",
+      "group": "实站拆解",
+      "access": "公开页面",
+      "tier": "创始人自述",
+      "note": "单人问卷/反馈工具自述约 $125k MRR，Shopify App Store 是最大单一获客源、约占新注册三分之一；先做 Shopify 应用被自述为最重要分发决策，两年才起量、之后逐年翻倍。",
+      "limit": "创始人自述；已扩展到通用 SaaS，商店占比会随渠道变化。",
+      "next": "无营销预算时先寄生一个有搜索意图的商店，再把产品抽成通用版。",
+      "refs": []
+    },
+    {
+      "id": "shopify-app-exit",
+      "title": "Shopify 应用退出倍数 vs WordPress 插件",
+      "by": "BigIdeasDB 收购挂牌分析",
+      "url": "https://bigideasdb.com/how-to-sell-a-shopify-app",
+      "group": "主动分析",
+      "access": "公开页面",
+      "tier": "第三方估算",
+      "note": "收购挂牌样本（Shopify 应用 n=29，2026-09）：中位利润倍数 3.90x、中位利润率 85.4%、中位挂牌价 $250k；WordPress 插件/主题（n=11）为 2.80x / 88.9% / $120k。相近利润率下 Shopify 应用卖价约两倍，差在账单挂在商家发票上的续费确定性。",
+      "limit": "挂牌价非成交价、样本小且有幸存者偏差；文中分成写成年度口径已过时，以官方终身口径为准。",
+      "next": "选寄生平台时把退出倍数算进总回报，不只看分成。",
+      "refs": []
+    },
+    {
+      "id": "revenuecat-sosa-2026",
+      "title": "RevenueCat 订阅 App 大盘：硬付费墙 5 倍转化",
+      "by": "RevenueCat 官方报告",
+      "url": "https://www.revenuecat.com/state-of-subscription-apps",
+      "group": "主动分析",
+      "access": "公开页面",
+      "tier": "公开数据",
+      "note": "2026 报告覆盖 11.5 万+ App、160 亿美元收入（2025 年数据）：硬付费墙 Day35 下载转付费中位 10.7% vs 免费增值 2.1%（约 5 倍），Day60 每安装收入 $3.09 vs $0.38（约 8 倍），但一年留存几乎相同（27% vs 28%）。移动订阅的分母锚：转化差在付费墙位置，不在留存。",
+      "limit": "仅含用 RevenueCat 的 App、偏中小开发者；中位不等于新 App 预期，头部与底部差距极大。",
+      "next": "做移动小试默认硬付费墙测转化，免费层只在口碑/网络效应明确时保留。",
+      "refs": []
+    },
+    {
+      "id": "app-store-small-business",
+      "title": "App Store 小企业计划 15% 与中国大陆 12%",
+      "by": "Apple 官方口径转述",
+      "url": "https://storemast.app/guides/app-store-small-business-program/",
+      "group": "实站拆解",
+      "access": "公开页面",
+      "tier": "第三方估算",
+      "note": "Apple 标准抽成 30%，上年 proceeds ≤100 万美元或新开发者可申请小企业计划降到 15%（需主动申请、非自动）；订阅满一年后亦降 15%。转述称中国大陆店面 2026-03-15 起标准 25%、小企业计划 12%。与 Shopify 首个百万 0% 对照，移动商店的税明显更重。",
+      "limit": "第三方转述官方页、地区费率多变，落地前查 Apple 官方页；超 100 万后恢复标准费率。",
+      "next": "移动 App 测算按 85% 到手（大陆店面按转述 88%）起算，并把申请小企业计划列入上架清单。",
+      "refs": []
     }
   ],
   "cases": [
@@ -9170,6 +9248,58 @@
       ],
       "test": "上架前写分发来源。",
       "boundary": "旧样本标年份。"
+    },
+    {
+      "id": "marketplace-plugin-vs-mobile-app",
+      "title": "寄生商店二选：Shopify 插件 vs 移动订阅 App",
+      "area": "实站拆解",
+      "mark": "marketplace",
+      "summary": "两个此前未覆盖的寄生商店同看：Shopify 应用首个终身百万分成 0%、退出中位 3.90x，单人样本靠商店搜索拿到三分之一注册；移动订阅 App 抽成 15% 起、但硬付费墙转化是免费增值的 5 倍。选商店先比到手率与分发意图，再比产品形态。",
+      "evidence": [
+        {
+          "text": "Shopify 官方分成：终身首个百万 0%、超出 15%。",
+          "refs": [
+            "shopify-app-revshare"
+          ]
+        },
+        {
+          "text": "单人样本商店获客占比与六位数 MRR 路径。",
+          "refs": [
+            "zigpoll-shopify",
+            "kaching-appz"
+          ]
+        },
+        {
+          "text": "退出倍数对照 WordPress 插件。",
+          "refs": [
+            "shopify-app-exit"
+          ]
+        },
+        {
+          "text": "移动订阅硬付费墙 10.7% vs 2.1%、留存无差。",
+          "refs": [
+            "revenuecat-sosa-2026"
+          ]
+        },
+        {
+          "text": "App Store 小企业计划 15%、大陆转述 12%。",
+          "refs": [
+            "app-store-small-business"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "B2B 工具优先寄生 Shopify",
+          "detail": "商家已有付费意图与发票关系，到手率与退出倍数双高；先小应用跑通闭环。"
+        },
+        {
+          "title": "C 端订阅默认硬付费墙",
+          "detail": "用 Day35 转化而非下载量定生死，免费层需有口碑或网络效应理由。"
+        }
+      ],
+      "test": "新方向先写商店选择表：分成、搜索意图、退出倍数、转化分母四项再开工。",
+      "boundary": "头部样本与挂牌样本均有幸存者偏差；费率地区多变，以官方页为准。"
     }
   ]
 }
