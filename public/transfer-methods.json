@@ -4682,6 +4682,23 @@
         "design-md",
         "taste-skill"
       ]
+    },
+    {
+      "id": "ai-money-handbook",
+      "title": "AI 副业赚钱手册 · 兼职赚钱方案博物馆",
+      "by": "XiaomingX",
+      "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "约 1.29 万 stars 的 AI 副业合集：四条建议（做内容搞流量、卖铲子、不想花钱就花时间、做资产不卖时间）加一条策略（自媒体流量最亲民），技术赚钱认知（做垂类、顺应人性、从小切入、开源赚流量、做国外市场、赚有钱人的钱）与自媒体副业清单（脚本视频、图片、文案、音频、直播）。",
+      "limit": "合集型清单无收入核验，套壳站、发卡站、视频搬运等条目有合规与版权风险；条目多为方向罗列，缺成本与转化数据。",
+      "next": "与探索台支付核验样本对照：哪些方向有真实收入证据，哪些只是清单。",
+      "refs": [
+        "postiz",
+        "stencil-ai",
+        "easel"
+      ]
     }
   ],
   "cases": [
@@ -5878,6 +5895,13 @@
             "easel",
             "opus-clip"
           ]
+        },
+        {
+          "text": "副业手册自媒体清单（脚本视频、虚拟人口播、小说推文）与视频收入结构卡对照：流量亲民但变现靠产品。",
+          "refs": [
+            "ai-money-handbook",
+            "easel"
+          ]
         }
       ],
       "applications": [
@@ -6056,6 +6080,14 @@
             "conductor",
             "stencil-ai",
             "web3forms"
+          ]
+        },
+        {
+          "text": "AI 副业手册入库：卖铲子、做资产、做垂类与核验样本互证，套壳发卡搬运条目标注合规风险。",
+          "refs": [
+            "ai-money-handbook",
+            "stencil-ai",
+            "apify-store"
           ]
         }
       ],
@@ -6916,6 +6948,54 @@
       ],
       "test": "用 DESIGN.md 约束重做一个页面，对照无规范版本做盲评。",
       "boundary": "技能库星数与覆盖数字为仓库自述，设计效果无收入核验；alpha 规范格式可能变化。"
+    },
+    {
+      "id": "side-hustle-handbook-anatomy",
+      "title": "副业手册拆解：清单的方向与核验的证据",
+      "area": "主动分析",
+      "mark": "book-open",
+      "summary": "AI 副业手册的四条建议与探索台核验数据互证：卖铲子对应 Apify 与技能资产、做资产不卖时间对应数据产品与订阅、做内容搞流量对应获客渠道样本、做垂类对应 Stencil AI 垂直单功能。手册缺的是证据层：套壳、发卡、搬运条目有合规风险且无收入核验，清单方向要用支付核验样本过滤后再排优先级。",
+      "evidence": [
+        {
+          "text": "卖铲子而非挖金子：Apify 按量卖托管工具创作者合计月赚超 $1.7M（自述），技能文件客单只有 $2.99–19.99。",
+          "refs": [
+            "apify-store",
+            "promptbase",
+            "ai-money-handbook"
+          ]
+        },
+        {
+          "text": "做垂类而非平台：Stencil AI 纹身转印核验 $48.7K MRR，Conductor 旧系统连接器核验 $54.6K MRR。",
+          "refs": [
+            "stencil-ai",
+            "conductor",
+            "ai-money-handbook"
+          ]
+        },
+        {
+          "text": "自媒体流量最亲民但变现靠产品：口播广告只占 Ali Abdaal 收入 14%，课程占 38%。",
+          "refs": [
+            "easel",
+            "ai-money-handbook"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "清单先过滤",
+          "detail": "副业清单逐条对核验样本与合规风险，删灰色条目再排优先级。"
+        },
+        {
+          "title": "资产型优先",
+          "detail": "订阅、数据、工具类资产优先于卖时间接单。"
+        },
+        {
+          "title": "流量配产品",
+          "detail": "内容引流必须接自有产品或佣金，不赌平台分成。"
+        }
+      ],
+      "test": "从手册选一个方向，用探索台核验样本做收入与成本测算再决定是否启动。",
+      "boundary": "手册为合集清单无收入核验，星数不等于赚钱证据；灰色条目仅作风险标注不作推荐。"
     }
   ]
 }
