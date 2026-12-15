@@ -588,3 +588,26 @@ body{background:radial-gradient(1100px 520px at 85% -10%,#e3f0d8 0,transparent 6
 .button.quiet{border-radius:999px}
 h2{letter-spacing:.01em}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Design polish overlay 2026-12-15 — from DESIGN.md tokens:
+   hierarchy, rhythm, a11y, responsive mid-breakpoint, reduced motion */
+:root{--ink-2:#2c4237;--muted-2:#46584d;--shadow-card:0 1px 2px #163c3008,0 8px 24px #163c300d;--shadow-lift:0 2px 4px #163c3010,0 16px 40px #163c3018}
+body{letter-spacing:.002em;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.page-heading h1,.hero h1{letter-spacing:-.028em;line-height:1.16}
+.section-heading h2{letter-spacing:-.022em}
+.card,.panel,.row{box-shadow:var(--shadow-card)}
+.card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.card-inner h3{letter-spacing:-.012em;line-height:1.32}
+.card-inner p{line-height:1.62;color:var(--muted-2)}
+.row p{line-height:1.58}
+.pill{letter-spacing:.01em}
+.filter{min-height:36px;padding-inline:13px;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.filter:hover{border-color:#9db8a4}
+.filter[aria-pressed="true"]{background:var(--dark);color:#eef6e9;border-color:var(--dark)}
+.nav-link{transition:background .15s ease,color .15s ease}
+.banner{line-height:1.6}
+.asset-result-count{font-variant-numeric:tabular-nums}
+@media(max-width:1180px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards,.cards.two{grid-template-columns:1fr}.filter{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.card,.filter,.nav-link{transition:none}.card:hover{transform:none}}
