@@ -40,12 +40,12 @@ const links = {
   plans:['方案手册','book'], games:['游戏与互动','game'], radar:['游戏雷达','radar'], signals:['开发者灵感','bulb'],
   platforms:['游戏发行','flag'], ideas:['方向与 MVP','layers'], library:['游戏开发资料库','book'],
   learn:['新手做游戏','book'], assets:['3D 资源库','layers'], codex:['Codex 调用','spark'],
-  content:['内容创作与变现','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'], theme:['专题聚合','layers'],
+  content:['内容创作与变现','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'], theme:['专题聚合','layers'], templates:['全库模板库','layers'],
 };
 const groups = [
   ['网络收入研究',['overview','income','coverage','sources']],
   ['实践专题',['plans','content','games']],
-  ['工作台',['methods','codex','tasks']],
+  ['工作台',['methods','templates','codex','tasks']],
 ];
 const gameSections = ['games','radar','signals','platforms','ideas','learn','assets','library'];
 const aliases = {inspiration:'signals'};
@@ -346,6 +346,26 @@ const theme = () => {
     section('其他专题','横向切换专题聚合页。',
       `<div class="dialog-links">${themeCases.filter(entry=>entry.id!==item.id).map(entry=>jump(`theme/${entry.id}`,entry.title.replace(/^专题：/,''),'button quiet')).join('')}${jump('methods','回方法实验室','button quiet')}</div>`);
 };
+
+const templates = () => {
+  const groupsData = [
+    ['一、选品与品类','五维筛品：客单 29.9–69.9 元、单件到手佣金≥9 元（佣金率≥30%）、退货≤15%、好评≥85%、商家体验分≥4.6、看季节窗口。到手=客单×佣金率×(1−退货)×(1−技术费)，39.9 元 30% 佣金扣后约 9.7 元，约 11 单覆盖 100 元制作成本。三铁律：佣金≥30%、退货≤15%、只推 1–2 个品。食品家居退货 3–10%，女装 50–60% 避开。'],
+    ['二、剧本模板','六段公式 45 秒：0–3 钩子冲突→3–8 痛点→8–25 演示（最多 3 卖点，留小缺点）→25–33 证据→33–40 价格机制→40–45 单一行动。八风格：数字人口播 20–45s、剧情带货 1–3min 前 5 秒冲突、产品演示 15–34s、试穿换装 5–10s、测评对比 30–60s、痛点场景剧 15–30s、UGC 15–30s。泰国式微反转：产品前 5 秒、30–60 秒、情绪峰值绑定购买动作。'],
+    ['三、提示词模板','去假感：有参考图不重描五官，只写时间动作（不等间隔眨眼、呼吸带动肩膀、发丝慢半拍）与真实拍摄感（iPhone 前置、对焦拉风箱、可见毛孔）。结构：全局参数+核心内容（角色引用名、产品图为真值、动作时间轴）+约束（不换脸、产品不变形、无字幕后期叠）。口播约 110–130 字/30 秒。九宫格分镜定构图保一致性。'],
+    ['四、起号模板','先定变现品类→购买人群→内容垂类→平台。星图指派 10 万粉、蒲公英 1000 粉、花火 1 万粉。内容留广告位：测评对比位、教程工具位、探店植入位。账号画像六维：定位、风格、受众、平台、红线、记忆。发布人工确认，小红书不站外导流。'],
+    ['五、获客模板','诚实版替代文章：Best [竞品] Alternatives，开头给结论，表格诚实对比，文末 3 步迁移+试用，做 5–15 篇精品。配套：截流竞品 error/pricing/coupon 词、工具页 FAQ、帮助文档一页一问、F12 查 search_model_queries、官网首句 50 字写清品类人群优势价格、GSC 排名 8–20 翻新、删废页 410、查 SSR 与 Bing。llms.txt 不做。'],
+    ['六、定价与收款','到手率速查 $100：Whop 97.0、Creem 95.7、Waffo 卡 95.6 微信支付宝 96.1、Gumroad 直销 86.3。¥100：爱发电 94.0、小报童 79.9、知识星球 79.4。mainland 个人直收 Creem、Waffo、Whop。技能资产卖访问权与调用量不卖文件。'],
+    ['七、漏斗组合','四层漏斗：带货视频脉冲佣金→图文搜索决策→付费订阅关系沉淀→独立站拥有客户名单。顺序承接页先行、图文资产、视频放大、订阅收费。同一产品三形态：视频演示+图文测评+独立站详情。独立站开联盟 30–50% 角色反转。付费订阅年付优先，AI 短剧回本率约 1.3% 不做投流。'],
+    ['八、战场选择','海外：供货+买达人流量>AI 素材服务>TikTok 美英开店>YouTube 长尾。亚洲友好序马来>菲律宾>韩国>泰国≈越南>日本>印尼>印度。国内洼地 B站种草、京东专业测评、多多真人实测、微信推客；红海淘宝达人直播、快手存量、AI 仿真人批量。'],
+    ['九、合规清单','三件套：主动标识+肖像声音授权+商品信息真实。红区：无人纯 AI 直播、AI 托管批量运营、美妆健康功效演示。七平台均不禁 AI 带货短视频挂车。微短剧个人不得独立备案分账。'],
+    ['十、内容生产','资源清单帖：目录+工具+人群。工具拼盘三查：技能、工程库、许可证。设计去 AI 味：规范文件化，禁紫蓝渐变玻璃拟态。选题看增量不看总量，爆款先看中位数和评论需求。一人公司工具组合：收集→知识→记忆→流程。'],
+  ];
+  return heading('TEMPLATE LIBRARY','全库模板库','探索台 396 个来源 / 53 张方法卡整理的十类可填空模板。证据等级：支付核验 > 创始人自述 > 第三方估算。')+
+    banner('layers','<strong>填空即用</strong>　选品表、剧本公式、提示词结构、获客文章、到手率速查都在这一页。')+
+    groupsData.map(([title,desc])=>section(title,'',rows([{title,desc,mark:'layers'}]))).join('')+
+    section('回方法实验室','每条模板的出处卡与来源在方法实验室。',`<div class="dialog-links">${jump('methods','回方法实验室','button quiet')}</div>`);
+};
+
 const incomeEmpty = () => empty(feedState==='loading'?'正在读取机会记录…':feedState==='unavailable'?'机会记录暂不可读取，稍后刷新页面可重试。':'机会库会持续收录有原始出处的案例。');
 const income = () => {
   const selected = fresh.incomeEntries.filter(item=>{
@@ -662,7 +682,7 @@ async function loadPlans(mode) {
     mount.querySelector('#retry-plans')?.addEventListener('click',()=>loadPlans(mode),{once:true});
   } finally { mount.setAttribute('aria-busy','false'); }
 }
-const views = {overview,plans,games:gameHub,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,theme,income,coverage,sources,tasks};
+const views = {overview,plans,games:gameHub,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,theme,templates,income,coverage,sources,tasks};
 let active = 'overview';
 function renderView() {
   const gameNav = gameSections.includes(active) ? `<nav class="game-nav" aria-label="游戏专题">
