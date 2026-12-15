@@ -4789,6 +4789,591 @@
       "refs": [
         "account-start-rules"
       ]
+    },
+    {
+      "id": "yhslgg-xuanpin",
+      "title": "抖音选品工作台开源",
+      "by": "老杨啊 @yhslgg",
+      "url": "https://x.com/yhslgg/status/2130258399455514924",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "星图带货榜加近 7 天带货视频加 1688/Amazon/TikTok 比价，网页与 Skill 版，数据花费 1.4 美元样本。",
+      "limit": "第三方数据接口，榜单周换血。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "changchuan-xiaweiyi",
+      "title": "AI 剧情带货卖夏威夷果 5000 单",
+      "by": "王长川 @changchuan888",
+      "url": "https://x.com/changchuan888/status/2132690055596753344",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "视频号 AI 剧情单条卖 5000 单以上，Grok Bot 拆解 9 步复刻流程。",
+      "limit": "销量自述无后台证据。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "xionghuanwei-tuwen",
+      "title": "图文带货比视频带货高效",
+      "by": "熊叔 @xionghuanwei",
+      "url": "https://x.com/xionghuanwei/status/2130915560217055455",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "统计 100 个博主称图文成本低可批量测、沉淀搜索流量，适合普通人小团队。",
+      "limit": "作者样本无原始数据表。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "cjun-live-ai",
+      "title": "电商直播 15 个 AI 提效方向",
+      "by": "北峰 @cjun0428",
+      "url": "https://x.com/cjun0428/status/2130273551718744245",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "商家只为省人省时提转化付费，直播前中后 15 个刚需方向与收费切入。",
+      "limit": "机会地图无收入证明。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "laobai-crossborder",
+      "title": "AI 跨境电商从 0 到 1",
+      "by": "老白 @laobaishare",
+      "url": "https://x.com/laobaishare/status/2130864715849212299",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "选平台品类、利润测算、商品图详情页、30 天路线与工具清单。",
+      "limit": "含推广链接，无店铺数据。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "leaf-tiktok-matrix",
+      "title": "TikTok 爆款矩阵流水线",
+      "by": "Leaf @leaf_sanren",
+      "url": "https://x.com/leaf_sanren/status/2130634071600755046",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "一人加 AI 选题出片发布复盘全套提示词，ChatCut 与人物克隆 Skill。",
+      "limit": "付费合作帖，无收入后台。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "changchuan-shipinhao-drama",
+      "title": "视频号 AI 短剧带货爆发",
+      "by": "王长川 @changchuan888",
+      "url": "https://x.com/changchuan888/status/2131050309837574456",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "单条自然流卖 30 多万、50 多号矩阵，中老年消费力强退货低。",
+      "limit": "聊天截图佐证非后台。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "jackzhang-digital-human",
+      "title": "AI 数字人带货几块钱一条",
+      "by": "梦老湿 @jackzhang123vip",
+      "url": "https://x.com/jackzhang123vip/status/2125908468234363361",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "200 积分生成数字人带货，接商家定制广告赚差价，Renoise 比价。",
+      "limit": "商家自家比价页。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "zzuurn-douyin-start",
+      "title": "抖音新手起号全流程",
+      "by": "@zzuurn",
+      "url": "https://x.com/zzuurn/status/2132586417645863394",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "20 节：六种变现、赛道评分、脚本模板、橱窗门槛、选品五准则、90 天计划。",
+      "limit": "模板型长文，案例自述。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "changchuan-spring",
+      "title": "春节赚 10 万三条路",
+      "by": "王长川 @changchuan888",
+      "url": "https://x.com/changchuan888/status/2132122077469761896",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "视频号 AI 剧情带货、小红书虚拟资料、闲鱼虚拟资料，春节前启动。",
+      "limit": "虚拟资料版权与平台风控。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "wolf-ai-dropshipping",
+      "title": "AI Dropshipping 月营收 8 万美元",
+      "by": "狼哥 @WolfMoneyNotes",
+      "url": "https://x.com/WolfMoneyNotes/status/2125973974656172282",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "爆品雷达选品、AI 复刻视频多平台分发、独立站加 1688 一件代发。",
+      "limit": "营收自述，评论质疑真实性。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "laobai-ai-beauty",
+      "title": "AI 美女穿搭号橱窗 19 万件",
+      "by": "老白 @laobaishare",
+      "url": "https://x.com/laobaishare/status/2112725317597184363",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "3.9 万粉日更 8 条，估算佣金 80–100 万，引用 AI 美女号提示词长文。",
+      "limit": "估算被评论质疑。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "binghe-shipinhao",
+      "title": "视频号带货实战经验",
+      "by": "冰河 @binghe",
+      "url": "https://x.com/binghe/status/2099807488099131647",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "中老年刚需选品、对标拆爆款、真人口播信任、矩阵放大。",
+      "limit": "经验帖无系统数据。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "timojoy-fox-english",
+      "title": "儿童英语动画号 88 万粉",
+      "by": "炼金金 @Timojoy713",
+      "url": "https://x.com/Timojoy713/status/2127574608866132282",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "固定角色 70 条 88.2 万粉，橱窗 52 件，开源绘本英语 Skill。",
+      "limit": "仓库无公开许可证。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "tanghulu-virtual-goods",
+      "title": "小红书虚拟资料爆单笔记",
+      "by": "夏木 @Tanghulu188",
+      "url": "https://x.com/Tanghulu188/status/2129774766873841938",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "49 赞卖 1.3 万单拆解：钩子品加利润品、赛马测款、自动发货、封号风控。",
+      "limit": "评论反馈封号与低流量常态。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "kaomei-flow-commerce",
+      "title": "Google Flow 电商带货视频",
+      "by": "烤妹儿 @CrazyKaomei",
+      "url": "https://x.com/CrazyKaomei/status/2110905313842901470",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "上传产品图生九宫格故事板再图生视频，几分钟出可挂车广告。",
+      "limit": "产品一致性与细节崩坏。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "changchuan-wine-socks",
+      "title": "AI 剧情月佣金 23 万后台",
+      "by": "王长川 @changchuan888",
+      "url": "https://x.com/changchuan888/status/2132660057779417158",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "葡萄酒袜子销售额 88 万佣金 23 万 0 投流，外包 3–8 分钟 100–500 元/条。",
+      "limit": "公司矩阵数据非个人。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "bigwave-crossborder",
+      "title": "跨境电商新手 0-1 指南",
+      "by": "王大浪 @Bigwave521",
+      "url": "https://x.com/Bigwave521/status/2126540063664492733",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "平台分层、选品避红海、成本公式、物流模式、合规现金流。",
+      "limit": "万字指南，部分 AI 辅助。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "tanghulu-zhiqing",
+      "title": "AI 知青年代故事卖书",
+      "by": "夏木 @Tanghulu188",
+      "url": "https://x.com/Tanghulu188/status/2131388549228605471",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "视频号年代故事打中老年，橱窗挂书养生品，净利润 3 万+截图。",
+      "limit": "可持续性被质疑。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "eric-tk-picker",
+      "title": "TK 跨境选品雷达 Skill",
+      "by": "Eric @EricBlock2100",
+      "url": "https://x.com/EricBlock2100/status/2132346734621737144",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "自动抓 TikTok Shop 爆款榜评分输出选品清单，开源仓库。",
+      "limit": "教程与仓库现版有出入。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "jackzhang-ugc",
+      "title": "AI UGC 广告替代真人",
+      "by": "梦老湿 @jackzhang123vip",
+      "url": "https://x.com/jackzhang123vip/status/2125795972311859271",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "一句话加一张照片生成两条可投 UGC，工具推广软文。",
+      "limit": "教程链接已失效。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "xuliang-zhongyao",
+      "title": "AI 中药视频 35.8 万粉变现",
+      "by": "良子 @xuliang198241",
+      "url": "https://x.com/xuliang198241/status/2132030266613092741",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "中药科普涨粉加分成加橱窗养生品，累计变现 10 万+。",
+      "limit": "医疗科普合规风险。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "lixf-yinfa",
+      "title": "视频号银发居家带货流",
+      "by": "Lix @lixf888",
+      "url": "https://x.com/lixf888/status/2132649089431228432",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "播放分成养不活人，靠中老年选品橱窗佣金，开源工具流水线。",
+      "limit": "退货率被质疑。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "eric-tk-90days",
+      "title": "TikTok Shop 90 天作战手册",
+      "by": "Eric @EricBlock2100",
+      "url": "https://x.com/EricBlock2100/status/2130457095455576425",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "第一单靠达人，寄样漏斗与三档情景测算，7 天最小验证 220 美元。",
+      "limit": "部分数字为模型假设，保证金口径被纠正。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "modeng-digital-clone",
+      "title": "专属分身加实拍混剪同城引流",
+      "by": "ModengSir @ModengSir",
+      "url": "https://x.com/ModengSir/status/2132377588714635395",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "公模数字人易限流，45 秒模板分身口播加实拍空镜，Agent 承接咨询。",
+      "limit": "定制分身报价 3000–20000 元。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "huangxiaoyu-huoli28",
+      "title": "活力 28 AI 故事视频带货",
+      "by": "黄小鱼 @huangxiaoyu0825",
+      "url": "https://x.com/huangxiaoyu0825/status/2132469673937785286",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "老厂翻身故事加 9.9 元洗衣液，商品已售 55 万，单条成本 100–200 元。",
+      "limit": "销量为商品总销量非单条带货。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "tanghulu-shipinhao-rules",
+      "title": "视频号选品三条铁律",
+      "by": "夏木 @Tanghulu188",
+      "url": "https://x.com/Tanghulu188/status/2117962182428397884",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "避女装数码保健，佣金≥30%退货≤15%，只主攻 1–2 个品批量铺内容。",
+      "limit": "图书佣金口径待核。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "lonely-one-person-studio",
+      "title": "一人视频工作室开源 SOP",
+      "by": "Lonely @Lonely__MH",
+      "url": "https://x.com/Lonely__MH/status/2130634264161173836",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "Agent 按 8 道门指挥 ChatCut 出片防抽卡，MIT 开源。",
+      "limit": "需本地 ChatCut 与 MCP Agent。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "yyyole-happywan45",
+      "title": "HappyWan 45 秒一次性成片",
+      "by": "沐阳 @yyyole",
+      "url": "https://x.com/yyyole/status/2131239111331856505",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "提示词写成导演分镜脚本减少废片，终极提示词结构。",
+      "limit": "推广向，局部返工难。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "bifu-kids-clothing",
+      "title": "AI 童装带货实战课资料",
+      "by": "Power @Bifuzhuiqiuze",
+      "url": "https://x.com/Bifuzhuiqiuze/status/2119066092765356050",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "网盘课程资料分享，效果需看完判断。",
+      "limit": "资料实际清单未确认。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "lonely-camera-skill",
+      "title": "AI 视频运镜 Skill 开源",
+      "by": "Lonely @Lonely__MH",
+      "url": "https://x.com/Lonely__MH/status/2130501691523084640",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "分镜表加逐镜头提示词，角色三视图锁脸，MIT 开源。",
+      "limit": "配合 Renoise MCP 使用。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "weiyu-reseller",
+      "title": "二道贩子信息差打法",
+      "by": "动物园园长 @weiyux2021",
+      "url": "https://x.com/weiyux2021/status/2100913428210799088",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "跨平台跨国信息差倒卖，评论指出试错成本与幸存者偏差。",
+      "limit": "观点帖无数据。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "kaomei-doll-outfit",
+      "title": "人偶换装穿搭带货",
+      "by": "烤妹儿 @CrazyKaomei",
+      "url": "https://x.com/CrazyKaomei/status/2112728074840309965",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "微缩人偶巨手换装提示词模板，挂小黄车赚佣金可出海。",
+      "limit": "需固定角色长期养号。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "tanghulu-mediadeck",
+      "title": "对标爆款监控工作台",
+      "by": "夏木 @Tanghulu188",
+      "url": "https://x.com/Tanghulu188/status/2130308759465660666",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "抓视频号抖音对标爆款，找热点找对标，Story Studio 开源。",
+      "limit": "工作台未开源。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "binghe-codex-plugin",
+      "title": "电商带货视频 Codex 插件",
+      "by": "冰河 @binghe",
+      "url": "https://x.com/binghe/status/2099807488099131647",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "AI 快速制作带货视频测脚本找 ROI 最优再放大。",
+      "limit": "未给开源仓库地址。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "nuannuan-pet-drama",
+      "title": "AI 宠物短剧固定角色",
+      "by": "暖暖 @nuannuan_share",
+      "url": "https://x.com/nuannuan_share/status/2099720648381837432",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "单条播放 2 亿说法，固定角色连载，橱窗月入 1–2 万说法，7 步流程。",
+      "limit": "收入自述，含推广植入。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "rachid-visual-copy",
+      "title": "电商视觉文案 Skill",
+      "by": "RachidSettas @RachidSettas",
+      "url": "https://x.com/RachidSettas/status/2124493875234340895",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "一句话策划主图详情页文案设计方案，开源 Skill 约 1.1K 星。",
+      "limit": "无实测结果补充。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "jackzhang-edimakor",
+      "title": "一张商品图生成带货广告",
+      "by": "梦老湿 @jackzhang123vip",
+      "url": "https://x.com/jackzhang123vip/status/2123713111337156746",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "Edimakor 上传商品图选模板生成 60 秒广告，联盟推广。",
+      "limit": "推广长文。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
+    },
+    {
+      "id": "eric-one-vs-team",
+      "title": "一人用 Muse 跑通 TK 电商",
+      "by": "Eric @EricBlock2100",
+      "url": "https://x.com/EricBlock2100/status/2131362077230936093",
+      "group": "原始输入",
+      "access": "站点可达",
+      "tier": "作者自述",
+      "note": "选品到投流全链路 120 元对 12000 元团队成本说法。",
+      "limit": "成本口径为作者测算。",
+      "next": "按带货八环节归类使用，收入数字先核验再引用。",
+      "refs": [
+        "changchuan-ai-commerce"
+      ]
     }
   ],
   "cases": [
@@ -7385,6 +7970,77 @@
       ],
       "test": "选一个品类做 10 条内容，测退货率与单件佣金。",
       "boundary": "品类佣金为第三方量级，刊例非成交；保健功效合规风险最高。"
+    },
+    {
+      "id": "commerce-video-theme",
+      "title": "专题：带货视频",
+      "area": "选品到变现全链条",
+      "mark": "shopping-bag",
+      "summary": "带货视频整套打法：选品五维、选平台分工、起号筛人群、剧本八风格六段公式、制作工具链与一致性、发布合规三件套、数据复盘赛马淘汰、佣金商单混合变现。39 条 X 帖实读入库，收入多为自述截图，规则为官方口径，先小步试错再放大。",
+      "evidence": [
+        {
+          "text": "选品：食品退货最低、家居 AI 适配、女装避开，选品工作台与选品雷达工具化。",
+          "refs": [
+            "category-opportunity-202612",
+            "yhslgg-xuanpin",
+            "eric-tk-picker"
+          ]
+        },
+        {
+          "text": "平台：七平台不禁 AI 挂车，抖音量、视频号复购、小红书种草、B站定制。",
+          "refs": [
+            "ai-commerce-rules",
+            "changchuan-shipinhao-drama",
+            "lixf-yinfa"
+          ]
+        },
+        {
+          "text": "起号：先定变现品类筛人群，固定角色连载稳，1000 粉可接单。",
+          "refs": [
+            "account-start-rules",
+            "timojoy-fox-english",
+            "nuannuan-pet-drama"
+          ]
+        },
+        {
+          "text": "剧本：八风格六段公式，剧情 2–3 分钟成本 50–150 元，图文低成本补充。",
+          "refs": [
+            "changchuan-ai-commerce",
+            "xionghuanwei-tuwen"
+          ]
+        },
+        {
+          "text": "制作：Flow 故事板、ChatCut、Pixelle-Video、Story Studio 流水线，防抽卡逐镜验收。",
+          "refs": [
+            "kaomei-flow-commerce",
+            "lonely-one-person-studio",
+            "tanghulu-mediadeck"
+          ]
+        },
+        {
+          "text": "变现：佣金上限商单保底混合最优，数字产品分销无退货。",
+          "refs": [
+            "commerce-panorama",
+            "thai-ad-effect"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "八环节顺序",
+          "detail": "选品选平台起号剧本制作发布复盘变现，缺一环账就断。"
+        },
+        {
+          "title": "先实验后放大",
+          "detail": "14 天小步试错验证单条成本与订单，再矩阵。"
+        },
+        {
+          "title": "证据分级",
+          "detail": "自述截图与官方规则分开，销量分清总销量与单条带货。"
+        }
+      ],
+      "test": "按整套手册跑 14 天实验：10 条内容测完播点击转化退货。",
+      "boundary": "收入样本无支付核验，推广帖占比高；AI 探店与功效演示是禁区。"
     }
   ]
 }
