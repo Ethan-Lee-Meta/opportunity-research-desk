@@ -5985,6 +5985,45 @@
       "limit": "无核验样本。",
       "next": "按等级使用。",
       "refs": []
+    },
+    {
+      "id": "x-rewards-list",
+      "title": "X 奖励大陆不在 118 国名单",
+      "by": "探索台核查",
+      "url": "https://help.x.com/en/using-x/original-content-rewards",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "2026-11-06 名单大陆不在内港澳台在内，最低 $30 双周结算。",
+      "limit": "标版本日期。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "creem-143",
+      "title": "Creem 支持 143 国大陆支付宝提现",
+      "by": "探索台核查",
+      "url": "https://docs.creem.io/merchant-of-record/supported-countries",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "支付核验",
+      "note": "大陆个人支付宝单笔上限 5 万元，企业本地银行不限额。Polar 大陆不在提现名单。",
+      "limit": "官方文档。",
+      "next": "按等级使用。",
+      "refs": []
+    },
+    {
+      "id": "parasite-platforms",
+      "title": "寄生平台中位数对照",
+      "by": "探索台核查",
+      "url": "https://beacondigitalpr.com/indie-game-statistics-2026",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "扩展中位 13 用户，Shopify 中位 0 评价，播客中位 124 下载，Gumroad 44% 零销售，Steam 中位流水 $249。",
+      "limit": "收入中位未公布。",
+      "next": "按等级使用。",
+      "refs": []
     }
   ],
   "cases": [
@@ -9108,6 +9147,29 @@
       ],
       "test": "先算分发再算分成。",
       "boundary": "头部中位差百倍。"
+    },
+    {
+      "id": "commission-buys-distribution",
+      "title": "抽成买的是分发：六个寄生平台对照",
+      "area": "主动分析",
+      "mark": "parasite",
+      "summary": "扩展插件播客开源电子书游戏中位数全部接近零。自有流量到手 85–100%，平台流量 37–70%。抽成买的不是收款是分发。",
+      "evidence": [
+        {
+          "text": "六方向中位数。",
+          "refs": [
+            "parasite-platforms"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "先有流量",
+          "detail": "寄生平台先解决分发。"
+        }
+      ],
+      "test": "上架前写分发来源。",
+      "boundary": "旧样本标年份。"
     }
   ]
 }
