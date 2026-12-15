@@ -311,9 +311,9 @@ const methods = () => {
   const tiers = tierOrder.filter(tier=>methodStudy.sources.some(item=>item.tier===tier));
   const latest = fresh.entries.filter(item=>item.category==='creator');
   const themeCases = methodStudy.cases.filter(item=>item.title.startsWith('专题：')||item.id==='one-person-ai-stack');
-  return heading('METHODS LAB','方法实验室','六大内容专题领衔：视频选题、探索雷达、独立站变现、海外获客、AI 影像、带货视频。雷达发现信号，台面深拆核验，小试验证，复盘校准。')+
+  return heading('METHODS LAB','方法实验室','七大内容专题领衔：视频选题、探索雷达、独立站变现、海外获客、AI 影像、带货视频、Agent 技能变现。雷达发现信号，台面深拆核验，小试验证，复盘校准。')+
     banner('book',`<strong>${esc(methodStudy.observedOn)} 更新</strong>　${methodStudy.sources.length} 个来源 · ${methodStudy.cases.length} 张方法卡 · ${themeCases.length} 个专题`)+
-    section('六大专题与工具组合','按内容主题进入：每个专题一张领衔卡，下挂来源与方法卡；证据分级、许可证先行、目录与工具分开。',
+    section('七大专题与工具组合','按内容主题进入：每个专题一张领衔卡，下挂来源与方法卡；证据分级、许可证先行、目录与工具分开。',
       cards(themeCases.map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,
         label:'专题',mark:item.mark,tone:'violet',cta:'进入专题聚合',href:`theme/${item.id}`}))))+
     section('把方法用到别处','打开每个做法，可对照出处、国内外载体、验收指标和适用条件。',
@@ -412,7 +412,7 @@ const capabilities = () => {
     ['每日简报','探索雷达打分简报：关键词排行、竞品动态、值得阅读，安静日如实标注。','briefs','看每日简报'],
     ['文档库','10 份研究与运营文档全文：带货手册、战场地图、到手率测算、内容包。','docs','打开文档库'],
   ];
-  return heading('CAPABILITIES','能力中心','探索台 396 个来源 / 53 张方法卡已化作可调用能力：Muse 本身四项技能，网站输出模板、简报与文档。')+
+  return heading('CAPABILITIES','能力中心','探索台 400 个来源 / 55 张方法卡已化作可调用能力：Muse 本身四项技能，网站输出模板、简报与文档。')+
     banner('spark','<strong>怎么用</strong>　直接对 Muse 说需求，例如「用带货运营帮我筛这个品」「拆这条帖子并分级证据」「给我的产品写替代文章」。')+
     section('能力清单','每项能力挂回专题与文档，证据分级与边界在来源详情里。',
       cards(caps.map(([title,desc,href,cta])=>card({title,desc,badge:'能力',label:'可调用',mark:'spark',tone:'violet',cta,href}))));

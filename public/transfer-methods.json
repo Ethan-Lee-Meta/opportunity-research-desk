@@ -5505,6 +5505,64 @@
       "refs": [
         "paid-sub-video"
       ]
+    },
+    {
+      "id": "skillpay-workbuddy",
+      "title": "国内 Skill 商店：支付宝 SkillPay 与腾讯 WorkBuddy",
+      "by": "探索台全网核查",
+      "url": "https://x.com/Hamburgerai/status/2132474993699398081",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "SkillPay 2026-07 上线，买断 0.01–50 元，2026 年底前服务费 0% 通道费 1%，个人发布未开放。WorkBuddy 买断加订阅，内测服务费 1%，微信提现。国内到手率高于海外但价格天花板低。",
+      "limit": "个人开放日期与正式费率未查到。",
+      "next": "先验证与引流，不等官方分成。",
+      "refs": []
+    },
+    {
+      "id": "skill-market-overseas",
+      "title": "海外 Skill 与 MCP 市场到手率",
+      "by": "探索台全网核查",
+      "url": "https://x.com/Hamburgerai/status/2132474993699398081",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "创作者保留 70–90% 但几乎全用 Stripe，大陆主体收款是主要障碍。26 个 MCP 付费复盘早期收入普遍为 0，标品技能慢变量，定制接单是大头。GPT Store 分成未落地且退役。",
+      "limit": "收入中位数查不到。",
+      "next": "定制服务优先于标品上架。",
+      "refs": [
+        "skillpay-workbuddy"
+      ]
+    },
+    {
+      "id": "agent-custom-pricing",
+      "title": "Agent 定制代运营报价结构",
+      "by": "探索台全网核查",
+      "url": "https://x.com/Hamburgerai/status/2132474993699398081",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "搭建费加月维护两段式，单 Agent 报价 $5k–15k、维护 $200–2000/月，报价非成交。Apify 按事件收费公式 0.8 乘收入减平台成本，80% 不是到手率。",
+      "limit": "成交数据缺失。",
+      "next": "用报价结构测付费意愿。",
+      "refs": [
+        "skill-market-overseas"
+      ]
+    },
+    {
+      "id": "capability-monetize",
+      "title": "网站能力输出付费验证排序",
+      "by": "探索台全网核查",
+      "url": "https://x.com/Hamburgerai/status/2132474993699398081",
+      "group": "主动分析",
+      "access": "站点可达",
+      "tier": "第三方估算",
+      "note": "模板包买断优先单专题 69–99 元全库 199–299 元，先预售约 20 个真实付款再扩充。付费简报创始价 199 元/年。免费测算器获客付费卖深度报告。国内爱发电优先，海外 Waffo 首选。",
+      "limit": "站内 IP 加 HTTP 不承载支付，先外部托管结账。",
+      "next": "模板包预售验证。",
+      "refs": [
+        "template-library"
+      ]
     }
   ],
   "cases": [
@@ -8352,6 +8410,64 @@
       ],
       "test": "用模板跑 14 天实验回填真实数据校准门槛。",
       "boundary": "归纳模板非保证，需实测。"
+    },
+    {
+      "id": "agent-skill-theme",
+      "title": "专题：Agent 技能与工具变现",
+      "area": "主动分析",
+      "mark": "spark",
+      "summary": "2026 新增赚钱形态是 Skill 与 MCP 技能市场加按调用收费。国内 SkillPay 与 WorkBuddy 到手率高价格天花板低，海外保留 70–90% 但 Stripe 壁垒挡住大陆主体，标品技能慢变量、定制接单是大头。不要等官方商店分成。",
+      "evidence": [
+        {
+          "text": "国内 Skill 商店服务费低至 0–1%，个人发布未开放。",
+          "refs": [
+            "skillpay-workbuddy"
+          ]
+        },
+        {
+          "text": "海外市场 Stripe 壁垒，MCP 付费早期收入普遍为 0。",
+          "refs": [
+            "skill-market-overseas"
+          ]
+        },
+        {
+          "text": "Agent 定制搭建加维护两段式报价。",
+          "refs": [
+            "agent-custom-pricing"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "技能产品化",
+          "detail": "把已沉淀技能做成模板包与定制服务。"
+        }
+      ],
+      "test": "模板包预售 20 个真实付款验证。",
+      "boundary": "报价非成交，个人开放与费率待核。"
+    },
+    {
+      "id": "capability-output-anatomy",
+      "title": "能力输出拆解：模板包、简报与测算器",
+      "area": "主动分析",
+      "mark": "capability",
+      "summary": "网站能力输出排序：模板库买断包边际成本最低先预售，付费简报创始价上线，免费测算器获客付费卖报告。社群 API 生成器后置。收费前补域名 HTTPS，先外部托管结账。",
+      "evidence": [
+        {
+          "text": "单专题 69–99 元、全库 199–299 元，约 20 个付款再扩充。",
+          "refs": [
+            "capability-monetize"
+          ]
+        }
+      ],
+      "applications": [
+        {
+          "title": "预售验证",
+          "detail": "先卖再扩充，不先建全套。"
+        }
+      ],
+      "test": "首包预售转化与退款率。",
+      "boundary": "无付费用户池时社群履约最重。"
     }
   ]
 }
