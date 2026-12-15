@@ -86,7 +86,7 @@ const monitor = {entries:[],history:[],sources:[],checkedAt:null,mode:null};
 const monitorDetails = [];
 let feedState = 'loading';
 let monitorState = 'loading';
-const filters = {radar:'全部',signals:'全部',platforms:'全部',library:'全部',incomeMode:'全部',incomeMarket:'全部',methodSource:'原始输入',learn:learning.stages[0].id,assetProvider:'全部',assetKind:'全部',assetFormat:'全部'};
+const filters = {radar:'全部',signals:'全部',platforms:'全部',library:'全部',incomeMode:'全部',incomeMarket:'全部',methodSource:'全部',methodTier:'全部',learn:learning.stages[0].id,assetProvider:'全部',assetKind:'全部',assetFormat:'全部'};
 let assetQuery = '',assetPage = 0,assetIndexState = 'idle';
 const assetCatalog = [...resource3d.resources];
 const assetPageSize = 24;
@@ -298,12 +298,14 @@ const content = () => {
 };
 const methods = () => {
   const inputCount = methodStudy.sources.filter(item=>item.group==='原始输入').length;
-  const selected = methodStudy.sources.filter(item=>filters.methodSource==='全部'||item.group===filters.methodSource);
+  const selected = methodStudy.sources.filter(item=>(filters.methodSource==='全部'||item.group===filters.methodSource)&&(filters.methodTier==='全部'||item.tier===filters.methodTier));
+  const tierOrder = ['支付核验','创始人自述','作者自述','官方定价','官方仓库','第三方估算','自建资产'];
+  const tiers = tierOrder.filter(tier=>methodStudy.sources.some(item=>item.tier===tier));
   const latest = fresh.entries.filter(item=>item.category==='creator');
   const themeCases = methodStudy.cases.filter(item=>item.title.startsWith('专题：')||item.id==='one-person-ai-stack');
   return heading('METHODS LAB','方法实验室','五大内容专题领衔：视频选题、探索雷达、独立站变现、海外获客、AI 影像。雷达发现信号，台面深拆核验，小试验证，复盘校准。')+
     banner('book',`<strong>${esc(methodStudy.observedOn)} 更新</strong>　${methodStudy.sources.length} 个来源 · ${methodStudy.cases.length} 张方法卡 · ${themeCases.length} 个专题`)+
-    section('五大专题','按内容主题进入：每个专题一张领衔卡，下挂来源与方法卡；证据分级、许可证先行、目录与工具分开。',
+    section('五大专题与工具组合','按内容主题进入：每个专题一张领衔卡，下挂来源与方法卡；证据分级、许可证先行、目录与工具分开。',
       cards(themeCases.map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,
         label:'专题',mark:item.mark,tone:'violet',cta:'进入专题聚合',href:`theme/${item.id}`}))))+
     section('把方法用到别处','打开每个做法，可对照出处、国内外载体、验收指标和适用条件。',
@@ -311,6 +313,8 @@ const methods = () => {
         label:'可测试方案',mark:item.mark,tone:'violet',cta:'看做法与实验'}))))+
     section('来源、追读与对照',esc(methodStudy.coverage),
       filterButtons('methodSource',methodSourceGroups,'来源类型')+
+      filterButtons('methodTier',tiers,'证据等级')+
+      `<p class="asset-result-count">当前筛选 ${selected.length} 个来源</p>`+
       rows(selected.map(item=>({title:item.title,desc:`${item.by} · ${item.note}`,mark:item.group==='原始输入'?'link':'book',
         badge:item.tier||item.access,action:open('methodSource',item.id,'出处与启发')}))))+
     (latest.length?section('持续方法记录','后续研究中有出处的方法与验证线索。',feedRows(latest)):'');
