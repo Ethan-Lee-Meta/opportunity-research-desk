@@ -316,15 +316,15 @@ main { padding-block: clamp(24px, 3vw, 40px) 60px; }
   grid-template-columns: minmax(0, 1.4fr) minmax(225px, .78fr);
   gap: clamp(22px, 4vw, 58px);
   padding: clamp(24px, 4vw, 57px);
-  border: 1px solid #423362;
+  border: 1px solid #1d4a38;
   border-radius: 25px;
   background:
-    radial-gradient(ellipse at 94% 5%, #654e8a 0%, transparent 58%),
-    linear-gradient(119deg, #251d41 10%, #352750 72%, #483362);
-  box-shadow: 0 16px 35px #30204923;
+    radial-gradient(ellipse at 94% 5%, #2a7a5c 0%, transparent 58%),
+    linear-gradient(119deg, #0e2e24 10%, #14503c 72%, #1d644b);
+  box-shadow: 0 16px 35px #0e2e2423;
 }
 .desk-welcome .hero-content { width: auto; min-width: 0; }
-.desk-welcome .eyebrow { color: #e0d5ff; font-size: 11px; }
+.desk-welcome .eyebrow { color: #cdea7a; font-size: 11px; }
 .desk-welcome h1 {
   margin: 12px 0;
   font-size: clamp(35px, 4.35vw, 62px);
@@ -332,7 +332,7 @@ main { padding-block: clamp(24px, 3vw, 40px) 60px; }
   letter-spacing: -.022em;
   text-wrap: balance;
 }
-.desk-welcome p { color: #f0eaf9; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.75; }
+.desk-welcome p { color: #d8e8d5; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.75; }
 .desk-welcome .hero-actions { gap: 10px; margin-top: 23px; }
 .desk-welcome .button.lime { background: #e4d7ff; color: #2b2047; }
 .desk-welcome .button.lime:hover { background: #f1e9ff; }
@@ -433,8 +433,8 @@ main { padding-block: clamp(24px, 3vw, 40px) 60px; }
 }
 .card-meta, .card-type, .watch-kicker, .asset-result-count { font-size: 12px; }
 .watch-card p { -webkit-line-clamp: 4; }
-.watch-rank { font-family: var(--font-metric); background: #37265e; }
-.watch-intro { background: linear-gradient(115deg, #eee7fa, #fdfcfe); border-color: #ded2f2; }
+.watch-rank { font-family: var(--font-metric); background: #163c30; }
+.watch-intro { background: linear-gradient(115deg, #e7f0e2, #fbfdf8); border-color: #d3e2cc; }
 .watch-intro.developer { background: linear-gradient(115deg, #f9edda, #fdfcfe); border-color: #eddabd; }
 .watch-intro p, .watch-platform-heading p { font-size: 14px; line-height: 1.65; }
 .watch-clock { border-color: var(--line); }
@@ -558,20 +558,20 @@ main { padding-block: clamp(24px, 3vw, 40px) 60px; }
 
 /* 2026-12-15 主题重设计：雷达台美术层 */
 :root{--bg:#f4f6f3;--ink:#14231c;--green:#17604a;--dark:#0e2e24;--accent:#cdea7a;--radius:20px;--side:228px}
-body{background:radial-gradient(1100px 520px at 85% -10%,#e3f0d8 0,transparent 60%),radial-gradient(900px 480px at -10% 0,#e9e4f7 0,transparent 55%),var(--bg)}
+body{background:radial-gradient(1100px 520px at 85% -10%,#e3f0d8 0,transparent 60%),radial-gradient(900px 480px at -10% 0,#e2ecdc 0,transparent 55%),var(--bg)}
 .sidebar{background:linear-gradient(180deg,#0e2e24,#123c2e 55%,#0b241c);border-right:none;color:#e8f2e9}
 .sidebar .brand strong{color:#fff}.sidebar .brand small{color:#a9c6b2}
 .sidebar nav a{color:#cfe3d4;border-radius:12px;transition:background .18s,color .18s,transform .18s}
 .sidebar nav a:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateX(2px)}
 .sidebar nav a[aria-current="page"]{background:var(--accent);color:#14301f;font-weight:700}
 .side-footer{color:#a9c6b2}.side-footer strong{color:#e8f2e9}
-.topbar{backdrop-filter:blur(10px);background:rgba(244,246,243,.82)}
+.topbar{background:rgba(244,246,243,.96)}
 .hero.desk-welcome{background:linear-gradient(120deg,#0e2e24 0%,#17604a 58%,#2a7a5c 100%);color:#f2f7ee;border-radius:28px;box-shadow:0 24px 60px -24px rgba(14,46,36,.55);overflow:hidden;position:relative}
 .hero.desk-welcome::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(205,234,122,.5),transparent 65%)}
 .hero.desk-welcome h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:.01em}
 .hero.desk-welcome .eyebrow{color:var(--accent);letter-spacing:.22em}
 .hero.desk-welcome p{color:#d8e8d5;max-width:42em}
-.desk-process li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;backdrop-filter:blur(4px)}
+.desk-process li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px}
 .desk-process strong{color:var(--accent)}
 .desk-process small{color:#cfe3d4}
 .desk-tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}

@@ -94,7 +94,7 @@ const monitor = {entries:[],history:[],sources:[],checkedAt:null,mode:null};
 const monitorDetails = [];
 let feedState = 'loading';
 let monitorState = 'loading';
-const filters = {radar:'全部',signals:'全部',platforms:'全部',library:'全部',incomeMode:'全部',incomeMarket:'全部',methodSource:'全部',methodTier:'全部',learn:learning.stages[0].id,assetProvider:'全部',assetKind:'全部',assetFormat:'全部'};
+const filters = {radar:'全部',signals:'全部',platforms:'全部',library:'全部',incomeMode:'全部',incomeMarket:'全部',methodSource:'全部',methodTier:'全部',methodRisk:'全部',learn:learning.stages[0].id,assetProvider:'全部',assetKind:'全部',assetFormat:'全部'};
 let assetQuery = '',assetPage = 0,assetIndexState = 'idle';
 const assetCatalog = [...resource3d.resources];
 const assetPageSize = 24;
@@ -306,14 +306,15 @@ const content = () => {
 };
 const methods = () => {
   const inputCount = methodStudy.sources.filter(item=>item.group==='原始输入').length;
-  const selected = methodStudy.sources.filter(item=>(filters.methodSource==='全部'||item.group===filters.methodSource)&&(filters.methodTier==='全部'||item.tier===filters.methodTier));
+  const selected = methodStudy.sources.filter(item=>(filters.methodSource==='全部'||item.group===filters.methodSource)&&(filters.methodTier==='全部'||item.tier===filters.methodTier)&&(filters.methodRisk==='全部'||(item.riskTags??[]).includes(filters.methodRisk)));
+  const riskTags = [...new Set(methodStudy.sources.flatMap(item=>item.riskTags??[]))];
   const tierOrder = ['支付核验','创始人自述','作者自述','官方定价','官方仓库','第三方估算','自建资产'];
   const tiers = tierOrder.filter(tier=>methodStudy.sources.some(item=>item.tier===tier));
   const latest = fresh.entries.filter(item=>item.category==='creator');
   const themeCases = methodStudy.cases.filter(item=>item.title.startsWith('专题：')||item.id==='one-person-ai-stack');
-  return heading('METHODS LAB','方法实验室','七大内容专题领衔：视频选题、探索雷达、独立站变现、海外获客、AI 影像、带货视频、Agent 技能变现。雷达发现信号，台面深拆核验，小试验证，复盘校准。')+
+  return heading('METHODS LAB','方法实验室','八大内容专题领衔：视频选题、探索雷达、独立站变现、海外获客、AI 影像、带货视频、Agent 技能变现、Muse 专题。雷达发现信号，台面深拆核验，小试验证，复盘校准。')+
     banner('book',`<strong>${esc(methodStudy.observedOn)} 更新</strong>　${methodStudy.sources.length} 个来源 · ${methodStudy.cases.length} 张方法卡 · ${themeCases.length} 个专题`)+
-    section('七大专题与工具组合','按内容主题进入：每个专题一张领衔卡，下挂来源与方法卡；证据分级、许可证先行、目录与工具分开。',
+    section('八大专题与工具组合','按内容主题进入：每个专题一张领衔卡，下挂来源与方法卡；证据分级、许可证先行、目录与工具分开。',
       cards(themeCases.map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,
         label:'专题',mark:item.mark,tone:'violet',cta:'进入专题聚合',href:`theme/${item.id}`}))))+
     section('把方法用到别处','打开每个做法，可对照出处、国内外载体、验收指标和适用条件。',
@@ -322,8 +323,9 @@ const methods = () => {
     section('来源、追读与对照',esc(methodStudy.coverage),
       filterButtons('methodSource',methodSourceGroups,'来源类型')+
       filterButtons('methodTier',tiers,'证据等级')+
+      filterButtons('methodRisk',riskTags,'安装风险')+
       `<p class="asset-result-count">当前筛选 ${selected.length} 个来源</p>`+
-      rows(selected.map(item=>({title:item.title,desc:`${item.by} · ${item.note}`,mark:item.group==='原始输入'?'link':'book',
+      rows(selected.map(item=>({title:item.title,desc:`${item.by} · ${item.note}${item.riskTags?.length?' 【安装风险：'+item.riskTags.join('、')+'】':''}`,mark:item.group==='原始输入'?'link':'book',
         badge:item.tier||item.access,action:open('methodSource',item.id,'出处与启发')}))))+
     (latest.length?section('持续方法记录','后续研究中有出处的方法与验证线索。',feedRows(latest)):'');
 };
@@ -368,7 +370,7 @@ const templates = () => {
     ['九、合规清单','三件套：主动标识+肖像声音授权+商品信息真实。红区：无人纯 AI 直播、AI 托管批量运营、美妆健康功效演示。七平台均不禁 AI 带货短视频挂车。微短剧个人不得独立备案分账。'],
     ['十、内容生产','资源清单帖：目录+工具+人群。工具拼盘三查：技能、工程库、许可证。设计去 AI 味：规范文件化，禁紫蓝渐变玻璃拟态。选题看增量不看总量，爆款先看中位数和评论需求。一人公司工具组合：收集→知识→记忆→流程。'],
   ];
-  return heading('TEMPLATE LIBRARY','全库模板库','探索台 536 个来源 / 82 张方法卡整理的十类可填空模板。证据等级：支付核验 > 创始人自述 > 第三方估算。')+
+  return heading('TEMPLATE LIBRARY','全库模板库','探索台 709 个来源 / 114 张方法卡整理的十类可填空模板。证据等级：支付核验 > 创始人自述 > 第三方估算。')+
     banner('layers','<strong>填空即用</strong>　选品表、剧本公式、提示词结构、获客文章、到手率速查都在这一页。')+
     groupsData.map(([title,desc])=>section(title,'',rows([{title,desc,mark:'layers'}]))).join('')+
     section('回方法实验室','每条模板的出处卡与来源在方法实验室。',`<div class="dialog-links">${jump('methods','回方法实验室','button quiet')}</div>`);
@@ -410,9 +412,12 @@ const capabilities = () => {
     ['账号画像运营','六维画像、五层流水线、人工确认发布、7 天数据复盘。给一个定位即可出第一周内容包。','docs/account-workflow','看运营工作流'],
     ['模板库','十类可填空模板：选品表、剧本公式、提示词结构、获客文章、到手率速查。','templates','打开模板库'],
     ['每日简报','探索雷达打分简报：关键词排行、竞品动态、值得阅读，安静日如实标注。','briefs','看每日简报'],
-    ['文档库','10 份研究与运营文档全文：带货手册、战场地图、到手率测算、内容包。','docs','打开文档库'],
+    ['文档库','11 份研究与运营文档全文：带货手册、战场地图、到手率测算、内容包、12 帖拆解。','docs','打开文档库'],
+    ['技能安装审查','整帖自装先过六查：许可证、二进制、Cookie、隐藏付费、非官方接口、自推广。给一条清单帖即可出风险分级与挑哪 2–3 个。','docs/x-batch-20261216','看 12 帖拆解'],
+    ['爆款复刻流水线','灵感库→抽帧拆钩子→改写→可编辑画布→质检→人工发布，版权与平台风险门在前面。给一条爆款链接即可出拆解与草稿计划。','theme/video-topic-theme','进视频专题'],
+    ['免费额度雷达','源分级、过期剔除、返利标注、账号安全，日报一页三段。给一个方向即可出免费额度核查表。','theme/radar-theme','进探索雷达'],
   ];
-  return heading('CAPABILITIES','能力中心','探索台 536 个来源 / 82 张方法卡已化作可调用能力：Muse 本身四项技能，网站输出模板、简报与文档。')+
+  return heading('CAPABILITIES','能力中心','探索台 709 个来源 / 114 张方法卡已化作可调用能力：Muse 本身六项技能，网站输出模板、简报与文档。')+
     banner('spark','<strong>怎么用</strong>　直接对 Muse 说需求，例如「用带货运营帮我筛这个品」「拆这条帖子并分级证据」「给我的产品写替代文章」。')+
     section('能力清单','每项能力挂回专题与文档，证据分级与边界在来源详情里。',
       cards(caps.map(([title,desc,href,cta])=>card({title,desc,badge:'能力',label:'可调用',mark:'spark',tone:'violet',cta,href}))));

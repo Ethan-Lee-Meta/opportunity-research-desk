@@ -1,0 +1,6 @@
+# 探索台 robots.txt（2026-12-16）
+# 当前 IP + HTTP，绑定域名后更新 Sitemap 地址。
+User-agent: *
+Allow: /
+
+Sitemap: http://47.120.61.170/sitemap.xml
