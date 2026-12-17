@@ -745,12 +745,15 @@
    "url": "https://github.com/JCodesMore/ai-website-cloner-template",
    "group": "原始输入",
    "access": "正文可读",
-   "note": "README 依次梳理路由、观察宽度和交互状态、实现组件、对比验收，特别适合有权迁移的旧站。",
+   "note": "README 依次梳理路由、观察宽度和交互状态、实现组件、对比验收，特别适合有权迁移的旧站。 2026-12-17 Isk 帖标注：克隆站点版权风险，只借拆解不复制资产。",
    "limit": "仓库 MIT 许可与参考网站的商标、素材、原文权利分别处理。",
    "next": "用观察到的导航与信息层次重新设计原创商品页，保留手机、键盘、错误和空状态的验收。",
    "refs": [
     "google-ai",
     "shopify"
+   ],
+   "riskTags": [
+    "自推广"
    ]
   },
   {
@@ -3123,7 +3126,7 @@
    "group": "技能做法",
    "access": "站点可达",
    "tier": "官方仓库",
-   "note": "把商业模式、技术架构、产品逻辑转成可交互图解：流程图、关系图、思维导图，可导出图片/PDF 与分享链接。帖中口径约 108.5K Stars、Apache-2.0。",
+   "note": "把商业模式、技术架构、产品逻辑转成可交互图解：流程图、关系图、思维导图，可导出图片/PDF 与分享链接。帖中口径约 108.5K Stars、Apache-2.0。 2026-12-17 Isk 帖再推：架构图。",
    "limit": "图解准确性需人工校对，复杂逻辑易简化过度。",
    "next": "拿探索台赛道分析试生成一版图解。",
    "refs": [
@@ -4735,12 +4738,15 @@
    "group": "技能做法",
    "access": "站点可达",
    "tier": "官方仓库",
-   "note": "约 16.4 万 stars，MIT。宣称含 80 种风格、194 套配色、74 组字体搭配、25 类图表与 141 条 UX 指南，给编码 Agent 做设计决策参考。",
+   "note": "约 16.4 万 stars，MIT。宣称含 80 种风格、194 套配色、74 组字体搭配、25 类图表与 141 条 UX 指南，给编码 Agent 做设计决策参考。 2026-12-17 Isk 帖更新：MIT 约164.7k 星，付费 Premium。",
    "limit": "数字为仓库自述，另有付费 Premium 推广；风格库质量参差，需人工筛选。",
    "next": "配色与字体搭配的参考源，探索台 DESIGN.md 的对照。",
    "refs": [
     "design-md",
     "taste-skill"
+   ],
+   "riskTags": [
+    "隐藏付费"
    ]
   },
   {
@@ -4751,7 +4757,7 @@
    "group": "技能做法",
    "access": "站点可达",
    "tier": "官方仓库",
-   "note": "约 12.9 万 stars，MIT。给编码 Agent 艺术指导、参考图与浏览器检查流程，去 AI 味、提网页质感，无需 API key。",
+   "note": "约 12.9 万 stars，MIT。给编码 Agent 艺术指导、参考图与浏览器检查流程，去 AI 味、提网页质感，无需 API key。 2026-12-17 Isk 帖再推：MIT。",
    "limit": "需要 Node 22+ 与 Chrome 环境，效果依赖参考图质量。",
    "next": "去 AI 味检查清单来源。",
    "refs": [
@@ -4767,7 +4773,7 @@
    "group": "技能做法",
    "access": "站点可达",
    "tier": "官方仓库",
-   "note": "面向 Claude Code、Cursor、Codex 的设计技能，目标是避免千篇一律的 AI 网页布局。",
+   "note": "面向 Claude Code、Cursor、Codex 的设计技能，目标是避免千篇一律的 AI 网页布局。 2026-12-17 Isk 帖更新：MIT 约70.9k 星、50主题、八宽度检查、sloplint 去AI味。",
    "limit": "收入与效果无核验，技能类项目持续性待观察。",
    "next": "布局多样性约束的参考。",
    "refs": [
@@ -4783,7 +4789,7 @@
    "group": "技能做法",
    "access": "站点可达",
    "tier": "官方仓库",
-   "note": "约 3 万 stars，Apache-2.0。用 YAML 设计 token 加 Markdown 向编码 Agent 描述视觉系统，带 lint/diff/export CLI，alpha 阶段。探索台已按此格式落 DESIGN.md。",
+   "note": "约 3 万 stars，Apache-2.0。用 YAML 设计 token 加 Markdown 向编码 Agent 描述视觉系统，带 lint/diff/export CLI，alpha 阶段。探索台已按此格式落 DESIGN.md。 2026-12-17 红鱼帖更新：alpha，YAML token+理由，CLI lint；评论称先喂 DESIGN.md。",
    "limit": "alpha 阶段格式可能变，本身是规范不是配色库。",
    "next": "品牌规范文件化，让 Agent 统一配色字体留白。",
    "refs": [
@@ -4799,7 +4805,7 @@
    "group": "技能做法",
    "access": "站点可达",
    "tier": "官方仓库",
-   "note": "约 3.1 万 stars，Chrome 官方维护，宣称覆盖 284 个特性、212 个用例：性能、无障碍、表单、PWA 与交互动效。",
+   "note": "约 3.1 万 stars，Chrome 官方维护，宣称覆盖 284 个特性、212 个用例：性能、无障碍、表单、PWA 与交互动效。 2026-12-17 红鱼帖更新：Apache/CC-BY 现代 Web 知识库。",
    "limit": "需 Node 22，含可关闭遥测；范围大需按需取用。",
    "next": "无障碍与响应式检查的权威来源。",
    "refs": [
@@ -13290,6 +13296,166 @@
     "xbobo-claude-money-5repos-post",
     "skill-install-review"
    ]
+  },
+  {
+   "id": "xhyhongyu-google-design-post",
+   "title": "HYhongyu8 · Google 设计资源清单帖",
+   "by": "HYhongyu8",
+   "url": "https://x.com/HYhongyu8/status/2132681553679462909",
+   "group": "技能做法",
+   "access": "站点可达",
+   "tier": "作者自述",
+   "note": "demolab/design.md/Atmospheric Glass/stitch-skills/modern-web-guidance/chrome-devtools-mcp/NanoBanana·Veo 提示词/web.dev 响应式课程。评论：先喂 DESIGN.md，九个一起喂会打架。",
+   "limit": "清单帖无效果核验；多项 alpha/非官方/依赖 key。",
+   "next": "只取 DESIGN.md 先行与 DevTools 验收两步。",
+   "refs": [
+    "design-md",
+    "modern-web-guidance"
+   ],
+   "riskTags": [
+    "自推广"
+   ]
+  },
+  {
+   "id": "xisk-design-10skills-post",
+   "title": "Isk真白 · 10 个设计技能清单帖",
+   "by": "iskunzhenbai",
+   "url": "https://x.com/iskunzhenbai/status/2132662986229907735",
+   "group": "技能做法",
+   "access": "站点可达",
+   "tier": "作者自述",
+   "note": "Archify/Hallmark/Frontend Slides/UI-UX Pro Max/Scroll World/Diagram Design/Taste/Stitch/Jakub/AI Website Cloner。",
+   "limit": "清单帖无收入/效果核验；含付费与版权风险项。",
+   "next": "按最小组合取用，不全装。",
+   "refs": [
+    "hallmark",
+    "taste-skill",
+    "ui-ux-pro-max"
+   ],
+   "riskTags": [
+    "自推广"
+   ]
+  },
+  {
+   "id": "demolab",
+   "title": "demolab · 设计演示（Apache，非官方）",
+   "by": "Google Labs 相关",
+   "url": "https://x.com/HYhongyu8/status/2132681553679462909",
+   "group": "技能做法",
+   "access": "站点可达",
+   "tier": "作者自述",
+   "note": "Apache 许可的设计演示资源，非 Google 官方支持。",
+   "limit": "非官方，勿当官方规范。",
+   "next": "只看演示结构。",
+   "refs": [
+    "xhyhongyu-google-design-post"
+   ],
+   "riskTags": [
+    "非官方接口"
+   ]
+  },
+  {
+   "id": "stitch-skills",
+   "title": "Stitch Skills · 依赖 Stitch MCP/key",
+   "by": "Google Labs 相关",
+   "url": "https://x.com/HYhongyu8/status/2132681553679462909",
+   "group": "技能做法",
+   "access": "站点可达",
+   "tier": "作者自述",
+   "note": "Apache，依赖 Stitch MCP 与 key 才能跑。",
+   "limit": "需 key/MCP，隐藏成本。",
+   "next": "有 Stitch 需求再审。",
+   "refs": [
+    "xhyhongyu-google-design-post"
+   ],
+   "riskTags": [
+    "隐藏付费"
+   ]
+  },
+  {
+   "id": "chrome-devtools-mcp",
+   "title": "Chrome DevTools MCP · a11y 调试",
+   "by": "ChromeDevTools",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+   "group": "技能做法",
+   "access": "站点可达",
+   "tier": "官方仓库",
+   "note": "BSD，可做无障碍与性能调试，带遥测。",
+   "limit": "遥测需知情；调试工具非设计源。",
+   "next": "验收环节手动用 DevTools 替代亦可。",
+   "refs": [
+    "modern-web-guidance"
+   ],
+   "riskTags": [
+    "非官方接口"
+   ]
+  },
+  {
+   "id": "frontend-slides-skill",
+   "title": "Frontend Slides · 幻灯片技能",
+   "by": "清单帖收录",
+   "url": "https://x.com/iskunzhenbai/status/2132662986229907735",
+   "group": "技能做法",
+   "access": "站点可达",
+   "tier": "作者自述",
+   "note": "10 设计技能之一，做前端幻灯片。",
+   "limit": "未核许可证与活跃度。",
+   "next": "有做 deck 需求再核原仓。",
+   "refs": [
+    "xisk-design-10skills-post"
+   ],
+   "riskTags": [
+    "无许可证"
+   ]
+  },
+  {
+   "id": "scroll-world-skill",
+   "title": "Scroll World · 滚动叙事技能",
+   "by": "清单帖收录",
+   "url": "https://x.com/iskunzhenbai/status/2132662986229907735",
+   "group": "技能做法",
+   "access": "站点可达",
+   "tier": "作者自述",
+   "note": "MIT，依赖付费服务。",
+   "limit": "付费依赖。",
+   "next": "只借滚动叙事结构。",
+   "refs": [
+    "xisk-design-10skills-post"
+   ],
+   "riskTags": [
+    "隐藏付费"
+   ]
+  },
+  {
+   "id": "diagram-design-skill",
+   "title": "Diagram Design · 54 类图表",
+   "by": "清单帖收录",
+   "url": "https://x.com/iskunzhenbai/status/2132662986229907735",
+   "group": "技能做法",
+   "access": "站点可达",
+   "tier": "作者自述",
+   "note": "MIT，54 类图表生成。",
+   "limit": "图表质量需人工核。",
+   "next": "架构/流程图候选。",
+   "refs": [
+    "archify"
+   ]
+  },
+  {
+   "id": "jakub-skills",
+   "title": "Jakub Skills · 细节打磨",
+   "by": "清单帖收录",
+   "url": "https://x.com/iskunzhenbai/status/2132662986229907735",
+   "group": "技能做法",
+   "access": "站点可达",
+   "tier": "作者自述",
+   "note": "MIT，细节打磨类技能。",
+   "limit": "效果主观，无核验。",
+   "next": "作 polish 清单参考。",
+   "refs": [
+    "hallmark",
+    "taste-skill"
+   ]
   }
  ],
  "cases": [
@@ -15446,6 +15612,14 @@
       "xkarlo-middleman-eight-post",
       "xtanya-allin-ai-solo-post"
      ]
+    },
+    {
+     "text": "独立站改版门禁：令牌先行、八宽度、a11y 验收",
+     "refs": [
+      "design-md",
+      "modern-web-guidance",
+      "chrome-devtools-mcp"
+     ]
     }
    ],
    "applications": [
@@ -16967,6 +17141,15 @@
       "makemoneywithai-catalog",
       "aimoneyhunter-obsolete"
      ]
+    },
+    {
+     "text": "设计技能不全装：付费/版权/非官方默认拦截",
+     "refs": [
+      "ui-ux-pro-max",
+      "scroll-world-skill",
+      "web07",
+      "demolab"
+     ]
     }
    ],
    "applications": [
@@ -17076,6 +17259,15 @@
       "xbobo-claude-money-5repos-post",
       "alirezarezvani-claude-skills",
       "chinese-novelist-skill"
+     ]
+    },
+    {
+     "text": "设计技能最小组合与去AI味门禁（2026-12-17 两帖）",
+     "refs": [
+      "xhyhongyu-google-design-post",
+      "xisk-design-10skills-post",
+      "hallmark",
+      "design-md"
      ]
     }
    ],
@@ -22497,6 +22689,77 @@
    ],
    "test": "选一主题建 8 个对标账号清单，免登录公开源跑一周增量，人工标 20 条爆款四字段，验选题命中率。",
    "boundary": "作者自述与仓库口径（2026-12-17 核查）；未下载客户端、未交登录态。"
+  },
+  {
+   "id": "design-skill-minimal-stack",
+   "title": "设计技能最小组合：DESIGN.md 定 token→选风格→去AI味门禁→现代Web实现→DevTools验收→细节打磨",
+   "summary": "两帖合读的最小组合，不要全装、不要九个一起喂（会打架）。顺序：DESIGN.md 先行定 token 与理由；UI/UX Pro Max 只选风格参考；Hallmark/Taste 做去AI味门禁（八宽度、sloplint 思路）；modern-web-guidance 管实现规范；Chrome DevTools 验收 a11y/性能；Jakub 磨细节。付费/版权/非官方项（Premium、Scroll World、Cloner、demolab、Stitch key）默认不装。探索台本轮按此落地：令牌对齐、八宽度、焦点与对比度、主题卡网格。",
+   "evidence": [
+    {
+     "text": "红鱼帖评论：先喂 DESIGN.md，九个一起喂会打架。",
+     "refs": [
+      "xhyhongyu-google-design-post",
+      "design-md"
+     ]
+    },
+    {
+     "text": "Isk 十技能含付费 Premium、付费依赖与克隆版权风险。",
+     "refs": [
+      "xisk-design-10skills-post",
+      "ui-ux-pro-max",
+      "scroll-world-skill",
+      "web07"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "title": "一源定 token",
+     "detail": "DESIGN.md 为唯一令牌源，CSS 变量与之逐项对齐，冲突以它为准。"
+    },
+    {
+     "title": "门禁后置",
+     "detail": "风格选完再过八宽度与去AI味检查，不在生成前堆技能。"
+    },
+    {
+     "title": "验收独立",
+     "detail": "DevTools 查 a11y/对比度/溢出，与生成工具分离。"
+    }
+   ],
+   "test": "每轮改版跑八宽度（320/375/430/768/1024/1180/1280/1440）溢出与焦点检查，记录修复项。",
+   "boundary": "帖子与仓库口径 2026-12-17 核查；未安装任何第三方技能，只借方法。"
+  },
+  {
+   "id": "anti-ai-slop-gate",
+   "title": "去AI味门禁：紫蓝渐变/玻璃拟态/emoji图标/卡套卡/假数据五查",
+   "summary": "Hallmark sloplint 与 Jonny 标准、探索台禁忌合一：改版后全站搜紫蓝渐变色值、backdrop-filter、emoji 图标、卡套卡、装饰假数据；主题色只小面积分类。2026-12-17 审计发现 CSS 后段紫色覆盖层与 DESIGN.md 深绿令牌冲突，已收敛回深绿。",
+   "evidence": [
+    {
+     "text": "Hallmark 50主题八宽度 sloplint 去AI味。",
+     "refs": [
+      "hallmark",
+      "xisk-design-10skills-post"
+     ]
+    },
+    {
+     "text": "Atmospheric Glass 玻璃拟态示例与本站禁忌冲突，不引入。",
+     "refs": [
+      "xhyhongyu-google-design-post"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "title": "五查清单",
+     "detail": "渐变、玻璃、emoji、嵌套、假数据逐项搜残留清零。"
+    },
+    {
+     "title": "令牌审计",
+     "detail": "CSS 变量与 DESIGN.md 对照表，覆盖层不得改色相。"
+    }
+   ],
+   "test": "改版后 grep 紫色系色值与 backdrop-filter，残留为零才部署。",
+   "boundary": "方法借用，未安装 Hallmark。"
   }
  ]
 }
