@@ -370,7 +370,7 @@ const templates = () => {
     ['九、合规清单','三件套：主动标识+肖像声音授权+商品信息真实。红区：无人纯 AI 直播、AI 托管批量运营、美妆健康功效演示。七平台均不禁 AI 带货短视频挂车。微短剧个人不得独立备案分账。'],
     ['十、内容生产','资源清单帖：目录+工具+人群。工具拼盘三查：技能、工程库、许可证。设计去 AI 味：规范文件化，禁紫蓝渐变玻璃拟态。选题看增量不看总量，爆款先看中位数和评论需求。一人公司工具组合：收集→知识→记忆→流程。'],
   ];
-  return heading('TEMPLATE LIBRARY','全库模板库','探索台 885 个来源 / 149 张方法卡整理的十类可填空模板。证据等级：支付核验 > 创始人自述 > 第三方估算。')+
+  return heading('TEMPLATE LIBRARY','全库模板库','探索台 894 个来源 / 151 张方法卡整理的十类可填空模板。证据等级：支付核验 > 创始人自述 > 第三方估算。')+
     banner('layers','<strong>填空即用</strong>　选品表、剧本公式、提示词结构、获客文章、到手率速查都在这一页。')+
     groupsData.map(([title,desc])=>section(title,'',rows([{title,desc,mark:'layers'}]))).join('')+
     section('回方法实验室','每条模板的出处卡与来源在方法实验室。',`<div class="dialog-links">${jump('methods','回方法实验室','button quiet')}</div>`);
@@ -417,7 +417,7 @@ const capabilities = () => {
     ['爆款复刻流水线','灵感库→抽帧拆钩子→改写→可编辑画布→质检→人工发布，版权与平台风险门在前面。给一条爆款链接即可出拆解与草稿计划。','theme/video-topic-theme','进视频专题'],
     ['免费额度雷达','源分级、过期剔除、返利标注、账号安全，日报一页三段。给一个方向即可出免费额度核查表。','theme/radar-theme','进探索雷达'],
   ];
-  return heading('CAPABILITIES','能力中心','探索台 885 个来源 / 149 张方法卡已化作可调用能力：Muse 本身六项技能，网站输出模板、简报与文档。')+
+  return heading('CAPABILITIES','能力中心','探索台 894 个来源 / 151 张方法卡已化作可调用能力：Muse 本身六项技能，网站输出模板、简报与文档。')+
     banner('spark','<strong>怎么用</strong>　直接对 Muse 说需求，例如「用带货运营帮我筛这个品」「拆这条帖子并分级证据」「给我的产品写替代文章」。')+
     section('能力清单','每项能力挂回专题与文档，证据分级与边界在来源详情里。',
       cards(caps.map(([title,desc,href,cta])=>card({title,desc,badge:'能力',label:'可调用',mark:'spark',tone:'violet',cta,href}))));
