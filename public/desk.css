@@ -625,3 +625,50 @@ body{letter-spacing:.002em;text-rendering:optimizeLegibility;-webkit-font-smooth
 
 .search-hit{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
 .search-hit:hover{background:var(--mint)}
+
+/* 2026-12-17 设计帖优化层：DESIGN.md 令牌收敛（深绿雷达）+ 八宽度 + a11y。
+   方法：DESIGN.md 定 token → 去AI味门禁 → modern-web 实现 → DevTools 验收。不引入玻璃拟态/紫蓝渐变。 */
+:root{--bg:#f6f7f1;--paper:#fff;--ink:#172b22;--ink-2:#2c4237;--muted:#46584d;--muted-2:#3d4f44;--line:#dfe6da;--green:#1d644b;--dark:#163c30;--mint:#edf4e8;--accent:#d7f492;--warm:#fff1d9;--radius:18px;--topic:#1d644b;--topic-solid:#163c30;--topic-surface:#edf4e8;--topic-border:#cfe0cb;--shadow:0 8px 24px #163c3014}
+body{background:var(--bg);color:var(--ink);overflow-x:hidden}
+body[data-section]{--topic:#1d644b;--topic-solid:#163c30;--topic-surface:#edf4e8;--topic-border:#cfe0cb}
+body[data-section="content"]{--topic:#8a4b2a;--topic-solid:#6e3a20;--topic-surface:#faf0e6;--topic-border:#ecd9c4}
+body[data-section="coverage"],body[data-section="sources"]{--topic:#2c5f5a;--topic-solid:#1f4743;--topic-surface:#e8f2f0;--topic-border:#c9dedb}
+body[data-section="plans"],body[data-section="methods"]{--topic:#6b5a1e;--topic-solid:#544613;--topic-surface:#f7f2df;--topic-border:#e7dcba}
+.desk-welcome .button.lime{background:var(--accent);color:#16392b}
+.desk-welcome .button.lime:hover{background:#e8ffb5}
+.desk-agent{border-color:#cbdbce;border-left-color:var(--green);background:var(--mint)}
+.footer-mark{background:var(--mint);color:var(--green)}
+.desk-process li::before{background:var(--accent)}
+.desk-process li:nth-child(2)::before{background:#a5d6c8}
+.desk-process li:nth-child(3)::before{background:#e9ba83}
+.desk-process small{color:#dbe9de}
+.dialog::backdrop{background:#142e2690}
+.coverage-evidence li{background:#f4f7f1}
+.platform-case{background:#f4f7f1;border-color:var(--line)}
+/* 主题卡：固定网格修 auto-fit 换行左对齐（8 卡 4x2 / 2x4 / 1 列） */
+.desk-tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.desk-tracks a{min-height:96px}
+.desk-tracks a::before{background:var(--green)}
+.desk-tracks a:nth-child(2)::before{background:#2a9d8f}
+.desk-tracks a:nth-child(3)::before{background:#17604a}
+.desk-tracks a:nth-child(4)::before{background:#2c5f5a}
+.desk-tracks a:nth-child(5)::before{background:#6b5a1e}
+.desk-tracks a:nth-child(6)::before{background:#e9a03b}
+.desk-tracks a:nth-child(7)::before{background:#8a4b2a}
+.desk-tracks a:nth-child(8)::before{background:#46584d}
+/* 八宽度：320/375/430/768/1024/1180/1280/1440 */
+@media(max-width:1180px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.desk-tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1024px){.watch-grid,.asset-grid,.opportunity-tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){.desk-tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.coverage-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards,.cards.two,.desk-tracks,.watch-grid,.asset-grid{grid-template-columns:minmax(0,1fr)}.desk-tracks a{min-height:0}}
+@media(max-width:430px){main,.topbar,.page-footer{padding-inline:12px}.desk-welcome{padding:18px 14px}.button{min-height:44px}}
+@media(max-width:375px){.crumb span:first-child{display:none}.data-status{max-width:38vw}}
+@media(max-width:320px){.brand strong{font-size:15px}.desk-welcome h1{font-size:27px}.filter{font-size:12px;padding-inline:9px}}
+/* a11y：焦点、触控、对比度、语义辅助 */
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+.hero a:focus-visible,.sidebar a:focus-visible{outline-color:var(--accent)}
+.filter,.nav-link,.game-nav a,.search-results button{min-height:42px}
+.icon-btn{width:42px;height:42px}
+.card-inner p,.row p,.section-heading p{color:var(--muted-2)}
+img{height:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.card:hover,.desk-tracks a:hover{transform:none}}
