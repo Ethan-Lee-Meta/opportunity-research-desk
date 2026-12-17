@@ -72,7 +72,7 @@
  "scope": "条目提供研究与使用参考。Skill 只有在当前环境已安装并获授权时才可直接调用；来源中的命令或提示词应先检查。",
  "snapshot": {
   "observedOn": "2026-12-16",
-  "sources": 709,
+  "sources": 885,
   "methodCards": 101,
   "docs": 12,
   "briefs": 13,
@@ -97,7 +97,7 @@
   },
   {
    "path": "/transfer-methods.json",
-   "what": "709 来源 + 114 方法卡全文（tier/limit/next/riskTags，卡含 evidence/test/boundary）"
+   "what": "885 来源 + 149 方法卡全文（tier/limit/next/riskTags，卡含 evidence/test/boundary）"
   },
   {
    "path": "/desk-docs.json",
