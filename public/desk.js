@@ -456,7 +456,7 @@ const theme = () => {
     section('专题证据','每条证据挂回原始来源，证据分级与限制在来源详情里。',
       `<div class="panel"><div class="method-evidence">${item.evidence.map(proof=>`<div>${paragraph(proof.text)}<div class="dialog-links">${methodSourceLinks(proof.refs)}</div></div>`).join('')}</div></div>`)+
     section('跨平台和跨行业用法','这个专题的做法可以迁移到哪里。',
-      rows(item.applications.map(x=>({title:x.title,desc:x.detail,mark:'spark'}))))+
+      rows((Array.isArray(item.applications)?item.applications:[{title:'用法',detail:item.applications??''}]).map(x=>({title:x.title,desc:x.detail,mark:'spark'}))))+
     section('最小验证与适用条件','先小试，再放大；边界写在前面。',
       rows([{title:'最小验证',desc:item.test,mark:'search'},{title:'适用条件',desc:item.boundary,mark:'book'}]))+
     byGroup.map(([group,list])=>{const limit=themeGroupLimits[group]??60;return section(`挂载来源 · ${group}`,`${list.length} 个来源，显示前 ${Math.min(limit,list.length)} 个，点击看出处、限制与下一步。`,
@@ -985,7 +985,7 @@ const detailViews = {
   methodCase:[methodStudy.cases,'方法实验 · 待验证',item=>
     paragraph(item.summary)+
     panel('从原文提炼的做法',`<div class="method-evidence">${item.evidence.map(proof=>`<div>${paragraph(proof.text)}<div class="dialog-links">${methodSourceLinks(proof.refs)}</div></div>`).join('')}</div>`)+
-    panel('跨平台和跨行业用法',rows(item.applications.map(x=>({title:x.title,desc:x.detail,mark:'spark'}))))+
+    panel('跨平台和跨行业用法',rows((Array.isArray(item.applications)?item.applications:[{title:'用法',detail:item.applications??''}]).map(x=>({title:x.title,desc:x.detail,mark:'spark'}))))+
     panel('最小验证',paragraph(item.test))+
     panel('适用条件',paragraph(item.boundary))+
     `<button type="button" class="button quiet" data-action="copy-method" data-id="${esc(item.id)}">复制验证步骤</button>`],
