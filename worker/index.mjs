@@ -33,10 +33,15 @@ export default {
       return new Response(body,{headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
     }
     const name = pathname === '/' ? '/index.html' : pathname;
+    const versioned = /^\/desk\.(css|js)$/.test(name) && new URL(request.url).searchParams.has('v');
     const asset = Object.hasOwn(assets,name) ? assets[name] : null;
     if (!asset) return new Response('未找到页面',{status:404,headers:{'content-type':'text/plain; charset=utf-8'}});
     const body = request.method === 'HEAD' ? null : asset.binary ? Uint8Array.from(atob(asset.data), char=>char.charCodeAt(0)) : asset.data;
-    const cache = /\.(html|js|css|json)$/.test(name) ? 'no-cache' : 'private, max-age=300';
+    // 2026-12-19 perf fix: ?v=revision assets are immutable; JSON data
+    // gets a short cache; HTML and unversioned JS/CSS stay no-cache.
+    const cache = versioned ? 'public, max-age=31536000, immutable'
+      : name.endsWith('.json') ? 'public, max-age=300, must-revalidate'
+      : /\.(html|js|css)$/.test(name) ? 'no-cache' : 'private, max-age=300';
     return new Response(body,{headers:{'content-type':asset.type,'x-content-type-options':'nosniff','cache-control':cache}});
   },
 };

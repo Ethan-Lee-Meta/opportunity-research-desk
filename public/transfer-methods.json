@@ -5961,7 +5961,7 @@
    "group": "主动分析",
    "access": "站点可达",
    "tier": "第三方估算",
-   "note": "395 来源 52 卡整理为十类可填空模板：选品、剧本、提示词、起号、获客、定价收款、漏斗组合、战场选择、合规、内容生产。",
+   "note": "2026-12-15 以当时 395 来源 52 卡整理为十类可填空模板（现库 1305/230，未逐条重算）：选品、剧本、提示词、起号、获客、定价收款、漏斗组合、战场选择、合规、内容生产。",
    "limit": "模板来自样本归纳，需实测校准。",
    "next": "按模板跑首批实验并回填数据。",
    "refs": [
@@ -20121,6 +20121,348 @@
    "refs": [],
    "tier": "官方定价",
    "next": "排批处理时优先非高峰窗口，并以 prompt_cache_hit_tokens 实测命中率。"
+  },
+  {
+   "id": "eu-commission-gdpr-scope-official",
+   "title": "欧盟委员会 GDPR 适用范围官方：境外向欧盟个人售卖或监测行为即适用",
+   "by": "官方口径（2026-12-19核查，European Commission 数据保护说明页）",
+   "url": "https://commission.europa.eu/law/law-topic/data-protection/reform/what-does-general-data-protection-regulation-gdpr-govern_lt",
+   "group": "实站拆解",
+   "access": "公开页面",
+   "tier": "官方口径",
+   "note": "官方口径：GDPR 适用于在欧盟设立并处理个人数据者，也适用于设立在欧盟之外、向欧盟境内个人提供商品/服务（付费或免费）或监测其行为者；纯个人/家庭活动除外，一旦涉职业或商业活动即须遵守。推论标注：大陆个人卖数字产品给欧盟买家、或用分析工具监测欧盟访客，规模小不豁免；先判是否定向欧盟，再谈隐私政策文本，MoR 代收税费不等于代担数据控制者责任（后者为推论，需逐平台核）。",
+   "limit": "官方说明页非条文全文，代表/DPO 等细节未展开。",
+   "next": "见 compliance-privacy-disclosure-withdrawal-denominators 对照读。",
+   "refs": [
+    "indie-monetization-theme",
+    "mainland-payout-closing-ledger"
+   ]
+  },
+  {
+   "id": "eu-commission-gdpr-principles-official",
+   "title": "欧盟委员会 GDPR 七原则官方：合法公平透明、目的限定、数据最小化、可问责",
+   "by": "官方口径（2026-12-19核查，European Commission 原则页）",
+   "url": "https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en",
+   "group": "实站拆解",
+   "access": "公开页面",
+   "tier": "官方口径",
+   "note": "官方口径七原则：合法/公平/透明、目的限定、数据最小化（只收必需）、准确、存储期限、完整保密（适当技术组织措施）、可问责（能证明合规）。推论标注：单人站最小动作是数据清单——收什么、为何收、存多久、给谁；分析/邮件/客服工具逐个登记处理者；收得越少，泄露与权利请求分母越小。隐私政策抄模板不等于可问责，清单与实际工具对不上即失效。",
+   "limit": "原则层官方说明，具体义务按处理活动判定。",
+   "next": "见 compliance-privacy-disclosure-withdrawal-denominators 对照读。",
+   "refs": [
+    "indie-monetization-theme",
+    "eu-commission-gdpr-scope-official"
+   ]
+  },
+  {
+   "id": "eu-commission-gdpr-rights-1month-official",
+   "title": "欧盟委员会 GDPR 权利请求官方：原则上 1 个月内免费回复",
+   "by": "官方口径（2026-12-19核查，European Commission 企业指引页）",
+   "url": "https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/dealing-requests-individuals_en",
+   "group": "实站拆解",
+   "access": "公开页面",
+   "tier": "官方口径",
+   "note": "官方口径：个人行使访问/更正/删除/可携等权利，企业须无不当延迟、原则上收到后 1 个月内回复，免费；明显无据或过度（尤其重复）请求可收合理费或拒绝；访问副本首份免费。推论标注：单人运营要预留权利请求通道与导出/删除流程，邮箱、订单、分析、客服四处数据能定位才答得上；把 1 个月写进支持边界（小试十三）的响应承诺分母。",
+   "limit": "官方企业指引，延期情形未在本页展开。",
+   "next": "见 compliance-privacy-disclosure-withdrawal-denominators 对照读。",
+   "refs": [
+    "indie-monetization-theme",
+    "smalltrial-first-batch-delivery-support-boundaries"
+   ]
+  },
+  {
+   "id": "eurlex-consumer-withdrawal-14d-official",
+   "title": "EUR-Lex 消费者权利指令摘要官方：远程合同 14 天撤回，未告知延长 12 个月",
+   "by": "官方口径（2026-12-19核查，EUR-Lex Directive 2011/83/EU 摘要）",
+   "url": "https://eur-lex.europa.eu/EN/legal-content/summary/consumer-information-right-of-withdrawal-and-other-consumer-rights.html",
+   "group": "实站拆解",
+   "access": "公开页面",
+   "tier": "官方口径",
+   "note": "官方口径：远程/场外合同消费者 14 天内可撤回（商品自交付、服务自订约起），无需理由与费用（例外除外）；未告知权利则撤回期延长 12 个月；非有形介质数字内容在履行已开始等条件下有例外；2023/2673 修订要求远程合同界面提供易找的撤回功能。推论标注：卖欧盟消费者的退款政策不能只写自家 7 天/不退，结账前告知、数字内容即时交付的同意与确认三件套缺一，撤回分母按 14 天甚至 12 个月计；退款率分母（转化线）须按地区拆。",
+   "limit": "指令摘要，各成员国转化法细节与生效节奏另核；非法律意见。",
+   "next": "见 compliance-privacy-disclosure-withdrawal-denominators 对照读。",
+   "refs": [
+    "indie-monetization-theme",
+    "conversion-moneyback-guarantee-denominators"
+   ]
+  },
+  {
+   "id": "eu-commission-eaa-ecommerce-official",
+   "title": "欧盟委员会欧洲无障碍法官方：电子商务在覆盖清单内，2025 年 6 月起成员国适用",
+   "by": "官方口径（2026-12-19核查，European Commission EAA 说明页）",
+   "url": "https://commission.europa.eu/news-and-media/news/eu-becomes-more-accessible-all-2025-07-31_en",
+   "group": "实站拆解",
+   "access": "公开页面",
+   "tier": "官方口径",
+   "note": "官方口径：欧洲无障碍法（EAA，Directive (EU) 2019/882）要求手机、电脑、电子书、银行与支付服务、公共交通、电子商务平台、电子通信等关键产品与服务对残障人士无障碍，2025 年 6 月起在欧盟生效适用，成员国须已转入国内法；服务提供者还须接受无障碍培训。不遵守时消费者可向各国主管机关申诉（委员会平等页口径）。推论标注：卖欧盟消费者的独立站结账/登录/支付流程属电子商务面，无障碍不是装饰项；微型企业服务豁免（<10 人且年营业额或资产负债表 ≤200 万欧元，指令第 4(5) 条）本页未展开，引用前须回指令原文与目标成员国法逐项核，不能默认豁免。",
+   "limit": "委员会新闻/说明页非指令全文；微型企业豁免与各成员国罚则挂账另核。",
+   "next": "见 compliance-accessibility-dmca-cancel-denominators 对照读。",
+   "refs": [
+    "indie-monetization-theme",
+    "compliance-privacy-disclosure-withdrawal-denominators"
+   ]
+  },
+  {
+   "id": "w3c-wcag22-overview-official",
+   "title": "W3C WCAG 2 概览官方：2.2 为现行推荐标准，四原则与 A/AA/AAA 三级",
+   "by": "官方口径（2026-12-19核查，W3C Web Accessibility Initiative 概览页）",
+   "url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+   "group": "实站拆解",
+   "access": "公开页面",
+   "tier": "官方口径",
+   "note": "官方口径：WCAG 2.2 于 2023-10-05 发布、2024-12-12 更新，为 W3C 推荐标准且为 ISO/IEC 40500:2025；13 条指南归于可感知/可操作/可理解/健壮四原则，成功标准分 A/AA/AAA 三级决定符合性；2.2 新增 9 条标准、4.1.1 解析已过时，向后兼容（符合 2.2 即符合 2.1/2.0）；2026 版 EN 301 549 采用 WCAG 2.2。推论标注：单人站把 AA 当工程基线（对比度、键盘焦点、目标尺寸、表单标签），AAA 不作全站目标（W3C 明示不建议全站强制 AAA）；无障碍声明写实测范围与已知缺口，不写笼统「完全符合」。",
+   "limit": "标准本身非法律；哪一法引用哪一版/哪一级按目标市场核。",
+   "next": "见 compliance-accessibility-dmca-cancel-denominators 对照读。",
+   "refs": [
+    "indie-monetization-theme",
+    "eu-commission-eaa-ecommerce-official"
+   ]
+  },
+  {
+   "id": "us-copyright-dmca-directory-official",
+   "title": "美国版权局 DMCA 指定代理目录官方：托管用户内容须双处公示代理并迅速下架",
+   "by": "官方口径（2026-12-19核查，U.S. Copyright Office DMCA Directory 页）",
+   "url": "https://www.copyright.gov/dmca-directory/",
+   "group": "实站拆解",
+   "access": "公开页面",
+   "tier": "官方口径",
+   "note": "官方口径：DMCA 为在线服务提供者设版权责任避风港；允许用户发布/存储材料、或提供搜索目录等信息定位工具者，须指定接收侵权通知的代理：联系信息既在自家网站向公众公示，也提交版权局在线目录并保持更新（2016 年起只接受在线登记，纸质不再受理）。有效下架通知须书面送达指定代理并实质包含法定要素（签名、作品与侵权材料定位、联系方式、善意与授权声明等，17 U.S.C. 512(c)(3)(A)）；收到后须迅速移除或禁用访问，否则可能失去避风港并被诉。推论标注：只卖自有数字产品、不托管用户内容者此项权重低；一旦开评论/上传/目录收录，先备代理公示页与下架流程再开放；指定有效期与费用本页未载，登记前回版权局系统核（挂账）。",
+   "limit": "官方目录说明页；重复侵权政策、反通知与费用/续期细节挂账另核。",
+   "next": "见 compliance-accessibility-dmca-cancel-denominators 对照读。",
+   "refs": [
+    "indie-monetization-theme",
+    "compliance-privacy-disclosure-withdrawal-denominators"
+   ]
+  },
+  {
+   "id": "xryan-shipinhao-claude-auto-ops-post",
+   "title": "Ryan《让 Muse 全权运营微信视频号》长文：读书号日更两档的闭环与停损设计",
+   "by": "作者自述（@7998l201，2026-10-13 X 长文，2026-12-19 核读正文/链接/引用/评论）",
+   "url": "https://x.com/7998l201/status/2109933029930242152",
+   "group": "技能做法",
+   "access": "公开页面",
+   "tier": "作者自述",
+   "riskTags": [
+    "需 Cookie",
+    "非官方接口",
+    "自推广"
+   ],
+   "note": "作者称已跑通视频号自动运营：选书去重→原创文案（260-300字/约60秒）→6段分镜 AI 视频→豆包 TTS→合成烧字幕→质检→定时发布（08:15/16:15 两档）→查列表二次确认→写两本账（published_books/published_videos 防重复）。可学的是工程纪律而非接口本身：状态机 READY→LIST_VERIFIED 才算成功、超时先查列表不重发、幂等重试一次再失败停、停止条件前置（出口 IP 不一致/登录失效/风控验证码/质检不过即停并通知本人）、先手动样本→程序样本→单档→两档的上线顺序、凭据隔离（Cookie 权限 600、密钥走安全页、日志不回显）。发布走复用本人登录的网页会话内部请求（post_create），作者自承非平台承诺稳定的公开 API，改版需重新适配；评论区亦指出改版/风控/Cookie 泄露风险，作者认同。引用帖自报 12-04 已更新 100+ 本、视频号+抖音同步、一次成片无精修，均为作者自述、无后台数据截图核验；变现作者称先跑通内容、未承诺收益，无收入证据。作者简介挂成品号/代充店铺（Muse 成品号 ¥15 起、ChatGPT Plus 代充 ¥119 等，2026-12-19 打开核价），属自推广，教程可信度与店铺业务分开看；不买成品号、不代充。",
+   "limit": "长文代码块/提示词全文在文本视图截断未逐字核；成片视频未播放；100+ 本与日更稳定性为作者自引自述；视频号助手登录后页面未看。",
+   "next": "见 claude-shipinhao-auto-ops-closed-loop 对照读；若自建同类流水线，先手动发布样本并定义成功=出现在账号列表，发布环节人工确认，不接 Cookie 自动发布。",
+   "refs": [
+    "muse-theme",
+    "commerce-video-theme"
+   ]
+  },
+  {
+   "id": "x0xjackkk-director-skills-video2-post",
+   "title": "贝吉塔Again：给 Muse 装三个导演级 Skill 配 Muse Video 2（ViMax/ai-film-skills/story-studio）",
+   "by": "作者自述（@0xjackkk，2026-12-19 X 帖，2026-12-19 核读正文/三仓库/评论）",
+   "url": "https://x.com/0xjackkk/status/2134141986055864339",
+   "group": "技能做法",
+   "access": "公开页面",
+   "tier": "作者自述",
+   "riskTags": [
+    "隐藏付费"
+   ],
+   "note": "作者称裸用 Muse Video 2 易分镜散架、切镜换脸，推荐组合：ViMax 出结构化剧本分镜并锁人物→ai-film-skills 补镜头语言/光线/美术→Video 2 逐镜生成→story-studio 配音对齐出剪映草稿。评论以收藏想试为主，有人追问人物一致性长视频是否漂移、story-studio 能否批量，未见实测答复；11 条回复仅 5 条可见。无成片对比、无收入证据，稳定度为作者自述。story-studio 库内已有（CC BY-NC-SA 非商业），去重不重复收。",
+   "limit": "无前后对比实测；6 条回复不可见；三工具实际生成费用取决于自备模型 API。",
+   "next": "见 director-skills-video2-combo 对照读；安装前按技能审查走，不直接 clone 运行。",
+   "refs": [
+    "ai-video-theme",
+    "muse-theme"
+   ]
+  },
+  {
+   "id": "hkuds-vimax",
+   "title": "HKUDS/ViMax：智能体视频生成框架（导演/编剧/制片一体，MIT）",
+   "by": "仓库页核查（2026-12-19，约 13.5k stars，v1.4.1）",
+   "url": "https://github.com/HKUDS/ViMax",
+   "group": "技能做法",
+   "access": "公开页面",
+   "tier": "第三方估算",
+   "riskTags": [
+    "隐藏付费"
+   ],
+   "note": "从想法/小说/剧本生成分镜与视频，强调多镜头一致性。MIT 免费，但需 Python 3.12+ 与 uv，且要在配置里填语言/图像/视频模型 API Key——生成费用自备、无统一价。未试装未实测一致性。",
+   "limit": "一致性效果未实测；模型 API 费用另计。",
+   "next": "真要做长剧情视频时按技能审查试装，先小样验证人物漂移。",
+   "refs": [
+    "x0xjackkk-director-skills-video2-post"
+   ]
+  },
+  {
+   "id": "ai-film-skills-62656456",
+   "title": "ai-film-skills：21 模块导演知识与视觉提示词模板（Apache-2.0）",
+   "by": "仓库页核查（2026-12-19，约 1.2k stars）",
+   "url": "https://github.com/62656456/ai-film-skills",
+   "group": "技能做法",
+   "access": "公开页面",
+   "tier": "第三方估算",
+   "note": "故事/导演/视觉资产/AI 电影生产 21 个独立模块，含研究图库与 3D 预演，Python 3.10+。Apache-2.0 允许商用，但作者 COMMERCIAL_USE.md 要求把本项目作付费产品核心对外销售/转售前先取得书面许可；内部使用、做自己的影视/广告/短视频不受限。第三方素材商标归原权利人。",
+   "limit": "模板质量未实测；核心转售需书面许可。",
+   "next": "当镜头语言/光线提示词参考库用，不打包转售。",
+   "refs": [
+    "x0xjackkk-director-skills-video2-post"
+   ]
+  },
+  {
+   "id": "xaehyok-popost-replicate-post",
+   "title": "AI少年用开源 Popost 复刻抖音爆款：480p 省钱版实测帖",
+   "by": "作者自述（@aehyok，2026-12-18 X 帖，2026-12-19 核读正文/引用教程/链接/评论）",
+   "url": "https://x.com/aehyok/status/2133838946383868291",
+   "group": "技能做法",
+   "access": "公开页面",
+   "tier": "作者自述",
+   "riskTags": [
+    "隐藏付费",
+    "自推广"
+   ],
+   "note": "作者称只用 Popost 开源项目（未用付费产品）复刻抖音古装儿童武侠爆款：原视频+替换人物素材→Popost 分析整理→Seedance 2.5 选 480p 生成，上下对比视频展示构图动作保留、人物替换。能力本质是把爆款拆成可复用结构（镜头/动作/节奏）再换主体重生成，非下载搬运；引用 Lonely 教程同口径：复用结构、替换内容、二创非搬运。成本边界：Popost 本地免费（Apache-2.0+附加条款，托管/SaaS/转售需商业许可，库内 popost-repo 已收），生成模型另行计费，官网 Seedance 2.5 约 ¥1.17/秒（基础版）至 ¥0.66/秒（企业版），付费版年付 ¥479 起、原则不退款——「不用花钱」只指没买 Popost 付费产品。评论多惊叹效果，少数提醒需多轮修改、质疑直接用 Seedance 为何还要 Popost，无人答复；无起号数据、无收入证据。原视频与人物素材版权/肖像权自备。",
+   "limit": "对比视频音频未核；抖音原视频链接在评论区未找到；起号效果未验证。",
+   "next": "见 viral-replication-night-engine 对照读；复刻只用自有/有权素材，结构复用、内容替换。",
+   "refs": [
+    "video-topic-theme",
+    "ai-video-theme",
+    "popost-repo"
+   ]
+  },
+  {
+   "id": "xfancf4p-seven-platforms-post",
+   "title": "大圣DASH：7 个在家上手的平台/赛道创收机制盘点（头条/公众号/番茄/抖音/闲鱼）",
+   "by": "作者自述（@Fancf4p，2026-12-19 X 长文，2026-12-19 核读正文/媒体/引用帖/评论）",
+   "url": "https://x.com/fancf4p/status/2134207655501508810",
+   "group": "国内平台",
+   "access": "公开页面",
+   "tier": "作者自述",
+   "riskTags": [
+    "自推广"
+   ],
+   "note": "七赛道清单：头条（拆爆文结构 AI 改写+人工去 AI 味，作者称单篇 3.4 万阅读得 ¥124.72，截图与正文一致但未独立验证）、公众号（称流量主门槛 500→100 粉，2026-02-11 起，作者说法未核官方）、番茄小说（新人福利收紧）、抖音小游戏（广告分成+钩子引流，锚点违规清零）、抖音漫剧、闲鱼（称 2026-12 起严打 AI 账号/API 倒卖，转合规技能服务）、一鱼三吃多平台分发。价值在赛道地图与合规提醒，收益数字全为作者自述、无第三方验证，批量矩阵放大未证。唯一外部评论提醒先算回本周期，作者认同。创作罐头等工具无链接未核。",
+   "limit": "门槛变化未核官方公告；第 4 条回复被登录墙遮挡；封面图未看全。",
+   "next": "见 domestic-seven-platforms-checklist 对照读；真做先选一平台小试并核官方门槛。",
+   "refs": [
+    "indie-monetization-theme"
+   ]
+  },
+  {
+   "id": "oh-story-claudecode",
+   "title": "oh-story-claudecode：网文扫榜/拆文/大纲/去 AI 味技能包（MIT）",
+   "by": "仓库页核查（2026-12-19，约 9.6k stars，原链接重定向 zenstory-ai）",
+   "url": "https://github.com/zenstory-ai/oh-story-claudecode",
+   "group": "技能做法",
+   "access": "公开页面",
+   "tier": "第三方估算",
+   "note": "引用帖（同作者 AI 写网文四工具）链接核查：MIT 免费开源，模型/API 费用自理。未试装。",
+   "limit": "效果未实测；需自备 Claude Code 环境与模型费用。",
+   "next": "写网文时按技能审查评估，不直接安装。",
+   "refs": [
+    "xfancf4p-seven-platforms-post"
+   ]
+  },
+  {
+   "id": "webnovel-writer-lingfeng",
+   "title": "webnovel-writer：Claude Code 长篇网文系统（长篇记忆/防幻觉，GPL-3.0）",
+   "by": "仓库页核查（2026-12-19，约 8.2k stars）",
+   "url": "https://github.com/lingfengQAQ/webnovel-writer",
+   "group": "技能做法",
+   "access": "公开页面",
+   "tier": "第三方估算",
+   "note": "GPL-3.0 免费开源。引用帖另提 Pagekin（链接 404，与完全开源说法不一致）与 InkOS（无链接未核），均不收录。未试装。",
+   "limit": "效果未实测；GPL 传染性注意分发边界。",
+   "next": "长篇一致性需求出现时按技能审查评估。",
+   "refs": [
+    "xfancf4p-seven-platforms-post"
+   ]
+  },
+  {
+   "id": "ec-vat-oss-10000-threshold-official",
+   "title": "欧盟委员会税务海关总司官方：€10,000 门槛只给单成员国设立者，OSS 一处登记申报全欧盟",
+   "by": "官方口径（2026-12-19核查，European Commission Taxation and Customs Union）",
+   "url": "https://taxation-customs.ec.europa.eu/news/vat-obligations-electricity-suppliers-made-simpler-2026-12-08_en",
+   "group": "实站拆解",
+   "access": "公开页面",
+   "tier": "官方口径",
+   "note": "官方口径：小企业向其他成员国消费者销售商品或数字服务，跨境销售额低于每年 €10,000 可继续按本国 VAT 征税（2027-01-01 起 ViDA 澄清计入门槛的只有自本国发出的商品，他国仓发货始终按消费者国征税）；One Stop Shop 让卖家在一成员国登记、一次申报缴纳全欧盟应缴 VAT，ViDA 自 2028-07-01 进一步扩展 OSS 并走向单一 VAT 登记。推论标注（关键纠偏）：€10,000 门槛的前提是仅在一个成员国设立，大陆个人属非欧盟设立者，不适用该门槛——向欧盟消费者卖数字服务从第一笔即按消费者所在国 VAT，路径是 Non-Union OSS 一处登记或用 MoR 代缴；把 €10,000 当免税额是常见误读。2027/2028 变更为已通过的 ViDA 分阶段实施，引用时标生效日。",
+   "limit": "委员会新闻页非指令全文；Non-Union OSS 登记国选择、各国税率与证据留存年限挂账另核。",
+   "next": "见 compliance-tax-registration-denominators 对照读。",
+   "refs": [
+    "indie-monetization-theme",
+    "compliance-privacy-disclosure-withdrawal-denominators"
+   ]
+  },
+  {
+   "id": "govuk-digital-services-vat-overseas-official",
+   "title": "GOV.UK 官方：境外商家向英国消费者卖数字服务须登记英国 VAT，经平台则平台负责",
+   "by": "官方口径（2026-12-19核查，GOV.UK digital services VAT guidance）",
+   "url": "https://www.gov.uk/guidance/the-vat-rules-if-you-supply-digital-services-to-private-consumers",
+   "group": "实站拆解",
+   "access": "公开页面",
+   "tier": "官方口径",
+   "note": "官方口径：向英国消费者供应数字服务的，供应地在英国、应缴英国 VAT；商家位于英国境外也须登记英国 VAT（无英国本土 £90,000 登记门槛的适用表述，本页未给境外商家任何免额）；经第三方平台/市场供应时由平台负责核算 VAT 而非卖家；客户未提供 VAT 登记号的按 B2C 处理；平台是否被视为供应者看其是否定条款、授权付款或处理交付。推论标注：大陆个人直售英国消费者与经 MoR/平台卖是两条税务路径，前者自担登记申报、后者把 VAT 责任转移给平台但付平台费，选收款通道时把这条算进到手率；英国标准税率与电子出版物零税率本页未载，定价前另核（挂账）。",
+   "limit": "GOV.UK 指引页；税率、登记时限与记录保存细节挂账另核。",
+   "next": "见 compliance-tax-registration-denominators 对照读。",
+   "refs": [
+    "indie-monetization-theme",
+    "ec-vat-oss-10000-threshold-official"
+   ]
+  },
+  {
+   "id": "irs-1099k-threshold-faq-official",
+   "title": "IRS 官方 1099-K FAQ：平台报告门槛回到 >$20,000 且 >200 笔，报告门槛不等于应税门槛",
+   "by": "官方口径（2026-12-19核查，IRS Fact Sheet 2025-08 / IR-2025-107）",
+   "url": "https://www.irs.gov/newsroom/irs-issues-faqs-on-form-1099-k-threshold-under-the-one-big-beautiful-bill-dollar-limit-reverts-to-20000",
+   "group": "实站拆解",
+   "access": "公开页面",
+   "tier": "官方口径",
+   "note": "官方口径：One Big Beautiful Bill 追溯恢复 ARPA 之前的 1099-K 报告门槛——第三方结算组织（支付应用/在线市场）仅当向某收款人的应报告交易总额超过 $20,000 且交易笔数超过 200 时才须提交 1099-K；支付卡交易无门槛；各州可设更低门槛；平台也可低于门槛主动发单；报告门槛不影响收入是否应税、是否须报税，1099-K 载的是毛额非净额。推论标注：没收到 1099-K 不等于收入免税，收到也不等于毛额全是利润——对账须用自有账本扣退款/费用/成本；大陆个人经美国平台收款时，表单与预扣规则另涉 W-8BEN 与协定，本页未覆盖（挂账）。",
+   "limit": "IRS FAQ 非法规全文；非美国收款人预扣与 W-8 系列挂账另核。",
+   "next": "见 compliance-tax-registration-denominators 对照读。",
+   "refs": [
+    "indie-monetization-theme",
+    "govuk-digital-services-vat-overseas-official"
+   ]
+  },
+  {
+   "id": "xlesbella-muse-video-35-skills-post",
+   "title": "lesbellachen：35 个 GitHub 开源 Muse 视频神器清单（人物一致性/流水线/接口）",
+   "by": "作者自述（@lesbellachlec8，2026-12-19 X 帖，2026-12-19 逐个核 35 仓库）",
+   "url": "https://x.com/lesbellachlec8/status/2134228170379543005",
+   "group": "技能做法",
+   "access": "公开页面",
+   "tier": "作者自述",
+   "riskTags": [
+    "需 Cookie",
+    "非官方接口",
+    "无许可证"
+   ],
+   "note": "作者称真实跑通 35 个并警告官方无插件商店、全是第三方开源、装前看源码、要交登录态只用小号；也承认没有技能能 100% 锁脸。逐个核查：35 仓库全部存在（帖内链接编号与域名粘连、直接点打不开），但质量分层明显——有星有证的提示词/剧组类（muse-video-prompt-skill 949★ MIT、LuoJiangYong/muse-video-skill 524★ MIT、awesome-muse-skills 557★ MIT 目录、muse-ugc-skills 161★ MIT）与大量 0-10★、无许可证或 Other 的合集并列；第 4 个锁脸仓库简介与帖内说法不对应，第 18 个是规格文档非成品，第 33 个技能数已与帖内不一致。接口类（czg86389-hub/muse2api 约2.4k★、www222fff/muse2api、muse2api-pro、moonreel、muse-video-installer 等）要交 Muse 登录 cookie、多账号池轮转，useapi 还要把邮箱密码交第三方并收费约 $15/月另加订阅——与作者自己的小号警告一致，属高风险非官方接口。锁脸/跑通效果未实测，源码未逐行审计。",
+   "limit": "评论嵌套回复不可见；效果未实测；星数许可证为核查时页面显示。",
+   "next": "见 muse-video-35-skills-triage 对照读；只挑有星有证的提示词类按技能审查评估，接口类不交登录态。",
+   "refs": [
+    "muse-theme",
+    "ai-video-theme"
+   ]
+  },
+  {
+   "id": "xjonny-free-home-line-post",
+   "title": "Jonny：全球家宽自由零成本系统（URnetwork 出口+免费 PaaS 入口+域名邮箱扩槽）",
+   "by": "作者自述（@Jonnyhlkw，2026-12-16 X 长文，2026-12-19 核读正文/仓库/评论）",
+   "url": "https://x.com/jonnyhlkw/status/2133095273874571328",
+   "group": "技能做法",
+   "access": "公开页面",
+   "tier": "作者自述",
+   "riskTags": [
+    "非官方接口",
+    "自推广"
+   ],
+   "note": "三层架构：手机→免费 PaaS 中转入口→URnetwork 免费档志愿者住宅出口，IP 欺诈分四档筛选（珍藏≤10/合格≤20/扩容≤35/超低端≤50），账号组 fail-closed 不回落机房，巡逻自愈换线；多槽位靠免费域名邮箱批量注册十多个 UR 账号。仓库 free-home-line MIT 248 星，方法与脚本开源，不提供账号节点。作者自承网速不快、单线会掉、免费档会睡会改规则。风险面：批量域名邮箱多账号扩槽、流量经他人志愿者宽带出口，可能触及 URnetwork/PaaS/域名服务条款与风控，账号可被限封；评论亦有稳定性/隐私/条款质疑。零成本与多国活线为作者自述，未搭建验证。",
+   "limit": "us.ci 免费额度未核；92 回复嵌套未穷尽；未实际注册搭建。",
+   "next": "见 free-home-line-risk-ledger 对照读；不批量注册扩槽、不搭代理池。",
+   "refs": [
+    "agent-skill-theme"
+   ]
   }
  ],
  "cases": [
@@ -21441,6 +21783,13 @@
       "xyang-handraw-benchmark-post",
       "handraw-style"
      ]
+    },
+    {
+     "text": "Popost 爆款复刻实测：拆结构换主体，480p 降成本，生成费另计。",
+     "refs": [
+      "xaehyok-popost-replicate-post",
+      "viral-replication-night-engine"
+     ]
     }
    ],
    "applications": [
@@ -21552,10 +21901,10 @@
    "title": "专题：独立站与产品变现",
    "area": "实站拆解与主动分析",
    "mark": "radar",
-   "summary": "聚合 55 个在营独立站/产品拆解与趋势饱和分析：离钱越近越好卖——收款合规、邮件基础设施、开发者 API、嵌入式组件、客服 AI 解决量是销售性前五；通用建站、通用隐私统计、免费工具站已饱和。",
+   "summary": "聚合 741 条挂载来源（实站拆解组 720 条，目录挂载不等于 741 个在营站；趋势饱和判断原基于 55 个在营独立站/产品样本）：离钱越近越好卖——收款合规、邮件基础设施、开发者 API、嵌入式组件、客服 AI 解决量是销售性前五；通用建站、通用隐私统计、免费工具站已饱和。",
    "evidence": [
     {
-     "text": "趋势与饱和度基于 55 个样本的竞争密度与价格带判断。",
+     "text": "趋势与饱和度原基于 55 个在营样本的竞争密度与价格带判断，后续挂载来源扩至 741 条，未按新分母重算饱和度。",
      "refs": [
       "gumroad",
       "kit",
@@ -23095,6 +23444,40 @@
       "whop-china-payout-official",
       "patreon-china-cny-bank-official"
      ]
+    },
+    {
+     "text": "合规分母一：隐私/披露/撤回三线官方口径，适用看买家所在地与触达。",
+     "refs": [
+      "eu-commission-gdpr-scope-official",
+      "eu-commission-gdpr-principles-official",
+      "eu-commission-gdpr-rights-1month-official",
+      "ftc-disclosures-101-official",
+      "eurlex-consumer-withdrawal-14d-official"
+     ]
+    },
+    {
+     "text": "合规分母二：无障碍/版权下架/订阅取消三线官方口径，界面流程即合规面。",
+     "refs": [
+      "eu-commission-eaa-ecommerce-official",
+      "w3c-wcag22-overview-official",
+      "us-copyright-dmca-directory-official",
+      "ftc-click-cancel-vacated-anprm-2026"
+     ]
+    },
+    {
+     "text": "国内七赛道地图：单平台闭环先行，收益自述需小试分母。",
+     "refs": [
+      "xfancf4p-seven-platforms-post",
+      "domestic-seven-platforms-checklist"
+     ]
+    },
+    {
+     "text": "合规分母三：税务登记门槛三线官方口径，门槛须连适用主体一起读。",
+     "refs": [
+      "ec-vat-oss-10000-threshold-official",
+      "govuk-digital-services-vat-overseas-official",
+      "irs-1099k-threshold-faq-official"
+     ]
     }
    ],
    "applications": [
@@ -23115,7 +23498,7 @@
    "title": "专题：海外获客与销售",
    "area": "跨境获客与客户开发",
    "mark": "radar",
-   "summary": "聚合海外获客渠道与工具：20 个海外企业目录与竞品分析站、Sellbird 外贸 AI 获客、Hunter 邮箱查找。目录找客户、工具补联系方式、多渠道跟进成链。",
+   "summary": "聚合海外获客渠道与工具（专题挂载 19 条来源）：一条来源列出 20 个海外企业目录与竞品分析站，另有 Sellbird 外贸 AI 获客、Hunter 邮箱查找。目录找客户、工具补联系方式、多渠道跟进成链。",
    "evidence": [
     {
      "text": "目录层：Europages、Kompass、ImportYeti 等按国家与行业找企业。",
@@ -23285,6 +23668,20 @@
      "refs": [
       "xliang-awesome-prompts-post",
       "awesome-muse-prompts"
+     ]
+    },
+    {
+     "text": "导演级 Skill 三件套：结构化分镜→镜头语言→逐镜生成（作者自述）。",
+     "refs": [
+      "x0xjackkk-director-skills-video2-post",
+      "director-skills-video2-combo"
+     ]
+    },
+    {
+     "text": "人物一致性手法：定妆三视图、中间帧续拍、抽帧验片，无 100% 锁脸。",
+     "refs": [
+      "xlesbella-muse-video-35-skills-post",
+      "muse-video-35-skills-triage"
      ]
     }
    ],
@@ -24369,7 +24766,7 @@
    "title": "专题：带货视频",
    "area": "选品到变现全链条",
    "mark": "coin",
-   "summary": "带货视频整套打法：选品五维、选平台分工、起号筛人群、剧本八风格六段公式、制作工具链与一致性、发布合规三件套、数据复盘赛马淘汰、佣金商单混合变现。39 条 X 帖实读入库，收入多为自述截图，规则为官方口径，先小步试错再放大。",
+   "summary": "带货视频整套打法：选品五维、选平台分工、起号筛人群、剧本八风格六段公式、制作工具链与一致性、发布合规三件套、数据复盘赛马淘汰、佣金商单混合变现。专题现挂载 55 条来源（其中 53 条为 X 帖链接；2026-12-15 带货手册的 39 条为当时实读基数），收入多为自述截图，规则为官方口径，先小步试错再放大。",
    "evidence": [
     {
      "text": "选品：食品退货最低、家居 AI 适配、女装避开，选品工作台与选品雷达工具化。",
@@ -24518,6 +24915,13 @@
       "binghe-codex-plugin",
       "rachid-visual-copy",
       "jackzhang-edimakor"
+     ]
+    },
+    {
+     "text": "视频号读书号日更两档闭环：60 秒规格与发布双确认，发布人工确认边界。",
+     "refs": [
+      "xryan-shipinhao-claude-auto-ops-post",
+      "claude-shipinhao-auto-ops-closed-loop"
      ]
     }
    ],
@@ -24693,7 +25097,7 @@
    "title": "全库模板库拆解：十类可填空模板",
    "area": "主动分析",
    "mark": "layers",
-   "summary": "把 395 来源 52 卡整理成十类可直接填空的模板：选品五维表、六段剧本、去假感提示词、起号画像、替代文章获客、到手率速查、四层漏斗、战场选择、合规清单、内容生产。每条标注出处卡与证据等级。",
+   "summary": "2026-12-15 把当时 395 来源 52 卡整理成十类可直接填空的模板（现库 1305 来源 / 230 卡，模板未按全库逐条重算）：选品五维表、六段剧本、去假感提示词、起号画像、替代文章获客、到手率速查、四层漏斗、战场选择、合规清单、内容生产。每条标注出处卡与证据等级。",
    "evidence": [
     {
      "text": "模板覆盖带货八环节加获客定价订阅漏斗。",
@@ -24799,6 +25203,13 @@
       "oracle-always-free-official",
       "modal-pricing-official",
       "colab-faq-official"
+     ]
+    },
+    {
+     "text": "零成本家宽系统：分档与 fail-closed 纪律可学，批量扩槽不学。",
+     "refs": [
+      "xjonny-free-home-line-post",
+      "free-home-line-risk-ledger"
      ]
     }
    ],
@@ -24918,6 +25329,34 @@
       "xisk-design-10skills-post",
       "hallmark",
       "design-md"
+     ]
+    },
+    {
+     "text": "Ryan 视频号全权运营长文：状态机/两本账/停损可学，Cookie 自动发布不学（作者自述）。",
+     "refs": [
+      "xryan-shipinhao-claude-auto-ops-post",
+      "claude-shipinhao-auto-ops-closed-loop"
+     ]
+    },
+    {
+     "text": "给 Muse 装导演级 Skill 配视频生成，安装审查与小样验证先行。",
+     "refs": [
+      "x0xjackkk-director-skills-video2-post",
+      "director-skills-video2-combo"
+     ]
+    },
+    {
+     "text": "网文写作技能包 oh-story/webnovel-writer，安装审查先行。",
+     "refs": [
+      "xfancf4p-seven-platforms-post",
+      "domestic-seven-platforms-checklist"
+     ]
+    },
+    {
+     "text": "35 个 Muse 视频技能清单分诊：提示词类可挑，接口类交登录态不碰。",
+     "refs": [
+      "xlesbella-muse-video-35-skills-post",
+      "muse-video-35-skills-triage"
      ]
     }
    ],
@@ -27232,6 +27671,12 @@
      "text": "Popost 仓库 Apache-2.0 加附加条款限制托管 SaaS，默认自动更新，算力付费。",
      "refs": [
       "popost-repo"
+     ]
+    },
+    {
+     "text": "AI少年 480p 复刻实测帖：开源免费指工具本体，生成按秒另计费；结构复用、主体替换。",
+     "refs": [
+      "xaehyok-popost-replicate-post"
      ]
     }
    ],
@@ -36177,6 +36622,13 @@
       "safe-personal-fx-quota-50k",
       "china-personal-fx-50k-quota"
      ]
+    },
+    {
+     "text": "合规衔接：收款层级之外，GDPR/撤回义务由买家所在地决定，MoR 不自动代担（推论）。",
+     "refs": [
+      "eu-commission-gdpr-scope-official",
+      "eurlex-consumer-withdrawal-14d-official"
+     ]
     }
    ],
    "applications": [
@@ -36318,6 +36770,293 @@
    "boundary": "本卡为库内审计合成，不新增外部来源、不改既有卡结论、不部署（2026-12-19）。tier 为入库时保守标注，分层结果随补标变化。发布人工确认。",
    "area": "主动分析",
    "mark": "book"
+  },
+  {
+   "id": "compliance-privacy-disclosure-withdrawal-denominators",
+   "title": "合规分母一·隐私/披露/撤回三线：卖给谁决定适用哪套法，规模小不豁免",
+   "area": "主动分析",
+   "mark": "lock",
+   "summary": "分发/转化/成本/小试/收款五线收束后转合规分母：此前库内 GDPR 0 卡、隐私仅 2 卡提及。①隐私线——GDPR 适用看是否向欧盟个人提供商品/服务或监测行为，境外设立、免费提供、规模小都不豁免（欧盟委员会官方）；最小动作是数据清单对齐七原则（只收必需、目的限定、能证明合规），权利请求原则上 1 个月内免费回复，邮箱/订单/分析/客服四处须能导出删除。②披露线——联盟佣金、赠品、折扣、雇佣家庭关系都算实质关系，披露须在帖内难错过处，视频在视频内、图片叠加，不放帖尾不混标签；境外发帖可预见触达美国消费者时美国法可能适用（FTC 官方）。③撤回线——欧盟远程合同 14 天无理由撤回，未告知延长 12 个月，数字内容即时交付例外须同意+知悉丧失权利+确认三件套，界面撤回功能为新增要求（EUR-Lex 官方摘要）。三线共同点：合规成本由买家所在地与分发触达决定，不由注册地与体量决定；MoR 代收税费不自动代担数据与消费者义务（推论，逐平台核）。本卡只备清单，不注册、不联系任何人、不收款；具体产品上线前按目标市场逐项核，必要时咨询专业人士。",
+   "evidence": [
+    {
+     "text": "GDPR 境外适用官方口径：向欧盟个人提供商品/服务或监测行为即适用。",
+     "refs": [
+      "eu-commission-gdpr-scope-official"
+     ]
+    },
+    {
+     "text": "GDPR 七原则官方口径：数据最小化与可问责为核心。",
+     "refs": [
+      "eu-commission-gdpr-principles-official"
+     ]
+    },
+    {
+     "text": "权利请求官方口径：原则上 1 个月内免费回复。",
+     "refs": [
+      "eu-commission-gdpr-rights-1month-official"
+     ]
+    },
+    {
+     "text": "FTC 披露官方口径：实质关系帖内难错过披露，境外发帖可能适用美国法。",
+     "refs": [
+      "ftc-disclosures-101-official"
+     ]
+    },
+    {
+     "text": "欧盟撤回官方口径：14 天、未告知延长 12 个月、数字内容例外有条件。",
+     "refs": [
+      "eurlex-consumer-withdrawal-14d-official"
+     ]
+    },
+    {
+     "text": "续线：合规分母二补无障碍/版权下架/订阅取消，与本卡三线合看。",
+     "refs": [
+      "eu-commission-eaa-ecommerce-official",
+      "us-copyright-dmca-directory-official"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "title": "数据清单",
+     "detail": "收什么/为何/存多久/给谁，与隐私政策逐项对齐。"
+    },
+    {
+     "title": "披露位模板",
+     "detail": "联盟/赠品/互推帖首屏或视频内披露，不靠平台标签。"
+    },
+    {
+     "title": "撤回三件套",
+     "detail": "结账前告知+即时交付同意+确认留痕，退款分母按地区拆。"
+    }
+   ],
+   "test": "为候选产品填三线表：目标买家所在地、收集的个人数据清单、分发是否含联盟/赠品、数字内容是否即时交付；任一格答不出，先补清单再谈投放。",
+   "boundary": "五条均为官方口径（欧盟委员会/FTC/EUR-Lex，2026-12-19 核查）；成员国转化法、2023 背书指南细节与 MoR 责任划分挂账另核。非法律意见。五项决策待用户定，未定前不执行、不联系任何人。发布人工确认。"
+  },
+  {
+   "id": "compliance-accessibility-dmca-cancel-denominators",
+   "title": "合规分母二·无障碍/版权下架/订阅取消三线：界面与流程本身就是合规面",
+   "area": "主动分析",
+   "mark": "lock",
+   "summary": "合规分母一（隐私/披露/撤回）之后补界面与流程三线，此前库内无障碍 0 卡、DMCA 0 卡。①无障碍线——欧洲无障碍法覆盖电子商务，2025 年 6 月起欧盟适用，结账/登录/支付流程在面内（欧盟委员会官方）；工程基线用 WCAG 2.2 AA（四原则、A/AA/AAA 三级，AAA 不作全站目标，W3C 官方），微型企业服务豁免须回指令与成员国法核、不默认。②版权下架线——托管用户内容或做目录定位者，DMCA 避风港以指定代理双处公示（自站+版权局在线目录）并迅速下架为条件（美国版权局官方）；只卖自有产品权重低，开上传/评论/收录前先备代理页与下架流程。③订阅取消线——FTC 一键取消修订规则 2025-07-08 已被第八巡回法院撤销、2026 年仅预先通知征求意见，现行联邦底线仍是 ROSCA 简单取消加各州自动续费法（库内 FTC 官方 ANPRM 来源，去重引用）；挽回流可做但取消出口同屏可见、问卷可跳、确认留痕。三线共同点：合规分母藏在界面流程里，上线前按目标市场与功能面逐项填表，缺口写进无障碍声明与支持边界，不写笼统承诺。本卡只备清单，不注册、不联系任何人、不收款。",
+   "evidence": [
+    {
+     "text": "EAA 官方口径：电子商务在覆盖清单，2025 年 6 月起欧盟适用。",
+     "refs": [
+      "eu-commission-eaa-ecommerce-official"
+     ]
+    },
+    {
+     "text": "WCAG 2.2 官方口径：现行推荐标准，四原则与 A/AA/AAA 三级。",
+     "refs": [
+      "w3c-wcag22-overview-official"
+     ]
+    },
+    {
+     "text": "DMCA 官方口径：指定代理双处公示、有效通知后迅速下架。",
+     "refs": [
+      "us-copyright-dmca-directory-official"
+     ]
+    },
+    {
+     "text": "订阅取消口径：FTC 一键取消规则已撤销，ROSCA 简单取消仍为底线（库内既有来源）。",
+     "refs": [
+      "ftc-click-cancel-vacated-anprm-2026"
+     ]
+    },
+    {
+     "text": "续线：合规分母三补税务登记门槛，与分母一、二合看。",
+     "refs": [
+      "ec-vat-oss-10000-threshold-official",
+      "irs-1099k-threshold-faq-official"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "title": "无障碍基线表",
+     "detail": "结账/登录/表单按 WCAG 2.2 AA 自查，缺口写声明。"
+    },
+    {
+     "title": "下架流程页",
+     "detail": "开上传/评论/收录前备代理公示与通知处理时限。"
+    },
+    {
+     "title": "取消出口检查",
+     "detail": "同屏可见、问卷可跳、确认页加确认邮件。"
+    }
+   ],
+   "test": "为候选产品填三线表：是否卖欧盟消费者、是否托管用户内容、是否订阅收费；任一为是，对应基线表/下架页/取消出口先备好再上线。",
+   "boundary": "三条新来源均为官方口径（欧盟委员会/W3C/美国版权局，2026-12-19 核查），订阅取消引库内既有 FTC 官方 ANPRM 来源；EAA 微型企业豁免、成员国罚则、DMCA 费用续期与反通知挂账另核。非法律意见。五项决策待用户定，未定前不执行、不联系任何人。发布人工确认。"
+  },
+  {
+   "id": "claude-shipinhao-auto-ops-closed-loop",
+   "title": "Muse 全权运营视频号闭环：学状态机与停损，不学 Cookie 自动发布",
+   "area": "技能做法",
+   "mark": "play",
+   "summary": "Ryan 读书号教程（作者自述，12-04 自报更新 100+ 本、无收入证据）的增量不在选书或 AI 视频，而在把自动运营当工程系统管：①成功定义前置——创建接口返回不算成功，出现在账号视频列表（LIST_VERIFIED）才算；②两本账防重复——已发书目账与已发视频账，先查账再生产、先查列表再重试，超时不直接重发，幂等重试一次、再失败停；③停止条件前置——出口 IP 不一致、登录失效、风控验证码、质检不过、结果未知无法确认，一律停下通知本人，不换 IP、不刷接口、不自动处理验证码；④上线顺序——手动发布样本→自动生产不发布→程序发布双确认→先一档再两档；⑤凭据隔离——Cookie 等同登录会话、权限 600、密钥走安全页、日志不回显真值。生产规格可直接借：约 60 秒/260-300 字、钩子-梗概-价值-收尾骨架、6 段分镜共用风格约束、画面与配音分离（TTS 单独出、以真实时长对齐）、字幕语义断句安全区。边界：发布靠复用本人登录会话的网页内部请求，非官方公开 API，改版即失效且有风控与 Cookie 泄露风险；与探索台既有口径一致——账号运营发布人工确认（见账号画像运营工作流），自动化只到生产与质检，发布一步留人。作者另营成品号/代充店铺，自推广与教程分开看。",
+   "evidence": [
+    {
+     "text": "作者自述：状态机 READY→LIST_VERIFIED、两本账防重复、超时先查列表、停止条件前置。",
+     "refs": [
+      "xryan-shipinhao-claude-auto-ops-post"
+     ]
+    },
+    {
+     "text": "作者自承发布为网页内部请求、非稳定公开 API；评论区指出改版/风控/Cookie 风险，作者认同。",
+     "refs": [
+      "xryan-shipinhao-claude-auto-ops-post"
+     ]
+    },
+    {
+     "text": "引用帖自报 100+ 本、早晚两档、抖音同步，未承诺收益，无收入证据（作者自述降级）。",
+     "refs": [
+      "xryan-shipinhao-claude-auto-ops-post"
+     ]
+    }
+   ],
+   "applications": "自建内容流水线时照抄状态机/两本账/停损清单与 60 秒规格；发布环节保留人工确认，不接 Cookie 自动发布、不买成品号。",
+   "test": "先手动发一条样本并记录成功判据，再自动生产不发布跑一周质检，最后才评估程序发布；任一停止条件触发即停并复盘，不重试绕过。",
+   "boundary": "网页内部接口非官方 API，改版/风控风险自担；Cookie 泄露等同账号泄露；日更量与收益均为作者自述，未核验。"
+  },
+  {
+   "id": "director-skills-video2-combo",
+   "title": "导演级 Skill 三件套配视频生成：结构化分镜在前，逐镜生成在后",
+   "area": "技能做法",
+   "mark": "play",
+   "summary": "贝吉塔Again 组合（作者自述，无对比实测）：ViMax（MIT，约13.5k星）先把故事拆成带人物设定的结构化剧本分镜→ai-film-skills（Apache-2.0，21模块）补景别/机位/光线提示词→视频模型逐镜生成→story-studio（库内已有，CC BY-NC-SA 非商业）配音对齐出剪映草稿。可学的是顺序而非工具本身：先锁人物与分镜结构、再定镜头语言、最后逐镜生成，与长镜片场九站线同构，裸生成抽盲盒的问题靠前置结构化解决。成本边界：三工具本体免费，但 ViMax/story-studio 生成都要自备模型/TTS API，费用另计；story-studio 非商业许可，带货商用不可直接用其产出链路，ai-film-skills 作付费产品核心转售需书面许可。评论追问的人物一致性长视频漂移无实测答复，安装前按技能审查、小样验证再放大。",
+   "evidence": [
+    {
+     "text": "作者自述组合流程与稳定度宣称，无成片对比。",
+     "refs": [
+      "x0xjackkk-director-skills-video2-post"
+     ]
+    },
+    {
+     "text": "ViMax MIT 免费但需自备模型 API Key。",
+     "refs": [
+      "hkuds-vimax"
+     ]
+    },
+    {
+     "text": "ai-film-skills Apache-2.0，核心转售需书面许可。",
+     "refs": [
+      "ai-film-skills-62656456"
+     ]
+    }
+   ],
+   "applications": "做剧情/口播视频时先结构化分镜锁人物、再补镜头语言、逐镜生成；商用先核 story-studio 非商业边界。",
+   "test": "同一故事裸生成 vs 三件套各出一条，对比换脸/漂移/返工次数与 API 费用，再决定装不装。",
+   "boundary": "效果作者自述未实测；生成费用自备；非商业许可工具不进带货链路。"
+  },
+  {
+   "id": "domestic-seven-platforms-checklist",
+   "title": "国内七赛道副业地图：先选一平台跑通闭环，数字全是作者自述",
+   "area": "国内平台",
+   "mark": "warn",
+   "summary": "大圣DASH 清单（作者自述）：头条拆爆文 AI 改写（单篇 ¥124.72 自述）、公众号流量主（称门槛降至 100 粉未核官方）、番茄小说、抖音小游戏、抖音漫剧、闲鱼转合规服务、一鱼三吃分发。可学的是顺序与合规面：先选一个平台跑通闭环再复制、原创度与首发、低质 AI 限流、锚点违规清零、闲鱼虚拟品严打、洗稿抄袭风险；不可学的是把单篇收益当可复制收入——无阅读分母、无批量数据、无回本周期，评论唯一外部声音正是提醒先算回本。引用帖的网文工具 oh-story-claudecode（MIT，约9.6k星）与 webnovel-writer（GPL-3.0，约8.2k星）真实存在，Pagekin 链接 404、InkOS 无链接，清单帖工具需逐个核链接再信。",
+   "evidence": [
+    {
+     "text": "七赛道与单篇收益均为作者自述，截图未独立验证。",
+     "refs": [
+      "xfancf4p-seven-platforms-post"
+     ]
+    },
+    {
+     "text": "oh-story-claudecode MIT 免费，模型费自理。",
+     "refs": [
+      "oh-story-claudecode"
+     ]
+    },
+    {
+     "text": "webnovel-writer GPL-3.0；同帖 Pagekin 链接 404。",
+     "refs": [
+      "webnovel-writer-lingfeng"
+     ]
+    }
+   ],
+   "applications": "国内副业选赛道时当地图用：先核官方门槛与合规，再单平台小试记分母。",
+   "test": "选一赛道发 20 篇/条，记录曝光、收益、耗时与限流情况，算时薪再决定放大。",
+   "boundary": "收益与门槛变化未核官方；AI 洗稿与虚拟品倒卖有封号/清零风险。"
+  },
+  {
+   "id": "compliance-tax-registration-denominators",
+   "title": "合规分母三·税务登记门槛三线：€10,000 不属于大陆卖家，报告门槛不等于应税门槛",
+   "area": "主动分析",
+   "mark": "lock",
+   "summary": "合规分母一（隐私/披露/撤回）、二（无障碍/下架/取消）之后补税务登记三线，专纠三个常见误读。①欧盟线——€10,000/年跨境门槛只给仅在一个成员国设立的小企业（欧盟委员会税务海关总司官方，2027 年 ViDA 澄清计入范围）；大陆个人是非欧盟设立者，向欧盟消费者卖数字服务从第一笔按消费者国 VAT，路径是 Non-Union OSS 一处登记或 MoR 代缴，没有免税额。②英国线——境外商家向英国消费者供应数字服务须登记英国 VAT，经第三方平台供应则平台负责核算（GOV.UK 官方）；直售自担登记、走平台付费转移责任，选收款通道时算进到手率。③美国报告线——1099-K 平台报告门槛追溯恢复为 >$20,000 且 >200 笔，支付卡无门槛、各州可更低（IRS 官方 FS-2025-08）；没收到表单不等于免税，表单毛额不等于利润，对账用自有账本。三线共同点：门槛数字必须连同适用主体一起读，脱离主体的门槛就是假分母。本卡只备清单，不注册、不报税、不联系任何人。",
+   "evidence": [
+    {
+     "text": "欧盟官方口径：€10,000 门槛限单成员国设立者，OSS 一处登记。",
+     "refs": [
+      "ec-vat-oss-10000-threshold-official"
+     ]
+    },
+    {
+     "text": "GOV.UK 官方口径：境外商家售英须登记，经平台则平台负责 VAT。",
+     "refs": [
+      "govuk-digital-services-vat-overseas-official"
+     ]
+    },
+    {
+     "text": "IRS 官方口径：1099-K 门槛 >$20,000 且 >200 笔，报告≠应税。",
+     "refs": [
+      "irs-1099k-threshold-faq-official"
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "title": "主体先行表",
+     "detail": "每个目标市场先填设立地与客户类型，再查门槛是否适用。"
+    },
+    {
+     "title": "通道税务对照",
+     "detail": "直售登记成本 vs MoR/平台代缴费率，算进到手率。"
+    },
+    {
+     "title": "毛额对账账本",
+     "detail": "平台表单毛额逐项扣退款/费用/成本，不以表单代账本。"
+    }
+   ],
+   "test": "为候选产品填三线表：卖欧盟/英国消费者走 OSS、登记还是 MoR；美国平台收入账本能否与 1099-K 毛额对上；任一答不出，先补表再上线收款。",
+   "boundary": "三条来源均为官方口径（欧盟委员会/GOV.UK/IRS，2026-12-19 核查）；Non-Union OSS 登记细节、各国税率、英国税率与时限、W-8BEN 预扣挂账另核。非税务意见。五项决策待用户定，未定前不执行、不联系任何人。发布人工确认。"
+  },
+  {
+   "id": "muse-video-35-skills-triage",
+   "title": "35 个 Muse 视频开源清单分诊：提示词类可挑，交登录态的接口类不碰",
+   "area": "技能做法",
+   "mark": "warn",
+   "summary": "lesbellachen 清单逐个核完 35 仓库全存在，但不能照单全装。第一梯队（有星、MIT、只写词不交账号）：muse-video-prompt-skill（949★，六段式+抽帧验片）、LuoJiangYong/muse-video-skill（524★，虚拟剧组+质量门）、awesome-muse-skills（557★，技能目录）、muse-ugc-skills（161★，真人感广告）；第二梯队 0-66★ 合集/模板/复刻拆解，多无许可证，挑一两个吃透胜过装一排，定妆三视图、中间帧续拍、10% 网格量构图等手法可借鉴不必装；红线梯队是 muse2api 系与 moonreel/useapi/installer 等接口封装——交 cookie、账号池轮转、甚至邮箱密码交第三方收费，违反登录态不外交原则，作者自己也警告只用小号。清单帖通病在此齐全：链接粘连打不开、简介与卖点不对应、规格文档冒充成品、数字过时——逐个核链接与许可证后再信，锁脸无 100% 是全帖最实话。",
+   "evidence": [
+    {
+     "text": "35 仓库逐个核查结果与分层，效果作者自述未实测。",
+     "refs": [
+      "xlesbella-muse-video-35-skills-post"
+     ]
+    }
+   ],
+   "applications": "找 Muse 视频技能时先按星数/许可证/是否交登录态三筛，再小样验证锁脸。",
+   "test": "只试第一梯队一个提示词技能，同一人物三镜头对比漂移与返工，再决定留不留。",
+   "boundary": "接口类交 cookie/密码不碰；无许可证仓库不商用分发；锁脸效果未实测。"
+  },
+  {
+   "id": "free-home-line-risk-ledger",
+   "title": "零成本家宽系统：架构可学，批量扩槽与志愿者出口不学",
+   "area": "技能做法",
+   "mark": "warn",
+   "summary": "Jonny 方案可学的工程纪律：入口出口分离、出口按欺诈分分档且筛不到空等不降标准、账号组 fail-closed 绝不回落机房、入口跨平台互备防同日耗尽、巡逻自愈、测量失败大声报错。不可学的是供给方式：免费域名邮箱批量注册十多个账号扩槽、把账号流量钉在他人志愿者家庭宽带出口上——条款与封号风险、隐私面、免费档随时改规则，都是把账号资产建在别人随时可抽走的地基上；作者自承速度一般、单线会掉。与 404jsh 借出口帖同族：原理真实，稳定供给不存在。已有干净出口（云浏览器韩国家宽纯净度 100）时更没必要为省钱引入这层风险。",
+   "evidence": [
+    {
+     "text": "架构/分档/巡逻与零成本宣称均为作者自述，仓库 MIT 开源。",
+     "refs": [
+      "xjonny-free-home-line-post"
+     ]
+    }
+   ],
+   "applications": "借分档与 fail-closed 纪律管理自有线路；不批量注册、不借志愿者出口登账号。",
+   "test": "不做搭建测试；如需多国出口，先比正规住宅代理月费与封号损失期望。",
+   "boundary": "批量多账号与借出口可能违反平台条款；免费档规则可变。"
   }
  ]
 }

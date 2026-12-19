@@ -672,3 +672,6 @@ body[data-section="plans"],body[data-section="methods"]{--topic:#6b5a1e;--topic-
 .card-inner p,.row p,.section-heading p{color:var(--muted-2)}
 img{height:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.card:hover,.desk-tracks a:hover{transform:none}}
+
+/* 2026-12-19 perf fix: redesign layer's unconditional --side:228px overrode the <=800px rule and squeezed mobile main content. */
+@media(max-width:800px){:root{--side:0px}}

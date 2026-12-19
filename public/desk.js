@@ -1,18 +1,86 @@
-import '/data.js';
-import gameIdeas from '/game-ideas.json' with {type:'json'};
-import resource3d from '/resources-3d.json' with {type:'json'};
-import games from '/research-games.json' with {type:'json'};
-import creator from '/research-creator.json' with {type:'json'};
-import meow from '/followup-meow.json' with {type:'json'};
-import gitLibrary from '/followup-git.json' with {type:'json'};
-import forgeLibrary from '/followup-forge.json' with {type:'json'};
-import kit from '/followup-kit.json' with {type:'json'};
-import learning from '/game-learning.json' with {type:'json'};
-import methodStudy from '/transfer-methods.json' with {type:'json'};
-import deskDocs from '/desk-docs.json' with {type:'json'};
-import radarBriefs from '/radar-briefs.json' with {type:'json'};
-
-const legacy = window.RESEARCH_DATA;
+// 2026-12-19 perf fix: data files load on demand per route instead of
+// static imports (homepage cold load was 12 JSON / 3.21MB, LCP 11.6s).
+// Placeholders are filled in place so existing references stay valid;
+// rebuildDerived() recomputes derived collections after each arrival.
+const gameIdeas = [];
+const resource3d = {resources:[]};
+const games = {examples:[],signals:[],platforms:[],concepts:[]};
+const creator = {notes:[],experiments:[],rules:[]};
+const meow = {};
+const gitLibrary = {items:[]};
+const forgeLibrary = {items:[]};
+const kit = {items:[],creator:{guide:[],sources:[]}};
+const learning = {stages:[],items:[],source:{},release:{}};
+const methodStudy = {sources:[],cases:[]};
+const deskDocs = {docs:[]};
+const radarBriefs = {briefs:[]};
+let legacy = {};
+const dataFiles = {gameIdeas:'/game-ideas.json',resource3d:'/resources-3d.json',
+  games:'/research-games.json',creator:'/research-creator.json',meow:'/followup-meow.json',
+  gitLibrary:'/followup-git.json',forgeLibrary:'/followup-forge.json',kit:'/followup-kit.json',
+  learning:'/game-learning.json',methodStudy:'/transfer-methods.json',
+  deskDocs:'/desk-docs.json',radarBriefs:'/radar-briefs.json'};
+const dataTargets = {gameIdeas,resource3d,games,creator,meow,gitLibrary,forgeLibrary,
+  kit,learning,methodStudy,deskDocs,radarBriefs};
+const dataState = {};
+const dataPromises = {};
+let researchRequested = false, researchPromise = null;
+let monitorRequested = false, monitorPromise = null;
+function fillData(target,data) {
+  if (Array.isArray(target) && Array.isArray(data)) { target.splice(0,target.length,...data); return; }
+  if (!target || !data || typeof data !== 'object') return;
+  for (const [name,value] of Object.entries(data)) {
+    if (Array.isArray(target[name]) && Array.isArray(value)) target[name].splice(0,target[name].length,...value);
+    else target[name] = value;
+  }
+}
+function loadData(name) {
+  if (dataState[name] === 'ready') return Promise.resolve(true);
+  if (dataPromises[name]) return dataPromises[name];
+  dataState[name] = 'loading';
+  dataPromises[name] = (async () => {
+    try {
+      if (name === 'legacy') { await import('/data.js'); legacy = window.RESEARCH_DATA ?? {}; }
+      else {
+        const response = await fetch(dataFiles[name]);
+        if (!response.ok) throw new Error('Unavailable ' + response.status);
+        fillData(dataTargets[name], await response.json());
+      }
+      dataState[name] = 'ready';
+      rebuildDerived();
+      return true;
+    } catch {
+      dataState[name] = 'failed';
+      delete dataPromises[name];
+      return false;
+    }
+  })();
+  return dataPromises[name];
+}
+const routeData = {overview:[],income:['creator'],content:['creator','kit'],
+  methods:['methodStudy'],theme:['methodStudy'],docs:['deskDocs'],
+  briefs:['radarBriefs'],capabilities:['radarBriefs'],
+  games:['games','meow','legacy'],radar:['games','meow','legacy'],
+  signals:['games','legacy'],platforms:['games','legacy'],
+  ideas:['gameIdeas','games'],learn:['learning'],
+  library:['gitLibrary','forgeLibrary','kit','learning','resource3d'],
+  assets:['resource3d'],sources:['games','learning','legacy'],tasks:['legacy'],
+  templates:[],plans:[],coverage:[],codex:[],notfound:[]};
+const pendingDataFor = (route) => (routeData[route] ?? []).filter(name => dataState[name] !== 'ready');
+const allDataReady = () => [...Object.keys(dataFiles),'legacy'].every(name => dataState[name] === 'ready');
+const loadAllData = () => Promise.all([...Object.keys(dataFiles),'legacy'].map(loadData))
+  .then(() => Promise.all([loadResearchFeed(),loadMonitorFeed()]));
+function ensureRouteData() {
+  const pending = pendingDataFor(active).filter(name => dataState[name] !== 'failed');
+  if (pending.length) {
+    const route = active;
+    void Promise.all(pending.map(loadData)).then(() => {
+      if (active === route && !detail.open && !search.open) render();
+    });
+  }
+  if (['overview','income','content','methods','radar','signals','sources'].includes(active)) loadResearchFeed();
+  if (['games','radar','signals','sources'].includes(active)) loadMonitorFeed();
+}
 const $ = (selector) => document.querySelector(selector);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const urls = (value) => {
@@ -94,18 +162,18 @@ const monitor = {entries:[],history:[],sources:[],checkedAt:null,mode:null};
 const monitorDetails = [];
 let feedState = 'loading';
 let monitorState = 'loading';
-const filters = {radar:'全部',signals:'全部',platforms:'全部',library:'全部',incomeMode:'全部',incomeMarket:'全部',methodSource:'全部',methodTier:'全部',methodRisk:'全部',methodArea:'全部',learn:learning.stages[0].id,assetProvider:'全部',assetKind:'全部',assetFormat:'全部'};
+const filters = {radar:'全部',signals:'全部',platforms:'全部',library:'全部',incomeMode:'全部',incomeMarket:'全部',methodSource:'全部',methodTier:'全部',methodRisk:'全部',methodArea:'全部',learn:'',assetProvider:'全部',assetKind:'全部',assetFormat:'全部'};
 let assetQuery = '',assetPage = 0,assetIndexState = 'idle';
 let methodSourceLimit = 80;
 let methodCardLimit = 60;
 const themeGroupLimits = {};
 const themeRelatedLimits = {};
-const assetCatalog = [...resource3d.resources];
+const assetCatalog = [];
 const assetPageSize = 24;
 const assetKinds = {collection:'完整资源库',asset:'资产条目',viewer:'浏览与预览',restricted_collection:'受限补充库'};
-const methodSourceGroups = [...['原始输入','作者追读','独立对照','实站拆解','技能做法','产品拆解','主动分析','平台与规则'].filter(group=>methodStudy.sources.some(item=>item.group===group)),...new Set(methodStudy.sources.map(item=>item.group).filter(group=>group&&!['原始输入','作者追读','独立对照','实站拆解','技能做法','产品拆解','主动分析','平台与规则'].includes(group)))];
-const methodSourceById = Object.fromEntries(methodStudy.sources.map(item=>[item.id,item]));
-const methodCaseById = Object.fromEntries(methodStudy.cases.map(item=>[item.id,item]));
+const methodSourceGroups = [];
+const methodSourceById = {};
+const methodCaseById = {};
 const methodSourceLinks = (ids) => ids.map(id=>methodSourceById[id]?ext(methodSourceById[id].url,methodSourceById[id].title):methodCaseById[id]?open('methodCase',id,methodCaseById[id].title):'').join('');
 const incomeModes = [
   ['数字产品与素材','模板、课程、电子书、设计素材、可下载资源','layers'],
@@ -129,24 +197,50 @@ const incomeTags = (item) => {
 };
 const mvp = gameIdeas;
 
-const historical = (legacy.gameSamples ?? []).filter(item=>item.id!=='apple-meowdoku-20261107').map((item)=>({
-  id:item.id,title:item.title,platform:item.source.startsWith('Apple')?'App Store':'TapTap',tag:'历史样本',status:'历史快照',
-  description:item.gameplay,descriptionDetail: item.attribution,takeaway:item.limitation,
-  snapshot:{date:item.observedAt,metric:'原站记录',value:item.signals},source:{url:item.url,label:item.source},chartUrl:item.chartUrl,
-  image:item.image,imageAlt:item.imageAlt,imageCredit:item.imageCredit,imageCreditUrl:item.imageCreditUrl,
-}));
-const meowCase = {...meow,id:'meowdoku',platform:'App Store',tag:'格子推理',status:'商店页与榜单',
-  snapshot:{date:meow.observedAt,metric:'美国区 iPhone 免费益智榜',value:'第 1 名'}};
-const examples = [meowCase,...games.examples,...historical];
+const historical = [];
+const meowCase = {id:'meowdoku',platform:'App Store',tag:'格子推理',status:'商店页与榜单',
+  snapshot:{date:undefined,metric:'美国区 iPhone 免费益智榜',value:'第 1 名'}};
+const examples = [];
+const taskItems = [];
 const resourceGroups = [
   {data:gitLibrary,mark:'layers',tone:'',label:'开源案例目录'},
   {data:forgeLibrary,mark:'spark',tone:'violet',label:'生成工具与工作流'},
 ];
-const resources = [...gitLibrary.items,...forgeLibrary.items,...kit.items,...learning.items,...resource3d.resources];
-const stageTitles = Object.fromEntries(learning.stages.map(stage=>[stage.id,stage.title]));
-const signals = [...games.signals,...(legacy.creatorRetrospectives ?? []).map(item=>({
-  id:item.id,title:item.title,platform:'itch.io',tag:'收益复盘',date:item.observedAt,status:'作者自述',description:item.reported,action:item.takeaway,limit:item.limitation,source:{label:item.source,url:item.url},
-}))];
+const resources = [];
+const stageTitles = {};
+const signals = [];
+function rebuildDerived() {
+  historical.splice(0,historical.length,...(legacy.gameSamples ?? [])
+    .filter(item=>item.id!=='apple-meowdoku-20261107').map((item)=>({
+      id:item.id,title:item.title,platform:item.source.startsWith('Apple')?'App Store':'TapTap',tag:'历史样本',status:'历史快照',
+      description:item.gameplay,descriptionDetail: item.attribution,takeaway:item.limitation,
+      snapshot:{date:item.observedAt,metric:'原站记录',value:item.signals},source:{url:item.url,label:item.source},chartUrl:item.chartUrl,
+      image:item.image,imageAlt:item.imageAlt,imageCredit:item.imageCredit,imageCreditUrl:item.imageCreditUrl,
+    })));
+  Object.assign(meowCase,{...meow,id:'meowdoku',platform:'App Store',tag:'格子推理',status:'商店页与榜单',
+    snapshot:{date:meow.observedAt,metric:'美国区 iPhone 免费益智榜',value:'第 1 名'}});
+  examples.splice(0,examples.length,meowCase,...games.examples,...historical);
+  taskItems.splice(0,taskItems.length,...(legacy.tasks ?? []));
+  resources.splice(0,resources.length,...gitLibrary.items,...forgeLibrary.items,
+    ...kit.items,...learning.items,...resource3d.resources);
+  for (const name of Object.keys(stageTitles)) delete stageTitles[name];
+  Object.assign(stageTitles,Object.fromEntries(learning.stages.map(stage=>[stage.id,stage.title])));
+  if (learning.stages.length && !learning.stages.some(stage=>stage.id===filters.learn))
+    filters.learn = learning.stages[0].id;
+  signals.splice(0,signals.length,...games.signals,...(legacy.creatorRetrospectives ?? []).map(item=>({
+    id:item.id,title:item.title,platform:'itch.io',tag:'收益复盘',date:item.observedAt,status:'作者自述',description:item.reported,action:item.takeaway,limit:item.limitation,source:{label:item.source,url:item.url},
+  })));
+  if (assetIndexState !== 'ready')
+    assetCatalog.splice(0,assetCatalog.length,...resource3d.resources);
+  const knownGroups = ['原始输入','作者追读','独立对照','实站拆解','技能做法','产品拆解','主动分析','平台与规则'];
+  methodSourceGroups.splice(0,methodSourceGroups.length,
+    ...knownGroups.filter(group=>methodStudy.sources.some(item=>item.group===group)),
+    ...new Set(methodStudy.sources.map(item=>item.group).filter(group=>group&&!knownGroups.includes(group))));
+  for (const name of Object.keys(methodSourceById)) delete methodSourceById[name];
+  Object.assign(methodSourceById,Object.fromEntries(methodStudy.sources.map(item=>[item.id,item])));
+  for (const name of Object.keys(methodCaseById)) delete methodCaseById[name];
+  Object.assign(methodCaseById,Object.fromEntries(methodStudy.cases.map(item=>[item.id,item])));
+}
 const gameCard = (item) => card({type:'game',id:item.id,title:item.title,desc:item.description,
   badge:item.platform,label:item.snapshot && item.status!=='历史快照'?`${item.snapshot.value} · ${item.snapshot.date}`:item.status,
   tags:[item.tag],image:imageUrl(item.image),alt:item.imageAlt??`${item.title} 的作品封面`,tone:item.platform==='Steam'?'blue':'',cta:'玩法拆解'});
@@ -383,14 +477,14 @@ const templates = () => {
     ['二、剧本模板','六段公式 45 秒：0–3 钩子冲突→3–8 痛点→8–25 演示（最多 3 卖点，留小缺点）→25–33 证据→33–40 价格机制→40–45 单一行动。八风格：数字人口播 20–45s、剧情带货 1–3min 前 5 秒冲突、产品演示 15–34s、试穿换装 5–10s、测评对比 30–60s、痛点场景剧 15–30s、UGC 15–30s。泰国式微反转：产品前 5 秒、30–60 秒、情绪峰值绑定购买动作。'],
     ['三、提示词模板','去假感：有参考图不重描五官，只写时间动作（不等间隔眨眼、呼吸带动肩膀、发丝慢半拍）与真实拍摄感（iPhone 前置、对焦拉风箱、可见毛孔）。结构：全局参数+核心内容（角色引用名、产品图为真值、动作时间轴）+约束（不换脸、产品不变形、无字幕后期叠）。口播约 110–130 字/30 秒。九宫格分镜定构图保一致性。'],
     ['四、起号模板','先定变现品类→购买人群→内容垂类→平台。星图指派 10 万粉、蒲公英 1000 粉、花火 1 万粉。内容留广告位：测评对比位、教程工具位、探店植入位。账号画像六维：定位、风格、受众、平台、红线、记忆。发布人工确认，小红书不站外导流。'],
-    ['五、获客模板','诚实版替代文章：Best [竞品] Alternatives，开头给结论，表格诚实对比，文末 3 步迁移+试用，做 5–15 篇精品。配套：截流竞品 error/pricing/coupon 词、工具页 FAQ、帮助文档一页一问、F12 查 search_model_queries、官网首句 50 字写清品类人群优势价格、GSC 排名 8–20 翻新、删废页 410、查 SSR 与 Bing。llms.txt 不做。'],
+    ['五、获客模板','诚实版替代文章：Best [竞品] Alternatives，开头给结论，表格诚实对比，文末 3 步迁移+试用，做 5–15 篇精品。配套：截流竞品 error/pricing/coupon 词、工具页 FAQ、帮助文档一页一问、F12 查 search_model_queries、官网首句 50 字写清品类人群优势价格、GSC 排名 8–20 翻新、删废页 410、查 SSR 与 Bing。机器可读入口做 llms.txt + ai-catalog.json（本站已上线），但只作 AI 学习入口、不保证收录排名（Google 官方口径：AI 搜索无额外特殊标记要求）。'],
     ['六、定价与收款','到手率速查 $100：Whop 97.0、Creem 95.7、Waffo 卡 95.6 微信支付宝 96.1、Gumroad 直销 86.3。¥100：爱发电 94.0、小报童 79.9、知识星球 79.4。mainland 个人直收 Creem、Waffo、Whop。技能资产卖访问权与调用量不卖文件。'],
     ['七、漏斗组合','四层漏斗：带货视频脉冲佣金→图文搜索决策→付费订阅关系沉淀→独立站拥有客户名单。顺序承接页先行、图文资产、视频放大、订阅收费。同一产品三形态：视频演示+图文测评+独立站详情。独立站开联盟 30–50% 角色反转。付费订阅年付优先，AI 短剧回本率约 1.3% 不做投流。'],
     ['八、战场选择','海外：供货+买达人流量>AI 素材服务>TikTok 美英开店>YouTube 长尾。亚洲友好序马来>菲律宾>韩国>泰国≈越南>日本>印尼>印度。国内洼地 B站种草、京东专业测评、多多真人实测、微信推客；红海淘宝达人直播、快手存量、AI 仿真人批量。'],
     ['九、合规清单','三件套：主动标识+肖像声音授权+商品信息真实。红区：无人纯 AI 直播、AI 托管批量运营、美妆健康功效演示。七平台均不禁 AI 带货短视频挂车。微短剧个人不得独立备案分账。'],
     ['十、内容生产','资源清单帖：目录+工具+人群。工具拼盘三查：技能、工程库、许可证。设计去 AI 味：规范文件化，禁紫蓝渐变玻璃拟态。选题看增量不看总量，爆款先看中位数和评论需求。一人公司工具组合：收集→知识→记忆→流程。'],
   ];
-  return heading('TEMPLATE LIBRARY','全库模板库','探索台 1305 个来源 / 230 张方法卡整理的十类可填空模板。证据等级：支付核验 > 创始人自述 > 第三方估算。')+
+  return heading('TEMPLATE LIBRARY','全库模板库','十类可填空模板，2026-12-15 基于当时 395 个来源 / 52 张方法卡整理（现库 1325 来源 / 235 卡，模板未按全库逐条重算）。证据等级：支付核验 > 创始人自述 > 第三方估算。')+
     banner('layers','<strong>填空即用</strong>　选品表、剧本公式、提示词结构、获客文章、到手率速查都在这一页。')+
     groupsData.map(([title,desc])=>section(title,'',rows([{title,desc,mark:'layers'}]))).join('')+
     section('回方法实验室','每条模板的出处卡与来源在方法实验室。',`<div class="dialog-links">${jump('methods','回方法实验室','button quiet')}</div>`);
@@ -421,8 +515,10 @@ const briefs = () => {
       banner('radar','<strong>未找到该期简报</strong>　安静日如实标注，不注水；不存在的日期也不拿最新一期冒充。')+
       `<div class="dialog-links">${radarBriefs.briefs.map(item=>jump(`briefs/${item.date}`,item.date,'button quiet')).join('')}</div>`;
   }
-  return heading('RADAR BRIEF','探索雷达每日简报',`探索汇 InsightFusion 每日打分简报上站，共 ${radarBriefs.briefs.length} 期。安静日如实标注，不注水。`)+
-    banner('radar',`<strong>${esc(brief.date)}</strong>　关键词排行、竞品动态与值得阅读。`)+
+  const latestBrief = radarBriefs.briefs[0]?.date ?? '';
+  const staleDays = latestBrief ? Math.max(0, Math.floor((Date.now() - Date.parse(latestBrief + 'T00:00:00+08:00')) / 86400000)) : 0;
+  return heading('RADAR BRIEF','探索雷达每日简报',`探索汇 InsightFusion 打分简报上站，共 ${radarBriefs.briefs.length} 期，最新一期 ${latestBrief}${staleDays > 1 ? `（距今 ${staleDays} 天，未更新期间不拿旧期冒充当日简报）` : ''}。安静日如实标注，不注水。`)+
+    banner('radar',`<strong>${esc(brief.date)}</strong>　关键词排行、竞品动态与值得阅读。${brief.date === latestBrief && staleDays > 1 ? `本期为最新一期，已 ${staleDays} 天未更新。` : ''}`)+
     `<div class="dialog-links">${radarBriefs.briefs.map(item=>jump(`briefs/${item.date}`,item.date,item.date===brief.date?'button lime':'button quiet')).join('')}</div>`+
     brief.sections.map(sec=>section(esc(sec.title),'',
       rows(sec.items.map(item=>({title:item.title,desc:item.score?`综合分 ${item.score} · ${item.source}`:item.source,mark:'radar',badge:item.score||undefined,action:item.url?ext(item.url,'打开原文'):''}))))).join('');
@@ -436,13 +532,13 @@ const capabilities = () => {
     ['证据分级拆解','读帖先读链接引用评论，收入分支付核验/创始人自述/第三方估算，仓库查许可证与真实形态。给一条帖子即可出拆解卡。','methods','进方法实验室'],
     ['账号画像运营','六维画像、五层流水线、人工确认发布、7 天数据复盘。给一个定位即可出第一周内容包。','docs/account-workflow','看运营工作流'],
     ['模板库','十类可填空模板：选品表、剧本公式、提示词结构、获客文章、到手率速查。','templates','打开模板库'],
-    ['每日简报','探索雷达打分简报：关键词排行、竞品动态、值得阅读，安静日如实标注。','briefs','看每日简报'],
+    ['每日简报',`探索雷达打分简报：关键词排行、竞品动态、值得阅读，安静日如实标注。最新一期 ${radarBriefs.briefs[0]?.date ?? ''}。`,'briefs','看每日简报'],
     ['文档库','13 份研究与运营文档全文：带货手册、战场地图、到手率测算、内容包、12 帖拆解、免费算力清单。','docs','打开文档库'],
     ['技能安装审查','整帖自装先过六查：许可证、二进制、Cookie、隐藏付费、非官方接口、自推广。给一条清单帖即可出风险分级与挑哪 2–3 个。','docs/x-batch-20261216','看 12 帖拆解'],
     ['爆款复刻流水线','灵感库→抽帧拆钩子→改写→可编辑画布→质检→人工发布，版权与平台风险门在前面。给一条爆款链接即可出拆解与草稿计划。','theme/video-topic-theme','进视频专题'],
     ['免费额度雷达','源分级、过期剔除、返利标注、账号安全，日报一页三段。给一个方向即可出免费额度核查表。','theme/radar-theme','进探索雷达'],
   ];
-  return heading('CAPABILITIES','能力中心','探索台 1305 个来源 / 230 张方法卡已化作可调用能力：Muse 本身六项技能，网站输出模板、简报与文档。')+
+  return heading('CAPABILITIES','能力中心',`探索台 1325 个来源 / 238 张方法卡已化作下方 ${caps.length} 项可调用能力（其中六项已化作 Muse 技能），网站输出模板、简报与文档。`)+
     banner('spark','<strong>怎么用</strong>　直接对 Muse 说需求，例如「用带货运营帮我筛这个品」「拆这条帖子并分级证据」「给我的产品写替代文章」。')+
     section('能力清单','每项能力挂回专题与文档，证据分级与边界在来源详情里。',
       cards(caps.map(([title,desc,href,cta])=>card({title,desc,badge:'能力',label:'可调用',mark:'spark',tone:'violet',cta,href}))));
@@ -455,10 +551,10 @@ const income = () => {
     return (filters.incomeMarket==='全部'||filters.incomeMarket===market)&&(filters.incomeMode==='全部'||filters.incomeMode===mode);
   });
   return heading('GLOBAL INCOME RESEARCH','网络收入机会库','研究不同市场的真实收入结构。对照客户、渠道、收费、成本和准入，给每个值得学的案例留一个可验证的问题。')+
-  section('收入案例','地区按案例面向的市场或平台归类。此处显示最近 50 条收入研究，包含海外、国内和跨境样本。',`
+  section('收入案例',`地区按案例面向的市场或平台归类。此处显示筛选后前 ${Math.min(50,selected.length)} 条收入研究（筛选后共 ${selected.length} 条），包含海外、国内和跨境样本。`, `
     <div class="opportunity-filter"><span>地区</span>${filterButtons('incomeMarket',incomeMarkets,'按地区筛选')}</div>
     <div class="opportunity-filter"><span>模式</span>${filterButtons('incomeMode',incomeModes.map(([name])=>name),'按收入模式筛选')}</div>`+
-    (selected.length?feedRows(selected,'incomeRecord'):fresh.incomeEntries.length?empty('这个筛选下暂无案例，可切换地区或模式。'):incomeEmpty()),
+    (selected.length?feedRows(selected.slice(0,50),'incomeRecord'):fresh.incomeEntries.length?empty('这个筛选下暂无案例，可切换地区或模式。'):incomeEmpty()),
     jump('sources','最近研究状态'))+
   section('AI 服务验证','用一个可交付的小样例测试付费意愿，记录实际工时和工具成本。',cards(creator.experiments.map(incomeCard)))+
   section('如何记账','一条记录对应一次沟通或交付。',rows([
@@ -776,6 +872,15 @@ const notfound = () => heading('NOT FOUND','未找到该页面',`链接「${esc(
 const views = {overview,plans,games:gameHub,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,theme,templates,docs,briefs,capabilities,income,coverage,sources,tasks,notfound};
 let active = 'overview';
 function renderView() {
+  const pending = pendingDataFor(active);
+  if (pending.length) {
+    const failed = pending.some(name=>dataState[name]==='failed');
+    $('#desk-view').innerHTML = heading('LOADING','正在载入数据',
+      failed?'数据载入失败，可能是网络问题。重试或先看其他专题。':'本页数据按需下载中，稍等片刻。')+
+      (failed?'<div class="dialog-links"><button type="button" class="button quiet" data-action="retry-data">重试载入</button></div>'
+             :'<p class="asset-result-count" role="status">载入中…</p>');
+    return;
+  }
   const gameNav = gameSections.includes(active) ? `<nav class="game-nav" aria-label="游戏专题">
     ${gameSections.map(name=>`<a href="#${name}" ${name===active?'aria-current="page"':''}>${name==='games'?'专题概览':links[name][0]}</a>`).join('')}
   </nav>` : '';
@@ -819,6 +924,7 @@ function render(reset=false) {
   $('#start-here').hidden = active!=='overview';
   $('#ai-start').hidden = active!=='overview';
   renderView();
+  ensureRouteData();
   if(active==='plans')void loadPlans(mode);
   if(active==='assets')void loadAssetIndex();
   if(active==='coverage'&&!coverageRequested)void loadCoverage();
@@ -905,7 +1011,7 @@ const detailViews = {
       panel(game?'玩法分析 · 待试玩验证':'可借鉴点 · 待核对',paragraph(item.analysis??'现有资料不足以判断，先读原文。'))+
       panel('开发建议',paragraph(item.advice??'先用小范围试玩核对是否适用于自己的项目。'));
   }],
-  task:[legacy.tasks??[],'工作任务',item=>
+  task:[taskItems,'工作任务',item=>
     panel('下一步',paragraph(item.next))+panel('所需信息',paragraph(item.needs))+panel('完成时交付',paragraph(item.output))+
     panel('执行条件',paragraph(item.gate))+(item.locked?'':`<label for="task-state">本地进度<select id="task-state" data-task="${esc(item.id)}">${Object.entries({todo:'待开始',inprogress:'研究中',waiting:'待确认',paused:'已暂停',done:'本地完成'}).map(([id,label])=>`<option value="${id}" ${id===(local.states?.[item.id]??item.status)?'selected':''}>${label}</option>`).join('')}</select></label>`)],
 };
@@ -960,7 +1066,8 @@ async function copyText(text) {
     area.select();
   }
 }
-function exportResearch() {
+async function exportResearch() {
+  await loadAllData();
   const blob = new Blob([JSON.stringify({legacy,games,creator,mvp,meow,resources,learningStages:learning.stages,methods:methodStudy,research:fresh,monitor,local},null,2)],{type:'application/json'});
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
@@ -980,10 +1087,11 @@ const actions = {
   'more-theme-related':id=>{themeRelatedLimits[id]=(themeRelatedLimits[id]??60)+60;renderView();},
   'more-theme-sources':group=>{themeGroupLimits[group]=(themeGroupLimits[group]??60)+120;renderView();},
   'retry-coverage':()=>{void loadCoverage();},
+  'retry-data':()=>{pendingDataFor(active).forEach(name=>{if(dataState[name]==='failed')delete dataState[name];});render();},
   'copy-codex':()=>copyText(codexPrompt),
   'copy-asset':id=>{const item=assetCatalog.find(x=>x.id===id);if(item)copyText(JSON.stringify(item,null,2));},
   'save-note':() => { local.notes = $('#notes').value; if(persist())notify('笔记已保存到此浏览器'); },
-  'export':exportResearch,
+  'export':()=>{void exportResearch();},
   'shortlist':id => {
     local.shortlist[id] = !local.shortlist[id];
     const saved = persist();
@@ -1019,6 +1127,10 @@ const actions = {
 };
 function showSearchResults() {
   const terms = searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (terms.length && !allDataReady()) {
+    $('#search-results').innerHTML = empty('正在载入全库数据，载入后自动显示结果…');
+    return;
+  }
   const hits = Object.entries(detailViews).flatMap(([type,[items,label]])=>items.filter(item=>{
     if (type==='feed'&&item.category==='income') return false;
     const text = (JSON.stringify(item)+' '+(stageTitles[item.stage]??'')).toLowerCase();
@@ -1033,7 +1145,8 @@ function showSearchResults() {
   document.querySelectorAll('.search-hit').forEach(el=>el.addEventListener('click',()=>search.close()));
 }
 $('#search-open').innerHTML = icon('search');
-$('#search-open').addEventListener('click',()=>{showSearchResults();search.showModal();searchInput.focus();});
+$('#search-open').addEventListener('click',()=>{showSearchResults();search.showModal();searchInput.focus();
+  void loadAllData().then(()=>{if(search.open)showSearchResults();});});
 searchInput.addEventListener('input',showSearchResults);
 document.addEventListener('error',event=>{
   if (!(event.target instanceof HTMLImageElement)) return;
@@ -1087,6 +1200,14 @@ document.addEventListener('change',event=>{
   if(select){local.states ??= {};local.states[select.dataset.task]=select.value;if(persist())notify('任务进度已保存');}
 });
 detail.addEventListener('close',()=>{if(active==='tasks')$('#desk-view').innerHTML=tasks();});
+const intentPrefetch = (event) => {
+  const link = event.target.closest?.('a[href^="#"]');
+  if (!link) return;
+  const route = aliases[link.getAttribute('href').slice(1).split('/')[0]] ?? link.getAttribute('href').slice(1).split('/')[0];
+  (routeData[route] ?? []).forEach(name=>{void loadData(name);});
+};
+document.addEventListener('pointerover',intentPrefetch);
+document.addEventListener('focusin',intentPrefetch);
 window.addEventListener('hashchange',()=>render(true));
 render();
 
@@ -1106,14 +1227,22 @@ const refreshFeedView = () => {
   render();
   if (filter) main.querySelector('[data-filter="'+CSS.escape(filter)+'"][aria-pressed="true"]')?.focus({preventScroll:true});
 };
-void loadFeed('/api/research?include=income').then(data=>{
+function loadResearchFeed() {
+  if (researchRequested) return researchPromise;
+  researchRequested = true;
+  researchPromise = loadFeed('/api/research?include=income').then(data=>{
   fresh.entries.push(...data.entries);
   fresh.incomeEntries.push(...(Array.isArray(data.incomeEntries)?data.incomeEntries:data.entries.filter(item=>item.category==='income')));
   fresh.lastRun = data.lastRun;
   fresh.mode = data.mode;
   feedState = 'ready';
-}).catch(()=>{feedState='unavailable';}).finally(refreshFeedView);
-void loadFeed('/api/monitor').then(data=>{
+}).catch(()=>{feedState='unavailable';}).finally(()=>refreshFeedView());
+  return researchPromise;
+}
+function loadMonitorFeed() {
+  if (monitorRequested) return monitorPromise;
+  monitorRequested = true;
+  monitorPromise = loadFeed('/api/monitor').then(data=>{
   if(!Array.isArray(data.sources)) throw new Error('Invalid monitor sources');
   monitor.entries.push(...data.entries);
   if(Array.isArray(data.history)) monitor.history.push(...data.history.map(item=>({...item,archived:true})));
@@ -1122,4 +1251,6 @@ void loadFeed('/api/monitor').then(data=>{
   monitor.checkedAt = data.checkedAt;
   monitor.mode = ['release-snapshot','synced'].includes(data.mode)?data.mode:null;
   monitorState = 'ready';
-}).catch(()=>{monitorState='unavailable';}).finally(refreshFeedView);
+}).catch(()=>{monitorState='unavailable';}).finally(()=>refreshFeedView());
+  return monitorPromise;
+}
