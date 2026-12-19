@@ -71,13 +71,14 @@
  ],
  "scope": "条目提供研究与使用参考。Skill 只有在当前环境已安装并获授权时才可直接调用；来源中的命令或提示词应先检查。",
  "snapshot": {
-  "observedOn": "2026-12-16",
-  "sources": 894,
-  "methodCards": 101,
-  "docs": 12,
+  "observedOn": "2026-12-19",
+  "sources": 1305,
+  "methodCards": 230,
+  "docs": 13,
   "briefs": 13,
   "themes": 8,
-  "note": "计数为 2026-12-16 快照，以 transfer-methods.json 实际条数为准。"
+  "note": "计数为 2026-12-19 快照，以 transfer-methods.json 实际条数为准。",
+  "mountedSourcesRule": "themes[].mountedSources = 该专题卡 evidence.refs 中唯一来源 id 数（2026-12-19 同步；专题卡是目录挂载不是证据强度，indie-monetization-theme 一卡挂 741 条）"
  },
  "learningPath": [
   "先读 /llms.txt 确认计数、专题与证据口径。",
@@ -97,11 +98,11 @@
   },
   {
    "path": "/transfer-methods.json",
-   "what": "894 来源 + 151 方法卡全文（tier/limit/next/riskTags，卡含 evidence/test/boundary）"
+   "what": "1305 来源 + 230 方法卡全文（tier/limit/next 全量，riskTags 仅 59 条命中标记、无标记不等于无风险，卡含 evidence/test/boundary）"
   },
   {
    "path": "/desk-docs.json",
-   "what": "12 份文档全文"
+   "what": "13 份文档全文"
   },
   {
    "path": "/radar-briefs.json",
@@ -117,7 +118,7 @@
    "id": "video-topic-theme",
    "title": "视频选题与热门视频追踪",
    "human": "/#theme/video-topic-theme",
-   "mountedSources": 23
+   "mountedSources": 27
   },
   {
    "id": "radar-theme",
@@ -129,7 +130,7 @@
    "id": "indie-monetization-theme",
    "title": "独立站与产品变现",
    "human": "/#theme/indie-monetization-theme",
-   "mountedSources": 119
+   "mountedSources": 741
   },
   {
    "id": "overseas-sales-theme",
@@ -147,19 +148,19 @@
    "id": "commerce-video-theme",
    "title": "带货视频",
    "human": "/#theme/commerce-video-theme",
-   "mountedSources": 26
+   "mountedSources": 55
   },
   {
    "id": "agent-skill-theme",
    "title": "Agent 技能与工具变现",
    "human": "/#theme/agent-skill-theme",
-   "mountedSources": 7
+   "mountedSources": 24
   },
   {
    "id": "muse-theme",
    "title": "Muse 专题",
    "human": "/#theme/muse-theme",
-   "mountedSources": 38
+   "mountedSources": 49
   }
  ],
  "evidenceRule": "支付核验 > 创始人自述 > 第三方估算 > 作者自述；收入截图默认自述；查不到挂账不用网传数字。"
