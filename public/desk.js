@@ -42,7 +42,7 @@ const links = {
   plans:['方案手册','book'], games:['游戏专题','game'], radar:['游戏雷达','radar'], signals:['开发者灵感','bulb'],
   platforms:['游戏发行','flag'], ideas:['方向与 MVP','layers'], library:['游戏开发资料库','book'],
   learn:['新手做游戏','book'], assets:['3D 资源库','layers'], codex:['AI 调用','spark'],
-  content:['内容与带货','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'], theme:['专题聚合','layers'], templates:['模板库','layers'], docs:['文档库','book'], briefs:['每日简报','radar'], capabilities:['能力中心','spark'],
+  content:['内容与带货','film'], methods:['方法实验室','bulb'], tasks:['工作笔记','book'], theme:['专题聚合','layers'], templates:['模板库','layers'], docs:['文档库','book'], briefs:['每日简报','radar'], capabilities:['能力中心','spark'], notfound:['未找到页面','search'],
 };
 const groups = [
   ['雷达台',['overview','briefs','income','coverage','sources']],
@@ -94,14 +94,19 @@ const monitor = {entries:[],history:[],sources:[],checkedAt:null,mode:null};
 const monitorDetails = [];
 let feedState = 'loading';
 let monitorState = 'loading';
-const filters = {radar:'全部',signals:'全部',platforms:'全部',library:'全部',incomeMode:'全部',incomeMarket:'全部',methodSource:'全部',methodTier:'全部',methodRisk:'全部',learn:learning.stages[0].id,assetProvider:'全部',assetKind:'全部',assetFormat:'全部'};
+const filters = {radar:'全部',signals:'全部',platforms:'全部',library:'全部',incomeMode:'全部',incomeMarket:'全部',methodSource:'全部',methodTier:'全部',methodRisk:'全部',methodArea:'全部',learn:learning.stages[0].id,assetProvider:'全部',assetKind:'全部',assetFormat:'全部'};
 let assetQuery = '',assetPage = 0,assetIndexState = 'idle';
+let methodSourceLimit = 80;
+let methodCardLimit = 60;
+const themeGroupLimits = {};
+const themeRelatedLimits = {};
 const assetCatalog = [...resource3d.resources];
 const assetPageSize = 24;
 const assetKinds = {collection:'完整资源库',asset:'资产条目',viewer:'浏览与预览',restricted_collection:'受限补充库'};
-const methodSourceGroups = ['原始输入','作者追读','独立对照','实站拆解','技能做法','产品拆解','主动分析'];
+const methodSourceGroups = [...['原始输入','作者追读','独立对照','实站拆解','技能做法','产品拆解','主动分析','平台与规则'].filter(group=>methodStudy.sources.some(item=>item.group===group)),...new Set(methodStudy.sources.map(item=>item.group).filter(group=>group&&!['原始输入','作者追读','独立对照','实站拆解','技能做法','产品拆解','主动分析','平台与规则'].includes(group)))];
 const methodSourceById = Object.fromEntries(methodStudy.sources.map(item=>[item.id,item]));
-const methodSourceLinks = (ids) => ids.map(id=>methodSourceById[id]).map(item=>ext(item.url,item.title)).join('');
+const methodCaseById = Object.fromEntries(methodStudy.cases.map(item=>[item.id,item]));
+const methodSourceLinks = (ids) => ids.map(id=>methodSourceById[id]?ext(methodSourceById[id].url,methodSourceById[id].title):methodCaseById[id]?open('methodCase',id,methodCaseById[id].title):'').join('');
 const incomeModes = [
   ['数字产品与素材','模板、课程、电子书、设计素材、可下载资源','layers'],
   ['软件与 API','小型 SaaS、垂直网站、插件、自动化与数据服务','bulb'],
@@ -308,32 +313,45 @@ const methods = () => {
   const inputCount = methodStudy.sources.filter(item=>item.group==='原始输入').length;
   const selected = methodStudy.sources.filter(item=>(filters.methodSource==='全部'||item.group===filters.methodSource)&&(filters.methodTier==='全部'||item.tier===filters.methodTier)&&(filters.methodRisk==='全部'||(item.riskTags??[]).includes(filters.methodRisk)));
   const riskTags = [...new Set(methodStudy.sources.flatMap(item=>item.riskTags??[]))];
-  const tierOrder = ['支付核验','创始人自述','作者自述','官方定价','官方仓库','第三方估算','自建资产'];
-  const tiers = tierOrder.filter(tier=>methodStudy.sources.some(item=>item.tier===tier));
+  const tierOrder = ['支付核验','官方口径','官方定价','官方规范','公开财报','官方仓库','第三方转引官方','转引官方','公开数据','第三方实测','学术实测','第三方调查','第三方报道','创始人自述','第三方估算','作者自述','站点可达','自建资产'];
+  const tiers = [...tierOrder.filter(tier=>methodStudy.sources.some(item=>item.tier===tier)),...new Set(methodStudy.sources.map(item=>item.tier).filter(tier=>tier&&!tierOrder.includes(tier)))];
   const latest = fresh.entries.filter(item=>item.category==='creator');
   const themeCases = methodStudy.cases.filter(item=>item.title.startsWith('专题：')||item.id==='one-person-ai-stack');
+  const plainCases = methodStudy.cases.filter(item=>!themeCases.includes(item));
+  const cardAreas = [...new Set(plainCases.map(item=>item.area).filter(Boolean))].sort((a,b)=>plainCases.filter(item=>item.area===b).length-plainCases.filter(item=>item.area===a).length);
+  const selectedCards = plainCases.filter(item=>filters.methodArea==='全部'||item.area===filters.methodArea);
   return heading('METHODS LAB','方法实验室','八大内容专题领衔：视频选题、探索雷达、独立站变现、海外获客、AI 影像、带货视频、Agent 技能变现、Muse 专题。雷达发现信号，台面深拆核验，小试验证，复盘校准。')+
-    banner('book',`<strong>${esc(methodStudy.observedOn)} 更新</strong>　${methodStudy.sources.length} 个来源 · ${methodStudy.cases.length} 张方法卡 · ${themeCases.length} 个专题`)+
+    banner('book',`<strong>${esc(methodStudy.observedOn)} 更新</strong>　${methodStudy.sources.length} 个来源 · ${methodStudy.cases.length} 张方法卡 · ${themeCases.filter(item=>item.title.startsWith('专题：')).length} 个专题 · ${themeCases.length-themeCases.filter(item=>item.title.startsWith('专题：')).length} 个工具组合`)+
     section('八大专题与工具组合','按内容主题进入：每个专题一张领衔卡，下挂来源与方法卡；证据分级、许可证先行、目录与工具分开。',
       cards(themeCases.map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,
-        label:'专题',mark:item.mark,tone:'violet',cta:'进入专题聚合',href:`theme/${item.id}`}))))+
-    section('把方法用到别处','打开每个做法，可对照出处、国内外载体、验收指标和适用条件。',
-      cards(methodStudy.cases.map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,
-        label:'可测试方案',mark:item.mark,tone:'violet',cta:'看做法与实验'}))))+
+        label:item.title.startsWith('专题：')?'专题':'工具组合',mark:item.mark,tone:'violet',cta:'进入专题聚合',href:`theme/${item.id}`}))))+
+    section('把方法用到别处',`共 ${plainCases.length} 张普通方法卡（八大专题与工具组合已在上方单列，不再重复）。打开每个做法，可对照出处、国内外载体、验收指标和适用条件。`,
+      filterButtons('methodArea',cardAreas,'方法领域')+
+      `<p class="asset-result-count">当前筛选 ${selectedCards.length} 张方法卡，显示前 ${Math.min(methodCardLimit,selectedCards.length)} 张（筛选与搜索覆盖全部 ${selectedCards.length} 张）</p>`+
+      cards(selectedCards.slice(0,methodCardLimit).map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,
+        label:'可测试方案',mark:item.mark,tone:'violet',cta:'看做法与实验'})))+
+      (selectedCards.length>methodCardLimit?`<div class="dialog-links"><button type="button" class="button quiet" data-action="more-method-cards">再显示 ${Math.min(60,selectedCards.length-methodCardLimit)} 张方法卡（还剩 ${selectedCards.length-methodCardLimit} 张）</button></div>`:''))+
     section('来源、追读与对照',esc(methodStudy.coverage),
       filterButtons('methodSource',methodSourceGroups,'来源类型')+
       filterButtons('methodTier',tiers,'证据等级')+
       filterButtons('methodRisk',riskTags,'安装风险')+
-      `<p class="asset-result-count">当前筛选 ${selected.length} 个来源</p>`+
-      rows(selected.map(item=>({title:item.title,desc:`${item.by} · ${item.note}${item.riskTags?.length?' 【安装风险：'+item.riskTags.join('、')+'】':''}`,mark:item.group==='原始输入'?'link':'book',
-        badge:item.tier||item.access,action:open('methodSource',item.id,'出处与启发')}))))+
+      `<p class="asset-result-count">当前筛选 ${selected.length} 个来源，显示前 ${Math.min(methodSourceLimit,selected.length)} 个（筛选与搜索覆盖全部 ${selected.length} 个）</p>`+
+      rows(selected.slice(0,methodSourceLimit).map(item=>({title:item.title,desc:`${item.by} · ${item.note}${item.riskTags?.length?' 【安装风险：'+item.riskTags.join('、')+'】':''}`,mark:item.group==='原始输入'?'link':'book',
+        badge:item.tier||item.access,action:open('methodSource',item.id,'出处与启发')})))+
+      (selected.length>methodSourceLimit?`<div class="dialog-links"><button type="button" class="button quiet" data-action="more-method-sources">再显示 ${Math.min(160,selected.length-methodSourceLimit)} 个来源（还剩 ${selected.length-methodSourceLimit} 个）</button></div>`:'') )+
     (latest.length?section('持续方法记录','后续研究中有出处的方法与验证线索。',feedRows(latest)):'');
 };
 
 const theme = () => {
   const id = location.hash.slice(1).split('/')[1] ?? '';
-  const item = methodStudy.cases.find(entry=>entry.id===id) ?? methodStudy.cases.find(entry=>entry.title.startsWith('专题：'));
   const themeCases = methodStudy.cases.filter(entry=>entry.title.startsWith('专题：')||entry.id==='one-person-ai-stack');
+  const item = themeCases.find(entry=>entry.id===id);
+  if (!item) {
+    return heading('THEME AGGREGATION','未找到该专题',`链接中的专题 id「${esc(id||'（空）')}」不存在，或它是一张普通方法卡而非专题聚合页。下面是全部有效入口。`)+
+      banner('layers','<strong>未找到该专题</strong>　此前错 id 会静默打开第一个专题，看起来像深链生效其实内容不对；现明确提示。')+
+      section('全部专题与工具组合','横向切换专题聚合页。',
+        `<div class="dialog-links">${themeCases.map(entry=>jump(`theme/${entry.id}`,entry.title.replace(/^专题：/,''),'button quiet')).join('')}${jump('methods','回方法实验室','button quiet')}</div>`);
+  }
   const refIds = [...new Set(item.evidence.flatMap(proof=>proof.refs))];
   const refSet = new Set(refIds);
   const sources = refIds.map(ref=>methodSourceById[ref]).filter(Boolean);
@@ -347,12 +365,14 @@ const theme = () => {
       rows(item.applications.map(x=>({title:x.title,desc:x.detail,mark:'spark'}))))+
     section('最小验证与适用条件','先小试，再放大；边界写在前面。',
       rows([{title:'最小验证',desc:item.test,mark:'search'},{title:'适用条件',desc:item.boundary,mark:'book'}]))+
-    byGroup.map(([group,list])=>section(`挂载来源 · ${group}`,`${list.length} 个来源，点击看出处、限制与下一步。`,
-      rows(list.map(source=>({title:source.title,desc:`${source.by} · ${source.note}`,mark:'book',
-        badge:source.tier||source.access,action:open('methodSource',source.id,'出处与启发')}))))).join('')+
-    (related.length?section('相关方法卡','与本专题共享证据来源的方法卡。',
-      cards(related.map(entry=>card({type:'methodCase',id:entry.id,title:entry.title,desc:entry.summary,badge:entry.area,
-        label:'可测试方案',mark:entry.mark,tone:'violet',cta:'看做法与实验'})))):'')+
+    byGroup.map(([group,list])=>{const limit=themeGroupLimits[group]??60;return section(`挂载来源 · ${group}`,`${list.length} 个来源，显示前 ${Math.min(limit,list.length)} 个，点击看出处、限制与下一步。`,
+      rows(list.slice(0,limit).map(source=>({title:source.title,desc:`${source.by} · ${source.note}`,mark:'book',
+        badge:source.tier||source.access,action:open('methodSource',source.id,'出处与启发')})))+
+      (list.length>limit?`<div class="dialog-links"><button type="button" class="button quiet" data-action="more-theme-sources" data-id="${esc(group)}">再显示 ${Math.min(120,list.length-limit)} 个来源（还剩 ${list.length-limit} 个）</button></div>`:''));}).join('')+
+    (related.length?section('相关方法卡',`与本专题共享证据来源的方法卡，共 ${related.length} 张，显示前 ${Math.min(themeRelatedLimits[item.id]??60,related.length)} 张。`,
+      cards(related.slice(0,themeRelatedLimits[item.id]??60).map(entry=>card({type:'methodCase',id:entry.id,title:entry.title,desc:entry.summary,badge:entry.area,
+        label:'可测试方案',mark:entry.mark,tone:'violet',cta:'看做法与实验'})))+
+      (related.length>(themeRelatedLimits[item.id]??60)?`<div class="dialog-links"><button type="button" class="button quiet" data-action="more-theme-related" data-id="${esc(item.id)}">再显示 ${Math.min(60,related.length-(themeRelatedLimits[item.id]??60))} 张相关方法卡（还剩 ${related.length-(themeRelatedLimits[item.id]??60)} 张）</button></div>`:'')):'')+
     section('其他专题','横向切换专题聚合页。',
       `<div class="dialog-links">${themeCases.filter(entry=>entry.id!==item.id).map(entry=>jump(`theme/${entry.id}`,entry.title.replace(/^专题：/,''),'button quiet')).join('')}${jump('methods','回方法实验室','button quiet')}</div>`);
 };
@@ -370,7 +390,7 @@ const templates = () => {
     ['九、合规清单','三件套：主动标识+肖像声音授权+商品信息真实。红区：无人纯 AI 直播、AI 托管批量运营、美妆健康功效演示。七平台均不禁 AI 带货短视频挂车。微短剧个人不得独立备案分账。'],
     ['十、内容生产','资源清单帖：目录+工具+人群。工具拼盘三查：技能、工程库、许可证。设计去 AI 味：规范文件化，禁紫蓝渐变玻璃拟态。选题看增量不看总量，爆款先看中位数和评论需求。一人公司工具组合：收集→知识→记忆→流程。'],
   ];
-  return heading('TEMPLATE LIBRARY','全库模板库','探索台 894 个来源 / 151 张方法卡整理的十类可填空模板。证据等级：支付核验 > 创始人自述 > 第三方估算。')+
+  return heading('TEMPLATE LIBRARY','全库模板库','探索台 1305 个来源 / 230 张方法卡整理的十类可填空模板。证据等级：支付核验 > 创始人自述 > 第三方估算。')+
     banner('layers','<strong>填空即用</strong>　选品表、剧本公式、提示词结构、获客文章、到手率速查都在这一页。')+
     groupsData.map(([title,desc])=>section(title,'',rows([{title,desc,mark:'layers'}]))).join('')+
     section('回方法实验室','每条模板的出处卡与来源在方法实验室。',`<div class="dialog-links">${jump('methods','回方法实验室','button quiet')}</div>`);
@@ -382,7 +402,7 @@ const docs = () => {
   const doc = deskDocs.docs.find(item=>item.id===id);
   if (!doc) {
     return heading('DOCUMENTS','文档库','研究文档与运营文档全文上站，与方法卡互为索引。')+
-      banner('book',`<strong>${deskDocs.docs.length} 份文档</strong>　研究文档与运营文档全部收录。`)+
+      (id?banner('book',`<strong>未找到该文档</strong>　链接中的文档 id「${esc(id)}」不存在，下面是全部 ${deskDocs.docs.length} 份文档。`):banner('book',`<strong>${deskDocs.docs.length} 份文档</strong>　研究文档与运营文档全部收录。`))+
       section('全部文档','点击进入全文。',
         cards(deskDocs.docs.map(item=>card({title:item.title,desc:`${item.category} · ${item.sections.length} 节`,badge:item.category,label:'文档',mark:'book',tone:'violet',cta:'读全文',href:`docs/${item.id}`}))));
   }
@@ -395,7 +415,12 @@ const docs = () => {
 
 const briefs = () => {
   const date = location.hash.slice(1).split('/')[1] ?? '';
-  const brief = radarBriefs.briefs.find(item=>item.date===date) ?? radarBriefs.briefs[0];
+  const brief = date ? radarBriefs.briefs.find(item=>item.date===date) : radarBriefs.briefs[0];
+  if (!brief) {
+    return heading('RADAR BRIEF','未找到该期简报',`链接中的日期「${esc(date)}」没有对应简报，共 ${radarBriefs.briefs.length} 期可选。此前错日期会静默打开最新一期，现明确提示。`)+
+      banner('radar','<strong>未找到该期简报</strong>　安静日如实标注，不注水；不存在的日期也不拿最新一期冒充。')+
+      `<div class="dialog-links">${radarBriefs.briefs.map(item=>jump(`briefs/${item.date}`,item.date,'button quiet')).join('')}</div>`;
+  }
   return heading('RADAR BRIEF','探索雷达每日简报',`探索汇 InsightFusion 每日打分简报上站，共 ${radarBriefs.briefs.length} 期。安静日如实标注，不注水。`)+
     banner('radar',`<strong>${esc(brief.date)}</strong>　关键词排行、竞品动态与值得阅读。`)+
     `<div class="dialog-links">${radarBriefs.briefs.map(item=>jump(`briefs/${item.date}`,item.date,item.date===brief.date?'button lime':'button quiet')).join('')}</div>`+
@@ -412,12 +437,12 @@ const capabilities = () => {
     ['账号画像运营','六维画像、五层流水线、人工确认发布、7 天数据复盘。给一个定位即可出第一周内容包。','docs/account-workflow','看运营工作流'],
     ['模板库','十类可填空模板：选品表、剧本公式、提示词结构、获客文章、到手率速查。','templates','打开模板库'],
     ['每日简报','探索雷达打分简报：关键词排行、竞品动态、值得阅读，安静日如实标注。','briefs','看每日简报'],
-    ['文档库','12 份研究与运营文档全文：带货手册、战场地图、到手率测算、内容包、12 帖拆解。','docs','打开文档库'],
+    ['文档库','13 份研究与运营文档全文：带货手册、战场地图、到手率测算、内容包、12 帖拆解、免费算力清单。','docs','打开文档库'],
     ['技能安装审查','整帖自装先过六查：许可证、二进制、Cookie、隐藏付费、非官方接口、自推广。给一条清单帖即可出风险分级与挑哪 2–3 个。','docs/x-batch-20261216','看 12 帖拆解'],
     ['爆款复刻流水线','灵感库→抽帧拆钩子→改写→可编辑画布→质检→人工发布，版权与平台风险门在前面。给一条爆款链接即可出拆解与草稿计划。','theme/video-topic-theme','进视频专题'],
     ['免费额度雷达','源分级、过期剔除、返利标注、账号安全，日报一页三段。给一个方向即可出免费额度核查表。','theme/radar-theme','进探索雷达'],
   ];
-  return heading('CAPABILITIES','能力中心','探索台 894 个来源 / 151 张方法卡已化作可调用能力：Muse 本身六项技能，网站输出模板、简报与文档。')+
+  return heading('CAPABILITIES','能力中心','探索台 1305 个来源 / 230 张方法卡已化作可调用能力：Muse 本身六项技能，网站输出模板、简报与文档。')+
     banner('spark','<strong>怎么用</strong>　直接对 Muse 说需求，例如「用带货运营帮我筛这个品」「拆这条帖子并分级证据」「给我的产品写替代文章」。')+
     section('能力清单','每项能力挂回专题与文档，证据分级与边界在来源详情里。',
       cards(caps.map(([title,desc,href,cta])=>card({title,desc,badge:'能力',label:'可调用',mark:'spark',tone:'violet',cta,href}))));
@@ -726,9 +751,13 @@ async function loadPlans(mode) {
   mount.setAttribute('aria-busy','true');
   try {
     const catalog = await readPlanFile('/ai-catalog.json');
-    const track = catalog.tracks.find(item=>item.id===mode) ?? catalog.tracks[0];
+    const track = mode ? catalog.tracks.find(item=>item.id===mode) : catalog.tracks[0];
     if(!mount.isConnected) return;
-    const tabs = `<nav class="desk-tracks" aria-label="方案主题">${catalog.tracks.map(item=>`<a href="#plans/${esc(item.id)}" ${item.id===track.id?'aria-current="page"':''}><strong>${esc(item.title)}</strong><small>${esc(item.summary)}</small></a>`).join('')}</nav>`;
+    const tabs = `<nav class="desk-tracks" aria-label="方案主题">${catalog.tracks.map(item=>`<a href="#plans/${esc(item.id)}" ${item.id===track?.id?'aria-current="page"':''}><strong>${esc(item.title)}</strong><small>${esc(item.summary)}</small></a>`).join('')}</nav>`;
+    if (!track) {
+      mount.innerHTML = tabs+empty(`未找到方案主题「${esc(mode)}」。此前错主题会静默打开第一个主题，现明确提示；上面是全部 ${catalog.tracks.length} 个有效主题。`);
+      return;
+    }
     mount.innerHTML = tabs+'<p class="loading" role="status">正在读取该主题…</p>';
     const pack = await readPlanFile(track.path);
     if(!mount.isConnected) return;
@@ -739,7 +768,12 @@ async function loadPlans(mode) {
     mount.querySelector('#retry-plans')?.addEventListener('click',()=>loadPlans(mode),{once:true});
   } finally { mount.setAttribute('aria-busy','false'); }
 }
-const views = {overview,plans,games:gameHub,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,theme,templates,docs,briefs,capabilities,income,coverage,sources,tasks};
+let unknownHash = '';
+const notfound = () => heading('NOT FOUND','未找到该页面',`链接「${esc(unknownHash)}」对应的页面不存在，可能是拼写错误或旧链接。此前未知路由会静默打开机会总览，看起来像链接生效其实内容不对；现明确提示。`)+
+  banner('search','<strong>未找到该页面</strong>　下面是全部有效入口，专题、文档与简报的错 id 也会各自提示未找到。')+
+  section('全部入口','按分组进入。',
+    groups.map(([caption,keys])=>`<div class="dialog-links">${keys.map(name=>jump(name,links[name][0],'button quiet')).join('')}</div>`).join(''));
+const views = {overview,plans,games:gameHub,radar,signals:inspiration,platforms,ideas,learn,library,assets:assetsView,codex:codexView,content,methods,theme,templates,docs,briefs,capabilities,income,coverage,sources,tasks,notfound};
 let active = 'overview';
 function renderView() {
   const gameNav = gameSections.includes(active) ? `<nav class="game-nav" aria-label="游戏专题">
@@ -750,13 +784,14 @@ function renderView() {
 function render(reset=false) {
   const [route,mode] = location.hash.slice(1).split('/');
   if (route==='main' && $('#desk-view').hasChildNodes()) return;
-  const target = aliases[route] ?? route;
+  const target = route==='main' ? 'overview' : (aliases[route] ?? route);
   if (target==='income'&&(reset||active!=='income')) {
     filters.incomeMode = incomeModes.find(([name])=>encodeURIComponent(name)===mode)?.[0]??'全部';
     filters.incomeMarket = '全部';
   }
-  active = Object.hasOwn(views,target) ? target : 'overview';
-  const navActive = gameSections.includes(active) ? 'games' : active;
+  active = Object.hasOwn(views,target) ? target : (route ? 'notfound' : 'overview');
+  unknownHash = active==='notfound' ? location.hash : '';
+  const navActive = gameSections.includes(active) ? 'games' : active==='theme' ? 'methods' : active;
   document.body.dataset.section = navActive;
   const nav = $('#nav');
   const hashNow = location.hash.slice(1);
@@ -768,9 +803,10 @@ function render(reset=false) {
       return `<a class="nav-link" href="#${name}" ${name===navActive?'aria-current="page"':''}>${icon(links[name][1])}${links[name][0]}</a>${subHtml}`;
     }).join('')}</details>`;
   }).join('');
-  if (nav.scrollWidth > nav.clientWidth) {
+  const currentEntry = nav.querySelector('[aria-current="page"]');
+  if (currentEntry && nav.scrollWidth > nav.clientWidth) {
     const bounds = nav.getBoundingClientRect();
-    const current = nav.querySelector('[aria-current="page"]').getBoundingClientRect();
+    const current = currentEntry.getBoundingClientRect();
     if (current.left < bounds.left) nav.scrollLeft += current.left - bounds.left;
     else if (current.right > bounds.right) nav.scrollLeft += current.right - bounds.right;
   }
@@ -939,6 +975,10 @@ const actions = {
   'assets-prev':()=>{assetPage=Math.max(0,assetPage-1);$('#asset-results').innerHTML=assetResults();$('#asset-results').scrollIntoView({block:'start'});},
   'assets-next':()=>{assetPage++;$('#asset-results').innerHTML=assetResults();$('#asset-results').scrollIntoView({block:'start'});},
   'reset-assets':()=>{assetPage=0;filters.assetProvider=filters.assetKind=filters.assetFormat='全部';assetQuery='';render();},
+  'more-method-sources':()=>{methodSourceLimit+=160;renderView();},
+  'more-method-cards':()=>{methodCardLimit+=60;renderView();},
+  'more-theme-related':id=>{themeRelatedLimits[id]=(themeRelatedLimits[id]??60)+60;renderView();},
+  'more-theme-sources':group=>{themeGroupLimits[group]=(themeGroupLimits[group]??60)+120;renderView();},
   'retry-coverage':()=>{void loadCoverage();},
   'copy-codex':()=>copyText(codexPrompt),
   'copy-asset':id=>{const item=assetCatalog.find(x=>x.id===id);if(item)copyText(JSON.stringify(item,null,2));},
@@ -983,15 +1023,13 @@ function showSearchResults() {
     if (type==='feed'&&item.category==='income') return false;
     const text = (JSON.stringify(item)+' '+(stageTitles[item.stage]??'')).toLowerCase();
     return terms.every(term=>text.includes(term));
-  }).map(item=>({type,id:item.id,title:item.title??item.name,label:item.stage?'新手做游戏':label}))).slice(0,12);
+  }).map(item=>({type,id:item.id,title:item.title??item.name,label:item.stage?'新手做游戏':label,rank:terms.every(term=>(item.title??item.name??'').toLowerCase().includes(term))?0:terms.some(term=>(item.title??item.name??'').toLowerCase().includes(term))?1:2})));
   const extra = terms.length ? [
-    ...deskDocs.docs.filter(doc=>terms.every(term=>JSON.stringify(doc).toLowerCase().includes(term))).map(doc=>({href:`docs/${doc.id}`,title:doc.title,label:'文档库'})),
-    ...methodStudy.cases.filter(item=>terms.every(term=>JSON.stringify(item).toLowerCase().includes(term))).map(item=>({href:item.title.startsWith('专题：')?`theme/${item.id}`:'methods',title:item.title,label:'方法卡'})),
-    ...methodStudy.sources.filter(item=>terms.every(term=>JSON.stringify(item).toLowerCase().includes(term))).slice(0,6).map(item=>({href:'methods',title:item.title,label:'来源'})),
-    ...radarBriefs.briefs.filter(item=>terms.every(term=>JSON.stringify(item).toLowerCase().includes(term))).slice(0,4).map(item=>({href:`briefs/${item.date}`,title:`每日简报 ${item.date}`,label:'简报'})),
+    ...deskDocs.docs.filter(doc=>terms.every(term=>JSON.stringify(doc).toLowerCase().includes(term))).map(doc=>({href:`docs/${doc.id}`,title:doc.title,label:'文档库',rank:terms.every(term=>doc.title.toLowerCase().includes(term))?0:terms.some(term=>doc.title.toLowerCase().includes(term))?1:2})),
+    ...radarBriefs.briefs.filter(item=>terms.every(term=>JSON.stringify(item).toLowerCase().includes(term))).slice(0,4).map(item=>({href:`briefs/${item.date}`,title:`每日简报 ${item.date}`,label:'简报',rank:2})),
   ] : [];
-  const all = [...extra, ...hits].slice(0,16);
-  $('#search-results').innerHTML = all.length ? all.map(item=>item.href?`<a class="search-hit" href="#${item.href}"><strong>${esc(item.title)}</strong>${pill(item.label,'gray')}</a>`:`<button type="button" data-detail="${item.type}" data-id="${esc(item.id)}"><strong>${esc(item.title)}</strong>${pill(item.label,'gray')}</button>`).join('') : empty('没有匹配结果，试试平台或玩法关键词。');
+  const all = terms.length ? [...extra, ...hits].sort((a,b)=>a.rank-b.rank).slice(0,16) : [];
+  $('#search-results').innerHTML = all.length ? all.map(item=>item.href?`<a class="search-hit" href="#${item.href}"><strong>${esc(item.title)}</strong>${pill(item.label,'gray')}</a>`:`<button type="button" data-detail="${item.type}" data-id="${esc(item.id)}"><strong>${esc(item.title)}</strong>${pill(item.label,'gray')}</button>`).join('') : empty(terms.length?'没有匹配结果，试试平台或玩法关键词。':'输入关键词搜索方法卡、来源、文档与简报。');
   document.querySelectorAll('.search-hit').forEach(el=>el.addEventListener('click',()=>search.close()));
 }
 $('#search-open').innerHTML = icon('search');
@@ -1019,6 +1057,8 @@ document.addEventListener('click',event=>{
   if(filter){
     filters[filter.dataset.filter]=filter.dataset.value;
     if(filter.dataset.filter.startsWith('asset'))assetPage=0;
+    if(filter.dataset.filter.startsWith('method'))methodSourceLimit=80;
+    if(filter.dataset.filter==='methodArea')methodCardLimit=60;
     renderView();
     $(`#main [data-filter="${CSS.escape(filter.dataset.filter)}"][aria-pressed="true"]`)?.focus({preventScroll:true});
     return;
