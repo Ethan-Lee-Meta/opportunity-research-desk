@@ -1,6 +1,231 @@
 {
   "briefs": [
     {
+      "date": "2026-12-19",
+      "sections": [
+        {
+          "title": "关键词排行 · 前 10 个事件簇",
+          "items": [
+            {
+              "title": "Show HN: Connect your saved links, PDFs, and notes to Claude and Cursor via MCP",
+              "url": "https://sunchay.com/features/mcp",
+              "score": "70.58",
+              "source": "hn"
+            },
+            {
+              "title": "Show HN: PeilTrail – Mac app to hold Cmd for a fading pixel cursor trail",
+              "url": "https://github.com/Gidrono/PeilTrail",
+              "score": "70.32",
+              "source": "hn"
+            },
+            {
+              "title": "Show HN: Cryzo – open-source Cursor alternative",
+              "url": "https://cryzo.dev/",
+              "score": "70.30",
+              "source": "hn"
+            },
+            {
+              "title": "Show HN: NoFear / Cursor-Tracking Eye Shaders for Ghostty",
+              "url": "https://www.threerockstudios.com/nofear",
+              "score": "70.29",
+              "source": "hn"
+            },
+            {
+              "title": "Show HN: Free 100% offline auditor for Claude/Cursor MCP security configs",
+              "url": "https://tranhoangtu-it.github.io/mcp-shield/",
+              "score": "66.44",
+              "source": "hn"
+            },
+            {
+              "title": "Live Workshop: Detecting Unauthorized AI Agents (OpenClaw) in Microsoft Intune",
+              "url": "https://www.eventbrite.co.uk/e/mastering-ai-powered-endpoint-management-with-microsoft-intune-and-security-tickets-2003425817551",
+              "score": "65.98",
+              "source": "hn"
+            },
+            {
+              "title": "Show HN: CapLeak – Security Check for Lovable, Bolt, and Cursor Apps",
+              "url": "https://capleak.vercel.app/",
+              "score": "65.41",
+              "source": "hn"
+            },
+            {
+              "title": "Would you use a Mac app that locks Cursor until you do 1 marketing task?",
+              "url": "https://sellfirst-web.vercel.app",
+              "score": "65.15",
+              "source": "hn"
+            },
+            {
+              "title": "Tanral – Keep Claude Code, Codex, and Cursor from Colliding in Git",
+              "url": "https://tanral.com/",
+              "score": "64.97",
+              "source": "hn"
+            },
+            {
+              "title": "Show HN: Visual feedback for coding agents from any Mac app",
+              "url": "https://usereticle.app/",
+              "score": "54.77",
+              "source": "hn"
+            }
+          ]
+        },
+        {
+          "title": "Cursor",
+          "items": [
+            {
+              "title": "Show HN: Connect your saved links, PDFs, and notes to Claude and Cursor via MCP",
+              "url": "https://sunchay.com/features/mcp",
+              "score": "72.30",
+              "source": "hn"
+            },
+            {
+              "title": "Show HN: PeilTrail – Mac app to hold Cmd for a fading pixel cursor trail",
+              "url": "https://github.com/Gidrono/PeilTrail",
+              "score": "72.05",
+              "source": "hn"
+            },
+            {
+              "title": "Show HN: Cryzo – open-source Cursor alternative",
+              "url": "https://cryzo.dev/",
+              "score": "72.02",
+              "source": "hn"
+            }
+          ]
+        },
+        {
+          "title": "OpenClaw",
+          "items": [
+            {
+              "title": "Live Workshop: Detecting Unauthorized AI Agents (OpenClaw) in Microsoft Intune",
+              "url": "https://www.eventbrite.co.uk/e/mastering-ai-powered-endpoint-management-with-microsoft-intune-and-security-tickets-2003425817551",
+              "score": "67.70",
+              "source": "hn"
+            },
+            {
+              "title": "Show HN: Arden, open-source, local-first personal agent for Mac",
+              "url": "https://github.com/arden-hq/arden",
+              "score": "54.27",
+              "source": "hn"
+            }
+          ]
+        },
+        {
+          "title": "Windsurf",
+          "items": [
+            {
+              "title": "Show HN: Sudoer – a Vim-first IDE built around agent CLIs and actor-driven flows",
+              "url": "https://coderats.llc/",
+              "score": "56.32",
+              "source": "hn"
+            }
+          ]
+        },
+        {
+          "title": "Claude Code",
+          "items": [
+            {
+              "title": "Show HN: Ward – count what Claude Code and Codex did on your Mac",
+              "url": "https://github.com/whereisdw/ward",
+              "score": "75.44",
+              "source": "hn"
+            },
+            {
+              "title": "Show HN: Distribution Factory – Manage Ad Campaigns from Claude Code or Codex",
+              "url": "https://telosplatforms.com/products/distribution-factory",
+              "score": "75.25",
+              "source": "hn"
+            },
+            {
+              "title": "Claude Code is killing the Clean Code star",
+              "url": "https://news.ycombinator.com/item?id=50957745",
+              "score": "75.14",
+              "source": "hn"
+            }
+          ]
+        },
+        {
+          "title": "Codex",
+          "items": [
+            {
+              "title": "OpenAI finds researchers often can't tell what its Codex agents decided",
+              "url": "https://mlq.ai/news/openai-finds-researchers-often-cant-tell-what-its-codex-agents-decided/",
+              "score": "75.44",
+              "source": "hn"
+            },
+            {
+              "title": "Show HN: Ward – count what Claude Code and Codex did on your Mac",
+              "url": "https://github.com/whereisdw/ward",
+              "score": "75.44",
+              "source": "hn"
+            },
+            {
+              "title": "Show HN: Distribution Factory – Manage Ad Campaigns from Claude Code or Codex",
+              "url": "https://telosplatforms.com/products/distribution-factory",
+              "score": "75.25",
+              "source": "hn"
+            }
+          ]
+        },
+        {
+          "title": "竞品对比矩阵",
+          "items": [
+            {
+              "title": "Cursor",
+              "url": "",
+              "score": "2",
+              "source": "11"
+            },
+            {
+              "title": "OpenClaw",
+              "url": "",
+              "score": "1",
+              "source": "2"
+            },
+            {
+              "title": "Windsurf",
+              "url": "",
+              "score": "1",
+              "source": "1"
+            },
+            {
+              "title": "Claude Code",
+              "url": "",
+              "score": "2",
+              "source": "8"
+            },
+            {
+              "title": "Codex",
+              "url": "",
+              "score": "2",
+              "source": "8"
+            }
+          ]
+        },
+        {
+          "title": "值得阅读",
+          "items": [
+            {
+              "title": "Show HN: Connect your saved links, PDFs, and notes to Claude and Cursor via MCP",
+              "url": "https://sunchay.com/features/mcp",
+              "score": "70.58",
+              "source": "hn"
+            },
+            {
+              "title": "sickn33 /      agentic-awesome-skills",
+              "url": "https://github.com/sickn33/agentic-awesome-skills",
+              "score": "52.07",
+              "source": "newsnow:github-trending-today"
+            },
+            {
+              "title": "Show HN: PeilTrail – Mac app to hold Cmd for a fading pixel cursor trail",
+              "url": "https://github.com/Gidrono/PeilTrail",
+              "score": "70.32",
+              "source": "hn"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-15",
       "sections": [
         {
