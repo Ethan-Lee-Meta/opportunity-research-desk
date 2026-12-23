@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 探索台 sitemap（2026-12-19）。当前 IP + HTTP，绑定域名后需把 47.120.61.170 换成正式域名并改 https。
+<!-- 探索台 sitemap（2026-12-21 同步 lastmod）。当前 IP + HTTP，绑定域名后需把 47.120.61.170 换成正式域名并改 https。
      页面为 hash 路由 SPA，搜索引擎主要索引首页与机器可读文件；AI 读者请走 /llms.txt。 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>http://47.120.61.170/</loc><lastmod>2026-12-19</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>http://47.120.61.170/llms.txt</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>http://47.120.61.170/ai-catalog.json</loc><lastmod>2026-12-19</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>http://47.120.61.170/transfer-methods.json</loc><lastmod>2026-12-19</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>http://47.120.61.170/desk-docs.json</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>http://47.120.61.170/radar-briefs.json</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>http://47.120.61.170/</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>http://47.120.61.170/llms.txt</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>http://47.120.61.170/ai-catalog.json</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>http://47.120.61.170/transfer-methods.json</loc><lastmod>2026-12-21</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>http://47.120.61.170/desk-docs.json</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>http://47.120.61.170/radar-briefs.json</loc><lastmod>2026-12-19</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>http://47.120.61.170/ai-income.json</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>
