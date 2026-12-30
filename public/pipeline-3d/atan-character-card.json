@@ -1,0 +1,199 @@
+{
+ "character": "阿探 (Atan)",
+ "role": "探索台原创虚拟值班员（真人感最终视觉，真实场景）",
+ "created": "2026-12-23",
+ "status": "真实完成：真人感定妆图（正面/侧面/全身场景）为最终视觉；GLB 低模仅技术示意附件，非最终视觉",
+ "notFrom": "非 GNM 重建、非 Humanoit 导出、非 SkinTokens 绑骨、非 RGBMocap 动捕实测",
+ "identity": {
+  "age": "三十岁出头",
+  "build": "普通身材",
+  "face": "圆脸、浅胡茬、左脸小痣、略带疲惫眼神",
+  "hair": "黑色短发微乱"
+ },
+ "outfit": {
+  "top": "深绿圆领毛衣",
+  "bottom": "深色牛仔裤",
+  "shoes": "略旧的白色运动鞋"
+ },
+ "expressionParams_GNM_style_placeholder": {
+  "note": "参数位预留，待 GNM NVIDIA 档验证后填真实 253 维身份/383 维表情拟合结果",
+  "smile": 0.6,
+  "browRaise": 0.2,
+  "jawOpen": 0.0,
+  "eyeBlink": 0.0
+ },
+ "skeleton": [
+  {
+   "joint": "hips",
+   "parent": null,
+   "bindPosition_m": [
+    0,
+    0.98,
+    0
+   ]
+  },
+  {
+   "joint": "spine",
+   "parent": "hips",
+   "bindPosition_m": [
+    0,
+    1.18,
+    0
+   ]
+  },
+  {
+   "joint": "chest",
+   "parent": "spine",
+   "bindPosition_m": [
+    0,
+    1.38,
+    0
+   ]
+  },
+  {
+   "joint": "neck",
+   "parent": "chest",
+   "bindPosition_m": [
+    0,
+    1.56,
+    0
+   ]
+  },
+  {
+   "joint": "head",
+   "parent": "neck",
+   "bindPosition_m": [
+    0,
+    1.68,
+    0
+   ]
+  },
+  {
+   "joint": "shoulder.L",
+   "parent": "chest",
+   "bindPosition_m": [
+    0.22,
+    1.5,
+    0
+   ]
+  },
+  {
+   "joint": "elbow.L",
+   "parent": "shoulder.L",
+   "bindPosition_m": [
+    0.52,
+    1.5,
+    0
+   ]
+  },
+  {
+   "joint": "wrist.L",
+   "parent": "elbow.L",
+   "bindPosition_m": [
+    0.78,
+    1.5,
+    0
+   ]
+  },
+  {
+   "joint": "shoulder.R",
+   "parent": "chest",
+   "bindPosition_m": [
+    -0.22,
+    1.5,
+    0
+   ]
+  },
+  {
+   "joint": "elbow.R",
+   "parent": "shoulder.R",
+   "bindPosition_m": [
+    -0.52,
+    1.5,
+    0
+   ]
+  },
+  {
+   "joint": "wrist.R",
+   "parent": "elbow.R",
+   "bindPosition_m": [
+    -0.78,
+    1.5,
+    0
+   ]
+  },
+  {
+   "joint": "hip.L",
+   "parent": "hips",
+   "bindPosition_m": [
+    0.11,
+    0.95,
+    0
+   ]
+  },
+  {
+   "joint": "knee.L",
+   "parent": "hip.L",
+   "bindPosition_m": [
+    0.11,
+    0.52,
+    0
+   ]
+  },
+  {
+   "joint": "ankle.L",
+   "parent": "knee.L",
+   "bindPosition_m": [
+    0.11,
+    0.1,
+    0
+   ]
+  },
+  {
+   "joint": "hip.R",
+   "parent": "hips",
+   "bindPosition_m": [
+    -0.11,
+    0.95,
+    0
+   ]
+  },
+  {
+   "joint": "knee.R",
+   "parent": "hip.R",
+   "bindPosition_m": [
+    -0.11,
+    0.52,
+    0
+   ]
+  },
+  {
+   "joint": "ankle.R",
+   "parent": "knee.R",
+   "bindPosition_m": [
+    -0.11,
+    0.1,
+    0
+   ]
+  }
+ ],
+ "files": [
+  "atan-real-front.jpg",
+  "atan-real-side.jpg",
+  "atan-real-full.jpg",
+  "atan-real-video.mp4",
+  "atan-character.glb",
+  "atan-character-card.json",
+  "atan-action-wave.json",
+  "atan-skinning-summary.json",
+  "atan-three-view.png",
+  "atan-turntable.png"
+ ],
+ "visualDirection": "真实场景、真人感、手机实拍：普通长相带瑕疵、自然光、生活化杂乱背景、无美颜；不要动画式人物",
+ "realisticAssets": [
+  "atan-real-front.jpg",
+  "atan-real-side.jpg",
+  "atan-real-full.jpg",
+  "atan-real-video.mp4"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "action": "wave_and_nod",
+ "duration_s": 2.0,
+ "loop": true,
+ "status": "程序化示意关键帧（已写入 GLB 动画轨道），非 RGBMocap 视频动捕实测",
+ "tracks": [
+  {
+   "joint": "elbow.R",
+   "path": "rotation",
+   "axis": "Z",
+   "keyframes": [
+    {
+     "t": 0.0,
+     "deg": 0
+    },
+    {
+     "t": 0.5,
+     "deg": -55
+    },
+    {
+     "t": 1.0,
+     "deg": -15
+    },
+    {
+     "t": 1.5,
+     "deg": -55
+    },
+    {
+     "t": 2.0,
+     "deg": 0
+    }
+   ]
+  },
+  {
+   "joint": "head",
+   "path": "rotation",
+   "axis": "X",
+   "keyframes": [
+    {
+     "t": 0.0,
+     "deg": 0
+    },
+    {
+     "t": 0.5,
+     "deg": 10
+    },
+    {
+     "t": 1.0,
+     "deg": 0
+    },
+    {
+     "t": 1.5,
+     "deg": 10
+    },
+    {
+     "t": 2.0,
+     "deg": 0
+    }
+   ]
+  }
+ ],
+ "nextRealTest": "RGBMocap 需 Windows+NVIDIA+77.8GB 且权重非商用，商用路线另找可商用动捕来源"
+}

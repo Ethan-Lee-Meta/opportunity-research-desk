@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>走进探索台 · 漫游导览</title>
+<link rel="icon" href="desk-icon.svg">
+<meta name="description" content="探索台漫游导览：信号源舱、方法卡舱、拆解台三站式滚动推进，热点直达主站栏目。">
+<style>
+:root{--bg:#f6f7f1;--ink:#172b22;--green:#1d644b;--dark:#163c30;--mint:#edf4e8;--accent:#d7f492;--card:#fff;--line:#d8e2d2;--muted:#4c6257}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+/* minimap */
+.minimap{position:fixed;top:14px;right:14px;z-index:20;background:var(--dark);color:var(--mint);border-radius:18px;padding:12px 14px;width:168px;box-shadow:0 10px 28px rgba(22,60,48,.28)}
+.minimap .mm-title{font-size:12px;letter-spacing:.14em;opacity:.85;margin-bottom:8px}
+.minimap ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.minimap a{display:flex;align-items:center;gap:8px;color:var(--mint);text-decoration:none;font-size:13px;padding:5px 8px;border-radius:10px}
+.minimap a .dot{width:9px;height:9px;border-radius:50%;border:2px solid var(--accent);flex:none}
+.minimap a[aria-current="true"]{background:rgba(215,244,146,.16)}
+.minimap a[aria-current="true"] .dot{background:var(--accent)}
+.mm-cone{height:6px;border-radius:3px;background:rgba(237,244,232,.22);margin-top:10px;overflow:hidden}
+.mm-cone i{display:block;height:100%;width:0;background:var(--accent)}
+/* hero */
+.hero{min-height:92vh;display:grid;place-items:center;text-align:center;padding:96px 20px 60px;position:relative}
+.hero .kicker{letter-spacing:.3em;font-size:13px;color:var(--green);font-weight:700}
+.hero h1{font-size:clamp(38px,7vw,72px);margin:14px 0 10px;line-height:1.15}
+.hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:17px}
+.hero .counts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.hero .count{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 22px;min-width:132px}
+.hero .count b{display:block;font-size:30px;color:var(--dark)}
+.hero .count span{font-size:13px;color:var(--muted)}
+.scroll-cue{margin-top:40px;font-size:13px;color:var(--muted)}
+.scroll-cue::after{content:"";display:block;width:2px;height:44px;background:var(--green);margin:10px auto 0;border-radius:2px}
+/* stations */
+.station{min-height:108vh;padding:90px 20px 70px;position:relative;display:flex;align-items:center}
+.station:nth-of-type(even){background:var(--mint)}
+.station .inner{max-width:1060px;margin:0 auto;width:100%;position:relative;z-index:2}
+.station .no{font-size:13px;font-weight:700;letter-spacing:.24em;color:var(--green)}
+.station h2{font-size:clamp(30px,5vw,50px);margin:10px 0 8px;line-height:1.2}
+.station .lead{max-width:680px;color:var(--muted);font-size:16.5px;margin:0 0 30px}
+.scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.scene svg{position:absolute;right:-120px;top:50%;transform:translateY(-50%);width:min(640px,90vw);opacity:.5}
+.hotspots{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.hotspot{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:var(--ink);transition:transform .25s ease,border-color .25s ease}
+.hotspot:hover{transform:translateY(-4px);border-color:var(--green)}
+.hotspot b{display:block;font-size:17px;margin-bottom:5px}
+.hotspot span{font-size:13.5px;color:var(--muted)}
+.hotspot .go{display:block;margin-top:12px;font-size:13px;font-weight:700;color:var(--green)}
+/* reveal (JS only; no-JS stays readable) */
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+/* fallback list + footer */
+.fallback{max-width:1060px;margin:0 auto;padding:60px 20px 30px}
+.fallback h2{font-size:24px}
+.fallback ul{columns:2;column-gap:40px;padding-left:20px}
+footer{padding:30px 20px 60px;text-align:center;color:var(--muted);font-size:13.5px}
+@media (max-width:640px){
+  .minimap{top:auto;bottom:12px;right:12px;left:12px;width:auto;padding:10px 12px}
+  .minimap ol{grid-template-columns:repeat(3,1fr)}
+  .minimap a{justify-content:center;font-size:12.5px;padding:5px 4px}
+  .mm-title{display:none}
+  .hero{padding-top:60px}
+  .station{padding:70px 16px 110px;min-height:auto}
+  .fallback ul{columns:1}
+  .scene svg{right:-220px;opacity:.32}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .hotspot{transition:none}
+  .hotspot:hover{transform:none}
+}
+</style>
+<link rel="stylesheet" href="/motion.css"></head>
+<body>
+<nav class="minimap" aria-label="漫游小地图">
+  <div class="mm-title">雷达站平面图</div>
+  <ol>
+    <li><a href="#station-sources" data-mm="station-sources"><span class="dot"></span>信号源舱</a></li>
+    <li><a href="#station-cards" data-mm="station-cards"><span class="dot"></span>方法卡舱</a></li>
+    <li><a href="#station-desk" data-mm="station-desk"><span class="dot"></span>拆解台</a></li>
+  </ol>
+  <div class="mm-cone" aria-hidden="true"><i id="mm-progress"></i></div>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="kicker">OPPORTUNITY DESK · TOUR</div>
+    <h1>走进探索台</h1>
+    <p>一人公司的机会雷达与拆解台。向下滚动，就是镜头向前推进：先看信号从哪来，再看方法怎么沉淀，最后到拆解台把结论变成小试。</p>
+    <div class="counts" aria-label="当前库存">
+      <div class="count"><b data-count="sources">2283</b><span>来源</span></div>
+      <div class="count"><b data-count="cards">321</b><span>方法卡</span></div>
+      <div class="count"><b data-count="docs">14</b><span>文档全文</span></div>
+    </div>
+    <p style="margin-top:16px;font-size:13px">计数快照 2026-12-23，以主站数据文件实际条数为准。</p>
+    <div class="scroll-cue">向下滚动开始漫游</div>
+  </div>
+</header>
+
+<main>
+<section class="station" id="station-sources" aria-labelledby="h-sources">
+  <div class="scene" aria-hidden="true"><svg viewBox="0 0 400 400" data-parallax="0.12"><g fill="none" stroke="#1d644b" stroke-width="1.5"><circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="115"/><circle cx="200" cy="200" r="170"/><path d="M200 200 L330 90" stroke="#d7f492" stroke-width="3"/><circle cx="272" cy="140" r="6" fill="#1d644b"/><circle cx="120" cy="265" r="5" fill="#1d644b"/><circle cx="300" cy="290" r="4" fill="#1d644b"/></g></svg></div>
+  <div class="inner reveal">
+    <div class="no">第一站 · STATION 01</div>
+    <h2 id="h-sources">信号源舱</h2>
+    <p class="lead"><span data-count="sources">2283</span> 个来源在这里被接收、分级、标注限制与下一步。证据只是辅助：思路点子先留下，证据强度标在旁边；涉钱与注册的结论另做硬核查。</p>
+    <div class="hotspots">
+      <a class="hotspot" href="index.html#methods"><b>方法实验室</b><span>全部方法卡与来源，支持搜索与证据档筛选</span><span class="go">进入 →</span></a>
+      <a class="hotspot" href="index.html#briefs"><b>探索雷达简报</b><span>14 期信号简报，最新一期 2026-12-19</span><span class="go">进入 →</span></a>
+      <a class="hotspot" href="index.html#theme/radar-theme"><b>探索雷达专题</b><span>发现面、一手源与站内热榜的方法沉淀</span><span class="go">进入 →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="station" id="station-cards" aria-labelledby="h-cards">
+  <div class="scene" aria-hidden="true"><svg viewBox="0 0 400 400" data-parallax="0.18"><g fill="none" stroke="#163c30" stroke-width="1.5"><rect x="70" y="70" width="110" height="150" rx="18"/><rect x="145" y="110" width="110" height="150" rx="18"/><rect x="220" y="150" width="110" height="150" rx="18"/><path d="M92 105h66M92 128h66M92 151h44" stroke="#1d644b"/><path d="M167 145h66M167 168h66M167 191h44" stroke="#1d644b"/></g></svg></div>
+  <div class="inner reveal">
+    <div class="no">第二站 · STATION 02</div>
+    <h2 id="h-cards">方法卡舱</h2>
+    <p class="lead"><span data-count="cards">321</span> 张方法卡按八大专题分舱存放。每张卡写清证据、应用场景、最小可测一步与边界——不是收藏夹，是可以照着跑的拆解。</p>
+    <div class="hotspots">
+      <a class="hotspot" href="index.html#theme/video-topic-theme"><b>视频选题</b><span>热门视频与选题上限</span><span class="go">进舱 →</span></a>
+      <a class="hotspot" href="index.html#theme/radar-theme"><b>探索雷达</b><span>信号发现与一手源</span><span class="go">进舱 →</span></a>
+      <a class="hotspot" href="index.html#theme/indie-monetization-theme"><b>独立站变现</b><span>收款、定价与到手率</span><span class="go">进舱 →</span></a>
+      <a class="hotspot" href="index.html#theme/overseas-sales-theme"><b>海外获客</b><span>获客与销售拆解</span><span class="go">进舱 →</span></a>
+      <a class="hotspot" href="index.html#theme/ai-video-theme"><b>AI 影像</b><span>提示词与一致性</span><span class="go">进舱 →</span></a>
+      <a class="hotspot" href="index.html#theme/commerce-video-theme"><b>带货视频</b><span>先算保本 ROI 再做片</span><span class="go">进舱 →</span></a>
+      <a class="hotspot" href="index.html#theme/agent-skill-theme"><b>Agent 技能</b><span>工具审查与工作流</span><span class="go">进舱 →</span></a>
+      <a class="hotspot" href="index.html#theme/muse-theme"><b>Muse 专题</b><span>分级自动化与学习闭环</span><span class="go">进舱 →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="station" id="station-desk" aria-labelledby="h-desk">
+  <div class="scene" aria-hidden="true"><svg viewBox="0 0 400 400" data-parallax="0.1"><g fill="none" stroke="#1d644b" stroke-width="1.5"><path d="M60 300h280M90 300V190h70v110M175 300V150h70v150M260 300V210h55v90"/><circle cx="210" cy="105" r="26"/><path d="M210 79v-24M210 155v-24M184 105h-24M260 105h-24" stroke="#163c30"/></g></svg></div>
+  <div class="inner reveal">
+    <div class="no">第三站 · STATION 03</div>
+    <h2 id="h-desk">拆解台</h2>
+    <p class="lead">信号与方法在这里落成全文文档、模板与能力清单。结论先报分母，小试先冻结继续/转向/停止线，跑完再复盘——台面拆出方案，不拆出幻觉。</p>
+    <div class="hotspots">
+      <a class="hotspot" href="index.html#docs"><b>文档库</b><span><span data-count="docs">14</span> 份文档全文上站</span><span class="go">进入 →</span></a>
+      <a class="hotspot" href="index.html#templates"><b>模板库</b><span>十类可直接套用的模板</span><span class="go">进入 →</span></a>
+      <a class="hotspot" href="index.html#capabilities"><b>能力中心</b><span>十项能力与入口清单</span><span class="go">进入 →</span></a>
+      <a class="hotspot" href="index.html#overview"><b>机会总览</b><span>回主站首页看全貌</span><span class="go">进入 →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="fallback" aria-labelledby="h-list">
+  <h2 id="h-list">纯列表入口</h2>
+  <p>不想漫游、动效不适或脚本不可用时，直接从这里进：</p>
+  <ul>
+    <li><a href="index.html#overview">机会总览</a></li>
+    <li><a href="index.html#methods">方法实验室</a></li>
+    <li><a href="index.html#briefs">探索雷达简报</a></li>
+    <li><a href="index.html#docs">文档库</a></li>
+    <li><a href="index.html#templates">模板库</a></li>
+    <li><a href="index.html#capabilities">能力中心</a></li>
+    <li><a href="llms.txt">llms.txt（AI 读者入口）</a></li>
+    <li><a href="ai-catalog.json">ai-catalog.json（机器目录）</a></li>
+  </ul>
+</section>
+</main>
+
+<footer>探索台 · 一人公司的机会雷达与拆解台 · 漫游页为导览原型，内容以主站数据为准</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Local file preview: point hotspots at the live site so clicks work.
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href^="index.html"],a[href="llms.txt"],a[href="ai-catalog.json"]').forEach(function(a){
+      a.href = 'http://47.120.61.170/' + a.getAttribute('href').replace(/^index\.html/, '');
+    });
+  }
+  // Live counts when served beside the data files; static snapshot otherwise.
+  if (location.protocol !== 'file:' && window.fetch) {
+    fetch('transfer-methods.json').then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(!d) return;
+      var set=function(k,v){document.querySelectorAll('[data-count="'+k+'"]').forEach(function(el){el.textContent=v;});};
+      if(d.sources) set('sources', d.sources.length);
+      if(d.cases) set('cards', d.cases.length);
+    }).catch(function(){});
+    fetch('desk-docs.json').then(function(r){return r.ok?r.json():null;}).then(function(d){
+      var n = Array.isArray(d) ? d.length : (d && d.docs ? d.docs.length : null);
+      if(n) document.querySelectorAll('[data-count="docs"]').forEach(function(el){el.textContent=n;});
+    }).catch(function(){});
+  }
+  // Reveal on scroll + minimap active station.
+  var stations = document.querySelectorAll('.station');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.querySelector('.reveal')?.classList.add('in');
+          document.querySelectorAll('[data-mm]').forEach(function(a){
+            a.setAttribute('aria-current', a.dataset.mm === e.target.id ? 'true' : 'false');
+          });
+        }
+      });
+    }, {threshold: 0.35});
+    stations.forEach(function(s){ io.observe(s); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+  // Scroll progress cone + parallax (skipped under reduced motion).
+  var bar = document.getElementById('mm-progress');
+  var layers = document.querySelectorAll('[data-parallax]');
+  var ticking = false;
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+    if (!reduced) layers.forEach(function(svg){
+      var r = svg.parentElement.getBoundingClientRect();
+      var off = (r.top + r.height/2 - innerHeight/2) * parseFloat(svg.dataset.parallax);
+      svg.style.transform = 'translateY(calc(-50% + ' + off.toFixed(1) + 'px))';
+    });
+    ticking = false;
+  }
+  addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  onScroll();
+})();
+</script>
+<script src="/motion.js" defer></script></body>
+</html>

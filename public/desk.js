@@ -128,6 +128,7 @@ const aliases = {inspiration:'signals'};
 const key = 'opportunity-desk-v1';
 let local = {notes:'',states:{},settings:{},shortlist:{},resourceBookmarks:{},methodOpenEvents:{},methodFavorites:{}};
 try { const saved = JSON.parse(localStorage.getItem(key) ?? '{}'); if (saved && typeof saved === 'object') local = {...local,...saved,shortlist:saved.shortlist ?? {},resourceBookmarks:saved.resourceBookmarks ?? {},methodOpenEvents:saved.methodOpenEvents ?? {},methodFavorites:saved.methodFavorites ?? {}}; } catch {}
+const methodTierSummary = (item) => { const refs = [...new Set((item.evidence ?? []).flatMap(p => p.refs ?? []))]; const tiers = {}; let cards = 0; for (const r of refs) { const s = methodSourceById[r]; if (s) tiers[s.tier || '未标'] = (tiers[s.tier || '未标'] ?? 0) + 1; else if (methodCaseById[r]) cards += 1; } const parts = Object.entries(tiers).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`${t} ${n}`); const srcN = Object.values(tiers).reduce((a,b)=>a+b,0); return `本卡证据：${item.evidence.length} 条 · 来源 ${srcN} 个（${parts.join('、') || '无'}）${cards ? ` · 库内对照卡 ${cards} 张（互链非证据）` : ''}${srcN <= 1 ? ' · 单源卡，引用须明说' : ''}${srcN > 0 && Object.keys(tiers).every(t => ['作者自述','第三方估算','第三方转引','站点可达'].includes(t)) ? ' · 弱证据卡：思路可借、数字不引用' : ''}。证据只是辅助，思路可借、数字按档降级。`; };
 const methodHotScore = (id) => { const now = Date.now(); const ev = (local.methodOpenEvents[id] ?? []).filter(ts => now - ts < 7*86400000); const day = ev.filter(ts => now - ts < 86400000).length; return {day, week: ev.length, total: (local.methodOpenEvents[id] ?? []).length, fav: !!local.methodFavorites[id], score: ev.length + day*2 + (local.methodFavorites[id] ? 3 : 0)}; };
 const file = (path) => '/' + esc(String(path).replace(/^\/+/, ''));
 const imageUrl = (value) => typeof value==='string' && /^\/visuals\/[a-z0-9][a-z0-9_./-]+$/i.test(value) && !value.includes('..') ? esc(value) : urls(value);
@@ -404,11 +405,12 @@ const content = () => {
     section('小红书发布前检查',`规则来源核对于 ${esc(creator.checkedAt)}。站内细则与发布界面按账号实际情况复核。`,
       rows(creator.rules.map(x=>({title:x.title,desc:x.detail,mark:'book',action:ext(x.url,x.source?'查看依据':'打开入口')}))));
 };
+let randomMethodIds = [];
 const methods = () => {
   const inputCount = methodStudy.sources.filter(item=>item.group==='原始输入').length;
   const selected = methodStudy.sources.filter(item=>(filters.methodSource==='全部'||item.group===filters.methodSource)&&(filters.methodTier==='全部'||item.tier===filters.methodTier)&&(filters.methodRisk==='全部'||(item.riskTags??[]).includes(filters.methodRisk)));
   const riskTags = [...new Set(methodStudy.sources.flatMap(item=>item.riskTags??[]))];
-  const tierOrder = ['支付核验','官方口径','官方定价','官方规范','公开财报','官方仓库','第三方转引官方','公开数据','第三方实测','学术实测','第三方调查','第三方报道','创始人自述','第三方估算','作者自述','站点可达','自建资产'];
+  const tierOrder = ['支付核验','官方口径','官方定价','官方规范','公开财报','官方仓库','第三方转引官方','公开数据','第三方实测','学术实测','第三方调查','第三方报道','创始人自述','第三方估算','作者自述','第三方转引','第三方转引（竞品，降级）','官方口径（已过期）','站点可达','自建资产'];
   const tiers = [...tierOrder.filter(tier=>methodStudy.sources.some(item=>item.tier===tier)),...new Set(methodStudy.sources.map(item=>item.tier).filter(tier=>tier&&!tierOrder.includes(tier)))];
   const latest = fresh.entries.filter(item=>item.category==='creator');
   const themeCases = methodStudy.cases.filter(item=>item.title.startsWith('专题：')||item.id==='one-person-ai-stack');
@@ -422,6 +424,48 @@ const methods = () => {
         label:item.title.startsWith('专题：')?'专题':'工具组合',mark:item.mark,tone:'violet',cta:'进入专题聚合',href:`theme/${item.id}`}))))+
     section('本机热榜与收藏','打开与收藏是强意图信号（TwiXive 提交即入池机制的站内版）：只存本机浏览器，按近 7 天打开加收藏加权排序，跑 7 天对照人工清单看是否选得出真增量。',
       (()=>{ const hot = plainCases.map(item=>({item,hot:methodHotScore(item.id)})).filter(x=>x.hot.score>0).sort((a,b)=>b.hot.score-a.hot.score).slice(0,6); return hot.length ? cards(hot.map(({item,hot})=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,label:hot.fav?'已收藏 · 本机热榜':'本机热榜',tags:[`24H 打开 ${hot.day}`,`7D 打开 ${hot.week}`],mark:item.mark,tone:'violet',cta:'看做法与实验'}))) : empty('还没有本机行为记录。打开任意方法卡或在详情里收藏，这里会生成你的内部热榜。'); })())+
+    section('随机抽三张','借安好素材库的随机抽：库存量大时，随机是发现面不是偷懒——抽到哪张先看它的最小验证与边界，再决定要不要深挖。',
+      `<div class="dialog-links"><button type="button" class="button lime" data-action="random-methods">${randomMethodIds.length?'再抽三张':'随机抽三张方法卡'}</button></div>`+
+      (randomMethodIds.length?cards(randomMethodIds.map(id=>plainCases.find(item=>item.id===id)).filter(Boolean).map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,label:'随机发现',mark:item.mark,tone:'violet',cta:'看做法与实验'}))):empty('还没抽。点上方按钮，从全部普通方法卡里随机抽三张。')))+
+    section('按证据强度逛',`证据只是辅助，不是入场门：强锚卡的数字可引用但仍按档降级，弱证据卡思路可借、数字不引用。下方计数由当前数据实时算——带官方/支付核验锚的卡、带支付核验锚的卡、全部来源为弱档的卡分开看，先问分母筛到哪一层。`,
+      (()=>{ const tierOf = new Map(methodStudy.sources.map(s=>[s.id,s.tier]));
+        const tiersOf = item => (item.evidence||[]).flatMap(e=>e.refs||[]).map(r=>tierOf.get(r)).filter(Boolean);
+        const strong = plainCases.filter(item=>tiersOf(item).some(t=>['支付核验','官方口径','官方定价','官方规范','官方仓库','公开财报'].includes(t)));
+        const paid = plainCases.filter(item=>tiersOf(item).includes('支付核验'));
+        const weak = plainCases.filter(item=>{ const ts=tiersOf(item); return ts.length && ts.every(t=>['作者自述','第三方估算','第三方转引','站点可达'].includes(t)); });
+        return `<p class="asset-result-count">普通方法卡 ${plainCases.length} 张 · 强锚卡 ${strong.length} 张 · 支付核验锚卡 ${paid.length} 张 · 弱证据卡 ${weak.length} 张（弱卡全列如下，支付核验锚卡按证据条数抽样 6 张）</p>`
+          + cards(weak.map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,label:'弱证据：思路可借、数字不引用',mark:item.mark,tone:'violet',cta:'看做法与实验'})))
+          + cards([...paid].sort((a,b)=>(b.evidence||[]).length-(a.evidence||[]).length).slice(0,6).map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,label:'支付核验锚',mark:item.mark,tone:'violet',cta:'看做法与实验'})));
+      })())+
+    section('挂账总览：谁能结清',`查不到的先挂账、不硬编——但挂账散在各卡里没人看得全。下方按结清路径分三桶计数由当前数据实时算：需本人确认的等用户拍板，须首笔实测的等小额到账回填，官方未明示的等官方口径或后台确认。三桶是关键词启发式、桶间可重叠，进卡看原文为准；挂账提及最密的 8 张直达，先清密度最高的。`,
+      (()=>{ const textOf = item => [item.title,item.summary,item.test,item.boundary,...(item.evidence||[]).map(e=>e.text||''),...(item.applications||[]).map(a=>(a.title||'')+' '+(a.detail||''))].join('\n');
+        const hang = plainCases.map(item=>({item,text:textOf(item)})).filter(x=>x.text.includes('挂账'))
+          .map(x=>({...x,n:x.text.split('挂账').length-1}));
+        const bucket = re => hang.filter(x=>re.test(x.text)).length;
+        const tagsOf = x => [/本人确认|用户本人|待用户/.test(x.text)?'需本人确认':null,/首笔|实测|小试/.test(x.text)?'须首笔实测':null,/官方未|未明示|未点名|未确认|未披露/.test(x.text)?'官方未明示':null].filter(Boolean);
+        return `<p class="asset-result-count">普通方法卡 ${plainCases.length} 张 · 含挂账 ${hang.length} 张 · 挂账提及 ${hang.reduce((s,x)=>s+x.n,0)} 处 · 需本人确认 ${bucket(/本人确认|用户本人|待用户/)} 张 · 须首笔实测 ${bucket(/首笔|实测|小试/)} 张 · 官方未明示 ${bucket(/官方未|未明示|未点名|未确认|未披露/)} 张（三桶可重叠，下为提及最密 8 张）</p>`
+          + cards([...hang].sort((a,b)=>b.n-a.n).slice(0,8).map(x=>card({type:'methodCase',id:x.item.id,title:x.item.title,desc:x.item.summary,badge:x.item.area,label:`挂账提及 ${x.n} 处`,tags:tagsOf(x),mark:x.item.mark,tone:'violet',cta:'看做法与实验'})));
+      })())+
+    section('复核到期：核对日期缺口',`来源的核对日期是新鲜度分母：有日期才知道价格、政策与额度口径是哪天核的，无日期不等于已过期，只等于新鲜度未知。下方计数由当前数据实时算，官方/支付级无日期的最该先复核（这类口径最容易变、也最常被引用），无日期来源最密的 8 张卡直达，复核时回原始链接重读并补日期。`,
+      (()=>{ const byId = new Map(methodStudy.sources.map(s=>[s.id,s]));
+        const nodate = methodStudy.sources.filter(s=>!s.observedOn);
+        const official = ['支付核验','官方口径','官方定价','官方规范','官方仓库','公开财报'];
+        const officialNodate = nodate.filter(s=>official.includes(s.tier)).length;
+        const scored = plainCases.map(item=>{ const refs = (item.evidence||[]).flatMap(e=>e.refs||[]).filter(r=>byId.has(r));
+            const nd = refs.filter(r=>!byId.get(r).observedOn).length;
+            return {item,nd,total:refs.length}; }).filter(x=>x.nd>0)
+          .sort((a,b)=>b.nd-a.nd || (b.nd/b.total)-(a.nd/a.total));
+        return `<p class="asset-result-count">来源 ${methodStudy.sources.length} 条 · 有核对日期 ${methodStudy.sources.length-nodate.length} 条 · 无日期 ${nodate.length} 条（其中官方/支付级 ${officialNodate} 条）· 引用无日期来源的普通方法卡 ${scored.length} 张（下为无日期来源最密 8 张）</p>`
+          + cards(scored.slice(0,8).map(x=>card({type:'methodCase',id:x.item.id,title:x.item.title,desc:x.item.summary,badge:x.item.area,label:`无日期来源 ${x.nd}/${x.total}`,tags:['复核先补日期'],mark:x.item.mark,tone:'violet',cta:'看做法与实验'})));
+      })())+
+    section('小试可执行性：验证字段缺口',`方法卡的价值在能开跑：验证字段写了数字门槛、时限，边界写了停止线，才不用临场拍脑袋。下方计数由当前数据实时算（关键词启发式，进卡看原文为准）：缺数字的先补门槛，缺时限的先定时盒，缺停止线的开跑前先写继续/转向/停止三线。下为有数字+时限、最接近可直接开跑的 8 张。`,
+      (()=>{ const hasNum = item=>/\d/.test(item.test||'');
+        const hasTime = item=>/\d+\s*(天|周|小时|分钟|日)/.test(item.test||'');
+        const hasStop = item=>/停止|止损|放弃|停投|不再继续|退出/.test((item.test||'')+' '+(item.boundary||''));
+        const ready = plainCases.filter(item=>hasNum(item)&&hasTime(item));
+        return `<p class="asset-result-count">普通方法卡 ${plainCases.length} 张 · 验证有数字门槛 ${plainCases.filter(hasNum).length} 张 · 有时限 ${plainCases.filter(hasTime).length} 张 · 写了停止线 ${plainCases.filter(hasStop).length} 张 · 三者齐全 ${plainCases.filter(item=>hasNum(item)&&hasTime(item)&&hasStop(item)).length} 张（下为有数字+时限的 ${ready.length} 张中前 8 张）</p>`
+          + cards(ready.slice(0,8).map(item=>card({type:'methodCase',id:item.id,title:item.title,desc:item.summary,badge:item.area,label:hasStop(item)?'数字+时限+停止线齐全':'有数字+时限，停止线待补',tags:['开跑前写三线'],mark:item.mark,tone:'violet',cta:'看做法与实验'})));
+      })())+
     section('把方法用到别处',`共 ${plainCases.length} 张普通方法卡（八大专题与工具组合已在上方单列，不再重复）。打开每个做法，可对照出处、国内外载体、验收指标和适用条件。`,
       filterButtons('methodArea',cardAreas,'方法领域')+
       `<p class="asset-result-count">当前筛选 ${selectedCards.length} 张方法卡，显示前 ${Math.min(methodCardLimit,selectedCards.length)} 张（筛选与搜索覆盖全部 ${selectedCards.length} 张）</p>`+
@@ -474,8 +518,7 @@ const theme = () => {
       `<div class="dialog-links">${themeCases.filter(entry=>entry.id!==item.id).map(entry=>jump(`theme/${entry.id}`,entry.title.replace(/^专题：/,''),'button quiet')).join('')}${jump('methods','回方法实验室','button quiet')}</div>`);
 };
 
-const templates = () => {
-  const groupsData = [
+const templateLibraryGroups = [
     ['一、选品与品类','五维筛品：客单 29.9–69.9 元、单件到手佣金≥9 元（佣金率≥30%）、退货≤15%、好评≥85%、商家体验分≥4.6、看季节窗口。到手=客单×佣金率×(1−退货)×(1−技术费)，39.9 元 30% 佣金扣后约 9.7 元，约 11 单覆盖 100 元制作成本。三铁律：佣金≥30%、退货≤15%、只推 1–2 个品。食品家居退货 3–10%，女装 50–60% 避开。'],
     ['二、剧本模板','六段公式 45 秒：0–3 钩子冲突→3–8 痛点→8–25 演示（最多 3 卖点，留小缺点）→25–33 证据→33–40 价格机制→40–45 单一行动。八风格：数字人口播 20–45s、剧情带货 1–3min 前 5 秒冲突、产品演示 15–34s、试穿换装 5–10s、测评对比 30–60s、痛点场景剧 15–30s、UGC 15–30s。泰国式微反转：产品前 5 秒、30–60 秒、情绪峰值绑定购买动作。'],
     ['三、提示词模板','去假感：有参考图不重描五官，只写时间动作（不等间隔眨眼、呼吸带动肩膀、发丝慢半拍）与真实拍摄感（iPhone 前置、对焦拉风箱、可见毛孔）。结构：全局参数+核心内容（角色引用名、产品图为真值、动作时间轴）+约束（不换脸、产品不变形、无字幕后期叠）。口播约 110–130 字/30 秒。九宫格分镜定构图保一致性。'],
@@ -486,10 +529,12 @@ const templates = () => {
     ['八、战场选择','海外：供货+买达人流量>AI 素材服务>TikTok 美英开店>YouTube 长尾。亚洲友好序马来>菲律宾>韩国>泰国≈越南>日本>印尼>印度。国内洼地 B站种草、京东专业测评、多多真人实测、微信推客；红海淘宝达人直播、快手存量、AI 仿真人批量。'],
     ['九、合规清单','三件套：主动标识+肖像声音授权+商品信息真实。红区：无人纯 AI 直播、AI 托管批量运营、美妆健康功效演示。七平台均不禁 AI 带货短视频挂车。微短剧个人不得独立备案分账。'],
     ['十、内容生产','资源清单帖：目录+工具+人群。工具拼盘三查：技能、工程库、许可证。设计去 AI 味：规范文件化，禁紫蓝渐变玻璃拟态。选题看增量不看总量，爆款先看中位数和评论需求。一人公司工具组合：收集→知识→记忆→流程。'],
-  ];
-  return heading('TEMPLATE LIBRARY','全库模板库','十类可填空模板，2026-12-15 基于当时 395 来源 / 52 卡整理（现库 1973 来源 / 318 卡，模板未按全库逐条重算）。证据等级：支付核验 > 创始人自述 > 第三方估算。')+
+];
+const templates = () => {
+  const groupsData = templateLibraryGroups;
+  return heading('TEMPLATE LIBRARY','全库模板库','十类可填空模板，2026-12-15 基于当时 395 来源 / 52 卡整理（现库 2000 来源 / 321 卡，模板未按全库逐条重算）。证据等级：支付核验 > 创始人自述 > 第三方估算。')+
     banner('layers','<strong>填空即用</strong>　选品表、剧本公式、提示词结构、获客文章、到手率速查都在这一页。')+
-    groupsData.map(([title,desc])=>section(title,'',rows([{title,desc,mark:'layers'}]))).join('')+
+    groupsData.map(([title,desc],i)=>section(title,'',rows([{title,desc,mark:'layers',action:`<button type="button" class="button quiet" data-action="copy-template" data-id="${i}">复制本类模板</button>`}]))).join('')+
     section('回方法实验室','每条模板的出处卡与来源在方法实验室。',`<div class="dialog-links">${jump('methods','回方法实验室','button quiet')}</div>`);
 };
 
@@ -528,6 +573,478 @@ const briefs = () => {
 };
 
 
+
+let trialState = {price:'39.9',rate:'30',ret:'10',budget:'300',reach:'1000',review:'',hypothesis:'',go:'',pivot:'',stop:''};
+const trialCompute = (price, ratePct, returnPct, budget, reach) => {
+  const eff = (ratePct / 100) * (1 - returnPct / 100);
+  if (!(price > 0) || !(eff > 0) || !(budget >= 0) || !(reach > 0)) return null;
+  const perOrder = price * eff;
+  return { eff, perOrder, breakevenRoi: 1 / eff,
+    breakevenOrders: budget > 0 ? Math.ceil(budget / perOrder) : 0,
+    zeroUpper: 3 / reach };
+};
+const trialRead = () => {
+  const v = id => document.getElementById(id)?.value ?? '';
+  const n = id => parseFloat(v(id));
+  trialState = {price:v('trial-price'),rate:v('trial-rate'),ret:v('trial-return'),budget:v('trial-budget'),reach:v('trial-reach'),review:v('trial-review'),hypothesis:v('trial-hypothesis'),go:v('trial-go'),pivot:v('trial-pivot'),stop:v('trial-stop')};
+  return { price: n('trial-price'), rate: n('trial-rate'), ret: n('trial-return'),
+    budget: n('trial-budget'), reach: n('trial-reach'),
+    hypothesis: v('trial-hypothesis').trim(), go: v('trial-go').trim(),
+    pivot: v('trial-pivot').trim(), stop: v('trial-stop').trim(),
+    review: v('trial-review').trim() };
+};
+const trialRender = () => {
+  const out = document.getElementById('trial-result');
+  if (!out) return;
+  const t = trialRead(), r = trialCompute(t.price, t.rate, t.ret, t.budget, t.reach);
+  out.innerHTML = r
+    ? `<strong>有效佣金率 ${(r.eff * 100).toFixed(1)}%</strong>（佣金率×(1−退货率)） · 单件到手约 ¥${r.perOrder.toFixed(2)} · <strong>保本 ROI ${r.breakevenRoi.toFixed(2)}</strong>（成交额÷投放费口径，低于此投放即亏） · 预算 ¥${t.budget} 需保本 ${r.breakevenOrders} 单 · 若触达 ${t.reach} 仍零单，真实转化率 95% 上界约 ${(r.zeroUpper * 100).toFixed(2)}%（3/n 判读，别用感觉续命）`
+    : '填正数：客单价、佣金率（0–100）、退货率（0–100 且小于 100）、预算、计划触达。';
+};
+const trialSheet = () => {
+  const t = trialRead(), r = trialCompute(t.price, t.rate, t.ret, t.budget, t.reach);
+  return ['小试执行单（开试前冻结，复盘删沉没列）',
+    `假设：${t.hypothesis || '（未填）'}`,
+    `算账：客单 ¥${t.price} · 佣金率 ${t.rate}% · 退货率 ${t.ret}% · 预算 ¥${t.budget} · 计划触达 ${t.reach}`,
+    r ? `有效佣金率 ${(r.eff * 100).toFixed(1)}% · 单件到手约 ¥${r.perOrder.toFixed(2)} · 保本 ROI ${r.breakevenRoi.toFixed(2)} · 保本单量 ${r.breakevenOrders} 单 · 零单 3/n 上界 ${(r.zeroUpper * 100).toFixed(2)}%` : '算账：输入不完整',
+    `继续线：${t.go || '（未填）'}`, `转向线：${t.pivot || '（未填）'}`,
+    `停止线：${t.stop || '（未填）'}`, `复盘日：${t.review || '（未填）'}`,
+    '判读：到复盘日按冻结线三判（继续/转向/停止），不用已花成本当继续的理由。'].join('\n');
+};
+const trialPanel = () => section('开试前算账台','库内三卡落地成工具：保本 ROI 先算（ai-commerce-breakeven-roi-draft-gate）、执行单开试前冻结（smalltrial-preregistered-execution-sheet）、复盘删沉没列（smalltrial-review-quit-decision）。只在本机浏览器计算，不上传。',
+  `<div class="panel"><div class="trial-grid">
+    <label>客单价（元）<input id="trial-price" type="number" min="0" step="0.1" value="${esc(trialState.price)}"></label>
+    <label>佣金率 %<input id="trial-rate" type="number" min="0" max="100" step="1" value="${esc(trialState.rate)}"></label>
+    <label>退货率 %<input id="trial-return" type="number" min="0" max="99" step="1" value="${esc(trialState.ret)}"></label>
+    <label>本轮预算（元）<input id="trial-budget" type="number" min="0" step="10" value="${esc(trialState.budget)}"></label>
+    <label>计划触达（人/播放）<input id="trial-reach" type="number" min="1" step="100" value="${esc(trialState.reach)}"></label>
+    <label>复盘日<input id="trial-review" type="date" value="${esc(trialState.review)}"></label>
+    <label class="trial-wide">假设（一句话，可证伪）<input id="trial-hypothesis" type="text" value="${esc(trialState.hypothesis)}" placeholder="例如：收纳盒剧情条 14 天自然流能出首单"></label>
+    <label class="trial-wide">继续线<input id="trial-go" type="text" value="${esc(trialState.go)}" placeholder="例如：出单且单件到手覆盖制作成本"></label>
+    <label class="trial-wide">转向线<input id="trial-pivot" type="text" value="${esc(trialState.pivot)}" placeholder="例如：有咨询无付款，先改交付说明与价格锚"></label>
+    <label class="trial-wide">停止线<input id="trial-stop" type="text" value="${esc(trialState.stop)}" placeholder="例如：触达达标仍零单且零咨询，停此品"></label>
+  </div><p id="trial-result" class="trial-result" aria-live="polite"></p>
+  <div class="dialog-links"><button type="button" class="button primary" data-action="copy-trial-sheet">复制小试执行单</button></div></div>`);
+
+
+let payState = {gross:'10',orders:'100',pct:'3.9',fixed:'0.3',refund:'2',fx:'1',wdfee:'0',threshold:'50',wait:'14'};
+const payCompute = (gross, orders, pct, fixed, refundPct, fxPct, wdFee, threshold, waitDays) => {
+  if (!(gross > 0) || !(orders > 0) || !(pct >= 0 && pct < 100) || !(fixed >= 0)
+      || !(refundPct >= 0 && refundPct < 100) || !(fxPct >= 0 && fxPct < 100)
+      || !(wdFee >= 0) || !(threshold >= 0) || !(waitDays >= 0)) return null;
+  const perOrder = (gross * (1 - pct / 100) - fixed) * (1 - refundPct / 100) * (1 - fxPct / 100);
+  if (!(perOrder > 0)) return null;
+  const ordersToThreshold = threshold > 0 ? Math.ceil(threshold / perOrder) : 0;
+  const wdPerOrder = ordersToThreshold > 0 ? wdFee / ordersToThreshold : 0;
+  const netPerOrder = perOrder - wdPerOrder;
+  const monthlyNet = netPerOrder * orders;
+  return { perOrder, netPerOrder, monthlyNet, takePct: netPerOrder / gross * 100,
+    ordersToThreshold, float: monthlyNet * waitDays / 30,
+    fixedShare: fixed / gross * 100 };
+};
+const payRead = () => {
+  const v = id => document.getElementById(id)?.value ?? '';
+  const n = id => parseFloat(v(id));
+  payState = {gross:v('pay-gross'),orders:v('pay-orders'),pct:v('pay-pct'),fixed:v('pay-fixed'),refund:v('pay-refund'),fx:v('pay-fx'),wdfee:v('pay-wdfee'),threshold:v('pay-threshold'),wait:v('pay-wait')};
+  return { gross: n('pay-gross'), orders: n('pay-orders'), pct: n('pay-pct'),
+    fixed: n('pay-fixed'), refund: n('pay-refund'), fx: n('pay-fx'),
+    wdfee: n('pay-wdfee'), threshold: n('pay-threshold'), wait: n('pay-wait') };
+};
+const payRender = () => {
+  const out = document.getElementById('pay-result');
+  if (!out) return;
+  const t = payRead(), r = payCompute(t.gross, t.orders, t.pct, t.fixed, t.refund, t.fx, t.wdfee, t.threshold, t.wait);
+  out.innerHTML = r
+    ? `单笔净到手约 <strong>$${r.netPerOrder.toFixed(2)}</strong>（毛额 $${t.gross}，实际到手率 <strong>${r.takePct.toFixed(1)}%</strong>；固定费 alone 占毛额 ${r.fixedShare.toFixed(1)}%，低客单先被固定费吃） · 月净约 <strong>$${r.monthlyNet.toFixed(2)}</strong> · ${r.ordersToThreshold ? `攒满提现门槛 $${t.threshold} 约需 ${r.ordersToThreshold} 单` : '无提现门槛'} · 结算等待 ${t.wait} 天浮存约 $${r.float.toFixed(2)}（利润在账上、现金在路上）`
+    : '填正数：单笔毛额、月单量；百分比 0–100（小于 100）；固定费/提现费/门槛/等待天数可为 0。单笔净额算出 ≤0 时也显示此行——那本身就是结论。';
+};
+const paySheet = () => {
+  const t = payRead(), r = payCompute(t.gross, t.orders, t.pct, t.fixed, t.refund, t.fx, t.wdfee, t.threshold, t.wait);
+  return ['收款到手测算（开户/定价前先算，费率以平台官方现行页为准）',
+    `输入：单笔毛额 $${t.gross} · 月单量 ${t.orders} · 平台费 ${t.pct}%+$${t.fixed}/笔 · 退款拒付 ${t.refund}% · 汇兑损耗 ${t.fx}% · 提现费 $${t.wdfee}/次 · 门槛 $${t.threshold} · 结算等待 ${t.wait} 天`,
+    r ? `单笔净到手 $${r.netPerOrder.toFixed(2)} · 实际到手率 ${r.takePct.toFixed(1)}% · 月净 $${r.monthlyNet.toFixed(2)} · 攒满门槛约 ${r.ordersToThreshold || 0} 单 · 浮存约 $${r.float.toFixed(2)}` : '输入不完整或单笔净额 ≤0',
+    payPresetNote ? '预设口径：' + payPresetNote : '未用预设：费率以平台官方现行页为准。',
+    '判读：先查大陆可达层级（mainland-payout-closing-ledger 四层），再比到手率；低客单先看固定费占比，汇兑选明列费不选价差型。'].join('\n');
+};
+
+const payPresets = {
+  creem:{label:'Creem（支付宝，首选候选）',pct:'3.9',fixed:'0.4',fx:'0',wdfee:'0',threshold:'50',wait:'15',note:'官方口径 2026-12-24 核：3.9%+$0.40、无国际卡/订阅附加、门槛 $50、每月 1/15 日提现（等待按半月近似）；支付宝提现费与汇率价差官方未明示，汇兑损耗暂填 0 不是承诺，首笔实测后回填。'},
+  pocketsflow:{label:'Pocketsflow（人民币银行卡，首选候选）',pct:'4.5',fixed:'0.37',fx:'1',wdfee:'2.5',threshold:'10',wait:'0',note:'官方口径 2026-12-24 核：平台 2%+卡处理 2.5%+$0.30+反欺诈 $0.07，本地转账 $2.50/次另加 1% 提现费（暂借汇兑损耗栏填 1% 近似），最低提现 $10；国际卡/换汇/应税单另叠加，人民币汇率价差与首笔 pending 天数未明示，等待暂填 0。'},
+  dodo:{label:'Dodo（国际卡订阅档，备选）',pct:'6',fixed:'0.4',fx:'0',wdfee:'5',threshold:'0',wait:'0',note:'官方定价页口径 2026-12-24 核：4%+$0.40 叠国际卡 1.5%+订阅 0.5%=6%+$0.40，提现 <$1,000 收 $5；主服务协议 5%+$0.50 与定价页冲突未消，大陆本地转账表单已备但是否对每个账户开放、到账币种与换汇价差须后台确认，汇兑损耗暂填 0。'},
+  waffo:{label:'Waffo（卡支付，备选）',pct:'3.9',fixed:'0.5',fx:'0',wdfee:'10',threshold:'0',wait:'14',note:'官方口径 2026-12-24 核：卡 3.9%+$0.50，提现 1% 且每笔最低 $10（预设按最低额填，流水大时按实际 1% 改），约 10 个香港工作日可提（等待按 14 天近似）；人民币汇率价差与储备比例未明示，汇兑损耗暂填 0。'},
+};
+let payPresetNote = '';
+const payPresetApply = id => {
+  const p = payPresets[id]; if (!p) return;
+  const set = (k, val) => { const el = document.getElementById('pay-' + k); if (el) el.value = val; };
+  set('pct', p.pct); set('fixed', p.fixed); set('fx', p.fx);
+  set('wdfee', p.wdfee); set('threshold', p.threshold); set('wait', p.wait);
+  payPresetNote = p.label + '：' + p.note;
+  const noteEl = document.getElementById('pay-preset-note');
+  if (noteEl) noteEl.textContent = payPresetNote;
+  payRender();
+};
+
+const payPanel = () => section('收款到手测算台','库内四卡落地成工具：到手率实测对照（payout-rate-anatomy）、固定费吃低客单（cost-variable-per-user-contribution）、汇兑明列费 vs 价差型（cost-fx-conversion-takehome-denominators）、结算浮存（cost-cash-float-settlement-lag-denominators）。默认值只是示例输入，不是任何平台现行条款——填你核过的官方费率。只在本机浏览器计算，不上传。',
+  `<div class="panel"><div class="trial-grid">
+    <label>单笔毛额（$）<input id="pay-gross" type="number" min="0" step="1" value="${esc(payState.gross)}"></label>
+    <label>月单量<input id="pay-orders" type="number" min="0" step="10" value="${esc(payState.orders)}"></label>
+    <label>平台费 %<input id="pay-pct" type="number" min="0" max="99" step="0.1" value="${esc(payState.pct)}"></label>
+    <label>固定费 $/笔<input id="pay-fixed" type="number" min="0" step="0.05" value="${esc(payState.fixed)}"></label>
+    <label>退款/拒付 %<input id="pay-refund" type="number" min="0" max="99" step="0.5" value="${esc(payState.refund)}"></label>
+    <label>汇兑损耗 %<input id="pay-fx" type="number" min="0" max="99" step="0.5" value="${esc(payState.fx)}"></label>
+    <label>提现费 $/次<input id="pay-wdfee" type="number" min="0" step="0.5" value="${esc(payState.wdfee)}"></label>
+    <label>提现门槛 $<input id="pay-threshold" type="number" min="0" step="10" value="${esc(payState.threshold)}"></label>
+    <label>结算等待（天）<input id="pay-wait" type="number" min="0" step="1" value="${esc(payState.wait)}"></label>
+  </div><p id="pay-result" class="trial-result" aria-live="polite"></p>
+  <div class="dialog-links"><span>大陆候选预设（2026-12-24 官方口径，未知项见注）：</span><button type="button" class="button quiet" data-action="pay-preset" data-id="creem">Creem</button><button type="button" class="button quiet" data-action="pay-preset" data-id="pocketsflow">Pocketsflow</button><button type="button" class="button quiet" data-action="pay-preset" data-id="dodo">Dodo 国际订阅档</button><button type="button" class="button quiet" data-action="pay-preset" data-id="waffo">Waffo</button></div>
+  <p id="pay-preset-note" class="trial-result">${esc(payPresetNote)}</p>
+  <div class="dialog-links"><button type="button" class="button primary" data-action="copy-pay-sheet">复制到手测算单</button></div></div>`);
+
+
+let ltvState = {price:'10',margin:'80',churn:'5',cac:'30',customers:'100',target:'1000'};
+const ltvCompute = (price, marginPct, churnPct, cac, customers, target) => {
+  if (!(price > 0) || !(marginPct > 0 && marginPct <= 100)
+      || !(churnPct > 0 && churnPct < 100) || !(cac >= 0)
+      || !(customers > 0) || !(target >= 0)) return null;
+  const monthlyGross = price * marginPct / 100;
+  const churn = churnPct / 100;
+  const ltv = monthlyGross / churn;
+  return { monthlyGross, ltv, lifetime: 1 / churn,
+    payback: cac > 0 ? cac / monthlyGross : 0,
+    ratio: cac > 0 ? ltv / cac : null,
+    survival12: Math.pow(1 - churn, 12) * 100,
+    mrr: price * customers, grossTotal: monthlyGross * customers,
+    needCustomers: target > 0 ? Math.ceil(target / monthlyGross) : 0 };
+};
+const ltvRead = () => {
+  const v = id => document.getElementById(id)?.value ?? '';
+  const n = id => parseFloat(v(id));
+  ltvState = {price:v('ltv-price'),margin:v('ltv-margin'),churn:v('ltv-churn'),cac:v('ltv-cac'),customers:v('ltv-customers'),target:v('ltv-target')};
+  return { price:n('ltv-price'), margin:n('ltv-margin'), churn:n('ltv-churn'),
+    cac:n('ltv-cac'), customers:n('ltv-customers'), target:n('ltv-target') };
+};
+const ltvRender = () => {
+  const out = document.getElementById('ltv-result');
+  if (!out) return;
+  const t = ltvRead(), r = ltvCompute(t.price, t.margin, t.churn, t.cac, t.customers, t.target);
+  out.innerHTML = r
+    ? `单客月毛利约 <strong>$${r.monthlyGross.toFixed(2)}</strong> · 预期寿命约 <strong>${r.lifetime.toFixed(1)} 个月</strong>（月流失 ${t.churn}%，12 个月后约剩 ${r.survival12.toFixed(1)}%） · LTV（毛利口径、未折现）约 <strong>$${r.ltv.toFixed(2)}</strong>${r.ratio ? ` · LTV:CAC 约 <strong>${r.ratio.toFixed(1)}:1</strong>，CAC 回本约 ${r.payback.toFixed(1)} 个月（须短于预期寿命）` : ' · 未填 CAC'} · ${t.customers} 个客户 MRR 约 $${r.mrr.toFixed(0)}、月毛利约 $${r.grossTotal.toFixed(0)}${r.needCustomers ? ` · 月毛利目标 $${t.target} 约需 ${r.needCustomers} 个在付客户（还要先补上每月流失的 ${Math.ceil(r.needCustomers * t.churn / 100)} 个）` : ''}`
+    : '填正数：月价、毛利率（0–100）、月流失率（0–100 之间，流失为 0 时 LTV 无界、那是假设不是结论）、客户数；CAC 与月毛利目标可为 0。';
+};
+const ltvSheet = () => {
+  const t = ltvRead(), r = ltvCompute(t.price, t.margin, t.churn, t.cac, t.customers, t.target);
+  return ['订阅 LTV/回本测算（流失率用真实 cohort，不用注册数分母）',
+    `输入：月价 $${t.price} · 毛利率 ${t.margin}% · 月流失率 ${t.churn}% · CAC $${t.cac} · 在付客户 ${t.customers} · 月毛利目标 $${t.target}`,
+    r ? `单客月毛利 $${r.monthlyGross.toFixed(2)} · 预期寿命 ${r.lifetime.toFixed(1)} 个月 · LTV $${r.ltv.toFixed(2)}${r.ratio ? ` · LTV:CAC ${r.ratio.toFixed(1)}:1 · 回本 ${r.payback.toFixed(1)} 个月` : ''} · 12 个月存活 ${r.survival12.toFixed(1)}% · MRR $${r.mrr.toFixed(0)}` : '输入不完整',
+    '判读：先分开安装/注册/付费/收入四本账（smalltrial-retention-denominator），流失含非自愿流失；回本月数接近预期寿命时，增长是在买漏桶。'].join('\n');
+};
+const ltvPanel = () => section('订阅 LTV/回本测算台','库内三卡落地成工具：年付杠杆与流失公式（churn-payout-anatomy）、留存四本账分开算（smalltrial-retention-denominator）、每用户贡献先扣可变成本（cost-variable-per-user-contribution）。LTV 为毛利口径、未折现、假设月流失率恒定；默认值只是示例。只在本机浏览器计算，不上传。',
+  `<div class="panel"><div class="trial-grid">
+    <label>月价（$）<input id="ltv-price" type="number" min="0" step="1" value="${esc(ltvState.price)}"></label>
+    <label>毛利率 %<input id="ltv-margin" type="number" min="0" max="100" step="5" value="${esc(ltvState.margin)}"></label>
+    <label>月流失率 %<input id="ltv-churn" type="number" min="0" max="99" step="0.5" value="${esc(ltvState.churn)}"></label>
+    <label>CAC（$）<input id="ltv-cac" type="number" min="0" step="5" value="${esc(ltvState.cac)}"></label>
+    <label>在付客户数<input id="ltv-customers" type="number" min="0" step="10" value="${esc(ltvState.customers)}"></label>
+    <label>月毛利目标（$）<input id="ltv-target" type="number" min="0" step="100" value="${esc(ltvState.target)}"></label>
+  </div><p id="ltv-result" class="trial-result" aria-live="polite"></p>
+  <div class="dialog-links"><button type="button" class="button primary" data-action="copy-ltv-sheet">复制 LTV 测算单</button></div></div>`);
+
+
+let funnelState = {exposure:'10000',click:'3',signup:'20',pay:'5',price:'10',target:'1000'};
+const funnelCompute = (exposure, clickPct, signupPct, payPct, price, target) => {
+  const rates = [clickPct, signupPct, payPct];
+  if (!(exposure > 0) || rates.some(r => !(r > 0 && r <= 100))
+      || !(price > 0) || !(target >= 0)) return null;
+  const clicks = exposure * clickPct / 100;
+  const signups = clicks * signupPct / 100;
+  const payers = signups * payPct / 100;
+  const overall = clickPct * signupPct * payPct / 10000;
+  const revenue = payers * price;
+  const stages = [['曝光→点击', clickPct], ['点击→注册/留资', signupPct], ['注册→付费', payPct]];
+  const weakest = stages.reduce((a, b) => b[1] < a[1] ? b : a);
+  return { clicks, signups, payers, overall, revenue,
+    per1000: revenue / exposure * 1000, weakest,
+    needExposure: target > 0 ? Math.ceil(target / price / (overall / 100)) : 0,
+    needPayers: target > 0 ? Math.ceil(target / price) : 0 };
+};
+const funnelRead = () => {
+  const v = id => document.getElementById(id)?.value ?? '';
+  const n = id => parseFloat(v(id));
+  funnelState = {exposure:v('funnel-exposure'),click:v('funnel-click'),signup:v('funnel-signup'),pay:v('funnel-pay'),price:v('funnel-price'),target:v('funnel-target')};
+  return { exposure:n('funnel-exposure'), click:n('funnel-click'), signup:n('funnel-signup'),
+    pay:n('funnel-pay'), price:n('funnel-price'), target:n('funnel-target') };
+};
+const funnelRender = () => {
+  const out = document.getElementById('funnel-result');
+  if (!out) return;
+  const t = funnelRead(), r = funnelCompute(t.exposure, t.click, t.signup, t.pay, t.price, t.target);
+  out.innerHTML = r
+    ? `${t.exposure} 曝光 → 点击约 <strong>${r.clicks.toFixed(0)}</strong> → 注册/留资约 <strong>${r.signups.toFixed(0)}</strong> → 付费约 <strong>${r.payers.toFixed(1)}</strong>，全程转化约 <strong>${r.overall.toFixed(3)}%</strong>，收入约 <strong>$${r.revenue.toFixed(0)}</strong>（每千曝光约 $${r.per1000.toFixed(2)}）。最窄一段是「${r.weakest[0]}」${r.weakest[1]}%，先修它、别先买量${r.needExposure ? ` · 月收入目标 $${t.target} 约需 ${r.needPayers} 个付费、按现转化约需 <strong>${r.needExposure.toLocaleString()}</strong> 曝光` : ''}`
+    : '填正数：曝光量、三段转化率（0–100）、客单价；月收入目标可为 0。每段率都要乘回上一段的分母，不要拿粉丝数或注册数直接当收入分母。';
+};
+const funnelSheet = () => {
+  const t = funnelRead(), r = funnelCompute(t.exposure, t.click, t.signup, t.pay, t.price, t.target);
+  return ['内容漏斗分母测算（每段率乘回上一段分母，先报分母再报结论）',
+    `输入：曝光 ${t.exposure} · 点击率 ${t.click}% · 注册率 ${t.signup}% · 付费率 ${t.pay}% · 客单价 $${t.price} · 月收入目标 $${t.target}`,
+    r ? `点击 ${r.clicks.toFixed(0)} → 注册 ${r.signups.toFixed(0)} → 付费 ${r.payers.toFixed(1)} · 全程转化 ${r.overall.toFixed(3)}% · 收入 $${r.revenue.toFixed(0)} · 每千曝光 $${r.per1000.toFixed(2)} · 最窄段 ${r.weakest[0]} ${r.weakest[1]}%${r.needExposure ? ` · 达目标约需曝光 ${r.needExposure}` : ''}` : '输入不完整',
+    '判读：先有可售卖资产再放大流量（distance-to-money-content-funnel）；中位分母先行、头部数字不进测算（denominator-anatomy）；落地/试用每段率乘回访客（conversion-landing-trial-denominators）。'].join('\n');
+};
+const funnelPanel = () => section('内容漏斗分母测算台','库内三卡落地成工具：先报分母再报结论（denominator-anatomy）、每段率乘回访客（conversion-landing-trial-denominators）、先有可售卖资产再放大流量（distance-to-money-content-funnel）。默认值只是示例，三段率须换成自己渠道的真实中位。只在本机浏览器计算，不上传。',
+  `<div class="panel"><div class="trial-grid">
+    <label>曝光量<input id="funnel-exposure" type="number" min="0" step="1000" value="${esc(funnelState.exposure)}"></label>
+    <label>曝光→点击 %<input id="funnel-click" type="number" min="0" max="100" step="0.5" value="${esc(funnelState.click)}"></label>
+    <label>点击→注册/留资 %<input id="funnel-signup" type="number" min="0" max="100" step="1" value="${esc(funnelState.signup)}"></label>
+    <label>注册→付费 %<input id="funnel-pay" type="number" min="0" max="100" step="0.5" value="${esc(funnelState.pay)}"></label>
+    <label>客单价（$）<input id="funnel-price" type="number" min="0" step="1" value="${esc(funnelState.price)}"></label>
+    <label>月收入目标（$）<input id="funnel-target" type="number" min="0" step="100" value="${esc(funnelState.target)}"></label>
+  </div><p id="funnel-result" class="trial-result" aria-live="polite"></p>
+  <div class="dialog-links"><button type="button" class="button primary" data-action="copy-funnel-sheet">复制漏斗测算单</button></div></div>`);
+
+
+let sampleState = {base:'5',lift:'20',daily:'500'};
+const sampleCompute = (basePct, liftPct, daily) => {
+  if (!(basePct > 0 && basePct < 100) || !(liftPct > 0) || !(daily > 0)) return null;
+  const p1 = basePct / 100, p2 = p1 * (1 + liftPct / 100);
+  if (p2 >= 1) return null;
+  const perGroup = Math.ceil(7.84 * (p1 * (1 - p1) + p2 * (1 - p2)) / ((p2 - p1) ** 2));
+  const total = perGroup * 2;
+  return { p2: p2 * 100, perGroup, total, days: Math.ceil(total / daily),
+    conversionsPerGroup: perGroup * p1 };
+};
+const sampleRead = () => {
+  const v = id => document.getElementById(id)?.value ?? '';
+  const n = id => parseFloat(v(id));
+  sampleState = {base:v('sample-base'),lift:v('sample-lift'),daily:v('sample-daily')};
+  return { base:n('sample-base'), lift:n('sample-lift'), daily:n('sample-daily') };
+};
+const sampleRender = () => {
+  const out = document.getElementById('sample-result');
+  if (!out) return;
+  const t = sampleRead(), r = sampleCompute(t.base, t.lift, t.daily);
+  out.innerHTML = r
+    ? `基线 ${t.base}% → 目标 ${r.p2.toFixed(2)}%（相对 +${t.lift}%）：每组约需 <strong>${r.perGroup.toLocaleString()}</strong> 人（约 ${r.conversionsPerGroup.toFixed(0)} 次转化），两组合计 <strong>${r.total.toLocaleString()}</strong>，按每天 ${t.daily} 访客约 <strong>${r.days}</strong> 天${r.days > 28 ? '——超过四周，小流量只测得动大锤：放大改动、换更高基线指标或改用承诺阶梯判读，别硬开测' : ''}。`
+    : '填正数：基线转化率（0–100）、想检出的相对提升 %、每天访客量。目标转化率不能超过 100%。';
+};
+const sampleSheet = () => {
+  const t = sampleRead(), r = sampleCompute(t.base, t.lift, t.daily);
+  return ['实验样本量测算（双比例正态近似，α=0.05 双侧、功效 80%，开测前冻结）',
+    `输入：基线 ${t.base}% · 相对提升 ${t.lift}% · 每天访客 ${t.daily}`,
+    r ? `目标 ${r.p2.toFixed(2)}% · 每组 ${r.perGroup} 人 · 合计 ${r.total} · 约 ${r.days} 天` : '输入不完整',
+    '判读：先反算流量能测出多大效应再开测（smalltrial-sample-commitment）；小流量只测大锤、胜者提升先收缩（conversion-experiment-ledger-closing）；中途偷看与多重比较预写防线（smalltrial-reading-traps）。'].join('\n');
+};
+const samplePanel = () => section('实验样本量测算台','库内三卡落地成工具：先反算流量能测出多大效应（smalltrial-sample-commitment）、小流量只测得动大锤（conversion-experiment-ledger-closing）、偷看与多重比较先预写防线（smalltrial-reading-traps）。双比例正态近似，α=0.05 双侧、功效 80%。默认值只是示例。只在本机浏览器计算，不上传。',
+  `<div class="panel"><div class="trial-grid">
+    <label>基线转化率 %<input id="sample-base" type="number" min="0" max="100" step="0.5" value="${esc(sampleState.base)}"></label>
+    <label>想检出的相对提升 %<input id="sample-lift" type="number" min="0" step="5" value="${esc(sampleState.lift)}"></label>
+    <label>每天访客量<input id="sample-daily" type="number" min="0" step="50" value="${esc(sampleState.daily)}"></label>
+  </div><p id="sample-result" class="trial-result" aria-live="polite"></p>
+  <div class="dialog-links"><button type="button" class="button primary" data-action="copy-sample-sheet">复制样本量测算单</button></div></div>`);
+
+let channelState = {price:'29',orders:'100',aCut:'5',aFixed:'0.5',bCut:'30',bFixed:'0',mult:'2',refund:'5'};
+const channelCompute = (t) => {
+  const ok = t.price>0 && t.orders>0 && t.mult>0 && [t.aCut,t.bCut,t.refund].every(x=>x>=0&&x<100) && t.aFixed>=0 && t.bFixed>=0;
+  if (!ok) return null;
+  const net = (cut,fixed) => t.price*(1-t.refund/100)*(1-cut/100)-fixed;
+  const aNet = net(t.aCut,t.aFixed), bNet = net(t.bCut,t.bFixed);
+  if (aNet<=0 || bNet<=0) return {aNet,bNet,dead:true};
+  return {aNet,bNet,aMonth:aNet*t.orders,bMonth:bNet*t.orders*t.mult,
+    breakevenMult:aNet/bNet, taxPerOrder:aNet-bNet};
+};
+const channelRead = () => {
+  const v = id => document.getElementById(id)?.value ?? '';
+  const n = id => parseFloat(v(id));
+  channelState = {price:v('channel-price'),orders:v('channel-orders'),aCut:v('channel-acut'),aFixed:v('channel-afixed'),bCut:v('channel-bcut'),bFixed:v('channel-bfixed'),mult:v('channel-mult'),refund:v('channel-refund')};
+  return {price:n('channel-price'),orders:n('channel-orders'),aCut:n('channel-acut'),aFixed:n('channel-afixed'),bCut:n('channel-bcut'),bFixed:n('channel-bfixed'),mult:n('channel-mult'),refund:n('channel-refund')};
+};
+const channelRender = () => {
+  const out = document.getElementById('channel-result');
+  if (!out) return;
+  const t = channelRead(), r = channelCompute(t);
+  out.innerHTML = !r ? '填正数：客单价、月单量、单量倍数；分成与退款率在 0–100 之间，固定费可为 0。'
+    : r.dead ? `单笔净已为负（自有面 $${r.aNet.toFixed(2)} / 平台面 $${r.bNet.toFixed(2)}）：这个客单价撑不起该分成，先涨价、降退款或换面，别靠量补。`
+    : `自有面单笔净约 <strong>$${r.aNet.toFixed(2)}</strong>（月约 $${r.aMonth.toFixed(0)}） · 平台面单笔净约 <strong>$${r.bNet.toFixed(2)}</strong>，每单多交分发税约 $${r.taxPerOrder.toFixed(2)} · 平台面单量须达自有面的 <strong>${r.breakevenMult.toFixed(2)} 倍</strong>才打平，你填的 ${t.mult} 倍对应月约 $${r.bMonth.toFixed(0)}——${t.mult>=r.breakevenMult?'倍数够，分发税买到了量；仍要核增量是否真来自平台而非自有流量被截走':'倍数不够，分成在吃利润：先谈分成、涨价或把平台只当发现面导回自有面'}。`;
+};
+const channelSheet = () => {
+  const t = channelRead(), r = channelCompute(t);
+  return ['渠道分成对比测算（单笔净=客单价×(1−退款率)×(1−分成%)−固定费）',
+    `输入：客单价 $${t.price} · 自有面月单量 ${t.orders} · 自有面 ${t.aCut}%+$${t.aFixed} · 平台面 ${t.bCut}%+$${t.bFixed} · 平台单量倍数 ${t.mult} · 退款率 ${t.refund}%`,
+    r && !r.dead ? `自有面单笔净 $${r.aNet.toFixed(2)}（月 $${r.aMonth.toFixed(0)}） · 平台面单笔净 $${r.bNet.toFixed(2)}（月 $${r.bMonth.toFixed(0)}） · 保本倍数 ${r.breakevenMult.toFixed(2)}` : '输入不完整或单笔净为负',
+    '判读：分成不低、门槛在分发（distribution-tax-anatomy）；客单价先筛面、增量对照验收（distribution-channel-selection-ledger）；到手率按官方现行口径填（payout-rate-anatomy）。'].join('\n');
+};
+const channelPanel = () => section('渠道分成对比测算台','库内三卡落地成工具：分发税先算每单多交多少（distribution-tax-anatomy）、客单价筛面与增量验收（distribution-channel-selection-ledger）、到手率口径（payout-rate-anatomy）。默认值只是示例，分成与固定费须填各渠道官方现行口径。只在本机浏览器计算，不上传。',
+  `<div class="panel"><div class="trial-grid">
+    <label>客单价 $<input id="channel-price" type="number" min="0" step="1" value="${esc(channelState.price)}"></label>
+    <label>自有面月单量<input id="channel-orders" type="number" min="0" step="10" value="${esc(channelState.orders)}"></label>
+    <label>自有面分成 %<input id="channel-acut" type="number" min="0" max="100" step="1" value="${esc(channelState.aCut)}"></label>
+    <label>自有面固定费 $<input id="channel-afixed" type="number" min="0" step="0.1" value="${esc(channelState.aFixed)}"></label>
+    <label>平台面分成 %<input id="channel-bcut" type="number" min="0" max="100" step="1" value="${esc(channelState.bCut)}"></label>
+    <label>平台面固定费 $<input id="channel-bfixed" type="number" min="0" step="0.1" value="${esc(channelState.bFixed)}"></label>
+    <label>平台面单量倍数<input id="channel-mult" type="number" min="0" step="0.5" value="${esc(channelState.mult)}"></label>
+    <label>退款率 %<input id="channel-refund" type="number" min="0" max="100" step="1" value="${esc(channelState.refund)}"></label>
+  </div><p id="channel-result" class="trial-result" aria-live="polite"></p>
+  <div class="dialog-links"><button type="button" class="button primary" data-action="copy-channel-sheet">复制渠道对比测算单</button></div></div>`);
+
+let breakevenState = {fixed:'50',price:'20',varRate:'15',fixedFee:'0.9',hours:'40',targetHourly:'15',orders:'100'};
+const breakevenCompute = (t) => {
+  const ok = t.price>0 && t.hours>0 && t.fixed>=0 && t.fixedFee>=0 && t.targetHourly>=0 && t.orders>=0 && t.varRate>=0 && t.varRate<100;
+  if (!ok) return null;
+  const contrib = t.price*(1-t.varRate/100)-t.fixedFee;
+  if (contrib<=0) return {contrib,dead:true};
+  const cashOrders = Math.ceil(t.fixed/contrib);
+  const timeOrders = Math.ceil((t.fixed+t.hours*t.targetHourly)/contrib);
+  const monthNet = t.orders*contrib-t.fixed;
+  return {contrib,cashOrders,timeOrders,monthNet,hourly:monthNet/t.hours,
+    gapOrders:Math.max(0,timeOrders-t.orders)};
+};
+const breakevenRead = () => {
+  const v = id => document.getElementById(id)?.value ?? '';
+  const n = id => parseFloat(v(id));
+  breakevenState = {fixed:v('breakeven-fixed'),price:v('breakeven-price'),varRate:v('breakeven-varrate'),fixedFee:v('breakeven-fixedfee'),hours:v('breakeven-hours'),targetHourly:v('breakeven-target'),orders:v('breakeven-orders')};
+  return {fixed:n('breakeven-fixed'),price:n('breakeven-price'),varRate:n('breakeven-varrate'),fixedFee:n('breakeven-fixedfee'),hours:n('breakeven-hours'),targetHourly:n('breakeven-target'),orders:n('breakeven-orders')};
+};
+const breakevenRender = () => {
+  const out = document.getElementById('breakeven-result');
+  if (!out) return;
+  const t = breakevenRead(), r = breakevenCompute(t);
+  out.innerHTML = !r ? '填正数：客单价与每月投入小时；可变成本率在 0–100 之间，其余可为 0。'
+    : r.dead ? `单笔贡献已为负（$${r.contrib.toFixed(2)}）：卖一单亏一单，量越大亏越多——先涨价、降可变成本或砍固定费，别靠单量补。`
+    : `单笔贡献约 <strong>$${r.contrib.toFixed(2)}</strong> · 现金保本约 <strong>${r.cashOrders} 单/月</strong>（只盖固定现金成本，不算你的时间）· 含时间保本约 <strong>${r.timeOrders} 单/月</strong>（再盖 ${t.hours} 小时×目标时薪 $${t.targetHourly}）· 按当前 ${t.orders} 单，月净现金约 $${r.monthNet.toFixed(0)}、实际时薪约 <strong>$${r.hourly.toFixed(2)}/小时</strong>${r.gapOrders>0?`，离含时间保本还差 ${r.gapOrders} 单——现金早已保本、时间还没，单人工时才是真分母`:'，已越过含时间保本线'}。`;
+};
+const breakevenSheet = () => {
+  const t = breakevenRead(), r = breakevenCompute(t);
+  return ['保本单量/时薪测算（单笔贡献=客单价×(1−可变成本率)−单笔固定费）',
+    `输入：月固定现金成本 $${t.fixed} · 客单价 $${t.price} · 可变成本率 ${t.varRate}% · 单笔固定费 $${t.fixedFee} · 每月投入 ${t.hours} 小时 · 目标时薪 $${t.targetHourly} · 当前月单量 ${t.orders}`,
+    r && !r.dead ? `单笔贡献 $${r.contrib.toFixed(2)} · 现金保本 ${r.cashOrders} 单/月 · 含时间保本 ${r.timeOrders} 单/月 · 月净现金 $${r.monthNet.toFixed(0)} · 实际时薪 $${r.hourly.toFixed(2)}/小时` : '输入不完整或单笔贡献为负',
+    '判读：盈亏平衡的分母是时间不是服务器（cost-fixed-gross-margin-denominators）；每用户贡献先算后卖、固定费吃低客单（cost-variable-per-user-contribution）；月复盘加时薪列、低于地板先砍面（cost-time-founder-hourly-denominators）。'].join('\n');
+};
+const breakevenPanel = () => section('保本单量/时薪测算台','库内三卡落地成工具：盈亏平衡按时间算（cost-fixed-gross-margin-denominators）、每用户贡献先算后卖（cost-variable-per-user-contribution）、时薪与打工等价同表比（cost-time-founder-hourly-denominators）。默认值只是示例，可变成本率须含平台分成、退款摊销与用量。只在本机浏览器计算，不上传。',
+  `<div class="panel"><div class="trial-grid">
+    <label>月固定现金成本 $<input id="breakeven-fixed" type="number" min="0" step="10" value="${esc(breakevenState.fixed)}"></label>
+    <label>客单价 $<input id="breakeven-price" type="number" min="0" step="1" value="${esc(breakevenState.price)}"></label>
+    <label>可变成本率 %<input id="breakeven-varrate" type="number" min="0" max="100" step="1" value="${esc(breakevenState.varRate)}"></label>
+    <label>单笔固定费 $<input id="breakeven-fixedfee" type="number" min="0" step="0.1" value="${esc(breakevenState.fixedFee)}"></label>
+    <label>每月投入小时<input id="breakeven-hours" type="number" min="0" step="5" value="${esc(breakevenState.hours)}"></label>
+    <label>目标时薪 $<input id="breakeven-target" type="number" min="0" step="1" value="${esc(breakevenState.targetHourly)}"></label>
+    <label>当前月单量<input id="breakeven-orders" type="number" min="0" step="10" value="${esc(breakevenState.orders)}"></label>
+  </div><p id="breakeven-result" class="trial-result" aria-live="polite"></p>
+  <div class="dialog-links"><button type="button" class="button primary" data-action="copy-breakeven-sheet">复制保本测算单</button></div></div>`);
+
+let pricingState = {price:'20',unitCost:'5',units:'100',newPrice:'16'};
+const pricingCompute = (t) => {
+  const ok = t.price>0 && t.newPrice>0 && t.units>0 && t.unitCost>=0 && t.unitCost<t.price;
+  if (!ok) return null;
+  const oldContrib = t.price-t.unitCost, newContrib = t.newPrice-t.unitCost;
+  if (newContrib<=0) return {oldContrib,newContrib,dead:true};
+  const revenueUnits = Math.ceil(t.price*t.units/t.newPrice);
+  const contribUnits = Math.ceil(oldContrib*t.units/newContrib);
+  return {oldContrib,newContrib,revenueUnits,contribUnits,
+    changePct:(t.newPrice/t.price-1)*100,
+    unitsChangePct:(contribUnits/t.units-1)*100,
+    sameUnitsDelta:(newContrib-oldContrib)*t.units};
+};
+const pricingRead = () => {
+  const v = id => document.getElementById(id)?.value ?? '';
+  const n = id => parseFloat(v(id));
+  pricingState = {price:v('pricing-price'),unitCost:v('pricing-cost'),units:v('pricing-units'),newPrice:v('pricing-newprice')};
+  return {price:n('pricing-price'),unitCost:n('pricing-cost'),units:n('pricing-units'),newPrice:n('pricing-newprice')};
+};
+const pricingRender = () => {
+  const out = document.getElementById('pricing-result');
+  if (!out) return;
+  const t = pricingRead(), r = pricingCompute(t);
+  out.innerHTML = !r ? '填正数：现价、新价与月单量；单件可变成本须低于现价（可为 0）。'
+    : r.dead ? `新价下单件贡献已为负（$${r.newContrib.toFixed(2)}）：这个价卖一单亏一单，折扣不是促销是补贴——先砍成本或收窄折扣人群，别公开降价。`
+    : `价格变动 <strong>${r.changePct>=0?'+':''}${r.changePct.toFixed(1)}%</strong>，单件贡献 $${r.oldContrib.toFixed(2)} → <strong>$${r.newContrib.toFixed(2)}</strong> · 保收入需 <strong>${r.revenueUnits} 单/月</strong>，保贡献（真门槛）需 <strong>${r.contribUnits} 单/月</strong>（较现 ${t.units} 单 ${r.unitsChangePct>=0?'须多卖':'可少卖'} ${Math.abs(r.unitsChangePct).toFixed(1)}%）· 单量不变时月贡献${r.sameUnitsDelta>=0?'多':'少'} <strong>$${Math.abs(r.sameUnitsDelta).toFixed(0)}</strong>${r.changePct<0?'——降价先问增量单从哪来，核销单不是增量单，公开码先蚕食全价单':'——涨价先看可容忍流失，别拿问卷意愿当成交'}。`;
+};
+const pricingSheet = () => {
+  const t = pricingRead(), r = pricingCompute(t);
+  return ['定价/折扣测算（保贡献单量=现单件贡献×现月单量÷新单件贡献）',
+    `输入：现价 $${t.price} · 单件可变成本 $${t.unitCost} · 现月单量 ${t.units} · 新价 $${t.newPrice}`,
+    r && !r.dead ? `价格变动 ${r.changePct.toFixed(1)}% · 单件贡献 $${r.oldContrib.toFixed(2)}→$${r.newContrib.toFixed(2)} · 保收入 ${r.revenueUnits} 单/月 · 保贡献 ${r.contribUnits} 单/月（${r.unitsChangePct>=0?'+':''}${r.unitsChangePct.toFixed(1)}%）· 单量不变月贡献差 $${r.sameUnitsDelta.toFixed(0)}` : '输入不完整或新价下单件贡献为负',
+    '判读：问卷价系统性高估、年付折扣要留满回本月（conversion-pricing-page-price-tests）；核销单不是增量单、深折扣分人、公开码蚕食全价（conversion-coupon-promo-code-denominators）；定价证据先打折、真实涨价小测过两个续费周期判读（smalltrial-pricing-evidence）。'].join('\n');
+};
+const pricingPanel = () => section('定价/折扣测算台','库内三卡落地成工具：问卷价高估两成、折扣要留满回本月（conversion-pricing-page-price-tests），核销单不是增量单（conversion-coupon-promo-code-denominators），定价先打折再真实小测（smalltrial-pricing-evidence）。保收入不等于保贡献，本台两个门槛分开报。默认值只是示例，单件可变成本须含平台分成与退款摊销。只在本机浏览器计算，不上传。',
+  `<div class="panel"><div class="trial-grid">
+    <label>现价 $<input id="pricing-price" type="number" min="0" step="1" value="${esc(pricingState.price)}"></label>
+    <label>单件可变成本 $<input id="pricing-cost" type="number" min="0" step="0.5" value="${esc(pricingState.unitCost)}"></label>
+    <label>现月单量<input id="pricing-units" type="number" min="0" step="10" value="${esc(pricingState.units)}"></label>
+    <label>新价（涨/降后）$<input id="pricing-newprice" type="number" min="0" step="1" value="${esc(pricingState.newPrice)}"></label>
+  </div><p id="pricing-result" class="trial-result" aria-live="polite"></p>
+  <div class="dialog-links"><button type="button" class="button primary" data-action="copy-pricing-sheet">复制定价测算单</button></div></div>`);
+
+
+let firstpayState = {platform:'示例平台（改成实测平台名）',gross:'20',fees:'1.18',withdrawn:'18.82',received:'131.50',mid:'7.20',orderDate:'',availableDate:'',arrivalDate:''};
+const firstpayCompute = (gross, fees, withdrawn, received, mid) => {
+  if (!(gross > 0) || !(fees >= 0 && fees < gross) || !(withdrawn > 0)
+      || !(received > 0) || !(mid > 0)) return null;
+  const implied = received / withdrawn;
+  return { feePct: fees / gross * 100,
+    implied,
+    fxSpreadPct: (1 - implied / mid) * 100,
+    takePct: received / (gross * mid) * 100,
+    held: gross - fees - withdrawn };
+};
+const firstpayDays = (a, b) => {
+  if (!a || !b) return null;
+  const d = (Date.parse(b) - Date.parse(a)) / 86400000;
+  return Number.isFinite(d) && d >= 0 ? Math.round(d) : null;
+};
+const firstpayRead = () => {
+  const v = id => document.getElementById(id)?.value ?? '';
+  const n = id => parseFloat(v(id));
+  firstpayState = {platform:v('firstpay-platform'),gross:v('firstpay-gross'),fees:v('firstpay-fees'),withdrawn:v('firstpay-withdrawn'),received:v('firstpay-received'),mid:v('firstpay-mid'),orderDate:v('firstpay-order'),availableDate:v('firstpay-available'),arrivalDate:v('firstpay-arrival')};
+  return { platform:firstpayState.platform, gross:n('firstpay-gross'), fees:n('firstpay-fees'),
+    withdrawn:n('firstpay-withdrawn'), received:n('firstpay-received'), mid:n('firstpay-mid'),
+    orderDate:firstpayState.orderDate, availableDate:firstpayState.availableDate, arrivalDate:firstpayState.arrivalDate };
+};
+const firstpayRender = () => {
+  const out = document.getElementById('firstpay-result');
+  if (!out) return;
+  const t = firstpayRead(), r = firstpayCompute(t.gross, t.fees, t.withdrawn, t.received, t.mid);
+  const pending = firstpayDays(t.orderDate, t.availableDate);
+  const transit = firstpayDays(t.availableDate, t.arrivalDate);
+  out.innerHTML = r
+    ? `实测总到手率约 <strong>${r.takePct.toFixed(1)}%</strong>（毛额 $${t.gross}×中间价 ${t.mid} 对照到账 ¥${t.received}） · 平台实际扣费率 ${r.feePct.toFixed(2)}% · 隐含汇率约 <strong>${r.implied.toFixed(4)}</strong>，对中间价价差约 <strong>${r.fxSpreadPct.toFixed(2)}%</strong>（正数=被价差吃掉，负数先核中间价日期口径）${r.held > 0.005 ? ` · 尚有 $${r.held.toFixed(2)} 未提现（储备/pending/门槛未满，记下释放条件）` : ''}${pending !== null ? ` · 下单→可提现 ${pending} 天` : ''}${transit !== null ? ` · 可提现→到账 ${transit} 天` : ''}`
+    : '填实测数：毛额、平台实际扣费（小于毛额）、本次提现美元、实际到账人民币、当日中间价；三个日期选填，填了才算 pending 与到账天数。默认值只是算例，不是任何平台实测。';
+};
+const firstpaySheet = () => {
+  const t = firstpayRead(), r = firstpayCompute(t.gross, t.fees, t.withdrawn, t.received, t.mid);
+  const pending = firstpayDays(t.orderDate, t.availableDate);
+  const transit = firstpayDays(t.availableDate, t.arrivalDate);
+  return ['首笔实测回填单（结清清单挂账：汇率价差/pending 天数/储备，一笔小额先行）',
+    `平台：${t.platform} · 毛额 $${t.gross} · 平台实际扣费 $${t.fees} · 本次提现 $${t.withdrawn} · 到账 ¥${t.received} · 当日中间价 ${t.mid}`,
+    r ? `实测总到手率 ${r.takePct.toFixed(1)}% · 实际扣费率 ${r.feePct.toFixed(2)}% · 隐含汇率 ${r.implied.toFixed(4)} · 汇率价差 ${r.fxSpreadPct.toFixed(2)}%${r.held > 0.005 ? ` · 未提现 $${r.held.toFixed(2)}（储备/pending，释放条件待记）` : ' · 无未提现余额'}` : '输入不完整',
+    `日期：下单 ${t.orderDate || '未填'} → 可提现 ${t.availableDate || '未填'}${pending !== null ? `（${pending} 天）` : ''} → 到账 ${t.arrivalDate || '未填'}${transit !== null ? `（${transit} 天）` : ''}`,
+    '回填动作：把价差%填回收款测算台汇兑损耗栏、pending 天数填结算等待栏，替换预设里的暂填 0；与官方口径不符先截图存证再问客服，不放大金额。'].join('\n');
+};
+const firstpayPanel = () => section('首笔实测回填台','清单已核到官方口径为止，剩下汇率价差、pending 天数、储备比例官方未明示（creem-dodo-mainland-trial 挂账），只能首笔小额实测结清：把真实扣费与到账填进来，算隐含汇率与总到手率，复制回填单替换收款预设的暂填 0。默认值只是算例。只在本机浏览器计算，不上传。',
+  `<div class="panel"><div class="trial-grid">
+    <label>平台名<input id="firstpay-platform" type="text" value="${esc(firstpayState.platform)}"></label>
+    <label>订单毛额（$）<input id="firstpay-gross" type="number" min="0" step="1" value="${esc(firstpayState.gross)}"></label>
+    <label>平台实际扣费（$）<input id="firstpay-fees" type="number" min="0" step="0.01" value="${esc(firstpayState.fees)}"></label>
+    <label>本次提现（$）<input id="firstpay-withdrawn" type="number" min="0" step="0.01" value="${esc(firstpayState.withdrawn)}"></label>
+    <label>实际到账（¥）<input id="firstpay-received" type="number" min="0" step="0.01" value="${esc(firstpayState.received)}"></label>
+    <label>当日中间价（¥/$）<input id="firstpay-mid" type="number" min="0" step="0.01" value="${esc(firstpayState.mid)}"></label>
+    <label>下单日<input id="firstpay-order" type="date" value="${esc(firstpayState.orderDate)}"></label>
+    <label>可提现日<input id="firstpay-available" type="date" value="${esc(firstpayState.availableDate)}"></label>
+    <label>到账日<input id="firstpay-arrival" type="date" value="${esc(firstpayState.arrivalDate)}"></label>
+  </div><p id="firstpay-result" class="trial-result" aria-live="polite"></p>
+  <div class="dialog-links"><button type="button" class="button primary" data-action="copy-firstpay-sheet">复制首笔实测回填单</button></div></div>`);
+
+const toolIndexPanel = () => section('按问题选测算台','九件本机工具已排满一页，先按你手头的问题选台，点击直达对应测算台（不改网址、不上传）。目录解决知道什么，索引解决先算哪一笔。',
+  rows([
+    {title:'这单投流会不会亏、零单算不算证伪',desc:'开试前算账台：保本 ROI、保本单量、零单 95% 上界与冻结线执行单。',mark:'spark',action:'<button type="button" class="button quiet" data-action="goto-tool" data-id="tool-trial">去算账</button>'},
+    {title:'卖一单最后到手多少、钱要等多久',desc:'收款到手测算台：单笔净到手、到手率、攒满提现门槛单量与结算浮存。',mark:'coin',action:'<button type="button" class="button quiet" data-action="goto-tool" data-id="tool-pay">去测算</button>'},
+    {title:'订阅客户值多少、获客费多久回本',desc:'订阅 LTV/回本测算台：预期寿命、LTV、LTV:CAC、回本月数与目标客户数。',mark:'layers',action:'<button type="button" class="button quiet" data-action="goto-tool" data-id="tool-ltv">去测算</button>'},
+    {title:'曝光要多少才够月收入目标',desc:'内容漏斗分母测算台：三段率连乘、各段人数、最窄一段与所需曝光。',mark:'radar',action:'<button type="button" class="button quiet" data-action="goto-tool" data-id="tool-funnel">去测算</button>'},
+    {title:'这个改动测不测得出来、要测几天',desc:'实验样本量测算台：每组样本量、两组合计与所需天数，超四周先换判读。',mark:'search',action:'<button type="button" class="button quiet" data-action="goto-tool" data-id="tool-sample">去测算</button>'},
+    {title:'上平台交分成换量，值不值',desc:'渠道分成对比测算台：两面单笔净、每单分发税与保本单量倍数。',mark:'flag',action:'<button type="button" class="button quiet" data-action="goto-tool" data-id="tool-channel">去对比</button>'},
+    {title:'卖多少单才保本、我的时薪是多少',desc:'保本单量/时薪测算台：现金保本与含时间保本分开报，实际时薪同表。',mark:'book',action:'<button type="button" class="button quiet" data-action="goto-tool" data-id="tool-breakeven">去测算</button>'},
+    {title:'降价或涨价后要多卖多少才不亏',desc:'定价/折扣测算台：保收入单量与保贡献单量（真门槛）分开报。',mark:'coin',action:'<button type="button" class="button quiet" data-action="goto-tool" data-id="tool-pricing">去测算</button>'},
+    {title:'首笔到账了，实际价差与等待几天',desc:'首笔实测回填台：隐含汇率、汇率价差、pending 天数与回填单，结清清单挂账。',mark:'coin',action:'<button type="button" class="button quiet" data-action="goto-tool" data-id="tool-firstpay">去回填</button>'},
+  ]));
+
 const capabilities = () => {
   const caps = [
     ['带货视频运营','选品五维筛、八环节整套、六段剧本、合规三件套、四层漏斗。给一个产品即可出选品判断、脚本与发布清单。','theme/commerce-video-theme','进带货专题'],
@@ -536,13 +1053,20 @@ const capabilities = () => {
     ['账号画像运营','六维画像、五层流水线、人工确认发布、7 天数据复盘。给一个定位即可出第一周内容包。','docs/account-workflow','看运营工作流'],
     ['模板库','十类可填空模板：选品表、剧本公式、提示词结构、获客文章、到手率速查。','templates','打开模板库'],
     ['每日简报',`探索雷达打分简报：关键词排行、竞品动态、值得阅读，安静日如实标注。最新一期 ${radarBriefs.briefs[0]?.date ?? ''}。`,'briefs','看每日简报'],
-    ['文档库','13 份研究与运营文档全文：带货手册、战场地图、到手率测算、内容包、12 帖拆解、免费算力清单。','docs','打开文档库'],
+    ['文档库','14 份研究与运营文档全文：带货手册、战场地图、到手率测算、内容包、12 帖拆解、免费算力清单。','docs','打开文档库'],
     ['技能安装审查','整帖自装先过六查：许可证、二进制、Cookie、隐藏付费、非官方接口、自推广。给一条清单帖即可出风险分级与挑哪 2–3 个。','docs/x-batch-20261216','看 12 帖拆解'],
     ['爆款复刻流水线','灵感库→抽帧拆钩子→改写→可编辑画布→质检→人工发布，版权与平台风险门在前面。给一条爆款链接即可出拆解与草稿计划。','theme/video-topic-theme','进视频专题'],
     ['免费额度雷达','源分级、过期剔除、返利标注、账号安全，日报一页三段。给一个方向即可出免费额度核查表。','theme/radar-theme','进探索雷达'],
   ];
-  return heading('CAPABILITIES','能力中心',`探索台 1973 个来源 / 318 张方法卡已化作下方 ${caps.length} 项可调用能力（其中六项已化作 Muse 技能），网站输出模板、简报与文档。`)+
+  return heading('CAPABILITIES','能力中心',`探索台 2756 个来源 / 330 张方法卡已化作下方 ${caps.length} 项可调用能力（其中六项已化作 Muse 技能），网站输出模板、简报与文档。`)+
     banner('spark','<strong>怎么用</strong>　直接对 Muse 说需求，例如「用带货运营帮我筛这个品」「拆这条帖子并分级证据」「给我的产品写替代文章」。')+
+    section('按你的处境选组合','借资源清单帖的人群组合结构：目录解决知道什么，工具解决做到什么，先按处境选组合再进能力。',
+      cards([
+        {title:'刚起步 · 先找方向',desc:'先看离钱距离与分母，别先追粉丝：证据分级拆解 + 免费额度雷达 + 模板库，先跑通一个小试。',href:'methods',cta:'进方法实验室'},
+        {title:'已有产品 · 找增长与收款',desc:'独立站获客与变现 + 技能安装审查：替代文章、到手率测算、收款通道先核再投入。',href:'theme/indie-monetization-theme',cta:'进独立站专题'},
+        {title:'做内容 · 找变现闭环',desc:'带货视频运营 + 爆款复刻流水线 + 账号画像运营：剧情为主、保本 ROI 先算、发布人工确认。',href:'theme/commerce-video-theme',cta:'进带货专题'},
+      ].map(x=>card({title:x.title,desc:x.desc,badge:'组合',label:'按处境',mark:'spark',tone:'violet',cta:x.cta,href:x.href}))))+
+    toolIndexPanel()+`<div id="tool-trial">`+trialPanel()+`</div>`+`<div id="tool-pay">`+payPanel()+`</div>`+`<div id="tool-ltv">`+ltvPanel()+`</div>`+`<div id="tool-funnel">`+funnelPanel()+`</div>`+`<div id="tool-sample">`+samplePanel()+`</div>`+`<div id="tool-channel">`+channelPanel()+`</div>`+`<div id="tool-breakeven">`+breakevenPanel()+`</div>`+`<div id="tool-pricing">`+pricingPanel()+`</div>`+`<div id="tool-firstpay">`+firstpayPanel()+`</div>`+
     section('能力清单','每项能力挂回专题与文档，证据分级与边界在来源详情里。',
       cards(caps.map(([title,desc,href,cta])=>card({title,desc,badge:'能力',label:'可调用',mark:'spark',tone:'violet',cta,href}))));
 };
@@ -891,7 +1415,7 @@ function renderView() {
   const failedBanner = pending.length
     ? banner('flag','<strong>本页部分数据暂不可读取</strong>　下方为空状态，不代表没有内容。<button type="button" class="text-link" data-action="retry-data">重试载入</button>')
     : '';
-  $('#desk-view').innerHTML = failedBanner+gameNav+views[active]();
+  $('#desk-view').innerHTML = failedBanner+gameNav+views[active]();trialRender();payRender();ltvRender();funnelRender();sampleRender();channelRender();breakevenRender();pricingRender();firstpayRender();
 }
 function render(reset=false) {
   const [route,mode] = location.hash.slice(1).split('/');
@@ -991,6 +1515,7 @@ const detailViews = {
     panel('第一轮实验',paragraph(item.test))+panel('通过条件',paragraph(item.metric))+panel('何时调整',paragraph(item.stop))],
   methodCase:[methodStudy.cases,'方法实验 · 待验证',item=>
     paragraph(item.summary)+
+    panel('证据档构成',paragraph(methodTierSummary(item)))+
     panel('从原文提炼的做法',`<div class="method-evidence">${item.evidence.map(proof=>`<div>${paragraph(proof.text)}<div class="dialog-links">${methodSourceLinks(proof.refs)}</div></div>`).join('')}</div>`)+
     panel('跨平台和跨行业用法',rows((Array.isArray(item.applications)?item.applications:[{title:'用法',detail:item.applications??''}]).map(x=>({title:x.title,desc:x.detail,mark:'spark'}))))+
     panel('最小验证',paragraph(item.test))+
@@ -1097,6 +1622,19 @@ const actions = {
   'retry-coverage':()=>{void loadCoverage();},
   'retry-data':()=>{pendingDataFor(active).forEach(name=>{if(dataState[name]==='failed')delete dataState[name];});render();},
   'copy-codex':()=>copyText(codexPrompt),
+  'random-methods':()=>{ const themeCases = methodStudy.cases.filter(item=>item.title.startsWith('专题：')||item.id==='one-person-ai-stack'); const pool = methodStudy.cases.filter(item=>!themeCases.includes(item)); const picked = new Set(); while(picked.size<Math.min(3,pool.length)) picked.add(pool[Math.floor(Math.random()*pool.length)].id); randomMethodIds=[...picked]; renderView(); document.querySelector('[data-action="random-methods"]')?.focus(); },
+  'copy-trial-sheet':()=>copyText(trialSheet()),
+  'copy-pay-sheet':()=>copyText(paySheet()),
+  'pay-preset':id=>payPresetApply(id),
+  'copy-ltv-sheet':()=>copyText(ltvSheet()),
+  'copy-funnel-sheet':()=>copyText(funnelSheet()),
+  'copy-sample-sheet':()=>copyText(sampleSheet()),
+  'copy-channel-sheet':()=>copyText(channelSheet()),
+  'copy-breakeven-sheet':()=>copyText(breakevenSheet()),
+  'copy-pricing-sheet':()=>copyText(pricingSheet()),
+  'copy-firstpay-sheet':()=>copyText(firstpaySheet()),
+  'goto-tool':id=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});},
+  'copy-template':id=>{ const item = templateLibraryGroups[Number(id)]; if(item)copyText(item[0]+'\n\n'+item[1]); },
   'copy-asset':id=>{const item=assetCatalog.find(x=>x.id===id);if(item)copyText(JSON.stringify(item,null,2));},
   'save-note':() => { local.notes = $('#notes').value; if(persist())notify('笔记已保存到此浏览器'); },
   'export':()=>{void exportResearch();},
@@ -1157,13 +1695,14 @@ function showSearchResults() {
     ...radarBriefs.briefs.filter(item=>terms.every(term=>JSON.stringify(item).toLowerCase().includes(term))).slice(0,4).map(item=>({href:`briefs/${item.date}`,title:`每日简报 ${item.date}`,label:'简报',rank:2})),
   ] : [];
   const all = terms.length ? [...extra, ...hits].sort((a,b)=>a.rank-b.rank).slice(0,16) : [];
-  $('#search-results').innerHTML = all.length ? all.map(item=>item.href?`<a class="search-hit" href="#${item.href}"><strong>${esc(item.title)}</strong>${pill(item.label,'gray')}</a>`:`<button type="button" data-detail="${item.type}" data-id="${esc(item.id)}"><strong>${esc(item.title)}</strong>${pill(item.label,'gray')}</button>`).join('') : empty(terms.length?'没有匹配结果，试试平台或玩法关键词。':'输入关键词搜索方法卡、来源、文档与简报。');
+  $('#search-results').innerHTML = all.length ? all.map(item=>item.href?`<a class="search-hit" href="#${item.href}"><strong>${esc(item.title)}</strong>${pill(item.label,'gray')}</a>`:`<button type="button" data-detail="${item.type}" data-id="${esc(item.id)}"><strong>${esc(item.title)}</strong>${pill(item.label,'gray')}</button>`).join('') : empty(terms.length?'没有匹配结果，换个词或点下面常用词。':'输入关键词搜索方法卡、来源、文档与简报，或点常用词：')+`<div class="search-chips">${['保本 ROI','大陆收款','去 AI 味','许可证','小试验证','随机抽'].map(q=>`<button type="button" class="filter" data-search-chip="${q}">${q}</button>`).join('')}</div>`;
   document.querySelectorAll('.search-hit').forEach(el=>el.addEventListener('click',()=>search.close()));
 }
 $('#search-open').innerHTML = icon('search');
 $('#search-open').addEventListener('click',()=>{showSearchResults();search.showModal();searchInput.focus();
   void loadAllData().then(()=>{if(search.open)showSearchResults();});});
 searchInput.addEventListener('input',showSearchResults);
+document.addEventListener('click',event=>{ const chip = event.target.closest('[data-search-chip]'); if(chip){ searchInput.value = chip.dataset.searchChip; showSearchResults(); searchInput.focus(); } });
 document.addEventListener('error',event=>{
   if (!(event.target instanceof HTMLImageElement)) return;
   const figure = event.target.closest('.reference-figure,.watch-detail-art');
@@ -1203,7 +1742,7 @@ document.addEventListener('toggle',event=>{
   const mount = card.querySelector('[data-platform-case]');
   if (mount) void showCoverageCase(mount);
 },true);
-document.addEventListener('input',event=>{if(event.target.id==='asset-query'){assetQuery=event.target.value;assetPage=0;$('#asset-results').innerHTML=assetResults();}});
+document.addEventListener('input',event=>{if(event.target.id?.startsWith('trial-'))trialRender();if(event.target.id?.startsWith('pay-'))payRender();if(event.target.id?.startsWith('ltv-'))ltvRender();if(event.target.id?.startsWith('funnel-'))funnelRender();if(event.target.id?.startsWith('sample-'))sampleRender();if(event.target.id?.startsWith('channel-'))channelRender();if(event.target.id?.startsWith('breakeven-'))breakevenRender();if(event.target.id?.startsWith('pricing-'))pricingRender();if(event.target.id?.startsWith('firstpay-'))firstpayRender();if(event.target.id==='asset-query'){assetQuery=event.target.value;assetPage=0;$('#asset-results').innerHTML=assetResults();}});
 document.addEventListener('change',event=>{
   const coverageFilter = event.target.closest('[data-coverage-filter]');
   if (coverageFilter) {

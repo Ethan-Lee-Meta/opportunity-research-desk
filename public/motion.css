@@ -1,0 +1,70 @@
+/* 探索台动态 UI 层（2026-12-30 halfxai 八库帖应用）：原生实现，不引 React。
+   分工借鉴：Motion=布局让位/弹簧，NumberFlow=数字滚动，Magic UI=微交互状态，
+   Bézier Easing=缓动令牌。检索页只做微反馈，门面与专题站做入场编排。
+   prefers-reduced-motion 下全部关闭，内容静态可读。 */
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --ease-move:cubic-bezier(.65,0,.35,1);
+  --motion-green:#1d644b;
+}
+/* 滚动进度条 */
+#motion-progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;z-index:9999;
+  background:linear-gradient(90deg,var(--motion-green),#7fb069);pointer-events:none;
+  transition:width .12s linear;border-radius:0 3px 3px 0}
+/* 入场揭示（JS 加 .js-motion 后才隐藏，JS 失效时内容照常显示） */
+.js-motion .motion-reveal{opacity:0;transform:translateY(18px);
+  transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);
+  transition-delay:var(--motion-delay,0ms);will-change:opacity,transform}
+.js-motion .motion-reveal.motion-in{opacity:1;transform:none}
+/* 按钮按压与悬停（微交互状态） */
+.button,button,.filter,.pill{transition:transform .18s var(--ease-out),background-color .18s ease,
+  border-color .18s ease,color .18s ease,box-shadow .18s ease}
+.button:hover,button:hover{transform:translateY(-1px)}
+.button:active,button:active{transform:translateY(0) scale(.97)}
+.button:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--motion-green);outline-offset:2px}
+/* 复制按钮完成态 */
+button.motion-copied{background:var(--motion-green)!important;color:#fff!important;
+  border-color:var(--motion-green)!important;transform:scale(1.03)}
+/* 导航与链接滑动反馈 */
+.sidebar nav a,.nav-link{transition:background .18s ease,color .18s ease,transform .22s var(--ease-out)}
+.sidebar nav a:hover,.nav-link:hover{transform:translateX(4px)}
+.desk-tracks a b,.text-link{transition:transform .22s var(--ease-spring)}
+.desk-tracks a:hover b{display:inline-block;transform:translate(2px,-2px)}
+/* 卡片悬停抬升（检索页只到这一层，不做入场编排干扰扫读） */
+.card,.desk-card,.desk-tracks a,.quick{transition:transform .25s var(--ease-out),
+  box-shadow .25s var(--ease-out),border-color .18s ease}
+.card:hover,.desk-card:hover,.desk-tracks a:hover,.quick:hover{transform:translateY(-3px)}
+/* 倾斜跟随（JS 设置 --tilt-x/--tilt-y，仅精细指针） */
+.motion-tilt{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-3px)}
+/* 弹窗与提示入场 */
+dialog[open]{animation:motion-dialog-in .32s var(--ease-out)}
+dialog::backdrop{animation:motion-fade-in .25s ease}
+@keyframes motion-dialog-in{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes motion-fade-in{from{opacity:0}to{opacity:1}}
+.toast{animation:motion-toast-in .35s var(--ease-spring)}
+@keyframes motion-toast-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* 筛选选中态弹簧 */
+.filter.active,.filter[aria-pressed="true"]{animation:motion-pop .3s var(--ease-spring)}
+@keyframes motion-pop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+/* 输入框聚焦 */
+input,select,textarea{transition:border-color .18s ease,box-shadow .18s ease}
+input:focus,select:focus,textarea:focus{border-color:var(--motion-green);
+  box-shadow:0 0 0 3px rgba(29,100,75,.15);outline:none}
+/* 专题站：管线站点与流程箭头 */
+.flow .arrow{display:inline-block;animation:motion-nudge 2.2s var(--ease-move) infinite}
+@keyframes motion-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.badge{transition:transform .2s var(--ease-spring)}
+.badge:hover{transform:scale(1.06)}
+/* 导览热点呼吸（tour 已有场景动效，这里只补热点提示） */
+.hotspot .dot{animation:motion-pulse 2.4s ease-in-out infinite}
+@keyframes motion-pulse{0%,100%{box-shadow:0 0 0 0 rgba(29,100,75,.35)}50%{box-shadow:0 0 0 8px rgba(29,100,75,0)}}
+/* 数字滚动等宽防抖 */
+.motion-count{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){
+  #motion-progress{display:none}
+  .js-motion .motion-reveal{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .button:hover,button:hover,.card:hover,.desk-card:hover,.desk-tracks a:hover,
+  .quick:hover,.sidebar nav a:hover,.nav-link:hover{transform:none}
+}

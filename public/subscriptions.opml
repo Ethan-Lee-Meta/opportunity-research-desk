@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>探索台订阅包 · 一人公司机会雷达一手源</title>
+    <dateCreated>Thu, 24 Dec 2026 06:02:00 +0000</dateCreated>
+    <ownerName>探索台 Opportunity Desk</ownerName>
+    <docs>https://opml.org/spec2.opml</docs>
+  </head>
+  <body>
+    <outline text="探索台">
+      <outline type="rss" text="探索台 · 探索雷达简报" title="探索台 · 探索雷达简报" xmlUrl="http://47.120.61.170/feed.xml" htmlUrl="http://47.120.61.170/"/>
+    </outline>
+    <outline text="发现 · Hacker News">
+      <outline type="rss" text="Hacker News 首页（官方）" title="Hacker News 首页（官方）" xmlUrl="https://news.ycombinator.com/rss" htmlUrl="https://news.ycombinator.com/"/>
+      <outline type="rss" text="Show HN（官方）" title="Show HN（官方）" xmlUrl="https://news.ycombinator.com/showrss" htmlUrl="https://news.ycombinator.com/show"/>
+      <outline type="rss" text="Show HN（hnrss 第三方补充）" title="Show HN（hnrss 第三方补充）" xmlUrl="https://hnrss.org/show" htmlUrl="https://news.ycombinator.com/show"/>
+    </outline>
+    <outline text="平台政策 · 官方 Changelog">
+      <outline type="rss" text="GitHub Changelog（官方 RSS）" title="GitHub Changelog（官方 RSS）" xmlUrl="https://github.blog/changelog/feed/" htmlUrl="https://github.blog/changelog/"/>
+      <outline type="rss" text="Cloudflare Blog（官方 RSS）" title="Cloudflare Blog（官方 RSS）" xmlUrl="https://blog.cloudflare.com/rss/" htmlUrl="https://blog.cloudflare.com/"/>
+    </outline>
+    <outline text="工具更新 · GitHub Releases">
+      <outline type="rss" text="RSSNext/Folo Releases" title="RSSNext/Folo Releases" xmlUrl="https://github.com/RSSNext/Folo/releases.atom" htmlUrl="https://github.com/RSSNext/Folo/releases"/>
+      <outline type="rss" text="Creem SDK/CLI Releases（armitage-labs/creem）" title="Creem SDK/CLI Releases（armitage-labs/creem）" xmlUrl="https://github.com/armitage-labs/creem/releases.atom" htmlUrl="https://github.com/armitage-labs/creem/releases"/>
+    </outline>
+  </body>
+</opml>

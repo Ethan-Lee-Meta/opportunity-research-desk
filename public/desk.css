@@ -675,3 +675,20 @@ img{height:auto}
 
 /* 2026-12-19 perf fix: redesign layer's unconditional --side:228px overrode the <=800px rule and squeezed mobile main content. */
 @media(max-width:800px){:root{--side:0px}}
+
+/* cool-styles-20261223: radar rings/sweep (spatial-tour), search chips; tokens only, no purple/glass/emoji */
+.hero.desk-welcome::before{content:"";position:absolute;right:-140px;top:50%;width:460px;height:460px;transform:translateY(-50%);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 54px,rgba(215,244,146,.14) 54px 55px);pointer-events:none}
+.search-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 4px 10px}
+.search-chips .filter{cursor:pointer}
+@media (prefers-reduced-motion: reduce){.hero.desk-welcome::before{animation:none}}
+
+.trial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
+.trial-grid label{font-size:13px;font-weight:750;display:grid;gap:5px}
+.trial-grid input{width:100%;padding:8px 10px;border:1px solid #c9d7cc;border-radius:8px;background:#fbfcfa;color:var(--ink)}
+.trial-grid .trial-wide{grid-column:1/-1}
+.trial-result{margin:13px 0;font-size:13px;line-height:1.7;color:var(--ink)}
+
+/* 动效缓动令牌（2026-12-30 halfxai 八库帖融合）：缓动是参数不是形容词，全站共用三条曲线 */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease-move:cubic-bezier(.65,0,.35,1)}
+.card,.desk-card,.desk-tracks a{transition:transform .22s var(--ease-out),box-shadow .22s var(--ease-out),border-color .18s ease}
+@media(prefers-reduced-motion:reduce){.card,.desk-card,.desk-tracks a{transition:none!important}}
