@@ -7,7 +7,10 @@ const mime = {
   '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
   '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8',
   '.svg':'image/svg+xml', '.xml':'application/xml; charset=utf-8', '.png':'image/png', '.txt':'text/plain; charset=utf-8',
+  '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.mp4':'video/mp4', '.glb':'model/gltf-binary',
+  '.zip':'application/zip', '.opml':'text/x-opml; charset=utf-8', '.md':'text/markdown; charset=utf-8',
 };
+const binaryExt = new Set(['.png', '.jpg', '.jpeg', '.mp4', '.glb', '.zip']);
 
 function assetsFrom(directory, prefix = '') {
   return readdirSync(directory, {withFileTypes:true}).flatMap(entry => {
@@ -16,7 +19,7 @@ function assetsFrom(directory, prefix = '') {
     if (entry.isDirectory()) return assetsFrom(localPath, pathname);
     const extension = extname(entry.name);
     if (!mime[extension]) throw new Error('Unsupported Site asset: ' + localPath);
-    const binary = extension === '.png';
+    const binary = binaryExt.has(extension);
     return [[pathname, {type:mime[extension], binary, data:readFileSync(localPath, binary?'base64':'utf8')}]];
   });
 }
