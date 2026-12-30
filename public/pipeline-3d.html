@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/desk-icon.svg">
+<title>AI 3D 数字人管线 · 探索台</title>
+<meta name="description" content="四个开源 3D 工具串成数字人管线：捏人/参数化、绑骨蒙皮、视频动捕、Blender/Unreal/MMD。含输入输出、硬件、许可证与商用红绿灯，2026-12-23 核查。">
+<style>
+:root{--bg:#f6f7f1;--ink:#172b22;--green:#1d644b;--dark:#163c30;--mint:#edf4e8;--accent:#d7f492;--card:#fff;--line:#d8e2d2;--amber:#9a6a00;--amber-bg:#fdf3d7;--red:#9c2b2b;--red-bg:#fbe9e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 64px}
+a{color:var(--green)}
+.hero{background:var(--dark);color:#eef6e9;border-radius:18px;padding:34px 30px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border:2px solid rgba(215,244,146,.35);border-radius:50%;box-shadow:0 0 0 34px rgba(215,244,146,.08),0 0 0 72px rgba(215,244,146,.05)}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,4.5vw,40px);line-height:1.25;position:relative;z-index:1}
+.hero p{margin:0;max-width:760px;position:relative;z-index:1}
+.hero .meta{margin-top:14px;font-size:14px;opacity:.85;position:relative;z-index:1}
+.back{display:inline-block;margin-bottom:14px;text-decoration:none;font-size:14px}
+h2{margin:38px 0 14px;font-size:23px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0 6px}
+.step{flex:1 1 160px;background:var(--mint);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.step b{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.step span{font-size:14px}
+.arrow{align-self:center;color:var(--green);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{margin:0 0 4px;font-size:19px}
+.card .role{color:var(--green);font-weight:600;font-size:14px;margin-bottom:10px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;margin:0 6px 8px 0}
+.ok{background:var(--mint);color:var(--green)}
+.warn{background:var(--amber-bg);color:var(--amber)}
+.stop{background:var(--red-bg);color:var(--red)}
+dl{margin:10px 0;display:grid;grid-template-columns:64px 1fr;gap:5px 10px;font-size:14.5px}
+dt{color:#5a6f62;font-weight:600}
+dd{margin:0}
+.links{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.links a{border:1px solid var(--green);border-radius:999px;padding:4px 14px;text-decoration:none;font-size:14px}
+.links a:hover{background:var(--mint)}
+.note{background:var(--mint);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+footer{margin-top:44px;font-size:14px;color:#5a6f62;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:640px){.hero{padding:24px 20px}.arrow{transform:rotate(90deg);margin:0 auto}.flow{flex-direction:column}.step{flex:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="/motion.css"></head>
+<body>
+<div class="wrap">
+<a class="back" href="/">← 回探索台首页</a>
+<header class="hero">
+<h1>AI 3D 数字人管线</h1>
+<p>四个分散的开源工具，串起来是一条能走通的数字人生产链：先捏出或参数化生成形象，再自动绑骨蒙皮，然后用普通视频做动作捕捉，最后进 Blender / Unreal / MMD 出片。这一页是探索台的原创拆解——每个工具只外链到官方仓库与在线体验，不搬运、不镜像；能不能商用、要什么硬件，逐个标了红绿灯。</p>
+<p class="meta">核查日期 2026-12-23 · 来源帖为作者自述，许可证与硬件以各仓库官方说明为准 · 程序化结果包已完成，GNM/SkinTokens 服务器实测中</p>
+</header>
+
+<h2>管线怎么串</h2>
+<div class="flow" role="img" aria-label="管线流程：捏人或参数化生成，经绑骨蒙皮、视频动捕，到 Blender、Unreal 或 MMD 出片">
+<div class="step"><b>① 捏人 / 参数化</b><span>Humanoit 浏览器捏人出 GLB；GNM 参数化人头与身体预览、单图重建出网格与表情驱动</span></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="step"><b>② 绑骨蒙皮</b><span>SkinTokens 给静态模型自动生成骨骼与蒙皮权重，让它能动</span></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="step"><b>③ 视频动捕</b><span>toyxyz_RGBMocap 用普通 RGB 视频提取动作，导出 FBX / VMD</span></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="step"><b>④ 出片</b><span>Blender 渲染、Unreal 实时、MMD 舞蹈视频；带货则接 TTS 口型与剪辑</span></div>
+</div>
+<p>关键认知：没有哪一个工具是「数字人成品」。每个只解决一站，站与站之间的格式转换、材质、头发、打光、口型同步仍要自己接。管线的价值在编排，不在单点神化。</p>
+
+<h2>四站逐个看</h2>
+<div class="grid">
+
+<article class="card">
+<h3>Google GNM</h3>
+<div class="role">站 ① 参数化人头 / 身体 · 表情驱动层</div>
+<span class="badge ok">商用绿灯：Apache-2.0</span><span class="badge warn">先收录，未实测</span>
+<dl>
+<dt>输入</dt><dd>参数向量，或单张照片/视频做重建拟合</dd>
+<dt>输出</dt><dd>分部件网格（皮肤/眼球/牙齿/舌头）、68 个 blendshape 表情驱动</dd>
+<dt>硬件</dt><dd>本地 Python 库，需独显跑拟合与渲染；权重数 GB</dd>
+<dt>许可证</dt><dd>Apache-2.0（含 assets，保留 NOTICE 署名），可商用</dd>
+<dt>注册</dt><dd>无需注册、绑卡或 API key</dd>
+<dt>边界</dt><dd>官方明示非识别性：生成「像这类长相的头」，不复刻真人；无头发、无皮肤纹理。Body 仍为 preview</dd>
+</dl>
+<p>探索台此前已收录 GNM 头部骨架卡；它在管线里是可控表情驱动层，适合原创虚拟形象。最小验证已在魔搭 NVIDIA 24G 档服务器实测中，产出回挂本页结果区。</p>
+<div class="links"><a href="https://github.com/google/GNM" target="_blank" rel="noopener">官方仓库</a><a href="https://google.github.io/GNM/" target="_blank" rel="noopener">项目页</a><a href="/#methods">站内方法卡</a></div>
+</article>
+
+<article class="card">
+<h3>Humanoit</h3>
+<div class="role">站 ① 浏览器捏人 · 最快上手的一站</div>
+<span class="badge warn">商用黄灯：素材逐个审</span><span class="badge ok">在线免装体验</span>
+<dl>
+<dt>输入</dt><dd>浏览器里选脸型、发型、服装，实时预览</dd>
+<dt>输出</dt><dd>GLB 模型，可进 Blender / 游戏引擎</dd>
+<dt>硬件</dt><dd>桌面 Chrome / Edge 即可；资源包约 83MB</dd>
+<dt>许可证</dt><dd>代码 MIT，但第三方素材各有许可：部分非商用、禁再分发或来源不明</dd>
+<dt>注册</dt><dd>在线版直接打开用</dd>
+<dt>边界</dt><dd>只外链体验，不 fork 不镜像；若要自托管，须先做素材审计并备 HTTPS 子域名</dd>
+</dl>
+<p>四站里唯一打开网页就能玩的，适合先验证「捏一个原创形象导出 GLB」这一步的体感。商用前逐个素材查许可，别把代码 MIT 误读成素材全可商用。</p>
+<div class="links"><a href="https://humanoit.dev/" target="_blank" rel="noopener">在线体验</a><a href="https://github.com/azakhary/humanoit" target="_blank" rel="noopener">官方仓库</a></div>
+</article>
+
+<article class="card">
+<h3>SkinTokens</h3>
+<div class="role">站 ② 自动绑骨蒙皮</div>
+<span class="badge ok">商用绿灯：代码权重 MIT</span><span class="badge warn">硬件门槛高</span>
+<dl>
+<dt>输入</dt><dd>静态 3D 模型（捏人或生成的网格）</dd>
+<dt>输出</dt><dd>带骨骼与蒙皮权重的可动模型</dd>
+<dt>硬件</dt><dd>本地需 NVIDIA 显卡 ≥14GB 显存，权重约 1.6GB；也可先用 HF Demo</dd>
+<dt>许可证</dt><dd>代码与权重 MIT</dd>
+<dt>注册</dt><dd>HF Demo 打开可用；本地部署无需账号</dd>
+<dt>边界</dt><dd>仓库久未更新，效果以自测为准；Demo 上传勿传保密素材</dd>
+</dl>
+<p>绑骨是传统流程里最耗人工的一站，自动化价值最高；但 14GB 显存把多数笔记本挡在门外，先用 Demo 验证质量再决定本地部署。</p>
+<div class="links"><a href="https://huggingface.co/spaces/VAST-AI/SkinTokens" target="_blank" rel="noopener">HF Demo</a><a href="https://github.com/VAST-AI-Research/SkinTokens" target="_blank" rel="noopener">官方仓库</a></div>
+</article>
+
+<article class="card">
+<h3>toyxyz_RGBMocap</h3>
+<div class="role">站 ③ 普通视频动作捕捉</div>
+<span class="badge stop">商用红灯：权重多非商用</span><span class="badge warn">四道门槛</span>
+<dl>
+<dt>输入</dt><dd>普通 RGB 视频（手机拍的人物动作）</dd>
+<dt>输出</dt><dd>FBX / VMD 动作文件，进 Blender / MMD</dd>
+<dt>硬件</dt><dd>Windows + NVIDIA 显卡；完整包约 77.8GB</dd>
+<dt>许可证</dt><dd>原创代码 MIT，但第三方权重多为非商用限制</dd>
+<dt>注册</dt><dd>无需账号，下载即用</dd>
+<dt>边界</dt><dd>四道门槛：Windows、N 卡、77.8GB 下载、权重非商用——商用前必须逐项换源或取得授权</dd>
+</dl>
+<p>不用动捕棚、不用深度相机是它最大的吸引力；但权重许可决定了它现在更适合学习与非商用创作，带货/商单直接用有风险。</p>
+<div class="links"><a href="https://github.com/toyxyz/toyxyz_RGBMocap" target="_blank" rel="noopener">官方仓库</a></div>
+</article>
+</div>
+
+<h2>完成后的结果：原创角色「阿棠」真人感结果包（女性版）</h2>
+<p>最终视觉按真实场景、真人感定版：这类虚拟主播/带货使用以女性为主，人物定为原创普通女性「阿棠」（非名人、非真人肖像克隆；此前男性版「阿探」保留为备选，不再主推）。原创普通人物（非名人、非真人肖像克隆）在居家客厅与街边小店的手机实拍感定妆图——普通长相带瑕疵、自然光、生活化杂乱背景、无美颜，不要动画式人物。下方程序化低模 GLB 仅为骨骼/蒙皮技术示意附件，<b>不是最终视觉</b>，也不是 GNM 重建、Humanoit 导出、SkinTokens 绑骨或 RGBMocap 动捕的实测结果；GNM 服务器实测是参数化网格技术验证，非照片级成品，四站真实跑通仍逐站验证。</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+<figure style="margin:0"><img src="/pipeline-3d/atang-real-front.jpg" alt="阿棠真人感正面半身：深绿毛衣，居家客厅自然光手机实拍" style="width:100%;border-radius:18px;border:1px solid var(--line)"><figcaption>正面半身 · 居家客厅</figcaption></figure>
+<figure style="margin:0"><img src="/pipeline-3d/atang-real-side.jpg" alt="阿棠真人感侧面：望向窗边，窗台绿植背景" style="width:100%;border-radius:18px;border:1px solid var(--line)"><figcaption>侧面 · 窗边自然光</figcaption></figure>
+<figure style="margin:0"><img src="/pipeline-3d/atang-real-full.jpg" alt="阿棠真人感全身：街边小店门口抱收纳盒" style="width:100%;border-radius:18px;border:1px solid var(--line)"><figcaption>全身 · 街边小店</figcaption></figure>
+</div>
+<figure style="margin:16px 0 0"><video src="/pipeline-3d/atang-real-video.mp4" poster="/pipeline-3d/atang-real-front.jpg" controls playsinline preload="metadata" style="width:100%;max-width:420px;border-radius:18px;border:1px solid var(--line);display:block"></video><figcaption>真人感短视频 · 8 秒，居家客厅手持实拍感（台词准确度待播放确认）</figcaption></figure>
+<details style="margin-top:16px"><summary>技术示意附件：程序化低模三视图/转台（非最终视觉）</summary>
+<img src="/pipeline-3d/atan-three-view.png" alt="技术示意低模三视图，非最终视觉" style="width:100%;border-radius:18px;border:1px solid var(--line);margin-top:12px">
+<img src="/pipeline-3d/atan-turntable.png" alt="技术示意低模转台，非最终视觉" style="width:100%;border-radius:18px;border:1px solid var(--line);margin-top:12px">
+</details>
+<div class="grid" style="margin-top:16px">
+<article class="card">
+<h3>每步状态</h3>
+<dl>
+<dt>真人感定妆</dt><dd><span class="badge ok">已完成</span>正面/侧面/全身真实场景图 + 8 秒短视频，最终视觉</dd>
+<dt>角色卡</dt><dd><span class="badge ok">已完成</span>真人感角色设定 JSON</dd>
+<dt>GLB 模型</dt><dd><span class="badge warn">技术示意附件</span>程序化低模，动画式形象非最终视觉</dd>
+<dt>骨骼蒙皮</dt><dd><span class="badge warn">程序化示意</span>17 关节刚性权重已写入 GLB；非 SkinTokens 结果</dd>
+<dt>动作数据</dt><dd><span class="badge warn">程序化示意</span>挥手+点头关键帧已写入 GLB 动画；非 RGBMocap 实测</dd>
+<dt>GNM 拟合</dt><dd><span class="badge warn">服务器实测中</span>已用之前申请的魔搭免费 GPU（NVIDIA 24G 档）真实运行，产出后挂到本区，与上方程序化示意分开</dd>
+<dt>Humanoit</dt><dd><span class="badge stop">待实测</span>在线手动捏人导出 GLB 对照质量</dd>
+<dt>SkinTokens</dt><dd><span class="badge warn">服务器实测中</span>视魔搭档位显存真实运行绑骨，产出后挂到本区</dd>
+</dl>
+</article>
+<article class="card">
+<h3>下载结果包</h3>
+<div class="links">
+<a href="/pipeline-3d/atang-real-front.jpg" download>真人感正面图</a>
+<a href="/pipeline-3d/atang-real-side.jpg" download>真人感侧面图</a>
+<a href="/pipeline-3d/atang-real-full.jpg" download>真人感全身图</a>
+<a href="/pipeline-3d/atang-real-video.mp4" download>真人感短视频 MP4</a>
+<a href="/pipeline-3d/atan-character.glb" download>GLB 技术示意附件（35KB）</a>
+<a href="/pipeline-3d/atang-character-card.json" download>角色卡 JSON</a>
+<a href="/pipeline-3d/atan-action-wave.json" download>动作关键帧 JSON</a>
+<a href="/pipeline-3d/atan-skinning-summary.json" download>蒙皮摘要 JSON</a>
+<a href="/pipeline-3d/atan-three-view.png" download>三视图 PNG</a>
+<a href="/pipeline-3d/atan-turntable.png" download>转台 PNG</a>
+</div>
+<p>备选（男性版「阿探」，不再主推）：<a href="/pipeline-3d/atan-real-front.jpg" download>正面图</a> · <a href="/pipeline-3d/atan-real-video.mp4" download>短视频</a> · <a href="/pipeline-3d/atan-character-card.json" download>角色卡</a></p>
+<p>下一步实测路径：① GNM 已在魔搭 NVIDIA 24G 档服务器实测中，产出（网格/表情参数/预览）回挂本区后填真实参数；② Humanoit 在线捏同设定形象导出 GLB 对照；③ SkinTokens HF Demo 上传自有模型验绑骨（勿传保密素材）；④ 动捕商用另找可商用来源，RGBMocap 只作非商用学习。</p>
+</article>
+</div>
+
+<h2>机会拆解：能拿来做什么</h2>
+<div class="note">
+<p><b>带货虚拟主播（原创形象路线）：</b>Humanoit 或 GNM 出原创形象 → SkinTokens 绑骨 → 动捕或表情驱动 → 渲染加 TTS 口型。优势是形象一致性可控、零授权费；代价是整条管线要自己接，工程以周计，且 GNM 非识别性决定了克隆真人主播走不通。先用在线站与 Demo 把每一站的质量摸清，再决定投入。</p>
+<p><b>独立游戏 / MMD / 短视频创作：</b>捏人加绑骨加视频动捕，恰好覆盖独立开发者最缺美术人力的三站；商用时把 RGBMocap 权重与 Humanoit 素材换成可商用来源，其余两站许可证干净。</p>
+<p><b>决策顺序：</b>先看许可证红绿灯，再看硬件门槛，最后看效果演示。演示再酷，权重非商用或显存不够，管线照样断在那一站。</p>
+</div>
+
+<footer>
+<p>本页为探索台原创拆解，工具名称与链接归各自作者；未搬运任何仓库 README、截图或素材，未镜像工具。核查日期 2026-12-23，stars 与活跃度为核查时点数。方法卡见<a href="/#methods">方法实验室</a>「AI 3D 数字人管线编排」，专题见<a href="/#theme/ai-video-theme">AI 影像与提示词</a>。</p>
+</footer>
+</div>
+<script src="/motion.js" defer></script></body>
+</html>

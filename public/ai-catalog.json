@@ -14,7 +14,7 @@
   "caseIndex": "/income-case-index.json",
   "casePath": "/income-case-{platformId}.json",
   "evidenceRule": "按平台读取单个案例，区分订单、成交自述、平台汇总和到账。采集时间、官方更新时间、成交期间分别保留。",
-  "availabilityNote": "platformData 五件（income-sources/income-monitor/income-evidence/income-case-index/income-case-{platformId}）与 tracks 中 ai-platforms/ai-creator/ai-resources/ai-games 四件不在仓库部署集内（2026-12-21 审计三十三清点；tracks 仅 ai-income.json 在集内，dataFiles 七件全在集内（审计三十八补 ai-income））；若线上可达，来自 ECS 旧流水线，全新部署会 404，批量部署须与 ECS 现存清单对账、不可整目录覆盖。读不到时以 dataFiles 的 transfer-methods/desk-docs/radar-briefs 为准。另 desk.js 的 3D 资源库路由单独 fetch /asset-index.json（期望 count=4019），该文件亦不在仓库部署集内（2026-12-21 审计三十九补列），缺失时页面只显示精选入口与样本并明示状态。另 desk.js 的持续研究与采集监测视图 fetch 同源动态接口 /api/research?include=income 与 /api/monitor（worker 实现，ECS 侧由同步任务供数），此前不在审计三十二路由依赖清单与本目录内（2026-12-21 审计四十补列）；纯静态部署无此接口时两视图显示暂不可读取，不影响 dataFiles 全文。"
+  "availabilityNote": "platformData 五件（income-sources/income-monitor/income-evidence/income-case-index/income-case-{platformId}）与 tracks 中 ai-platforms/ai-creator/ai-resources/ai-games 四件不在仓库部署集内（2026-12-21 审计三十三清点；tracks 仅 ai-income.json 在集内，dataFiles 现 9 件全在集内（审计三十八补 ai-income 时为七件，其后补 tour/pipeline-3d 两页））；若线上可达，来自 ECS 旧流水线，全新部署会 404，批量部署须与 ECS 现存清单对账、不可整目录覆盖。读不到时以 dataFiles 的 transfer-methods/desk-docs/radar-briefs 为准。另 desk.js 的 3D 资源库路由单独 fetch /asset-index.json（期望 count=4019），该文件亦不在仓库部署集内（2026-12-21 审计三十九补列），缺失时页面只显示精选入口与样本并明示状态。另 desk.js 的持续研究与采集监测视图 fetch 同源动态接口 /api/research?include=income 与 /api/monitor（worker 实现，ECS 侧由同步任务供数），此前不在审计三十二路由依赖清单与本目录内（2026-12-21 审计四十补列）；纯静态部署无此接口时两视图显示暂不可读取，不影响 dataFiles 全文。部署集并集 29 件 = dataFiles 9 件（机器可读数据与导览页）+ staticFiles 20 件（robots/图标/外壳三件/pipeline-3d 素材 15 件，2026-12-24 补列）；批量部署按此 29 件与 ECS 现存清单对账，清单外文件先疑旧流水线残留、不整目录覆盖。"
  },
  "statuses": {
   "source-reviewed": "工作台已记录公开来源。当前可用性、商业成效及本机运行仍需按条核实。",
@@ -85,14 +85,14 @@
  ],
  "scope": "条目提供研究与使用参考。Skill 只有在当前环境已安装并获授权时才可直接调用；来源中的命令或提示词应先检查。",
  "snapshot": {
-  "observedOn": "2026-12-22",
-  "sources": 1973,
-  "methodCards": 318,
+  "observedOn": "2026-12-30",
+  "sources": 2756,
+  "methodCards": 330,
   "docs": 14,
   "briefs": 14,
   "themes": 8,
-  "note": "计数为 2026-12-22 快照，以 transfer-methods.json 实际条数为准。",
-  "mountedSourcesRule": "themes[].mountedSources = 该专题卡 evidence.refs 中唯一来源 id 数（2026-12-22 同步；专题卡是目录挂载不是证据强度，indie-monetization-theme 一卡挂 1286 条）",
+  "note": "计数为 2026-12-24 快照，以 transfer-methods.json 实际条数为准。",
+  "mountedSourcesRule": "themes[].mountedSources = 该专题卡 evidence.refs 中指向来源的唯一 id 数（refs 中指向方法卡的 id 不计入；2026-12-26 同步；专题卡是目录挂载不是证据强度，indie-monetization-theme 一卡唯一 refs 1654 条、其中卡 refs 20 条、来源挂载 1634 条）",
   "briefsLatest": "2026-12-19"
  },
  "learningPath": [
@@ -113,7 +113,7 @@
   },
   {
    "path": "/transfer-methods.json",
-   "what": "1973 来源 + 318 方法卡全文（tier/limit/next 全量，riskTags 仅 77 条命中标记、无标记不等于无风险，卡含 evidence/test/boundary）"
+   "what": "2475 来源 + 328 方法卡全文（tier/limit/next 全量，riskTags 仅 78 条命中标记、无标记不等于无风险，卡含 evidence/test/boundary）"
   },
   {
    "path": "/desk-docs.json",
@@ -130,6 +130,116 @@
   {
    "path": "/sitemap.xml",
    "what": "站点地图（IP 地址，绑域名后更新）"
+  },
+  {
+   "path": "/tour.html",
+   "what": "走进探索台漫游导览页（信号源舱/方法卡舱/拆解台三站，热点跳主站栏目；导览原型，内容以 transfer-methods.json 为准）"
+  },
+  {
+   "path": "/pipeline-3d.html",
+   "what": "AI 3D 数字人管线原创拆解页（GNM/Humanoit/SkinTokens/RGBMocap 四站外链，许可证硬件红绿灯；内容以 transfer-methods.json 为准）"
+  },
+  {
+   "path": "/feed.xml",
+   "what": "探索雷达简报 RSS 2.0 订阅源（14 期，最新 2026-12-19；Folo 等阅读器可订阅，2026-12-24 本地新增待部署）"
+  },
+  {
+   "path": "/subscriptions.opml",
+   "what": "OPML 2.0 订阅包（8 条已核 feed：本站简报 RSS、HN 官方两条、hnrss 第三方补充、GitHub Changelog、Cloudflare Blog、Folo 与 Creem releases.atom；Folo 等阅读器可导入，2026-12-24 本地扩充待部署）"
+  },
+  {
+   "path": "/coding/",
+   "what": "编程台 AI 智能编程独立站（探索台子站）：持续更新总结/四端对照/学习路径/选择器/22 卡资源库/LEARN.md+zip 打包"
+  },
+  {
+   "path": "/coding/LEARN.md",
+   "what": "编程智能体单文件学习包（规则+技能+迁移+验收，可发给 Muse 类智能体直接读）"
+  },
+  {
+   "path": "/coding-agent.html",
+   "what": "编程台独立站入口（旧专题页跳转 /coding/；多页：首页总结/学习/选择器/资源库/打包/日志，2026-12-24 本地待部署）"
+  }
+ ],
+ "staticFiles": [
+  {
+   "path": "/desk-icon.svg",
+   "what": "站点图标（index/tour/pipeline-3d 三页引用）"
+  },
+  {
+   "path": "/desk.css",
+   "what": "主站样式（深绿 token）"
+  },
+  {
+   "path": "/desk.js",
+   "what": "主站渲染逻辑（两树影子副本逐字节一致）"
+  },
+  {
+   "path": "/index.html",
+   "what": "主站外壳（hash 路由 SPA，计数文案 2474/328）"
+  },
+  {
+   "path": "/pipeline-3d/atan-action-wave.json",
+   "what": "pipeline-3d 结果包素材（结构化数据，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/pipeline-3d/atan-character-card.json",
+   "what": "pipeline-3d 结果包素材（结构化数据，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/pipeline-3d/atan-character.glb",
+   "what": "pipeline-3d 结果包素材（3D 模型，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/pipeline-3d/atan-real-front.jpg",
+   "what": "pipeline-3d 结果包素材（真人感静帧，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/pipeline-3d/atan-real-full.jpg",
+   "what": "pipeline-3d 结果包素材（真人感静帧，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/pipeline-3d/atan-real-side.jpg",
+   "what": "pipeline-3d 结果包素材（真人感静帧，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/pipeline-3d/atan-real-video.mp4",
+   "what": "pipeline-3d 结果包素材（真人感视频，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/pipeline-3d/atan-skinning-summary.json",
+   "what": "pipeline-3d 结果包素材（结构化数据，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/pipeline-3d/atan-three-view.png",
+   "what": "pipeline-3d 结果包素材（预览图，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/pipeline-3d/atan-turntable.png",
+   "what": "pipeline-3d 结果包素材（预览图，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/pipeline-3d/atang-character-card.json",
+   "what": "pipeline-3d 结果包素材（结构化数据，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/pipeline-3d/atang-real-front.jpg",
+   "what": "pipeline-3d 结果包素材（真人感静帧，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/pipeline-3d/atang-real-full.jpg",
+   "what": "pipeline-3d 结果包素材（真人感静帧，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/pipeline-3d/atang-real-side.jpg",
+   "what": "pipeline-3d 结果包素材（真人感静帧，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/pipeline-3d/atang-real-video.mp4",
+   "what": "pipeline-3d 结果包素材（真人感视频，pipeline-3d.html 引用）"
+  },
+  {
+   "path": "/robots.txt",
+   "what": "爬虫规则（Allow / + Sitemap 地址，绑域名后更新）"
   }
  ],
  "themes": [
@@ -143,46 +253,46 @@
    "id": "radar-theme",
    "title": "探索雷达（原探索汇并入）",
    "human": "/#theme/radar-theme",
-   "mountedSources": 30
+   "mountedSources": 32
   },
   {
    "id": "indie-monetization-theme",
    "title": "独立站与产品变现",
    "human": "/#theme/indie-monetization-theme",
-   "mountedSources": 1290
+   "mountedSources": 1660
   },
   {
    "id": "overseas-sales-theme",
    "title": "海外获客与销售",
    "human": "/#theme/overseas-sales-theme",
-   "mountedSources": 19
+   "mountedSources": 22
   },
   {
    "id": "ai-video-theme",
    "title": "AI 影像与提示词",
    "human": "/#theme/ai-video-theme",
-   "mountedSources": 33
+   "mountedSources": 39
   },
   {
    "id": "commerce-video-theme",
    "title": "带货视频",
    "human": "/#theme/commerce-video-theme",
-   "mountedSources": 188
+   "mountedSources": 193
   },
   {
    "id": "agent-skill-theme",
    "title": "Agent 技能与工具变现",
    "human": "/#theme/agent-skill-theme",
-   "mountedSources": 68
+   "mountedSources": 98
   },
   {
    "id": "muse-theme",
    "title": "Muse 专题",
    "human": "/#theme/muse-theme",
-   "mountedSources": 63
+   "mountedSources": 65
   }
  ],
- "evidenceRule": "证据等级全序（17 种，与站内筛选 tierOrder 一致）：支付核验 37 > 官方口径 445 > 官方定价 57 > 官方规范 1 > 公开财报 1 > 官方仓库 114 > 第三方转引官方 81 > 公开数据 2 > 第三方实测 9 > 学术实测 1 > 第三方调查 3 > 第三方报道 6 > 创始人自述 72 > 第三方估算 400 > 作者自述 209 > 站点可达 39 > 自建资产 1。四级简写（支付核验 > 创始人自述 > 第三方估算 > 作者自述）只是收入主张的头条排序，不覆盖官方定价/官方仓库/第三方转引官方等其余等级；官方仓库只证明存在与许可证、不证明收入，站点可达与自建资产不是证据、只证明入口存在，收入截图默认作者自述；查不到挂账不用网传数字。",
+ "evidenceRule": "证据等级全序（20 种，与站内筛选 tierOrder 一致，2026-12-30 按 2756 条来源实算）：支付核验 37 > 官方口径 1414 > 官方定价 90 > 官方规范 28 > 公开财报 6 > 官方仓库 166 > 第三方转引官方 135 > 公开数据 2 > 第三方实测 56 > 学术实测 48 > 第三方调查 23 > 第三方报道 21 > 创始人自述 70 > 第三方估算 349 > 作者自述 247 > 第三方转引 13 > 第三方转引（竞品，降级） 2 > 官方口径（已过期） 2 > 站点可达 44 > 自建资产 3。四级简写（支付核验 > 创始人自述 > 第三方估算 > 作者自述）只是收入主张的头条排序，不覆盖官方定价/官方仓库/第三方转引官方等其余等级；官方仓库只证明存在与许可证、不证明收入，站点可达与自建资产不是证据、只证明入口存在，收入截图默认作者自述；第三方转引（竞品，降级）与官方口径（已过期）排在作者自述之后、站点可达之前，引用时按过期/竞品口径再降一级；查不到挂账不用网传数字。",
  "docs": [
   {
    "id": "commerce-handbook",
@@ -270,9 +380,9 @@
   }
  ],
  "methodCards": {
-  "count": 318,
+  "count": 321,
   "fullList": "/transfer-methods.json cases[]",
-  "note": "目录不逐卡列 318 张方法卡（全文在 transfer-methods.json），只给专题入口 themes[] 与文档索引 docs[]；引用用卡 id。"
+  "note": "目录不逐卡列 323 张方法卡（全文在 transfer-methods.json），只给专题入口 themes[] 与文档索引 docs[]；引用用卡 id。"
  },
  "apiEndpoints": [
   {
@@ -296,7 +406,7 @@
     "/codex/skill/SKILL.md"
    ],
    "availability": "external-login-gated-not-in-deploy-set",
-   "note": "desk.js Codex 页外链至需登录的原站；不在本站部署集内，快照时点与本站 1973/318/14 计数是否一致未核验，机器读者勿把站外快照当本站现库全文。"
+   "note": "desk.js Codex 页外链至需登录的原站；不在本站部署集内，快照时点与本站 2058/323/14 计数是否一致未核验，机器读者勿把站外快照当本站现库全文。"
   },
   {
    "name": "探索台 · 游戏研发 Skill 页（站外）",
@@ -334,5 +444,6 @@
    "availability": "external-public-reference-not-in-deploy-set",
    "note": "desk.js 探索雷达来源区的公开来源入口；引用时回原文核许可证，不在本站部署集内。"
   }
- ]
+ ],
+ "note": ""
 }

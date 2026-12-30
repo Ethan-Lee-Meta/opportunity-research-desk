@@ -1,0 +1,526 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>探索台 · 探索雷达简报</title>
+    <link>http://47.120.61.170/</link>
+    <description>一人公司的机会雷达与拆解台：探索雷达简报订阅源（最新一期 2026-12-19，共 14 期）。可用 Folo 等 RSS 阅读器订阅。</description>
+    <language>zh-CN</language>
+    <item>
+      <title>探索雷达简报 2026-12-19</title>
+      <link>http://47.120.61.170/#briefs</link>
+      <guid isPermaLink="false">radar-brief-2026-12-19</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>关键词排行 · 前 10 个事件簇
+- Show HN: Connect your saved links, PDFs, and notes to Claude and Cursor via MCP https://sunchay.com/features/mcp
+- Show HN: PeilTrail – Mac app to hold Cmd for a fading pixel cursor trail https://github.com/Gidrono/PeilTrail
+- Show HN: Cryzo – open-source Cursor alternative https://cryzo.dev/
+- Show HN: NoFear / Cursor-Tracking Eye Shaders for Ghostty https://www.threerockstudios.com/nofear
+- Show HN: Free 100% offline auditor for Claude/Cursor MCP security configs https://tranhoangtu-it.github.io/mcp-shield/
+- Live Workshop: Detecting Unauthorized AI Agents (OpenClaw) in Microsoft Intune https://www.eventbrite.co.uk/e/mastering-ai-powered-endpoint-management-with-microsoft-intune-and-security-tickets-2003425817551
+- Show HN: CapLeak – Security Check for Lovable, Bolt, and Cursor Apps https://capleak.vercel.app/
+- Would you use a Mac app that locks Cursor until you do 1 marketing task? https://sellfirst-web.vercel.app
+- Tanral – Keep Claude Code, Codex, and Cursor from Colliding in Git https://tanral.com/
+- Show HN: Visual feedback for coding agents from any Mac app https://usereticle.app/
+Cursor
+- Show HN: Connect your saved links, PDFs, and notes to Claude and Cursor via MCP https://sunchay.com/features/mcp
+- Show HN: PeilTrail – Mac app to hold Cmd for a fading pixel cursor trail https://github.com/Gidrono/PeilTrail
+- Show HN: Cryzo – open-source Cursor alternative https://cryzo.dev/
+OpenClaw
+- Live Workshop: Detecting Unauthorized AI Agents (OpenClaw) in Microsoft Intune https://www.eventbrite.co.uk/e/mastering-ai-powered-endpoint-management-with-microsoft-intune-and-security-tickets-2003425817551
+- Show HN: Arden, open-source, local-first personal agent for Mac https://github.com/arden-hq/arden
+Windsurf
+- Show HN: Sudoer – a Vim-first IDE built around agent CLIs and actor-driven flows https://coderats.llc/
+Claude Code
+- Show HN: Ward – count what Claude Code and Codex did on your Mac https://github.com/whereisdw/ward
+- Show HN: Distribution Factory – Manage Ad Campaigns from Claude Code or Codex https://telosplatforms.com/products/distribution-factory
+- Claude Code is killing the Clean Code star https://news.ycombinator.com/item?id=50957745
+Codex
+- OpenAI finds researchers often can't tell what its Codex agents decided https://mlq.ai/news/openai-finds-researchers-often-cant-tell-what-its-codex-agents-decided/
+- Show HN: Ward – count what Claude Code and Codex did on your Mac https://github.com/whereisdw/ward
+- Show HN: Distribution Factory – Manage Ad Campaigns from Claude Code or Codex https://telosplatforms.com/products/distribution-factory
+竞品对比矩阵
+- Cursor 
+- OpenClaw 
+- Windsurf 
+- Claude Code 
+- Codex 
+值得阅读
+- Show HN: Connect your saved links, PDFs, and notes to Claude and Cursor via MCP https://sunchay.com/features/mcp
+- sickn33 /      agentic-awesome-skills https://github.com/sickn33/agentic-awesome-skills
+- Show HN: PeilTrail – Mac app to hold Cmd for a fading pixel cursor trail https://github.com/Gidrono/PeilTrail</description>
+    </item>
+    <item>
+      <title>探索雷达简报 2026-12-15</title>
+      <link>http://47.120.61.170/#briefs</link>
+      <guid isPermaLink="false">radar-brief-2026-12-15</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>关键词排行 · 前 10 个事件簇
+- Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web https://agentjam.com
+- Show HN: An open-source linter for SKILL.md where every rule quotes the docs https://github.com/skillland-io/skill-validator
+Cursor
+- Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web https://agentjam.com
+- Show HN: An open-source linter for SKILL.md where every rule quotes the docs https://github.com/skillland-io/skill-validator
+OpenClaw
+- 暂无数据 
+Windsurf
+- 暂无数据 
+Claude Code
+- Claude Code and Codex Transcripts via OpenTelemetry https://quesma.com/blog/collect-session-transcripts-opentelemetry/
+- Show HN: Claude Code that calls you, with local speech and no API key https://github.com/Aayush-683/yap-fc
+- Vite backdoor _sw_RPC steals Claude Code, Codex and Antigravity logins https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity
+Codex
+- Show HN: Use the Claude/Codex dictation you pay for in every Windows app https://github.com/maystudios/Transcribber
+- Claude Code and Codex Transcripts via OpenTelemetry https://quesma.com/blog/collect-session-transcripts-opentelemetry/
+- Vite backdoor _sw_RPC steals Claude Code, Codex and Antigravity logins https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity
+竞品对比矩阵
+- Cursor 
+- OpenClaw 
+- Windsurf 
+- Claude Code 
+- Codex 
+值得阅读
+- Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web https://agentjam.com
+- Genymobile /      scrcpy https://github.com/Genymobile/scrcpy
+- Show HN: An open-source linter for SKILL.md where every rule quotes the docs https://github.com/skillland-io/skill-validator</description>
+    </item>
+    <item>
+      <title>探索雷达简报 2026-12-14</title>
+      <link>http://47.120.61.170/#briefs</link>
+      <guid isPermaLink="false">radar-brief-2026-12-14</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>关键词排行 · 前 10 个事件簇
+- Ask HN: Should I switch Cursor plans? https://news.ycombinator.com/item?id=50881090
+- Show HN: ghostty-nofear-eyes – Cursor-tracking eyes for Ghostty https://github.com/threerockstudios/ghostty-nofear-eyes
+- xiaoming2028/Chatgpt-Makes-Money https://github.com/xiaoming2028/Chatgpt-Makes-Money
+Cursor
+- Ask HN: Should I switch Cursor plans? https://news.ycombinator.com/item?id=50881090
+- Show HN: ghostty-nofear-eyes – Cursor-tracking eyes for Ghostty https://github.com/threerockstudios/ghostty-nofear-eyes
+OpenClaw
+- 暂无数据 
+Windsurf
+- 暂无数据 
+Claude Code
+- Show HN: Myrel – One Workspace for Claude Code, Codex and Other Coding CLIs https://github.com/Fibteq-Inc/Myrel
+- Codex skill for Claude Code: how to use both AI coding agents together https://properpath.ai/resources/codex-skill-for-claude-code
+- Show HN: Compiled – Cute 2026 Recap for Claude Code https://sukipark.com/compiled/
+Codex
+- How much work can Astra 6.3 cover on a $100 Codex subscription? https://10nx.app/blog/what-my-100-codex-plan-covered/
+- Show HN: Myrel – One Workspace for Claude Code, Codex and Other Coding CLIs https://github.com/Fibteq-Inc/Myrel
+- Codex skill for Claude Code: how to use both AI coding agents together https://properpath.ai/resources/codex-skill-for-claude-code
+竞品对比矩阵
+- Cursor 
+- OpenClaw 
+- Windsurf 
+- Claude Code 
+- Codex 
+值得阅读
+- Ask HN: Should I switch Cursor plans? https://news.ycombinator.com/item?id=50881090
+- AlexsJones /      llmfit https://github.com/AlexsJones/llmfit
+- Show HN: ghostty-nofear-eyes – Cursor-tracking eyes for Ghostty https://github.com/threerockstudios/ghostty-nofear-eyes</description>
+    </item>
+    <item>
+      <title>探索雷达简报 2026-12-13</title>
+      <link>http://47.120.61.170/#briefs</link>
+      <guid isPermaLink="false">radar-brief-2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <description>关键词排行 · 前 10 个事件簇
+- Show HN: Hubris – Local first, unlimited realtime collaboration, paid once https://hubris.live/
+Cursor
+- Show HN: Hubris – Local first, unlimited realtime collaboration, paid once https://hubris.live/
+OpenClaw
+- 暂无数据 
+Windsurf
+- 暂无数据 
+Claude Code
+- Show HN: Owl my fork of Proton's Lumo Code https://github.com/NemesisHubris/owl
+- When should Claude Code compact? https://github.com/max-sixty/sparkjoy/blob/main/docs/when-to-compact.md
+- I'm ten years old and made this cool game with Claude Code https://redline-valley.onrender.com/
+Codex
+- Rohonc Codex: first full English reading with falsification tests https://oona13.com/rohonc/
+- Show HN: Owl my fork of Proton's Lumo Code https://github.com/NemesisHubris/owl
+- Show HN: LeseLang, an embeddable language for agents to use GUIs like CLIs https://github.com/Team-silvortex/leselang
+竞品对比矩阵
+- Cursor 
+- OpenClaw 
+- Windsurf 
+- Claude Code 
+- Codex 
+值得阅读
+- Show HN: Hubris – Local first, unlimited realtime collaboration, paid once https://hubris.live/
+- 塞尔维亚爆炸已超1000人受伤 https://s.weibo.com/weibo?q=%23%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%B7%B2%E8%B6%851000%E4%BA%BA%E5%8F%97%E4%BC%A4%23&amp;amp;t=31&amp;amp;band_rank=20&amp;amp;Refer=top
+- 国家公祭日 https://s.weibo.com/weibo?q=%E5%9B%BD%E5%AE%B6%E5%85%AC%E7%A5%AD%E6%97%A5&amp;amp;t=31&amp;amp;band_rank=1&amp;amp;Refer=top</description>
+    </item>
+    <item>
+      <title>探索雷达简报 2026-12-12</title>
+      <link>http://47.120.61.170/#briefs</link>
+      <guid isPermaLink="false">radar-brief-2026-12-12</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <description>关键词排行 · 前 10 个事件簇
+- AlexAnys/awesome-openclaw-usecases-zh https://github.com/AlexAnys/awesome-openclaw-usecases-zh
+Cursor
+- 暂无数据 
+OpenClaw
+- AlexAnys/awesome-openclaw-usecases-zh https://github.com/AlexAnys/awesome-openclaw-usecases-zh
+Windsurf
+- 暂无数据 
+Claude Code
+- Show HN: Paste one URL into Claude Code and it gets its own Linux machine https://mcp.hermitbox.dev
+- Building the FFmpeg for AI-generated media https://news.ycombinator.com/item?id=50859500
+- Show HN: OpenBotPolice – Make sure your agents stay aligned https://github.com/stoyan-stoyanov/openbotpolice
+Codex
+- Show HN: I found a use for the Touch Bar – my Claude and Codex limits https://github.com/Genesius001/touchbar-layers
+- Show HN: Dossier – An open platform for sharing agent artifacts https://github.com/ohseeeye/dossier
+- Building the FFmpeg for AI-generated media https://news.ycombinator.com/item?id=50859500
+竞品对比矩阵
+- Cursor 
+- OpenClaw 
+- Windsurf 
+- Claude Code 
+- Codex 
+值得阅读
+- AlexAnys/awesome-openclaw-usecases-zh https://github.com/AlexAnys/awesome-openclaw-usecases-zh
+- PathOfBuildingCommunity /      PathOfBuilding-PoE2 https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2
+- Codemine 0.4.0 Released https://github.com/cilki/codemine</description>
+    </item>
+    <item>
+      <title>探索雷达简报 2026-12-11</title>
+      <link>http://47.120.61.170/#briefs</link>
+      <guid isPermaLink="false">radar-brief-2026-12-11</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>关键词排行 · 前 10 个事件簇
+- I Did Sales at Cursor, MongoDB, Rubrik – AMA https://news.ycombinator.com/item?id=50840629
+- Cursor for SoC Analysts https://github.com/CVESAW/soc-investigator/tree/main
+- whispin/Cursor_Windsurf_Reset https://github.com/whispin/Cursor_Windsurf_Reset
+- 1186258278/OpenClawChineseTranslation https://github.com/1186258278/OpenClawChineseTranslation
+- DhvanilPatel/swarm-cursors https://github.com/DhvanilPatel/swarm-cursors
+- Xchat1/cursor2api-go https://github.com/Xchat1/cursor2api-go
+- Looking for pilot testers: Multiplayer AI solo/multi-user workspace. BYO harness https://news.ycombinator.com/item?id=50836500
+- Show HN: FolioWiki – LLM wiki in Git with real-time editing and MCP for agents https://github.com/evergreen-it-dev/folio
+- Show HN: Free MCP server for getting Google Play appdata https://mcp.andro.io/
+- AgentSmithers/x64DbgMCPServer https://github.com/AgentSmithers/x64DbgMCPServer
+Cursor
+- I Did Sales at Cursor, MongoDB, Rubrik – AMA https://news.ycombinator.com/item?id=50840629
+- Cursor for SoC Analysts https://github.com/CVESAW/soc-investigator/tree/main
+- DhvanilPatel/swarm-cursors https://github.com/DhvanilPatel/swarm-cursors
+OpenClaw
+- 1186258278/OpenClawChineseTranslation https://github.com/1186258278/OpenClawChineseTranslation
+- Looking for pilot testers: Multiplayer AI solo/multi-user workspace. BYO harness https://news.ycombinator.com/item?id=50836500
+- liyupi/ai-guide https://github.com/liyupi/ai-guide
+Windsurf
+- Exafunction/windsurf-demo https://github.com/Exafunction/windsurf-demo
+- JiXiangKing80/windsurf-auto-mcp https://github.com/JiXiangKing80/windsurf-auto-mcp
+- Rhongomiant1227/Windsurf_Ask_Continue https://github.com/Rhongomiant1227/Windsurf_Ask_Continue
+Claude Code
+- Show HN: Wisp – Run Claude Code and Codex Across Machines over Iroh P2P https://wisp.binal.pub/
+- Ask HN: Claude Code caps subagents on subscriptions compared to Bedrock https://news.ycombinator.com/item?id=50844369
+- Show HN: RuleCheck – does Claude Code follow your Claude.md and AGENTS.md? https://github.com/moelsaka01/rulecheck
+Codex
+- Show HN: Wisp – Run Claude Code and Codex Across Machines over Iroh P2P https://wisp.binal.pub/
+- Dimillian/CodexMonitor https://github.com/Dimillian/CodexMonitor
+- Fei-Away/Codex-Dream-Skin https://github.com/Fei-Away/Codex-Dream-Skin
+竞品对比矩阵
+- Cursor 
+- OpenClaw 
+- Windsurf 
+- Claude Code 
+- Codex 
+值得阅读
+- I Did Sales at Cursor, MongoDB, Rubrik – AMA https://news.ycombinator.com/item?id=50840629
+- DietrichGebert /      ponytail https://github.com/DietrichGebert/ponytail
+- Cursor for SoC Analysts https://github.com/CVESAW/soc-investigator/tree/main</description>
+    </item>
+    <item>
+      <title>探索雷达简报 2026-12-10</title>
+      <link>http://47.120.61.170/#briefs</link>
+      <guid isPermaLink="false">radar-brief-2026-12-10</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>关键词排行 · 前 10 个事件簇
+- Show HN: Tutki – LaTeX editor with sub-second compile and agentic support https://tutki.app/
+- Show HN: Wrapped for your 2026 in AI coding https://vibestreak.dev/wrapped
+- Show HN: CoMemor- Stop coding agents from re-debugging the same repo errors https://comemor.tech/
+- langbot-app /      LangBot https://github.com/langbot-app/LangBot
+- dwgx/WindsurfAPI https://github.com/dwgx/WindsurfAPI
+Cursor
+- Show HN: Tutki – LaTeX editor with sub-second compile and agentic support https://tutki.app/
+- dwgx/WindsurfAPI https://github.com/dwgx/WindsurfAPI
+- Show HN: CoMemor- Stop coding agents from re-debugging the same repo errors https://comemor.tech/
+OpenClaw
+- langbot-app /      LangBot https://github.com/langbot-app/LangBot
+Windsurf
+- Exafunction/WindsurfVisualStudio https://github.com/Exafunction/WindsurfVisualStudio
+- Exafunction/windsurf.nvim https://github.com/Exafunction/windsurf.nvim
+- Exafunction/windsurf.vim https://github.com/Exafunction/windsurf.vim
+Claude Code
+- Show HN: Thryd – Collapsible Conversation TUI for Claude Code, OpenCode, Pi, Agy https://github.com/mrsachindixit/thryd
+- Show HN: Ditto – Open-Source Mac App for Claude Code, Codex and OpenCode https://github.com/JayDev-27/claude-desktop-ditto
+- Show HN: Tutki – LaTeX editor with sub-second compile and agentic support https://tutki.app/
+Codex
+- Show HN: Ditto – Open-Source Mac App for Claude Code, Codex and OpenCode https://github.com/JayDev-27/claude-desktop-ditto
+- Show HN: Plasmite 2.0 – Schemaless IPC for agent swarms and small devices https://github.com/sandover/plasmite
+- Show HN: Tutki – LaTeX editor with sub-second compile and agentic support https://tutki.app/
+竞品对比矩阵
+- Cursor 
+- OpenClaw 
+- Windsurf 
+- Claude Code 
+- Codex 
+值得阅读
+- Show HN: Tutki – LaTeX editor with sub-second compile and agentic support https://tutki.app/
+- langbot-app /      LangBot https://github.com/langbot-app/LangBot
+- Show HN: Wrapped for your 2026 in AI coding https://vibestreak.dev/wrapped</description>
+    </item>
+    <item>
+      <title>探索雷达简报 2026-12-09</title>
+      <link>http://47.120.61.170/#briefs</link>
+      <guid isPermaLink="false">radar-brief-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>关键词排行 · 前 10 个事件簇
+- OpenClaw aquarium: designing a tank for my crustaceans https://brendaso1.substack.com/p/openclaw-aquarium-designing-a-tank
+- Show HN: Pine can replace OpenClaw/Hermes, most likely other harnesses, too https://twitter.com/0xca0a/status/2130334086707470840
+- Show HN: CheeseDB 0.7 – shared memory for Claude Code, Cursor and your agents https://github.com/govinargo-labs/cheesedb/releases/tag/v0.7.0
+- Show HN: Aperture – keep Cursor, add a check before you merge https://aperturesais.grok.me/check
+- Ask HN: I just woke up from a 6-year coma, how do I catch up? https://news.ycombinator.com/item?id=50814789
+- Show HN: Self-hosted agent runtime for products without infrastructure overhead https://github.com/blivius/dispach
+- Show HN: StackX – Local CLI to audit, fix, and sync AI coding configs https://github.com/nisarg1212/StackX
+- Alishahryar1/free-claude-code https://github.com/Alishahryar1/free-claude-code
+Cursor
+- Show HN: CheeseDB 0.7 – shared memory for Claude Code, Cursor and your agents https://github.com/govinargo-labs/cheesedb/releases/tag/v0.7.0
+- Show HN: Aperture – keep Cursor, add a check before you merge https://aperturesais.grok.me/check
+- Ask HN: I just woke up from a 6-year coma, how do I catch up? https://news.ycombinator.com/item?id=50814789
+OpenClaw
+- OpenClaw aquarium: designing a tank for my crustaceans https://brendaso1.substack.com/p/openclaw-aquarium-designing-a-tank
+- Show HN: Pine can replace OpenClaw/Hermes, most likely other harnesses, too https://twitter.com/0xca0a/status/2130334086707470840
+- Show HN: Self-hosted agent runtime for products without infrastructure overhead https://github.com/blivius/dispach
+Windsurf
+- 暂无数据 
+Claude Code
+- Show HN: Hotline – Text or call local Claude Code and Codex from your phone https://github.com/1broseidon/hotline
+- Show HN: Taskreceipt shows what your Claude Code tasks cost at API list price https://github.com/AstrowareAI/taskreceipt
+- Show HN: Silos – run Claude Code agents as a team in the browser, self-hosted https://github.com/cheapestinference/silos
+Codex
+- Show HN: Hotline – Text or call local Claude Code and Codex from your phone https://github.com/1broseidon/hotline
+- Google Antigravity with Gemini 4 Takes the Lead over Claude Code and Codex https://trinitymagazinefinances.com/article/google-antigravity-gemini-4-vs-claude-code-and-codex
+- Show HN: Let Codex or Claude Code help protect your Mac https://github.com/jin-su-choi/activity-observer
+竞品对比矩阵
+- Cursor 
+- OpenClaw 
+- Windsurf 
+- Claude Code 
+- Codex 
+值得阅读
+- OpenClaw aquarium: designing a tank for my crustaceans https://brendaso1.substack.com/p/openclaw-aquarium-designing-a-tank
+- ChromeDevTools /      chrome-devtools-mcp https://github.com/ChromeDevTools/chrome-devtools-mcp
+- Show HN: Pine can replace OpenClaw/Hermes, most likely other harnesses, too https://twitter.com/0xca0a/status/2130334086707470840</description>
+    </item>
+    <item>
+      <title>探索雷达简报 2026-12-08</title>
+      <link>http://47.120.61.170/#briefs</link>
+      <guid isPermaLink="false">radar-brief-2026-12-08</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>关键词排行 · 前 10 个事件簇
+- Cursor Becomes Grok Build: Musk's 60 Billion Dollar Coding Bet https://trinitymagazinefinances.com/article/cursor-becomes-grok-build-musk-60-billion-coding-bet
+- Show HN: Leftoff, repo notes that Claude Code and Cursor read on start https://github.com/Leftoff/leftoff
+- BytePioneer-AI/openclaw-china https://github.com/BytePioneer-AI/openclaw-china
+- Gen-Verse/OpenClaw-RL https://github.com/Gen-Verse/OpenClaw-RL
+- TianyiDataScience/openclaw-control-center https://github.com/TianyiDataScience/openclaw-control-center
+- VoltAgent/awesome-openclaw-skills https://github.com/VoltAgent/awesome-openclaw-skills
+- abhi1693/openclaw-mission-control https://github.com/abhi1693/openclaw-mission-control
+- freestylefly/openclaw-wechat https://github.com/freestylefly/openclaw-wechat
+- hesamsheikh/awesome-openclaw-usecases https://github.com/hesamsheikh/awesome-openclaw-usecases
+- justlovemaki/openclaw-china-docker https://github.com/justlovemaki/openclaw-china-docker
+Cursor
+- Cursor Becomes Grok Build: Musk's 60 Billion Dollar Coding Bet https://trinitymagazinefinances.com/article/cursor-becomes-grok-build-musk-60-billion-coding-bet
+- Show HN: Leftoff, repo notes that Claude Code and Cursor read on start https://github.com/Leftoff/leftoff
+- Show HN: Verre, a 14MB Rust UI for Claude Code, Codex, and ACP CLIs https://github.com/EveningStudy/verre
+OpenClaw
+- Show HN: Automation, chat, code and now design in Pine https://twitter.com/0xca0a/status/2129957800721986041
+- BytePioneer-AI/openclaw-china https://github.com/BytePioneer-AI/openclaw-china
+- Gen-Verse/OpenClaw-RL https://github.com/Gen-Verse/OpenClaw-RL
+Windsurf
+- grapeot/devin.cursorrules https://github.com/grapeot/devin.cursorrules
+Claude Code
+- Show HN: Leftoff, repo notes that Claude Code and Cursor read on start https://github.com/Leftoff/leftoff
+- Show HN: Verre, a 14MB Rust UI for Claude Code, Codex, and ACP CLIs https://github.com/EveningStudy/verre
+- 7836246/cursor2api https://github.com/7836246/cursor2api
+Codex
+- Show HN: Verre, a 14MB Rust UI for Claude Code, Codex, and ACP CLIs https://github.com/EveningStudy/verre
+- xianyu110/awesome-openclaw-tutorial https://github.com/xianyu110/awesome-openclaw-tutorial
+- tt-a1i /      archify https://github.com/tt-a1i/archify
+竞品对比矩阵
+- Cursor 
+- OpenClaw 
+- Windsurf 
+- Claude Code 
+- Codex 
+值得阅读
+- Cursor Becomes Grok Build: Musk's 60 Billion Dollar Coding Bet https://trinitymagazinefinances.com/article/cursor-becomes-grok-build-musk-60-billion-coding-bet
+- tt-a1i /      archify https://github.com/tt-a1i/archify
+- Show HN: Leftoff, repo notes that Claude Code and Cursor read on start https://github.com/Leftoff/leftoff</description>
+    </item>
+    <item>
+      <title>探索雷达简报 2026-12-07</title>
+      <link>http://47.120.61.170/#briefs</link>
+      <guid isPermaLink="false">radar-brief-2026-12-07</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>关键词排行 · 前 10 个事件簇
+- Ask HN: Worth switching back from Cursor to Antigravity https://news.ycombinator.com/item?id=50784899
+Cursor
+- Ask HN: Worth switching back from Cursor to Antigravity https://news.ycombinator.com/item?id=50784899
+OpenClaw
+- 暂无数据 
+Windsurf
+- 暂无数据 
+Claude Code
+- Add a stylish and info-dense status line to Claude Code https://www.visualmode.dev/add-stylish-and-info-dense-status-line-to-claude-code
+- Show HN: A static Unix-like website that runs Claude Code, Codex and Git https://kuber.studio/#/claude
+- Antler: Role-based CLI and write-gated Claude Code plugin for Jira, PRs, and CI https://github.com/bppdddqqqq/antler
+Codex
+- Show HN: Symphony Forge – Claude builds, Codex reviews, Gemini reads the plan https://github.com/vrknetha/symphony-forge
+- Show HN: A static Unix-like website that runs Claude Code, Codex and Git https://kuber.studio/#/claude
+竞品对比矩阵
+- Cursor 
+- OpenClaw 
+- Windsurf 
+- Claude Code 
+- Codex 
+值得阅读
+- Ask HN: Worth switching back from Cursor to Antigravity https://news.ycombinator.com/item?id=50784899
+- Niko1221 /      Strata https://github.com/Niko1221/Strata
+- Show HN: Summit Smash a turn based artillery game in the browser https://games123.net/</description>
+    </item>
+    <item>
+      <title>探索雷达简报 2026-12-06</title>
+      <link>http://47.120.61.170/#briefs</link>
+      <guid isPermaLink="false">radar-brief-2026-12-06</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>关键词排行 · 前 10 个事件簇
+- 暂无数据 
+Cursor
+- 暂无数据 
+OpenClaw
+- 暂无数据 
+Windsurf
+- 暂无数据 
+Claude Code
+- Claude Code Translated My WordPress Site 4x Faster with This Plugin [video] https://www.youtube.com/watch?v=VNM0kJfGZBc
+- Show HN: Roundtable-agent – Claude Code chairs the AI apps on my Android phone https://github.com/bluelikeness/roundtable-agent
+- Show HN: Fewer AI tokens. Better context. No silent information loss https://github.com/allenjoseph05/pithio
+Codex
+- Agent Hub: one chat for Codex, Claude and OpenCode, with a host that delegates https://github.com/zzy35150310/agent-hub
+- Show HN: Fewer AI tokens. Better context. No silent information loss https://github.com/allenjoseph05/pithio
+- Show HN: A simple arcade front-end for MAME with an MCP server https://github.com/jystervinou/insert-pizza
+竞品对比矩阵
+- Cursor 
+- OpenClaw 
+- Windsurf 
+- Claude Code 
+- Codex 
+值得阅读
+- Show HN: Pqkit – scan a codebase for crypto a quantum computer will break https://github.com/loperdev/pqkit
+- Show HN: DifflyWiki – A tiny, Git-diff-friendly single-file wiki (&lt;50 KB) https://github.com/IPv6/DifflyWiki
+- Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters https://d20bench.com</description>
+    </item>
+    <item>
+      <title>探索雷达简报 2026-12-05</title>
+      <link>http://47.120.61.170/#briefs</link>
+      <guid isPermaLink="false">radar-brief-2026-12-05</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>关键词排行 · 前 10 个事件簇
+- AI Wrapped: Your Year with Claude Code, Codex, Cursor and ChatGPT https://orchestrahq.app/wrapped
+- Show HN: Multiline Cursor Code Block Editing in Markdown with EtherPK https://blog.etherpk.com/multiline-cursor-code-block-editing-in-markdown-with-etherpk
+- Show HN: Vibe-audit, a skill for Lovable/Bolt/Cursor codebases https://github.com/gionn/vibe-audit-skill
+- Claude refuses to rebrand Cursor to Grok Build https://twitter.com/paul_asjes/status/2128526538316591293
+Cursor
+- AI Wrapped: Your Year with Claude Code, Codex, Cursor and ChatGPT https://orchestrahq.app/wrapped
+- Show HN: Multiline Cursor Code Block Editing in Markdown with EtherPK https://blog.etherpk.com/multiline-cursor-code-block-editing-in-markdown-with-etherpk
+- Show HN: Vibe-audit, a skill for Lovable/Bolt/Cursor codebases https://github.com/gionn/vibe-audit-skill
+OpenClaw
+- 暂无数据 
+Windsurf
+- 暂无数据 
+Claude Code
+- AI Wrapped: Your Year with Claude Code, Codex, Cursor and ChatGPT https://orchestrahq.app/wrapped
+Codex
+- AI Wrapped: Your Year with Claude Code, Codex, Cursor and ChatGPT https://orchestrahq.app/wrapped
+竞品对比矩阵
+- Cursor 
+- OpenClaw 
+- Windsurf 
+- Claude Code 
+- Codex 
+值得阅读
+- AI Wrapped: Your Year with Claude Code, Codex, Cursor and ChatGPT https://orchestrahq.app/wrapped
+- Universidade-Livre /      ciencia-da-computacao https://github.com/Universidade-Livre/ciencia-da-computacao
+- Show HN: Multiline Cursor Code Block Editing in Markdown with EtherPK https://blog.etherpk.com/multiline-cursor-code-block-editing-in-markdown-with-etherpk</description>
+    </item>
+    <item>
+      <title>探索雷达简报 2026-12-04</title>
+      <link>http://47.120.61.170/#briefs</link>
+      <guid isPermaLink="false">radar-brief-2026-12-04</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>关键词排行 · 前 10 个事件簇
+- OpenAI reverses Cursor cutoff after new deal with SpaceX https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/
+- cursor /      plugins https://github.com/cursor/plugins
+- Ask HN: What are you using for an IDE these days? https://news.ycombinator.com/item?id=50752017
+- Show HN: cos-kit – A minimalist HPMA (highly persistent, multi-agent) toolkit https://github.com/elsehow/cos-kit
+Cursor
+- OpenAI reverses Cursor cutoff after new deal with SpaceX https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/
+- Ask HN: What are you using for an IDE these days? https://news.ycombinator.com/item?id=50752017
+- cursor /      plugins https://github.com/cursor/plugins
+OpenClaw
+- Show HN: cos-kit – A minimalist HPMA (highly persistent, multi-agent) toolkit https://github.com/elsehow/cos-kit
+Windsurf
+- 暂无数据 
+Claude Code
+- elementalsouls /      Claude-BugHunter https://github.com/elementalsouls/Claude-BugHunter
+Codex
+- 暂无数据 
+竞品对比矩阵
+- Cursor 
+- OpenClaw 
+- Windsurf 
+- Claude Code 
+- Codex 
+值得阅读
+- OpenAI reverses Cursor cutoff after new deal with SpaceX https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/
+- cursor /      plugins https://github.com/cursor/plugins
+- Ask HN: What are you using for an IDE these days? https://news.ycombinator.com/item?id=50752017</description>
+    </item>
+    <item>
+      <title>探索雷达简报 2026-12-03</title>
+      <link>http://47.120.61.170/#briefs</link>
+      <guid isPermaLink="false">radar-brief-2026-12-03</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>关键词排行 · 前 10 个事件簇
+- PatrickJS/awesome-cursorrules https://github.com/PatrickJS/awesome-cursorrules
+- chengazhen/cursor-auto-free https://github.com/chengazhen/cursor-auto-free
+- cursor/cursor https://github.com/cursor/cursor
+- Show HN: Tierwyn – A meta-harness for your coding agents https://tierwyn.dev/
+- Show HN: Ippon – run decision models on Mac GPUs and Neural Accelerators https://github.com/sqwishai/ippon/
+Cursor
+- Show HN: Tierwyn – A meta-harness for your coding agents https://tierwyn.dev/
+- PatrickJS/awesome-cursorrules https://github.com/PatrickJS/awesome-cursorrules
+- chengazhen/cursor-auto-free https://github.com/chengazhen/cursor-auto-free
+OpenClaw
+- Show HN: Tierwyn – A meta-harness for your coding agents https://tierwyn.dev/
+Windsurf
+- 暂无数据 
+Claude Code
+- Show HN: Tierwyn – A meta-harness for your coding agents https://tierwyn.dev/
+- Show HN: Ippon – run decision models on Mac GPUs and Neural Accelerators https://github.com/sqwishai/ippon/
+Codex
+- Show HN: Tierwyn – A meta-harness for your coding agents https://tierwyn.dev/
+- Show HN: Ippon – run decision models on Mac GPUs and Neural Accelerators https://github.com/sqwishai/ippon/
+竞品对比矩阵
+- Cursor 
+- OpenClaw 
+- Windsurf 
+- Claude Code 
+- Codex 
+值得阅读
+- PatrickJS/awesome-cursorrules https://github.com/PatrickJS/awesome-cursorrules
+- Show HN: Tierwyn – A meta-harness for your coding agents https://tierwyn.dev/
+- chengazhen/cursor-auto-free https://github.com/chengazhen/cursor-auto-free</description>
+    </item>
+  </channel>
+</rss>

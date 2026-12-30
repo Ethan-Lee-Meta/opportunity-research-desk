@@ -1,0 +1,26 @@
+{
+ "status": "程序化刚性蒙皮示意：每顶点单关节权重 1.0，已写入 GLB JOINTS_0/WEIGHTS_0；非 SkinTokens 自动绑骨结果",
+ "jointCount": 17,
+ "vertexCount": 480,
+ "triangleCount": 240,
+ "verticesPerJoint": {
+  "hips": 24,
+  "spine": 24,
+  "chest": 48,
+  "neck": 24,
+  "head": 72,
+  "shoulder.L": 24,
+  "elbow.L": 24,
+  "wrist.L": 24,
+  "shoulder.R": 24,
+  "elbow.R": 24,
+  "wrist.R": 24,
+  "hip.L": 24,
+  "knee.L": 24,
+  "ankle.L": 24,
+  "hip.R": 24,
+  "knee.R": 24,
+  "ankle.R": 24
+ },
+ "nextRealTest": "SkinTokens HF Demo 上传自有模型验绑骨质量（勿传保密素材），或本地 ≥14GB 显存部署"
+}

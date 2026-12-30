@@ -1,52 +1,195 @@
 {
-  "schemaVersion":1,
-  "id":"income",
-  "title":"赚钱方案",
-  "items":[
+ "schemaVersion": 1,
+ "id": "income",
+ "title": "赚钱方案",
+ "items": [
+  {
+   "id": "demand-radar",
+   "type": "method",
+   "status": "source-reviewed",
+   "title": "用重复出现的付费问题选题",
+   "summary": "先确定客户、任务和收费方式。把热度、询价、订单与实收分开。",
+   "useWhen": "比较服务、模板和工具等不同方向。",
+   "next": "跨两个渠道找原始问题，给目标用户一个可试用样例。",
+   "check": "至少三个独立需求，记录报价后是否愿继续。",
+   "sources": [
     {
-      "id":"demand-radar","type":"method","status":"source-reviewed","title":"用重复出现的付费问题选题",
-      "summary":"先确定客户、任务和收费方式。把热度、询价、订单与实收分开。",
-      "useWhen":"比较服务、模板和工具等不同方向。","next":"跨两个渠道找原始问题，给目标用户一个可试用样例。","check":"至少三个独立需求，记录报价后是否愿继续。",
-      "sources":[{"label":"探索台方法库","url":"/transfer-methods.json"}],"human":"/#methods"
-    },
+     "label": "探索台方法库",
+     "url": "/transfer-methods.json"
+    }
+   ],
+   "human": "/#methods",
+   "libraryCard": true
+  },
+  {
+   "id": "reusable-templates",
+   "type": "plan",
+   "status": "draft",
+   "title": "数字模板 · 先卖一个可用样品",
+   "summary": "按份收费，交付原文件、填写示例和必要支持。",
+   "useWhen": "模板能为反复出现的任务节省时间。",
+   "next": "查 Gumroad 或国内渠道的费率、收款与退款，做一个原创模板。",
+   "check": "两人独立填完，争取一笔订单，记录实收和支持工时。",
+   "sources": [
     {
-      "id":"reusable-templates","type":"plan","status":"draft","title":"数字模板 · 先卖一个可用样品",
-      "summary":"按份收费，交付原文件、填写示例和必要支持。",
-      "useWhen":"模板能为反复出现的任务节省时间。","next":"查 Gumroad 或国内渠道的费率、收款与退款，做一个原创模板。","check":"两人独立填完，争取一笔订单，记录实收和支持工时。",
-      "sources":[{"label":"Gumroad 官方费用","url":"https://gumroad.com/pricing"}],"human":"/#income"
-    },
+     "label": "Gumroad 官方费用",
+     "url": "https://gumroad.com/pricing"
+    }
+   ],
+   "human": "/#income",
+   "libraryCard": false
+  },
+  {
+   "id": "fixed-scope-service",
+   "type": "case",
+   "status": "source-reviewed",
+   "title": "接单服务 · 按明确范围报价",
+   "summary": "Designjoy 展示订阅式设计服务，也可先测一个固定范围的服务包。",
+   "useWhen": "客户需求可拆成可验收的交付件。",
+   "next": "写清交付、时限和修改次数，试报一次价。",
+   "check": "记录有效询盘、实收和每单人时，核算退款和复购。",
+   "sources": [
     {
-      "id":"fixed-scope-service","type":"case","status":"source-reviewed","title":"接单服务 · 按明确范围报价",
-      "summary":"Designjoy 展示订阅式设计服务，也可先测一个固定范围的服务包。",
-      "useWhen":"客户需求可拆成可验收的交付件。","next":"写清交付、时限和修改次数，试报一次价。","check":"记录有效询盘、实收和每单人时，核算退款和复购。",
-      "sources":[{"label":"Designjoy 服务与标价","url":"https://www.designjoy.co/"}],"human":"/#income"
-    },
+     "label": "Designjoy 服务与标价",
+     "url": "https://www.designjoy.co/"
+    }
+   ],
+   "human": "/#income",
+   "libraryCard": false
+  },
+  {
+   "id": "paid-membership",
+   "type": "case",
+   "status": "source-reviewed",
+   "title": "内容与会员 · 测试读者是否续订",
+   "summary": "404 Media 以读者订阅支持报道，并保留赞助、播客等渠道。",
+   "useWhen": "能持续提供读者会反复使用的内容。",
+   "next": "提供一期免费内容和一项可解释的付费权益。",
+   "check": "分开统计阅读、注册、付款和第二期留存。",
+   "sources": [
     {
-      "id":"paid-membership","type":"case","status":"source-reviewed","title":"内容与会员 · 测试读者是否续订",
-      "summary":"404 Media 以读者订阅支持报道，并保留赞助、播客等渠道。",
-      "useWhen":"能持续提供读者会反复使用的内容。","next":"提供一期免费内容和一项可解释的付费权益。","check":"分开统计阅读、注册、付款和第二期留存。",
-      "sources":[{"label":"404 Media 作者复盘","url":"https://www.404media.co/what-we-learned-in-our-first-year-of-404-media/"}],"human":"/#income"
-    },
+     "label": "404 Media 作者复盘",
+     "url": "https://www.404media.co/what-we-learned-in-our-first-year-of-404-media/"
+    }
+   ],
+   "human": "/#income",
+   "libraryCard": false
+  },
+  {
+   "id": "paid-api",
+   "type": "case",
+   "status": "source-reviewed",
+   "title": "软件与 API · 先验证一个重复任务",
+   "summary": "ScreenshotOne 提供按额度收费的截图 API。开源项目也可测试托管或技术支持。",
+   "useWhen": "自动化能为客户节省重复工时。",
+   "next": "选一项固定输入和可验收输出，比较按量、订阅与人工交付。",
+   "check": "核算调用费和维护时间，记录首个付费使用者。",
+   "sources": [
     {
-      "id":"paid-api","type":"case","status":"source-reviewed","title":"软件与 API · 先验证一个重复任务",
-      "summary":"ScreenshotOne 提供按额度收费的截图 API。开源项目也可测试托管或技术支持。",
-      "useWhen":"自动化能为客户节省重复工时。","next":"选一项固定输入和可验收输出，比较按量、订阅与人工交付。","check":"核算调用费和维护时间，记录首个付费使用者。",
-      "sources":[{"label":"ScreenshotOne 定价","url":"https://screenshotone.com/pricing/"}],"human":"/#income"
-    },
+     "label": "ScreenshotOne 定价",
+     "url": "https://screenshotone.com/pricing/"
+    }
+   ],
+   "human": "/#income",
+   "libraryCard": false
+  },
+  {
+   "id": "commerce-unit-economics",
+   "type": "method",
+   "status": "source-reviewed",
+   "title": "电商与跨境 · 先算单件实收",
+   "summary": "比较货架平台、内容电商和独立站的费用与支付资格。",
+   "useWhen": "评估国内或跨境实物商品。",
+   "next": "选一个 SKU 核对平台费、支付、物流、税费、退货和获客。",
+   "check": "保留官方规则与订单证据。平台总成交和单店利润分开。",
+   "sources": [
     {
-      "id":"commerce-unit-economics","type":"method","status":"source-reviewed","title":"电商与跨境 · 先算单件实收",
-      "summary":"比较货架平台、内容电商和独立站的费用与支付资格。",
-      "useWhen":"评估国内或跨境实物商品。","next":"选一个 SKU 核对平台费、支付、物流、税费、退货和获客。","check":"保留官方规则与订单证据。平台总成交和单店利润分开。",
-      "sources":[{"label":"平台覆盖与成交证据","url":"/#coverage"}],"human":"/#coverage"
-    },
+     "label": "平台覆盖与成交证据",
+     "url": "/#coverage"
+    }
+   ],
+   "human": "/#coverage",
+   "libraryCard": false
+  },
+  {
+   "id": "affiliate-settlement",
+   "type": "method",
+   "status": "source-reviewed",
+   "title": "联盟推广 · 从点击追到有效结算",
+   "summary": "按合格购买或其他有效动作结算，地区、类目和归因条件不同。",
+   "useWhen": "已有能解释商品用途的原创内容。",
+   "next": "查佣金、归因、退货、披露和结算。",
+   "check": "分开记点击、有效订单、取消与到账。",
+   "sources": [
     {
-      "id":"affiliate-settlement","type":"method","status":"source-reviewed","title":"联盟推广 · 从点击追到有效结算",
-      "summary":"按合格购买或其他有效动作结算，地区、类目和归因条件不同。",
-      "useWhen":"已有能解释商品用途的原创内容。","next":"查佣金、归因、退货、披露和结算。","check":"分开记点击、有效订单、取消与到账。",
-      "sources":[{"label":"Amazon Associates 官方费率说明","url":"https://affiliate-program.amazon.com/help/operating/schedule"}],"human":"/#coverage"
-    },
-    {"id":"overseas-directory-outreach","type":"method","status":"source-reviewed","title":"海外获客先查名录与进口记录","summary":"黄页加 B2B 名录拉名单，提单核对真实采购，再写开发信。","useWhen":"外贸、跨境服务或 SaaS 出海找客户。","next":"选一国一行业拉 30 家核对联系方式。","check":"10 封开发信回复率，非名单数量。","sources":[{"label":"方法拆解","url":"/transfer-methods.json"}],"human":"/#methods"},
-    {"id":"viral-topic-data-check","type":"method","status":"source-reviewed","title":"用数据拆爆款选题","summary":"免费接口拆对标中位数与评论需求，选题带数据依据。","useWhen":"AI 视频、工具教程账号定选题。","next":"免费三平台拆一个对标账号出 10 个选题。","check":"发布 3 条与对标中位数对照。","sources":[{"label":"方法拆解","url":"/transfer-methods.json"}],"human":"/#methods"},
-    {"id":"indie-site-teardown","type":"method","status":"source-reviewed","title":"主动拆正在运行的独立站","summary":"查实站定价、成本与收入证据等级，再决定是否跟进。","useWhen":"选方向或定价前做竞品实拆。","next":"拆 3 个同类实站写一页对照表。","check":"证据分自述与支付核验两档。","sources":[{"label":"方法拆解","url":"/transfer-methods.json"}],"human":"/#methods"}
-  ]
+     "label": "Amazon Associates 官方费率说明",
+     "url": "https://affiliate-program.amazon.com/help/operating/schedule"
+    }
+   ],
+   "human": "/#coverage",
+   "libraryCard": false
+  },
+  {
+   "id": "overseas-directory-outreach",
+   "type": "method",
+   "status": "source-reviewed",
+   "title": "海外获客先查名录与进口记录",
+   "summary": "黄页加 B2B 名录拉名单，提单核对真实采购，再写开发信。",
+   "useWhen": "外贸、跨境服务或 SaaS 出海找客户。",
+   "next": "选一国一行业拉 30 家核对联系方式。",
+   "check": "10 封开发信回复率，非名单数量。",
+   "sources": [
+    {
+     "label": "方法拆解",
+     "url": "/transfer-methods.json"
+    }
+   ],
+   "human": "/#methods",
+   "libraryCard": true
+  },
+  {
+   "id": "viral-topic-data-check",
+   "type": "method",
+   "status": "source-reviewed",
+   "title": "用数据拆爆款选题",
+   "summary": "免费接口拆对标中位数与评论需求，选题带数据依据。",
+   "useWhen": "AI 视频、工具教程账号定选题。",
+   "next": "免费三平台拆一个对标账号出 10 个选题。",
+   "check": "发布 3 条与对标中位数对照。",
+   "sources": [
+    {
+     "label": "方法拆解",
+     "url": "/transfer-methods.json"
+    }
+   ],
+   "human": "/#methods",
+   "libraryCard": false
+  },
+  {
+   "id": "indie-site-teardown",
+   "type": "method",
+   "status": "source-reviewed",
+   "title": "主动拆正在运行的独立站",
+   "summary": "查实站定价、成本与收入证据等级，再决定是否跟进。",
+   "useWhen": "选方向或定价前做竞品实拆。",
+   "next": "拆 3 个同类实站写一页对照表。",
+   "check": "证据分自述与支付核验两档。",
+   "sources": [
+    {
+     "label": "方法拆解",
+     "url": "/transfer-methods.json"
+    }
+   ],
+   "human": "/#methods",
+   "libraryCard": true
+  }
+ ],
+ "snapshot": {
+  "observedOn": "2026-12-24",
+  "items": 10,
+  "librarySources": 2474,
+  "libraryMethodCards": 321,
+  "itemsInLibrary": 3,
+  "coverageNote": "本文件只是赚钱方案的 10 条精简子集，不是全量：方法库现 2756 来源 / 330 方法卡（2026-12-24 三次漂移修复同步；1993/320 为 Folo 三轮前快照；2026-12-21 审计三十四时点为 1478/306），以 transfer-methods.json 为准。10 条中仅 3 条 id 在方法卡库内（libraryCard=true），其余 7 条为目录层条目；5 条外部来源链接不在来源库内、未过证据分级，引用前回原始链接核验。"
+ }
 }
