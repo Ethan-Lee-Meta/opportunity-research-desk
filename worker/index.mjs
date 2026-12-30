@@ -32,7 +32,8 @@ export default {
       const body = request.method === 'HEAD' ? null : JSON.stringify(await readSyncedMonitor(env) ?? monitorSnapshot());
       return new Response(body,{headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
     }
-    const name = pathname === '/' ? '/index.html' : pathname;
+    const name = pathname === '/' ? '/index.html'
+      : pathname.endsWith('/') ? pathname + 'index.html' : pathname;
     const versioned = /^\/desk\.(css|js)$/.test(name) && new URL(request.url).searchParams.has('v');
     const asset = Object.hasOwn(assets,name) ? assets[name] : null;
     if (!asset) return new Response('未找到页面',{status:404,headers:{'content-type':'text/plain; charset=utf-8'}});
